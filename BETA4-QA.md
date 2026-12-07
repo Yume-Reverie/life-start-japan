@@ -38,3 +38,8 @@ Official multilingual guide: https://www.moj.go.jp/isa/guidebook_all.html (langu
 ## Remaining before full Beta 4 / RC
 
 Finish all remaining detailed guides, definitions, auxiliary pages, static and dynamic UI labels in Korean/Vietnamese/Burmese; finish remaining English labels and auxiliary pages; validate Traditional Chinese regional terms and Japanese readings. Independent fluent/native reviewers must compare all versions with source and current primary official references, including document lists, fees, jurisdictional variations, and each external URL. Conduct actual mobile Safari/Chrome and desktop keyboard testing; then deploy and test the published version. No claim of comprehensive verification.
+
+### Beta 4.1 visual regression
+- 308 inline browser layout checks (7 locales, 4 widths, 11 views): no reported page overflow or page errors; all eight primary links visible. Direct navigation and task state across language change verified with simulated storage.
+- `node tests/qa-logic.cjs`: 95,064 checks passed. `node tests/beta4-content.cjs`: coverage unchanged.
+- Native-device rendering, actual deployed storage persistence and independent language/content review remain pending.

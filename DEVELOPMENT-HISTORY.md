@@ -138,3 +138,8 @@ JS構文、計算境界（28h/8h、閏年、過去日、形式）、辞典整合
 - Mobile: primary navigation + expandable menu, larger tap targets, readable type and short motion with reduced-motion support.
 - Localization: English 41 structured guides and 85 glossary definitions; 10 structured guides and 15 definitions per Korean/Vietnamese/Burmese; expanded Traditional Chinese conversion. English core project information. Remaining content and independent review explicitly pending.
 - QA: targeted primary-source checks, 308 inline layout checks, existing logic regression test. See `BETA4-QA.md`.
+
+## 1.0 Beta 4.1 Preview
+- 全部八个主栏目直接显示，不再折叠到「更多」。手机端短标签、图标和完整无障碍名称。
+- 首页及导航视觉调整：轻微渐变、主要入口突出、保留原插画及短动效；尊重减少动态效果设置。
+- 未修改翻译数据或行政资料；剩余翻译和独立审核仍待完成。

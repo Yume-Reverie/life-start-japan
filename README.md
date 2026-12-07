@@ -46,3 +46,10 @@ Brand rename from StudyStart Japan. The broader brand allows future expansion be
 ## Beta 4 Preview (2026-12-07)
 
 Mobile navigation and localization update; see `BETA4-QA.md` for exact coverage and limits. English structured guides and glossary definitions are available; Korean, Vietnamese and Burmese detailed translations remain partial. This remains a public beta; confirm official sources. No account or translation service is required.
+
+## Beta 4.1 Preview
+
+- Mobile navigation exposes all eight sections directly in a two-row grid with compact language-specific labels and accessible full names. No More menu.
+- Search is placed immediately below the mobile brand row. The home hero and navigation tiles have a revised visual hierarchy, light gradients, and restrained motion with reduced-motion support.
+- Translation coverage, guide sources, calculation logic, storage keys and routing are unchanged from Beta 4 Preview.
+- Browser inline test: 7 languages × 4 widths (1440, 768, 390, 320) × 11 views = 308 layout checks; eight visible navigation links, no reported document overflow, no page errors. Direct navigation and task retention across language changes checked. Real device and origin persistence not tested in this run.
