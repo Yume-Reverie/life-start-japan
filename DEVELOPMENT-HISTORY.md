@@ -149,3 +149,11 @@ JS構文、計算境界（28h/8h、閏年、過去日、形式）、辞典整合
 - 四种新增语言主要项目介绍、学校关系者说明、隐私、免责声明、反馈模板均提供译文草稿。
 - 复核再入国、所属机构变更及脱退一时金的关键规则，补充直达官方参考链接。
 - 保留4.1视觉及核心逻辑。未完成独立母语校对、全部外链验证、正式发布前终审。
+
+## 1.0 Beta 4.3 · Design 2.0
+
+- New home layout, local WebP background and vector artwork.
+- Desktop navigation preserved; mobile five-item dock plus three visible header links.
+- Topic lists, recommended guide shortcuts and help links reuse existing guide data.
+- No new administrative claims, no change to storage keys or calculation logic.
+- Existing translations retained; new design text is draft localized copy.

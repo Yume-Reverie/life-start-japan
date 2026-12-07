@@ -1,6 +1,6 @@
 # LifeStart Japan｜日本生活スタートナビ
 
-**v1.0 Beta 4.2 Preview — 公開テスト版 / 公开测试版**
+**v1.0 Beta 4.3 · Design 2.0 — 公開テスト版 / 公开测试版**
 
 日本で暮らす外国人のための多言語生活支援ツールです。旧名称は StudyStart Japan。現在は留学生向けの情報を中心に提供しています。留学経験と教育学の学びをもとに個人で企画し、生成AIをコード作成・情報整理の補助として活用しています。行政機関・教育機関の公式サービスではありません。
 
@@ -57,3 +57,7 @@ Mobile navigation and localization update; see `BETA4-QA.md` for exact coverage 
 ## Beta 4.2 Preview — localization coverage
 
 All 41 structured guides (five information fields and the main phrase), all 85 glossary definitions, and 15 supplementary phrases are now available as drafts in English, Korean, Vietnamese and Burmese. The existing Simplified Chinese and Japanese content and Traditional Chinese conversion remain. About, Schools, Privacy, Disclaimer and Feedback have localized main text and controls. The Japanese reference text is collapsed by default. These are structured translations based on the previous English edition, not a claim of sentence-for-sentence equivalence with the original Japanese/Chinese or of independent language certification. Some dynamic UI, historical release notes, and regional Traditional Chinese terminology remain to be reviewed. No change to visual design, core calculators, task IDs or storage keys. See [BETA42-QA.md](BETA42-QA.md).
+
+## Design 2.0 (Beta 4.3)
+
+A responsive home page with a locally hosted AI-generated Japan-inspired landscape (illustrative, not documentary photography), new mountain logo, topic shortcuts, four illustrated guide shortcuts, and a fixed translucent five-link mobile dock. The three other navigation items remain directly visible at the top. Help links open existing medical/support and disaster guides; this is not a new emergency service. See `DESIGN2-QA.md` for test scope and limitations.
