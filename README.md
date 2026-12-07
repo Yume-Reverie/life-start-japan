@@ -1,3 +1,40 @@
-# StudyStart Japan
+# StudyStart Japan｜留学生スタートナビ
 
-留学生スタートナビ
+**v1.0 Beta — 公開テスト版 / 公开测试版候选**
+
+日本で学ぶ外国人留学生のための中日二言語の生活支援ツールです。留学経験と教育学の学びをもとに個人で企画し、生成AIをコード作成・情報整理の補助として活用しています。行政機関・教育機関の公式サービスではありません。
+
+面向赴日留学生的中日双语生活辅助工具。无需注册。当前为 Beta 测试版本，部分资料和译文仍在审核，不应作为个别行政判断或学校正式指导的唯一依据。
+
+## 主な機能 / 功能
+
+- 5段階・41項目の生活ガイドと個別ロードマップ / 五阶段、41项生活指南及个性化计划
+- 中日二言語・ふりがな（ひらがな・カタカナ） / 双语与假名注音
+- 生活費、賃貸初期費用、勤務時間、期限の計算 / 四个计算器
+- 85語の辞典、10場面の会話、11件のアプリ・サイト / 词汇、会话与实用资源
+- サイト内検索、お気に入り、ローカル進捗保存 / 搜索、收藏、本地进度
+
+## 起動 / 运行
+
+Open `index.html` in a browser. No dependencies, build command, or API key are required. For deployment, see [发布操作指南](DEPLOY.md).
+
+## プライバシー / 隐私
+
+計画・進捗・設定・お気に入りはブラウザーの localStorage に保存します。計算入力はページ内メモリのみ。広告、アクセス解析、外部AI API は組み込んでいません。GitHub Pages で公開する場合、GitHub は安全確保のため訪問者のIPアドレスを記録・保存します。[GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)。公開 Issues への投稿には個人情報を記載しないでください。
+
+## 品質確認 / 质量状态
+
+`node tests/qa-logic.cjs` (optional; Node.js needed only for testing). See [QA-REPORT.md](QA-REPORT.md) and [BETA-CHECKLIST.md](BETA-CHECKLIST.md). 16 of 41 guide entries have had selected core rules checked against official sources; 25 have not received that round of review. All materials, links, translations and accessibility have not been fully independently verified. No institutional adoption or certification is claimed.
+
+## 開発履歴 / 开发记录
+
+[DEVELOPMENT-HISTORY.md](DEVELOPMENT-HISTORY.md) records earlier development stages and their limitations. The source is visible in the public repository; no blanket third-party redistribution license is granted by this document. Official linked materials remain subject to the relevant providers' terms. Select a project license separately if desired.
+
+## v1.0 Beta 2 — 多言語ナビゲーション（翻訳プレビュー）
+
+日本語・簡体字中国語の従来版に加え、英語、ネパール語、ベトナム語、ミャンマー語、シンハラ語、ベンガル語、韓国語、インドネシア語、タイ語、繁体字中国語の簡易ナビを追加。各言語に41項目のタイトルと5項目の短い案内を収録。詳細ガイド・計算ツール・辞書・会話・利用規約等は未翻訳で、従来の日中版で利用可能。各訳文はAI支援による草案で、母語話者による独立した確認は未実施。日本語用語・ふりがな、項目ID、完了状態、ブックマークは従来版と共通。言語設定は既存のローカル保存領域を利用。外部翻訳APIなし。タミル語・フィリピノ語等は追加候補。
+
+Sources for language prioritization: JASSO 2025 enrollment survey (2026-05 release): https://www.studyinjapan.go.jp/ja/statistics/enrollment/data/2605291000.html ; ISA multilingual living guide: https://www.moj.go.jp/isa/support/portal/daily.html . This is a translation preview, not a new legal review.
+
+## v1.0 Beta 3 — language selector
+Use the selector in the header to change the language without leaving the current page. Seven languages are available: Simplified Chinese, Traditional Chinese, Japanese, English, Korean, Vietnamese and Burmese. The additional languages are draft localizations: summaries and primary controls are translated, full Japanese references remain available. See `MULTILINGUAL-QA.md` for exact coverage and limitations. The site remains a private-development/limited-preview beta pending review.
