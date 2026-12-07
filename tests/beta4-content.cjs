@@ -1,0 +1,4 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),path=require('path');
+const ctx=vm.createContext({});const root=path.join(__dirname,'..');for(const f of ['details.js','tool-data.js','beta4-guides.js','beta4-words.js'])vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),ctx);
+const result=vm.runInContext(`({ids:Object.keys(GUIDE),guides:B4_GUIDES,words:LIFE_WORDS.map(w=>w[1]),defs:Object.fromEntries(B4_WORD_DEFS)})`,ctx);
+for(const [lang,expected] of Object.entries({en:41,ko:10,vi:10,my:10})){const rows=result.guides[lang];assert.equal(Object.keys(rows).length,expected);for(const [id,row] of Object.entries(rows)){assert(result.ids.includes(id));assert.equal(row.length,6);assert(row.every(x=>x.trim()));}const words=Object.values(result.defs).filter(x=>x[lang]).length;assert.equal(words,lang==='en'?85:15);console.log(lang,{guides:expected,definitions:words});}

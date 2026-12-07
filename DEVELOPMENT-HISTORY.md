@@ -132,3 +132,9 @@ JS構文、計算境界（28h/8h、閏年、過去日、形式）、辞典整合
 ## v1.0 Beta 3.1 — LifeStart Japan
 
 旧名称 StudyStart Japan から改称。日本での生活支援を長期的な方向性とし、現時点では留学生向けの情報が中心。サイト名・各言語のホーム見出し・メタデータ・日付ファイル出力・文書・GitHub Pages のフィードバック経路を更新。既存のタスクIDと保存キー、計算式は維持。行政情報や詳細翻訳の新規審査は行っていない。
+
+## 1.0 Beta 4 Preview
+
+- Mobile: primary navigation + expandable menu, larger tap targets, readable type and short motion with reduced-motion support.
+- Localization: English 41 structured guides and 85 glossary definitions; 10 structured guides and 15 definitions per Korean/Vietnamese/Burmese; expanded Traditional Chinese conversion. English core project information. Remaining content and independent review explicitly pending.
+- QA: targeted primary-source checks, 308 inline layout checks, existing logic regression test. See `BETA4-QA.md`.

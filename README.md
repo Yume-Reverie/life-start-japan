@@ -42,3 +42,7 @@ Use the selector in the header to change the language without leaving the curren
 ## v1.0 Beta 3.1 — LifeStart Japan
 
 Brand rename from StudyStart Japan. The broader brand allows future expansion beyond international students; existing guidance remains student-focused. No new administrative review or full translation is claimed. Existing task IDs and browser storage key are unchanged. Feedback supports both the old `study-start-japan` and new `life-start-japan` GitHub Pages paths. A future custom domain needs an explicit feedback configuration. See [RENAME.md](RENAME.md).
+
+## Beta 4 Preview (2026-12-07)
+
+Mobile navigation and localization update; see `BETA4-QA.md` for exact coverage and limits. English structured guides and glossary definitions are available; Korean, Vietnamese and Burmese detailed translations remain partial. This remains a public beta; confirm official sources. No account or translation service is required.
