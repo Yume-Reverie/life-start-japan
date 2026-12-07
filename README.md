@@ -1,6 +1,6 @@
 # LifeStart Japan｜日本生活スタートナビ
 
-**v1.0 Beta 4.3 · Design 2.0 — 公開テスト版 / 公开测试版**
+**v1.0 Beta 4.4 · Design 2.0 — 公開テスト版 / 公开测试版**
 
 日本で暮らす外国人のための多言語生活支援ツールです。旧名称は StudyStart Japan。現在は留学生向けの情報を中心に提供しています。留学経験と教育学の学びをもとに個人で企画し、生成AIをコード作成・情報整理の補助として活用しています。行政機関・教育機関の公式サービスではありません。
 
@@ -11,7 +11,7 @@
 - 5段階・41項目の生活ガイドと個別ロードマップ / 五阶段、41项生活指南及个性化计划
 - 7言語対応（翻訳プレビューを含む）・ふりがな（ひらがな・カタカナ） / 七种语言与假名注音（部分译文仍待完成）
 - 生活費、賃貸初期費用、勤務時間、期限の計算 / 四个计算器
-- 85語の辞典、10場面の会話、11件のアプリ・サイト / 词汇、会话与实用资源
+- 130語の辞典、10場面の会話、23件のアプリ・サイト / 词汇、会话与实用资源
 - サイト内検索、お気に入り、ローカル進捗保存 / 搜索、收藏、本地进度
 
 ## 起動 / 运行
@@ -61,3 +61,7 @@ All 41 structured guides (five information fields and the main phrase), all 85 g
 ## Design 2.0 (Beta 4.3)
 
 A responsive home page with a locally hosted AI-generated Japan-inspired landscape (illustrative, not documentary photography), new mountain logo, topic shortcuts, four illustrated guide shortcuts, and a fixed translucent five-link mobile dock. The three other navigation items remain directly visible at the top. Help links open existing medical/support and disaster guides; this is not a new emergency service. See `DESIGN2-QA.md` for test scope and limitations.
+
+## Beta 4.4 — Interior design and employment
+
+The approved home design remains. Interior pages now share the same visual system, with tinted page headers, solid reading surfaces, cohesive form styles, and mobile navigation. Two supplementary guides (part-time work and job hunting) are linked from the life guide and work topic. They do not change the 41-task progress denominator. Adds 45 glossary terms, 12 resources, 6 example Japanese phrases and searchable/bookmarkable career pages. See [BETA44-QA.md](BETA44-QA.md).

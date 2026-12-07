@@ -157,3 +157,11 @@ JS構文、計算境界（28h/8h、閏年、過去日、形式）、辞典整合
 - Topic lists, recommended guide shortcuts and help links reuse existing guide data.
 - No new administrative claims, no change to storage keys or calculation logic.
 - Existing translations retained; new design text is draft localized copy.
+
+### v1.0 Beta 4.4 · Design 2.0 (2026-12-08)
+
+- Consistent interior design across the portal; retain the approved homepage.
+- New part-time and full-time job guides with six steps each, safety cautions, official references and example Japanese.
+- 45 employment glossary terms (130 total), 12 new resources (23 total), seven language modes.
+- Preserve original task IDs, 41-task count, calculators, and browser storage keys.
+- See BETA44-QA.md for verification limits.
