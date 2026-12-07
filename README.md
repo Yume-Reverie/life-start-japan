@@ -1,6 +1,6 @@
 # LifeStart Japan｜日本生活スタートナビ
 
-**v1.0 Beta 3.1 — 公開テスト版 / 公开测试版**
+**v1.0 Beta 4.2 Preview — 公開テスト版 / 公开测试版**
 
 日本で暮らす外国人のための多言語生活支援ツールです。旧名称は StudyStart Japan。現在は留学生向けの情報を中心に提供しています。留学経験と教育学の学びをもとに個人で企画し、生成AIをコード作成・情報整理の補助として活用しています。行政機関・教育機関の公式サービスではありません。
 
@@ -53,3 +53,7 @@ Mobile navigation and localization update; see `BETA4-QA.md` for exact coverage 
 - Search is placed immediately below the mobile brand row. The home hero and navigation tiles have a revised visual hierarchy, light gradients, and restrained motion with reduced-motion support.
 - Translation coverage, guide sources, calculation logic, storage keys and routing are unchanged from Beta 4 Preview.
 - Browser inline test: 7 languages × 4 widths (1440, 768, 390, 320) × 11 views = 308 layout checks; eight visible navigation links, no reported document overflow, no page errors. Direct navigation and task retention across language changes checked. Real device and origin persistence not tested in this run.
+
+## Beta 4.2 Preview — localization coverage
+
+All 41 structured guides (five information fields and the main phrase), all 85 glossary definitions, and 15 supplementary phrases are now available as drafts in English, Korean, Vietnamese and Burmese. The existing Simplified Chinese and Japanese content and Traditional Chinese conversion remain. About, Schools, Privacy, Disclaimer and Feedback have localized main text and controls. The Japanese reference text is collapsed by default. These are structured translations based on the previous English edition, not a claim of sentence-for-sentence equivalence with the original Japanese/Chinese or of independent language certification. Some dynamic UI, historical release notes, and regional Traditional Chinese terminology remain to be reviewed. No change to visual design, core calculators, task IDs or storage keys. See [BETA42-QA.md](BETA42-QA.md).

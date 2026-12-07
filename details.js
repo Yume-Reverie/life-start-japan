@@ -938,3 +938,8 @@ GUIDE.status.cautionJa+=' 例えば日本語教育機関卒業後の継続就職
 GUIDE_EXTRA.status.push(['出入国在留管理庁｜卒業後の継続就職活動','https://www.moj.go.jp/isa/applications/status/designatedactivities14.html'],['出入国在留管理庁｜内定後・採用までの在留','https://www.moj.go.jp/isa/applications/status/designatedactivities15.html']);
 GUIDE_EXTRA.hospital=[['厚生労働省｜医療機関検索（ナビイ）','https://www.iryou.teikyouseido.mhlw.go.jp/znk-web/juminkanja/S2300/initialize']];
 CHECKED_GUIDES.add('status');CHECKED_GUIDES.add('hospital');
+
+// Beta 4.2: direct primary-source links rechecked for these specific rules.
+GUIDE_EXTRA.schoolchange.push(['出入国在留管理庁｜所属（活動）機関に関する届出','https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri10_00014.html']);
+GUIDE_EXTRA.reentry=[['出入国在留管理庁｜出入国審査・在留審査Q&A','https://www.moj.go.jp/isa/immigration/faq/kanri_qa.html']];
+GUIDE_EXTRA.withdrawal=[['日本年金機構｜脱退一時金の請求要件','https://www.nenkin.go.jp/section/faq/jukyu/seido/sonota-kyufu/dattai-ichiji/2020042801.html']];
