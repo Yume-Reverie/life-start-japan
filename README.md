@@ -1,6 +1,6 @@
 # LifeStart Japan｜日本生活スタートナビ
 
-**v1.0 Beta 4.4 · Design 2.0 — 公開テスト版 / 公开测试版**
+**v1.0 RC 1 · Design 2.0 — 公開候補版 / 发布候选版**
 
 日本で暮らす外国人のための多言語生活支援ツールです。旧名称は StudyStart Japan。現在は留学生向けの情報を中心に提供しています。留学経験と教育学の学びをもとに個人で企画し、生成AIをコード作成・情報整理の補助として活用しています。行政機関・教育機関の公式サービスではありません。
 
@@ -65,3 +65,8 @@ A responsive home page with a locally hosted AI-generated Japan-inspired landsca
 ## Beta 4.4 — Interior design and employment
 
 The approved home design remains. Interior pages now share the same visual system, with tinted page headers, solid reading surfaces, cohesive form styles, and mobile navigation. Two supplementary guides (part-time work and job hunting) are linked from the life guide and work topic. They do not change the 41-task progress denominator. Adds 45 glossary terms, 12 resources, 6 example Japanese phrases and searchable/bookmarkable career pages. See [BETA44-QA.md](BETA44-QA.md).
+
+## RC 1
+- 就活実践ガイド（履歴書、求人票、待遇、面接、メール、電話）と進学ガイドを追加。7言語対応。
+- 進捗をマイ計画内に移動。中国語のホーム見出しを調整。
+- 41項目の根拠確認・一般案内の点検。詳細は `RC1-AUDIT.md`。翻訳はAI補助による校正であり、公的翻訳ではありません。

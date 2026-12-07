@@ -165,3 +165,6 @@ JS構文、計算境界（28h/8h、閏年、過去日、形式）、辞典整合
 - 45 employment glossary terms (130 total), 12 new resources (23 total), seven language modes.
 - Preserve original task IDs, 41-task count, calculators, and browser storage keys.
 - See BETA44-QA.md for verification limits.
+
+## 1.0 RC 1 (2026-12-08)
+Practical career skills and further-study guides, planner-only progress and mobile Chinese heading adjustment. Source audit of all 41 existing entries (scope and remaining limitations in RC1-AUDIT.md). No live deployment.
