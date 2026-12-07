@@ -128,3 +128,7 @@ JS構文、計算境界（28h/8h、閏年、過去日、形式）、辞典整合
 - Replaced separate multilingual directory with a persistent, shared seven-language selector; localized core interface, summaries, glossary terms, dialogue lines, app descriptions and key policy notices.
 - Traditional Chinese script conversion; localized font stacks and responsive wrapping; original task/storage/route IDs preserved.
 - Retained beta/noindex and explicitly identified untranslated and unreviewed areas.
+
+## v1.0 Beta 3.1 — LifeStart Japan
+
+旧名称 StudyStart Japan から改称。日本での生活支援を長期的な方向性とし、現時点では留学生向けの情報が中心。サイト名・各言語のホーム見出し・メタデータ・日付ファイル出力・文書・GitHub Pages のフィードバック経路を更新。既存のタスクIDと保存キー、計算式は維持。行政情報や詳細翻訳の新規審査は行っていない。

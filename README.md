@@ -1,15 +1,15 @@
-# StudyStart Japan｜留学生スタートナビ
+# LifeStart Japan｜日本生活スタートナビ
 
-**v1.0 Beta — 公開テスト版 / 公开测试版候选**
+**v1.0 Beta 3.1 — 公開テスト版 / 公开测试版**
 
-日本で学ぶ外国人留学生のための中日二言語の生活支援ツールです。留学経験と教育学の学びをもとに個人で企画し、生成AIをコード作成・情報整理の補助として活用しています。行政機関・教育機関の公式サービスではありません。
+日本で暮らす外国人のための多言語生活支援ツールです。旧名称は StudyStart Japan。現在は留学生向けの情報を中心に提供しています。留学経験と教育学の学びをもとに個人で企画し、生成AIをコード作成・情報整理の補助として活用しています。行政機関・教育機関の公式サービスではありません。
 
-面向赴日留学生的中日双语生活辅助工具。无需注册。当前为 Beta 测试版本，部分资料和译文仍在审核，不应作为个别行政判断或学校正式指导的唯一依据。
+面向在日外国人的多语言生活辅助工具，现阶段以留学生支援为中心。无需注册。当前为 Beta 测试版本，部分资料和译文仍在审核，不应作为个别行政判断或学校正式指导的唯一依据。
 
 ## 主な機能 / 功能
 
 - 5段階・41項目の生活ガイドと個別ロードマップ / 五阶段、41项生活指南及个性化计划
-- 中日二言語・ふりがな（ひらがな・カタカナ） / 双语与假名注音
+- 7言語対応（翻訳プレビューを含む）・ふりがな（ひらがな・カタカナ） / 七种语言与假名注音（部分译文仍待完成）
 - 生活費、賃貸初期費用、勤務時間、期限の計算 / 四个计算器
 - 85語の辞典、10場面の会話、11件のアプリ・サイト / 词汇、会话与实用资源
 - サイト内検索、お気に入り、ローカル進捗保存 / 搜索、收藏、本地进度
@@ -37,4 +37,8 @@ Open `index.html` in a browser. No dependencies, build command, or API key are r
 Sources for language prioritization: JASSO 2025 enrollment survey (2026-05 release): https://www.studyinjapan.go.jp/ja/statistics/enrollment/data/2605291000.html ; ISA multilingual living guide: https://www.moj.go.jp/isa/support/portal/daily.html . This is a translation preview, not a new legal review.
 
 ## v1.0 Beta 3 — language selector
-Use the selector in the header to change the language without leaving the current page. Seven languages are available: Simplified Chinese, Traditional Chinese, Japanese, English, Korean, Vietnamese and Burmese. The additional languages are draft localizations: summaries and primary controls are translated, full Japanese references remain available. See `MULTILINGUAL-QA.md` for exact coverage and limitations. The site remains a private-development/limited-preview beta pending review.
+Use the selector in the header to change the language without leaving the current page. Seven languages are available: Simplified Chinese, Traditional Chinese, Japanese, English, Korean, Vietnamese and Burmese. The additional languages are draft localizations: summaries and primary controls are translated, full Japanese references remain available. See `MULTILINGUAL-QA.md` for exact coverage and limitations. This independent project remains a public beta pending review.
+
+## v1.0 Beta 3.1 — LifeStart Japan
+
+Brand rename from StudyStart Japan. The broader brand allows future expansion beyond international students; existing guidance remains student-focused. No new administrative review or full translation is claimed. Existing task IDs and browser storage key are unchanged. Feedback supports both the old `study-start-japan` and new `life-start-japan` GitHub Pages paths. A future custom domain needs an explicit feedback configuration. See [RENAME.md](RENAME.md).

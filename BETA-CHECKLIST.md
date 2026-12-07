@@ -3,7 +3,7 @@
 ## 本轮范围
 - 新增全站 Beta 提示、更新隐私和学校关系者说明、标准项目 URL 下的 GitHub Issues 入口。
 - 原有指南与计算逻辑保持不变；没有完成额外25项主要规则审核。
-- 公开反馈仅在标准 HTTPS `https://OWNER.github.io/study-start-japan/`（或 index.html）下显示；需实际启用 Issues。没有自动提交反馈。
+- 公开反馈仅在标准 HTTPS `https://OWNER.github.io/study-start-japan/` 或 `https://OWNER.github.io/life-start-japan/`（或 index.html）下显示；需实际启用 Issues。没有自动提交反馈。
 - 暂时 noindex；并非访问限制。未设置开发者实名、邮箱或开放源码许可。
 
 ## 部署后由维护者执行（尚未验证）
