@@ -1,10 +1,14 @@
 {
-  "count": 9494,
+  "count": 9552,
   "coverage": {
     "wu": 3485,
     "min": 6194,
     "go": 7160,
-    "kan": 7257
+    "kan": 7257,
+    "song": 5,
+    "tang": 136,
+    "custom": 957,
+    "historical": 2414
   },
   "shards": [
     "200",
@@ -71,6 +75,7 @@
     "254",
     "255",
     "256",
+    "257",
     "25a",
     "25b",
     "25c",
@@ -116,6 +121,7 @@
     "299",
     "29a",
     "29d",
+    "29e",
     "29f",
     "2a0",
     "2a2",
@@ -125,6 +131,7 @@
     "2a6",
     "2a7",
     "2a8",
+    "2aa",
     "2b0",
     "2b2",
     "2b5",
@@ -142,11 +149,13 @@
     "2cf",
     "2d0",
     "2d1",
+    "2d2",
     "2d3",
     "2d4",
     "2d6",
     "2d7",
     "2d8",
+    "2da",
     "2db",
     "2dc",
     "2dd",
@@ -1876,6 +1885,14 @@
       "url": "https://en.wiktionary.org/wiki/%E4%BF%A1",
       "revision": "95968805"
     },
+    "俣": {
+      "url": "https://en.wiktionary.org/wiki/%E4%BF%A3",
+      "revision": "92160201"
+    },
+    "俤": {
+      "url": "https://en.wiktionary.org/wiki/%E4%BF%A4",
+      "revision": "93447176"
+    },
     "俥": {
       "url": "https://en.wiktionary.org/wiki/%E4%BF%A5",
       "revision": "87587389"
@@ -2335,6 +2352,10 @@
     "僉": {
       "url": "https://en.wiktionary.org/wiki/%E5%83%89",
       "revision": "95427948"
+    },
+    "働": {
+      "url": "https://en.wiktionary.org/wiki/%E5%83%8D",
+      "revision": "92199939"
     },
     "僎": {
       "url": "https://en.wiktionary.org/wiki/%E5%83%8E",
@@ -4552,6 +4573,10 @@
       "url": "https://en.wiktionary.org/wiki/%E5%92%92",
       "revision": "93447519"
     },
+    "咔": {
+      "url": "https://en.wiktionary.org/wiki/%E5%92%94",
+      "revision": "78611255"
+    },
     "咕": {
       "url": "https://en.wiktionary.org/wiki/%E5%92%95",
       "revision": "93447473"
@@ -5588,6 +5613,10 @@
       "url": "https://en.wiktionary.org/wiki/%E5%9A%9D",
       "revision": "78613154"
     },
+    "嚟": {
+      "url": "https://en.wiktionary.org/wiki/%E5%9A%9F",
+      "revision": "95767228"
+    },
     "嚠": {
       "url": "https://en.wiktionary.org/wiki/%E5%9A%A0",
       "revision": "93447671"
@@ -5716,6 +5745,10 @@
       "url": "https://en.wiktionary.org/wiki/%E5%9B%A1",
       "revision": "95767238"
     },
+    "团": {
+      "url": "https://en.wiktionary.org/wiki/%E5%9B%A2",
+      "revision": "89506380"
+    },
     "団": {
       "url": "https://en.wiktionary.org/wiki/%E5%9B%A3",
       "revision": "92160627"
@@ -5839,6 +5872,10 @@
     "圔": {
       "url": "https://en.wiktionary.org/wiki/%E5%9C%94",
       "revision": "87592281"
+    },
+    "圕": {
+      "url": "https://en.wiktionary.org/wiki/%E5%9C%95",
+      "revision": "95842349"
     },
     "圖": {
       "url": "https://en.wiktionary.org/wiki/%E5%9C%96",
@@ -6327,6 +6364,10 @@
     "堽": {
       "url": "https://en.wiktionary.org/wiki/%E5%A0%BD",
       "revision": "83992674"
+    },
+    "塀": {
+      "url": "https://en.wiktionary.org/wiki/%E5%A1%80",
+      "revision": "93447767"
     },
     "塁": {
       "url": "https://en.wiktionary.org/wiki/%E5%A1%81",
@@ -9472,6 +9513,10 @@
       "url": "https://en.wiktionary.org/wiki/%E5%BD%80",
       "revision": "85081074"
     },
+    "彁": {
+      "url": "https://en.wiktionary.org/wiki/%E5%BD%81",
+      "revision": "93544456"
+    },
     "彂": {
       "url": "https://en.wiktionary.org/wiki/%E5%BD%82",
       "revision": "93446519"
@@ -12100,6 +12145,10 @@
       "url": "https://en.wiktionary.org/wiki/%E6%90%BD",
       "revision": "93444924"
     },
+    "搾": {
+      "url": "https://en.wiktionary.org/wiki/%E6%90%BE",
+      "revision": "93445457"
+    },
     "搿": {
       "url": "https://en.wiktionary.org/wiki/%E6%90%BF",
       "revision": "95767648"
@@ -13224,6 +13273,10 @@
       "url": "https://en.wiktionary.org/wiki/%E6%9A%81",
       "revision": "92161507"
     },
+    "暃": {
+      "url": "https://en.wiktionary.org/wiki/%E6%9A%83",
+      "revision": "87584103"
+    },
     "暄": {
       "url": "https://en.wiktionary.org/wiki/%E6%9A%84",
       "revision": "89133873"
@@ -13892,9 +13945,21 @@
       "url": "https://en.wiktionary.org/wiki/%E6%9F%BB",
       "revision": "95969215"
     },
+    "柾": {
+      "url": "https://en.wiktionary.org/wiki/%E6%9F%BE",
+      "revision": "93450554"
+    },
     "柿": {
       "url": "https://en.wiktionary.org/wiki/%E6%9F%BF",
       "revision": "95976722"
+    },
+    "栂": {
+      "url": "https://en.wiktionary.org/wiki/%E6%A0%82",
+      "revision": "93449062"
+    },
+    "栃": {
+      "url": "https://en.wiktionary.org/wiki/%E6%A0%83",
+      "revision": "91785739"
     },
     "栄": {
       "url": "https://en.wiktionary.org/wiki/%E6%A0%84",
@@ -14359,6 +14424,10 @@
     "椢": {
       "url": "https://en.wiktionary.org/wiki/%E6%A4%A2",
       "revision": "87586182"
+    },
+    "椪": {
+      "url": "https://en.wiktionary.org/wiki/%E6%A4%AA",
+      "revision": "87586213"
     },
     "椰": {
       "url": "https://en.wiktionary.org/wiki/%E6%A4%B0",
@@ -14895,6 +14964,10 @@
     "橯": {
       "url": "https://en.wiktionary.org/wiki/%E6%A9%AF",
       "revision": "88281230"
+    },
+    "橲": {
+      "url": "https://en.wiktionary.org/wiki/%E6%A9%B2",
+      "revision": "94590211"
     },
     "橿": {
       "url": "https://en.wiktionary.org/wiki/%E6%A9%BF",
@@ -16704,6 +16777,10 @@
       "url": "https://en.wiktionary.org/wiki/%E6%B9%AF",
       "revision": "95921240"
     },
+    "湶": {
+      "url": "https://en.wiktionary.org/wiki/%E6%B9%B6",
+      "revision": "87589993"
+    },
     "湽": {
       "url": "https://en.wiktionary.org/wiki/%E6%B9%BD",
       "revision": "93449086"
@@ -18148,6 +18225,10 @@
       "url": "https://en.wiktionary.org/wiki/%E7%87%B4",
       "revision": "92683991"
     },
+    "燵": {
+      "url": "https://en.wiktionary.org/wiki/%E7%87%B5",
+      "revision": "87592590"
+    },
     "燹": {
       "url": "https://en.wiktionary.org/wiki/%E7%87%B9",
       "revision": "92162003"
@@ -18872,6 +18953,10 @@
       "url": "https://en.wiktionary.org/wiki/%E7%8E%B3",
       "revision": "93444735"
     },
+    "玵": {
+      "url": "https://en.wiktionary.org/wiki/%E7%8E%B5",
+      "revision": "87571836"
+    },
     "玷": {
       "url": "https://en.wiktionary.org/wiki/%E7%8E%B7",
       "revision": "93444483"
@@ -19500,6 +19585,10 @@
       "url": "https://en.wiktionary.org/wiki/%E7%95%9D",
       "revision": "95945388"
     },
+    "畠": {
+      "url": "https://en.wiktionary.org/wiki/%E7%95%A0",
+      "revision": "93449099"
+    },
     "畢": {
       "url": "https://en.wiktionary.org/wiki/%E7%95%A2",
       "revision": "93443889"
@@ -19983,6 +20072,10 @@
     "癩": {
       "url": "https://en.wiktionary.org/wiki/%E7%99%A9",
       "revision": "95946707"
+    },
+    "癪": {
+      "url": "https://en.wiktionary.org/wiki/%E7%99%AA",
+      "revision": "92201144"
     },
     "癬": {
       "url": "https://en.wiktionary.org/wiki/%E7%99%AC",
@@ -21868,6 +21961,10 @@
       "url": "https://en.wiktionary.org/wiki/%E7%A9%82",
       "revision": "92162337"
     },
+    "穃": {
+      "url": "https://en.wiktionary.org/wiki/%E7%A9%83",
+      "revision": "90110521"
+    },
     "穆": {
       "url": "https://en.wiktionary.org/wiki/%E7%A9%86",
       "revision": "93444727"
@@ -22572,6 +22669,10 @@
       "url": "https://en.wiktionary.org/wiki/%E7%B0%92",
       "revision": "93446609"
     },
+    "簓": {
+      "url": "https://en.wiktionary.org/wiki/%E7%B0%93",
+      "revision": "92201308"
+    },
     "簘": {
       "url": "https://en.wiktionary.org/wiki/%E7%B0%98",
       "revision": "93449111"
@@ -22791,6 +22892,10 @@
     "粩": {
       "url": "https://en.wiktionary.org/wiki/%E7%B2%A9",
       "revision": "89357203"
+    },
+    "粫": {
+      "url": "https://en.wiktionary.org/wiki/%E7%B2%AB",
+      "revision": "87580624"
     },
     "粭": {
       "url": "https://en.wiktionary.org/wiki/%E7%B2%AD",
@@ -23047,6 +23152,10 @@
     "索": {
       "url": "https://en.wiktionary.org/wiki/%E7%B4%A2",
       "revision": "95970508"
+    },
+    "紦": {
+      "url": "https://en.wiktionary.org/wiki/%E7%B4%A6",
+      "revision": "87581099"
     },
     "紨": {
       "url": "https://en.wiktionary.org/wiki/%E7%B4%A8",
@@ -23623,6 +23732,10 @@
     "繡": {
       "url": "https://en.wiktionary.org/wiki/%E7%B9%A1",
       "revision": "95969074"
+    },
+    "繧": {
+      "url": "https://en.wiktionary.org/wiki/%E7%B9%A7",
+      "revision": "87582458"
     },
     "繩": {
       "url": "https://en.wiktionary.org/wiki/%E7%B9%A9",
@@ -24847,6 +24960,10 @@
     "膳": {
       "url": "https://en.wiktionary.org/wiki/%E8%86%B3",
       "revision": "95968497"
+    },
+    "膵": {
+      "url": "https://en.wiktionary.org/wiki/%E8%86%B5",
+      "revision": "91309383"
     },
     "膸": {
       "url": "https://en.wiktionary.org/wiki/%E8%86%B8",
@@ -31628,6 +31745,10 @@
       "url": "https://en.wiktionary.org/wiki/%E9%8A%A7",
       "revision": "87579324"
     },
+    "銨": {
+      "url": "https://en.wiktionary.org/wiki/%E9%8A%A8",
+      "revision": "92307600"
+    },
     "銩": {
       "url": "https://en.wiktionary.org/wiki/%E9%8A%A9",
       "revision": "90328858"
@@ -31888,6 +32009,10 @@
       "url": "https://en.wiktionary.org/wiki/%E9%8C%B6",
       "revision": "95768734"
     },
+    "錻": {
+      "url": "https://en.wiktionary.org/wiki/%E9%8C%BB",
+      "revision": "87579935"
+    },
     "鍀": {
       "url": "https://en.wiktionary.org/wiki/%E9%8D%80",
       "revision": "93450037"
@@ -32079,6 +32204,10 @@
     "鎶": {
       "url": "https://en.wiktionary.org/wiki/%E9%8E%B6",
       "revision": "90317802"
+    },
+    "鎹": {
+      "url": "https://en.wiktionary.org/wiki/%E9%8E%B9",
+      "revision": "92202045"
     },
     "鏃": {
       "url": "https://en.wiktionary.org/wiki/%E9%8F%83",
@@ -33212,6 +33341,10 @@
       "url": "https://en.wiktionary.org/wiki/%E9%9D%86",
       "revision": "93446185"
     },
+    "靇": {
+      "url": "https://en.wiktionary.org/wiki/%E9%9D%87",
+      "revision": "87583660"
+    },
     "靈": {
       "url": "https://en.wiktionary.org/wiki/%E9%9D%88",
       "revision": "95970642"
@@ -33964,6 +34097,10 @@
       "url": "https://en.wiktionary.org/wiki/%E9%A4%BF",
       "revision": "94589774"
     },
+    "饂": {
+      "url": "https://en.wiktionary.org/wiki/%E9%A5%82",
+      "revision": "78689517"
+    },
     "饃": {
       "url": "https://en.wiktionary.org/wiki/%E9%A5%83",
       "revision": "95768859"
@@ -34215,6 +34352,10 @@
     "駱": {
       "url": "https://en.wiktionary.org/wiki/%E9%A7%B1",
       "revision": "93449728"
+    },
+    "駲": {
+      "url": "https://en.wiktionary.org/wiki/%E9%A7%B2",
+      "revision": "84494146"
     },
     "駸": {
       "url": "https://en.wiktionary.org/wiki/%E9%A7%B8",
@@ -34611,6 +34752,10 @@
     "髿": {
       "url": "https://en.wiktionary.org/wiki/%E9%AB%BF",
       "revision": "88990149"
+    },
+    "鬁": {
+      "url": "https://en.wiktionary.org/wiki/%E9%AC%81",
+      "revision": "87587088"
     },
     "鬃": {
       "url": "https://en.wiktionary.org/wiki/%E9%AC%83",
@@ -35028,6 +35173,14 @@
       "url": "https://en.wiktionary.org/wiki/%E9%AF%AF",
       "revision": "95848419"
     },
+    "鯰": {
+      "url": "https://en.wiktionary.org/wiki/%E9%AF%B0",
+      "revision": "95849899"
+    },
+    "鯱": {
+      "url": "https://en.wiktionary.org/wiki/%E9%AF%B1",
+      "revision": "92202240"
+    },
     "鯵": {
       "url": "https://en.wiktionary.org/wiki/%E9%AF%B5",
       "revision": "92202239"
@@ -35208,6 +35361,14 @@
       "url": "https://en.wiktionary.org/wiki/%E9%B1%82",
       "revision": "87588187"
     },
+    "鱆": {
+      "url": "https://en.wiktionary.org/wiki/%E9%B1%86",
+      "revision": "87588200"
+    },
+    "鱇": {
+      "url": "https://en.wiktionary.org/wiki/%E9%B1%87",
+      "revision": "93446389"
+    },
     "鱈": {
       "url": "https://en.wiktionary.org/wiki/%E9%B1%88",
       "revision": "93881154"
@@ -35256,6 +35417,10 @@
       "url": "https://en.wiktionary.org/wiki/%E9%B1%99",
       "revision": "87588271"
     },
+    "鱜": {
+      "url": "https://en.wiktionary.org/wiki/%E9%B1%9C",
+      "revision": "87588286"
+    },
     "鱝": {
       "url": "https://en.wiktionary.org/wiki/%E9%B1%9D",
       "revision": "93448515"
@@ -35283,6 +35448,10 @@
     "鱨": {
       "url": "https://en.wiktionary.org/wiki/%E9%B1%A8",
       "revision": "88194931"
+    },
+    "鱫": {
+      "url": "https://en.wiktionary.org/wiki/%E9%B1%AB",
+      "revision": "85559209"
     },
     "鱭": {
       "url": "https://en.wiktionary.org/wiki/%E9%B1%AD",
@@ -35335,6 +35504,10 @@
     "鳫": {
       "url": "https://en.wiktionary.org/wiki/%E9%B3%AB",
       "revision": "87588725"
+    },
+    "鳭": {
+      "url": "https://en.wiktionary.org/wiki/%E9%B3%AD",
+      "revision": "87588735"
     },
     "鳯": {
       "url": "https://en.wiktionary.org/wiki/%E9%B3%AF",
@@ -35899,6 +36072,10 @@
     "麾": {
       "url": "https://en.wiktionary.org/wiki/%E9%BA%BE",
       "revision": "91932372"
+    },
+    "麿": {
+      "url": "https://en.wiktionary.org/wiki/%E9%BA%BF",
+      "revision": "92163422"
     },
     "黃": {
       "url": "https://en.wiktionary.org/wiki/%E9%BB%83",
@@ -37052,6 +37229,10 @@
       "url": "https://en.wiktionary.org/wiki/%F0%AB%AB%96",
       "revision": "87591624"
     },
+    "𩸭": {
+      "url": "https://en.wiktionary.org/wiki/%F0%A9%B8%AD",
+      "revision": "95918878"
+    },
     "𬂲": {
       "url": "https://en.wiktionary.org/wiki/%F0%AC%82%B2",
       "revision": "87591629"
@@ -37156,6 +37337,10 @@
       "url": "https://en.wiktionary.org/wiki/%F0%A3%98%91",
       "revision": "95913500"
     },
+    "𥝱": {
+      "url": "https://en.wiktionary.org/wiki/%F0%A5%9D%B1",
+      "revision": "95914918"
+    },
     "𤺪": {
       "url": "https://en.wiktionary.org/wiki/%F0%A4%BA%AA",
       "revision": "95775847"
@@ -37191,6 +37376,14 @@
     "䋇": {
       "url": "https://en.wiktionary.org/wiki/%E4%8B%87",
       "revision": "87578130"
+    },
+    "𨩃": {
+      "url": "https://en.wiktionary.org/wiki/%F0%A8%A9%83",
+      "revision": "94594829"
+    },
+    "𪚢": {
+      "url": "https://en.wiktionary.org/wiki/%F0%AA%9A%A2",
+      "revision": "78694934"
     },
     "鿬": {
       "url": "https://en.wiktionary.org/wiki/%E9%BF%AC",
@@ -37372,9 +37565,17 @@
       "url": "https://en.wiktionary.org/wiki/%F0%AC%AE%A6",
       "revision": "91813642"
     },
+    "𪫧": {
+      "url": "https://en.wiktionary.org/wiki/%F0%AA%AB%A7",
+      "revision": "95912999"
+    },
     "𮮆": {
       "url": "https://en.wiktionary.org/wiki/%F0%AE%AE%86",
       "revision": "72690332"
+    },
+    "𦻙": {
+      "url": "https://en.wiktionary.org/wiki/%F0%A6%BB%99",
+      "revision": "95915925"
     },
     "𠃛": {
       "url": "https://en.wiktionary.org/wiki/%F0%A0%83%9B",
@@ -37395,6 +37596,10 @@
     "𤸎": {
       "url": "https://en.wiktionary.org/wiki/%F0%A4%B8%8E",
       "revision": "83800113"
+    },
+    "㚙": {
+      "url": "https://en.wiktionary.org/wiki/%E3%9A%99",
+      "revision": "78617760"
     },
     "𩿎": {
       "url": "https://en.wiktionary.org/wiki/%F0%A9%BF%8E",
@@ -37500,6 +37705,10 @@
       "url": "https://en.wiktionary.org/wiki/%F0%AD%87%97",
       "revision": "87591720"
     },
+    "𭩳": {
+      "url": "https://en.wiktionary.org/wiki/%F0%AD%A9%B3",
+      "revision": "94590210"
+    },
     "𧯇": {
       "url": "https://en.wiktionary.org/wiki/%F0%A7%AF%87",
       "revision": "95916637"
@@ -37527,6 +37736,10 @@
     "𣓤": {
       "url": "https://en.wiktionary.org/wiki/%F0%A3%93%A4",
       "revision": "95913466"
+    },
+    "𪩩": {
+      "url": "https://en.wiktionary.org/wiki/%F0%AA%A9%A9",
+      "revision": "95912736"
     },
     "𨤲": {
       "url": "https://en.wiktionary.org/wiki/%F0%A8%A4%B2",
@@ -37571,6 +37784,22 @@
     "𤂣": {
       "url": "https://en.wiktionary.org/wiki/%F0%A4%82%A3",
       "revision": "71941583"
+    },
+    "𪪍": {
+      "url": "https://en.wiktionary.org/wiki/%F0%AA%AA%8D",
+      "revision": "95912797"
+    },
+    "𫔙": {
+      "url": "https://en.wiktionary.org/wiki/%F0%AB%94%99",
+      "revision": "95917519"
+    },
+    "𫣄": {
+      "url": "https://en.wiktionary.org/wiki/%F0%AB%A3%84",
+      "revision": "72601858"
+    },
+    "𬮖": {
+      "url": "https://en.wiktionary.org/wiki/%F0%AC%AE%96",
+      "revision": "92212150"
     },
     "𥇥": {
       "url": "https://en.wiktionary.org/wiki/%F0%A5%87%A5",
@@ -37744,6 +37973,14 @@
       "url": "https://en.wiktionary.org/wiki/%F0%A7%B6%9B",
       "revision": "95916687"
     },
+    "𠌃": {
+      "url": "https://en.wiktionary.org/wiki/%F0%A0%8C%83",
+      "revision": "95911444"
+    },
+    "𭋜": {
+      "url": "https://en.wiktionary.org/wiki/%F0%AD%8B%9C",
+      "revision": "92223689"
+    },
     "𣂺": {
       "url": "https://en.wiktionary.org/wiki/%F0%A3%82%BA",
       "revision": "95913178"
@@ -37783,6 +38020,10 @@
     "𥳖": {
       "url": "https://en.wiktionary.org/wiki/%F0%A5%B3%96",
       "revision": "95915153"
+    },
+    "𬿂": {
+      "url": "https://en.wiktionary.org/wiki/%F0%AC%BF%82",
+      "revision": "92272794"
     },
     "𨂞": {
       "url": "https://en.wiktionary.org/wiki/%F0%A8%82%9E",
