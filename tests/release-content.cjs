@@ -9,11 +9,11 @@ for(const [lang,c] of Object.entries(value.housing)){
  for(const text of Object.values(c).flat(3))assert(typeof text==='string'&&text.trim(),lang);
  assert(value.copy[lang].length===7&&value.copy[lang].every(Boolean));
 }
-assert.equal(value.tasks.length,41);assert.equal(value.words.length,140);assert.equal(value.apps.length,27);assert.equal(value.translations.length,27);
+assert.equal(value.tasks.length,41);assert.equal(value.words.length,150);assert.equal(value.apps.length,27);assert.equal(value.translations.length,27);
 assert.equal(new Set(value.apps.map(a=>a[2])).size,27);
 assert(value.routes.includes('career-study'));assert.equal(new Set(value.tasks.map(t=>t.id)).size,41);
 for(const r of value.resources){assert.match(r.url,/^https:\/\//);if(r.app)assert.match(r.app,/^https:\/\//);}
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');assert(!html.includes('noindex'));assert(html.includes('content="index,follow"'));assert(!/Beta|RC ?1/.test(html));
 for(const f of files)assert(fs.existsSync(path.join(root,f)));for(const [,f] of html.matchAll(/href="([^"#]+\.css)"/g))assert(fs.existsSync(path.join(root,f)));
 assert.match(fs.readFileSync(path.join(root,'app.js'),'utf8'),/const KEY='study-start-japan-v01'/);
-console.log('v1.0: 7 complete housing locales, 10 steps each, 27 resources, 140 words, 41 original tasks, stable study route and storage key; production metadata passed.');
+console.log('v1.0: 7 complete housing locales, 10 steps each, 27 resources, 150 words, 41 original tasks, stable study route and storage key; production metadata passed.');

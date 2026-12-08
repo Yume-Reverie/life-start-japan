@@ -1,5 +1,15 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.4.0
+
+- Chinese names: simplified/traditional/Japanese form fallback, explicit reading sources.
+- Student renewal: individually checkable documents and conditional groups.
+- Part-time hours shortcut, expanded life guidance, FAQ, dialogues and vocabulary.
+- 汉字工具：五类读音反查、普通话忽略声调、字形关联开关、《广韵》筛选、生字本。
+- 日语音读分类增加宋音、唐音、惯用音及历史假名遣字段（需要重新构建补充字库才能显示全量记录）。
+- 平水韵支持本地 JSON 导入及韵部查询；不随包预装数据库。
+- 五阶段指南重点、12项实务补充、10条FAQ、6个会话、10个去重后新增词条。新增内容韩语、越南语、缅甸语使用英文预览。
+
 ## v1.3.1
 
 - 修复站内版本历史重复及顺序错误，统一当前版本标识和反馈模板。

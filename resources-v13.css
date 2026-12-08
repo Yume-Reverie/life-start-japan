@@ -17,3 +17,10 @@
 
 /* v1.3.1: mobile uses home quick links and the existing bottom dock. Desktop nav unchanged. */
 @media(max-width:680px){#portal-nav{display:none!important}.portal-utilities{grid-row:2}}
+
+/* v1.4 accessibility and compact responsive controls */
+.v14-stage-note,.v14-detail{margin:1rem 0;padding:1rem;border:1px solid var(--line,#ded7c9);border-radius:14px;background:var(--surface,#fffaf2)}
+.v14-shortcut{margin:1rem 0;padding:1rem;border:1px solid var(--line,#ded7c9);border-radius:14px}.v14-shortcut .primary{display:inline-block;text-decoration:none}.v14-detail .secondary{display:inline-block;margin:.5rem 0}
+.han-v14-controls,.han-v14-search,.han-v14-results{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin:.6rem 0}.han-v14-check{display:inline-flex;align-items:center;gap:.35rem;font-size:.9rem}.han-v14-check input{width:auto;min-width:0;flex:none}.han-v14-search input[type=search]{min-width:9rem;flex:1}.han-v14-reverse summary,.han-v14-notebook summary{cursor:pointer;font-weight:600}.han-note-item{display:inline-flex;gap:.15rem}.han-name-row small{overflow-wrap:anywhere}.support-checks h4{margin-top:1.2rem;padding-top:.5rem;border-top:1px solid var(--line,#ded7c9)}
+@media(max-width:600px){.han-v14-search select,.han-v14-search input[type=search]{width:100%;flex:1 1 100%}.han-v14-results button{min-height:40px}}
+.han-v14-table-scroll{overflow-x:auto;max-width:100%;margin-top:.6rem}.han-v14-table-scroll table{border-collapse:collapse;width:100%;font-size:.85rem;min-width:660px}.han-v14-table-scroll :is(th,td){padding:.45rem .55rem;border:1px solid var(--line,#ded7c9);text-align:left;vertical-align:top}.han-v14-compare summary{cursor:pointer;font-weight:600}

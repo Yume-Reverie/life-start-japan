@@ -6,7 +6,8 @@ import argparse, bz2, collections, json, re, xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import quote
 
-KEYS=('wu','min','go','kan')
+KEYS=('wu','min','go','kan','song','tang','custom','historical')
+REQUIRED_KEYS=('wu','min','go','kan')
 LICENSE='https://creativecommons.org/licenses/by-sa/4.0/'
 # Unicode Han blocks including extensions and compatibility forms; no surrogate pairs.
 def is_han(c):
@@ -57,7 +58,12 @@ def extract(text):
             if lang=='Chinese' and template=='zh-pron':
                 add(row,'wu',wu(fields.get('w','')));add(row,'min',hokkien(fields.get('mn','')))
             elif lang=='Japanese' and template in ('ja-readings','okn-readings','jpx-hcj-readings'):
-                add(row,'go',kana(fields.get('goon','')));add(row,'kan',kana(fields.get('kanon','')))
+                for field,key in [('goon','go'),('kanon','kan'),('soon','song'),('toon','tang'),('kanyoon','custom')]:
+                    value=fields.get(field,'');add(row,key,kana(value))
+                    for entry in value.split(','):
+                        parts=[x.strip() for x in entry.split('<')]
+                        if len(parts)>1 and all(re.fullmatch(r'[ぁ-ゖァ-ヺー]+',x) for x in parts):
+                            add(row,'historical',[key+': '+' ← '.join(parts)])
     return {k:v for k,v in row.items() if v}
 
 def read_dump(path):
@@ -78,7 +84,7 @@ def read_dump(path):
 def build(path,out,allow_small=False,source='local XML dump'):
     data,revisions=read_dump(path)
     cov={k:sum(k in row for row in data.values()) for k in KEYS}
-    if not allow_small and (len(data)<1000 or any(n<100 for n in cov.values())):raise SystemExit(f'Unexpectedly low coverage: {cov}; refusing to publish.')
+    if not allow_small and (len(data)<1000 or any(cov[k]<100 for k in REQUIRED_KEYS)):raise SystemExit(f'Unexpectedly low coverage: {cov}; refusing to publish.')
     if not data:raise SystemExit('No explicit reading fields found.')
     shards=collections.defaultdict(dict)
     for c,row in data.items():shards[format(ord(c)>>8,'x')][c]=row

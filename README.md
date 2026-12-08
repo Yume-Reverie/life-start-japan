@@ -1,6 +1,8 @@
 # LifeStart Japan｜日本生活スタートナビ
 
-**v1.3.1 · 版本记录与导航优化 / 更新履歴・ナビゲーション改善**
+**v1.4.0 · 留学生活与汉字检索增强 / 生活ガイド・漢字検索の拡充**
+
+新增姓名字形回退、独立材料清单、兼职工时入口、生活指南补充、FAQ、会话和词汇、汉字反查与生字本。详见 [v1.4.0 更新说明](V1.4.0-UPDATE.md)。
 
 [更新记录 / Changelog](CHANGELOG.md) · [GitHub Releases](https://github.com/Yume-Reverie/life-start-japan/releases)
 
