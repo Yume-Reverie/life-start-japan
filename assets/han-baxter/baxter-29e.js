@@ -1,0 +1,1 @@
+window.LS_HAN_BAXTER_SHARDS["29e"]={"𩸄":["hwaeX"],"𩹂":["hjw+jH"],"𩹄":["xajH"],"𩹇":["deng"],"𩹈":["drijH"],"𩹉":["pj+j"],"𩹍":["gjwij"],"𩹏":["baeH"],"𩹟":["najH"],"𩹲":["phu"],"𩹳":["swaX"],"𩹶":["dang"],"𩹺":["kaek","keak"],"𩹼":["hanH"],"𩹿":["kaek"],"𩺀":["tsjek"],"𩺰":["ngjo"],"𩺱":["nrik"],"𩺵":["srin"],"𩻛":["tsim","dzrim"],"𩻜":["lin"],"𩻝":["dzrjwenX"],"𩻟":["hjwe","xjwe"],"𩻼":["drjejH"]};

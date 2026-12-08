@@ -1,0 +1,1 @@
+window.LS_HAN_BAXTER_SHARDS["216"]={"𡘌":["tshjeX","xeajH"],"𡘴":["pet"],"𡘸":["kenX"],"𡙜":["dwat"],"𡙳":["kjuwk"],"𡙷":["'jonH"],"𡚊":["xwan"],"𡚠":["kjwak","gjwak"],"𡚤":["bijH"],"𡚮":["kjuwX"],"𡚼":["tsyheX"],"𡚽":["xawX","xawH"],"𡛗":["pijH"],"𡛟":["hjwot"]};
