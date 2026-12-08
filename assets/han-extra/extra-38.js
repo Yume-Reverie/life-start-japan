@@ -1,0 +1,2 @@
+// Adapted from English Wiktionary contributors, CC BY-SA 4.0. See SOURCES.json.
+window.LS_HAN_EXTRA_SHARDS["38"]={"㠀":{"go":["とう"],"kan":["とう"]},"㢮":{"go":["し"],"kan":["し"]}};
