@@ -1,0 +1,4 @@
+Derived reading data: English Wiktionary contributors. CC BY-SA 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+Source dump: https://dumps.wikimedia.org/enwiktionary/latest/enwiktionary-latest-pages-articles.xml.bz2
+Adaptations: selected template fields, filtering, JSON sharding. See SOURCES.json for per-entry attribution and revisions.

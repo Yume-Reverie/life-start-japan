@@ -1,0 +1,2 @@
+// Adapted from English Wiktionary contributors, CC BY-SA 4.0. See SOURCES.json.
+window.LS_HAN_EXTRA_SHARDS["42"]={"䈆":{"wu":["6da"]},"䈎":{"go":["しょう","よう"],"kan":["しょう","よう"]},"䈬":{"wu":["6bu"]},"䉔":{"min":["chhoaⁿ/zz:chhiaⁿ"]},"䊯":{"go":["こう"],"kan":["こう"]},"䊵":{"wu":["6geu"]},"䋃":{"go":["モウ"],"kan":["ボウ"]},"䋎":{"min":["ml,jj,tw,sg,ph:thīⁿ"]},"䋝":{"go":["よう"],"kan":["えい"]},"䋆":{"go":["る"],"kan":["ろ"]},"䋇":{"go":["やく"],"kan":["えき"]}};
