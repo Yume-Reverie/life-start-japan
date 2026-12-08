@@ -1,0 +1,34 @@
+name: Build Baxter Middle Chinese from installed Guangyun
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned transcription dependencies
+        run: npm install --no-save --package-lock=false --ignore-scripts tshet-uinh@0.15.4 tshet-uinh-examples@20260629.0.1
+      - name: Derive and validate Baxter 2014 readings
+        run: node scripts/build-baxter.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lifestart-baxter
+          path: assets/han-baxter/
+          if-no-files-found: error
+      - name: Create review branch
+        run: |
+          branch="han-baxter-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/han-baxter
+          git diff --cached --quiet && { echo 'No changes needed' >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+          git commit -m 'Build Baxter 2014 transcriptions from Guangyun'
+          git push origin "$branch"
+          echo "Review and merge: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1" >> "$GITHUB_STEP_SUMMARY"
