@@ -1,2 +1,2 @@
 // Adapted from English Wiktionary contributors, CC BY-SA 4.0. See SOURCES.json.
-window.LS_HAN_EXTRA_SHARDS["22b"]={"𢭏":{"go":["とう"],"kan":["とう"]},"𢭐":{"go":["ろう"],"kan":["ろう"]},"𢯾":{"min":["mo͘h"]},"𢮦":{"go":["けん"],"kan":["けん"]},"𢬳":{"min":["xm,qz:thak/zz:tak"]},"𢮒":{"go":["たい"],"kan":["たい"]}};
+window.LS_HAN_EXTRA_SHARDS["22b"]={"𢭏":{"go":["とう"],"historical":["go: とう ← たう","kan: とう ← たう","custom: ちゅう ← ちう"],"kan":["とう"],"custom":["ちゅう"]},"𢭐":{"go":["ろう"],"historical":["go: ろう ← らう","kan: ろう ← らう"],"kan":["ろう"],"custom":["りょう"]},"𢯾":{"min":["mo͘h"]},"𢮦":{"go":["けん"],"kan":["けん"],"custom":["れん"]},"𢬳":{"min":["xm,qz:thak/zz:tak"]},"𢮒":{"go":["たい"],"kan":["たい"]}};
