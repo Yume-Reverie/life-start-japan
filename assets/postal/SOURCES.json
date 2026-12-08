@@ -1,0 +1,10 @@
+{
+  "source": "https://www.post.japanpost.jp/service/search/zipcode/download/utf/zip/utf_ken_all.zip",
+  "documentation": "https://www.post.japanpost.jp/service/search/zipcode/download/utf-readme.html",
+  "builtUTC": "2026-12-08T14:29:15.466820+00:00",
+  "sourceSHA256": "a091fca4727f031abdf17235f6835984de6e4a8f14b053e9c5424d6aa1108cf4",
+  "rows": 124531,
+  "postalCodes": 120725,
+  "shards": 948,
+  "notice": "日本郵便は郵便番号データの著作権を主張しません。住所の正確性は公式検索でご確認ください。"
+}
