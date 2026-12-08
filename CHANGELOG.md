@@ -1,5 +1,13 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.4.1
+
+- 核心资源与全部分类分层展示；紧凑工具直达入口。
+- 全站搜索排序、同义词及工具级结果，资源目录多关键词。
+- 紧急通报、非紧急咨询、使领馆官方入口及日语求助。
+- 汉字结果优先、详情默认展开、辅助工具下移；音读分类和字库状态改进。
+- 修复补充字库嵌套模板解析（需审核后重建）。
+
 ## v1.4.0
 
 - Chinese names: simplified/traditional/Japanese form fallback, explicit reading sources.

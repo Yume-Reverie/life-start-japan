@@ -2,7 +2,7 @@
 """Build independent CC BY-SA 4.0 supplemental shards from an enwiktionary XML dump.
 Only explicit template fields are extracted. No inferred readings, no rewriting Unihan.
 """
-import argparse, bz2, collections, json, re, xml.etree.ElementTree as ET
+import argparse, bz2, collections, hashlib, json, re, xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import quote
 
@@ -18,8 +18,24 @@ def add(row,key,values):
         v=v.strip()
         if v and v not in row.setdefault(key,[]): row[key].append(v)
 
-# Conservative extraction: complex nested templates are skipped, not guessed.
-TEMPLATE=re.compile(r'\{\{\s*(zh-pron|ja-readings|okn-readings|jpx-hcj-readings)\s*\|([^{}]*)\}\}',re.I)
+# Split only at top-level pipes; unrelated nested templates must not discard the pronunciation box.
+TEMPLATE_START=re.compile(r'\{\{\s*(zh-pron|ja-readings|okn-readings|jpx-hcj-readings)\s*\|',re.I)
+def templates(section):
+    for m in TEMPLATE_START.finditer(section):
+        start=m.end(); i=start; depth=1; links=0; fields=[]; last=start
+        while i<len(section):
+            token=section[i:i+2]
+            if token=='{{': depth+=1; i+=2; continue
+            if token=='}}':
+                depth-=1
+                if depth==0:
+                    fields.append(section[last:i]); yield m[1].lower(),fields; break
+                i+=2; continue
+            if token=='[[': links+=1; i+=2; continue
+            if token==']]' and links: links-=1; i+=2; continue
+            if section[i]=='|' and depth==1 and not links: fields.append(section[last:i]); last=i+1
+            i+=1
+
 def kana(v):
     return [m for x in v.split(',') if (m:=x.strip().split('<',1)[0].strip()) and re.fullmatch(r'[ぁ-ゖァ-ヺー]+',m)]
 
@@ -31,8 +47,8 @@ def wu(v):
             loc,readings=group.split(':',1)
             if 'sh' not in [x.strip() for x in loc.split(',')]: continue
         else: readings=group # zh-pron documentation: unlabelled w defaults to Shanghai
-        for r in readings.split(','):
-            r=r.strip()
+        for r in re.split(r'[,/]',readings):
+            r=r.strip().translate(str.maketrans('¹²³⁴⁵⁶⁷⁸','12345678'))
             if re.fullmatch(r'[1-8]?[a-zA-Z]+[1-8]?',r) and re.search(r'[1-8]',r): out.append(r)
     return out
 
@@ -50,9 +66,9 @@ def extract(text):
     # Limit to Chinese/Japanese sections, avoid examples elsewhere.
     sections=re.split(r'(?m)^==\s*([^=\n]+?)\s*==\s*$',text)
     for lang,section in zip(sections[1::2],sections[2::2]):
-        for m in TEMPLATE.finditer(section):
-            template=m[1].lower(); fields={}
-            for part in m[2].split('|'):
+        for template,parts in templates(section):
+            fields={}
+            for part in parts:
                 if '=' in part:
                     k,v=part.split('=',1);fields[k.strip()]=v.strip()
             if lang=='Chinese' and template=='zh-pron':
@@ -86,6 +102,15 @@ def build(path,out,allow_small=False,source='local XML dump'):
     cov={k:sum(k in row for row in data.values()) for k in KEYS}
     if not allow_small and (len(data)<1000 or any(cov[k]<100 for k in REQUIRED_KEYS)):raise SystemExit(f'Unexpectedly low coverage: {cov}; refusing to publish.')
     if not data:raise SystemExit('No explicit reading fields found.')
+    if not allow_small:
+        prior=out/'index.js'
+        if prior.exists():
+            try: old=json.loads(prior.read_text(encoding='utf-8').split('=',1)[1].strip().rstrip(';'))
+            except (ValueError,IndexError): old={}
+            lost={k:(v,cov.get(k,0)) for k,v in old.get('coverage',{}).items() if isinstance(v,int) and cov.get(k,0)<v*0.95}
+            if lost:raise SystemExit(f'Coverage regression, refusing publication: {lost}')
+        print('明 validation:',json.dumps(data.get('明',{}),ensure_ascii=False))
+        if not all(data.get('明',{}).get(k) for k in ('wu','min','go','kan')):raise SystemExit('明 still missing one of Wu, Hokkien, Go-on, Kan-on; inspect extraction before publication.')
     shards=collections.defaultdict(dict)
     for c,row in data.items():shards[format(ord(c)>>8,'x')][c]=row
     out.mkdir(parents=True,exist_ok=True)
@@ -93,7 +118,7 @@ def build(path,out,allow_small=False,source='local XML dump'):
     def dump(x):return json.dumps(x,ensure_ascii=False,separators=(',',':'))
     for key,rows in sorted(shards.items()):
         (out/f'extra-{key}.js').write_text(f'// Adapted from English Wiktionary contributors, CC BY-SA 4.0. See SOURCES.json.\nwindow.LS_HAN_EXTRA_SHARDS[{dump(key)}]={dump(rows)};\n',encoding='utf-8')
-    meta={'count':len(data),'coverage':cov,'shards':sorted(shards),'source':source,'license':LICENSE,'attribution':'English Wiktionary contributors; extracted explicit template fields; readings filtered by locale and modern kana; source entries linked per character.'}
+    meta={'schemaVersion':2,'buildId':hashlib.sha256(dump(data).encode()).hexdigest()[:16],'count':len(data),'coverage':cov,'shards':sorted(shards),'source':source,'license':LICENSE,'attribution':'English Wiktionary contributors; extracted explicit template fields; readings filtered by locale and modern kana; source entries linked per character.'}
     (out/'index.js').write_text('window.LS_HAN_EXTRA_INDEX='+dump(meta)+';\n',encoding='utf-8')
     (out/'SOURCES.json').write_text(json.dumps({**meta,'entries':{c:{'url':'https://en.wiktionary.org/wiki/'+quote(c),'revision':r} for c,r in revisions.items()}},ensure_ascii=False,indent=2),encoding='utf-8')
     (out/'LICENSE.txt').write_text('Derived reading data: English Wiktionary contributors. CC BY-SA 4.0 International\n'+LICENSE+'\nSource dump: '+source+'\nAdaptations: selected template fields, filtering, JSON sharding. See SOURCES.json for per-entry attribution and revisions.\n',encoding='utf-8')
