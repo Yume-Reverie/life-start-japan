@@ -1,6 +1,6 @@
 # LifeStart Japan｜日本生活スタートナビ
 
-**v1.0 · 2026-12-08 · 正式发布包（本次未上线）**
+**v1.2 · 日本生活支援与汉字字库扩充准备版（未部署）**
 
 面向在日外国人的独立多语言生活辅助网站，目前以留学生为中心。无需注册；静态 HTML、CSS、JavaScript，无构建依赖、广告、统计追踪或外部 AI API。开发与内容整理使用生成式 AI 辅助，不是行政机关或学校的官方服务。
 
@@ -54,3 +54,8 @@ V1-SOURCE-AUDIT.md 记录本轮核查及未能直接读取的来源。RC1-AUDIT.
 ## v1.1 — Oat & Ivory
 
 New brand mark, warm editorial visual system, two language tools and a footer-only independent-project notice. See [V1.1-README.md](V1.1-README.md) for exact dictionary coverage, source attribution, optional full Unihan installation, and limitations. Existing tasks, guides, housing/career pages, locales and storage are retained.
+
+
+## v1.2
+
+五个日本生活支援页面（47都道府县、紧急联系、多语言咨询、FAQ、41项材料检查清单）；保留原任务与存储标识。汉字工具扩充了 Unihan 字段与《广韵》展示，完整数据文件需要执行字库构建流程。详见 `V1.2-README.md`。

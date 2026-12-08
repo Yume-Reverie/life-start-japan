@@ -172,3 +172,8 @@ Practical career skills and further-study guides, planner-only progress and mobi
 ### v1.1 — Oat & Ivory / 漢字音比較・中国語氏名
 
 Based on the supplied final v1.0 source. Added selected logo, consistent warm palette and background, two locally processed lookup tools, optional Unihan file import/build script, and footer notice relocation. Preserved original 41 tasks, 140 terms, 27 resources and four calculations. Dictionary coverage is partial; see V1.1-README.md.
+
+
+## v1.2 — 日本生活支援与汉字字库扩充
+
+新增五个生活支援页面，地区导航覆盖47都道府县，FAQ、材料清单、紧急号码及非紧急咨询入口。完整 Unicode 和 CC0 广韵数据构建脚本及手动 GitHub Actions 工作流；未捆绑实际完整外部数据。
