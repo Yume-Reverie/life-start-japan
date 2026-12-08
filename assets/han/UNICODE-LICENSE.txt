@@ -1,0 +1,5 @@
+Full optional dataset: Unicode Character Database / Unihan, https://www.unicode.org/Public/17.0.0/ucd/Unihan.zip
+Unicode License v3: https://www.unicode.org/license.txt
+Copyright © 1991-2025 Unicode, Inc. All rights reserved.
+Distributed under the Terms of Use in https://www.unicode.org/copyright.html.
+The full Unihan dataset is NOT bundled with this release. The optional import script prepares a subset of selected fields from the user's copy. Preserve the Unicode copyright and license accompanying the downloaded dataset when redistributing.

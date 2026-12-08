@@ -168,3 +168,7 @@ JS構文、計算境界（28h/8h、閏年、過去日、形式）、辞典整合
 
 ## 1.0 RC 1 (2026-12-08)
 Practical career skills and further-study guides, planner-only progress and mobile Chinese heading adjustment. Source audit of all 41 existing entries (scope and remaining limitations in RC1-AUDIT.md). No live deployment.
+
+### v1.1 — Oat & Ivory / 漢字音比較・中国語氏名
+
+Based on the supplied final v1.0 source. Added selected logo, consistent warm palette and background, two locally processed lookup tools, optional Unihan file import/build script, and footer notice relocation. Preserved original 41 tasks, 140 terms, 27 resources and four calculations. Dictionary coverage is partial; see V1.1-README.md.

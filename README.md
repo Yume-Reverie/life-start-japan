@@ -50,3 +50,7 @@ V1-SOURCE-AUDIT.md 记录本轮核查及未能直接读取的来源。RC1-AUDIT.
 ## 交付
 
 本次未推送或部署。以后手动发布可参考 DEPLOY.md。历史版本记录和原 beta/rc 文件名保留用于兼容与追溯，不表示当前版本状态。原有素材、第三方资料的权利归属及项目授权条款不变。
+
+## v1.1 — Oat & Ivory
+
+New brand mark, warm editorial visual system, two language tools and a footer-only independent-project notice. See [V1.1-README.md](V1.1-README.md) for exact dictionary coverage, source attribution, optional full Unihan installation, and limitations. Existing tasks, guides, housing/career pages, locales and storage are retained.
