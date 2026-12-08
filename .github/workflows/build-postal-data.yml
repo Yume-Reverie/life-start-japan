@@ -1,0 +1,28 @@
+name: Build Japan Post postal code data
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download official Japan Post UTF-8 data
+        run: |
+          curl --fail --location --retry 5 --retry-all-errors --connect-timeout 30 --max-time 180 -o "$RUNNER_TEMP/postal.zip" https://www.post.japanpost.jp/service/search/zipcode/download/utf/zip/utf_ken_all.zip
+          python -m zipfile -t "$RUNNER_TEMP/postal.zip"
+      - name: Convert and validate data
+        run: python scripts/build-postal-data.py "$RUNNER_TEMP/postal.zip"
+      - name: Create review branch only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          branch="postal-data-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git add -- assets/postal
+          git commit -m 'Update Japan Post postal data'
+          git push origin "$branch"
+          echo "Review and merge: https://github.com/${GITHUB_REPOSITORY}/compare/main...${branch}?expand=1" >> "$GITHUB_STEP_SUMMARY"
+          cat assets/postal/SOURCES.json >> "$GITHUB_STEP_SUMMARY"
