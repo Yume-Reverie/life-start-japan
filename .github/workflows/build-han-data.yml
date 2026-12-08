@@ -1,0 +1,41 @@
+name: Build complete Unihan and Guangyun data
+on:
+  workflow_dispatch:
+    inputs:
+      create_review_branch:
+        description: Create a separate review branch (never updates main)
+        type: boolean
+        default: false
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download CC0 Guangyun source
+        run: git clone --depth 1 https://github.com/nk2028/tshet-uinh-data.git "$RUNNER_TEMP/tshet-uinh-data"
+      - name: Build official Unicode 17 and Guangyun data shards
+        run: python3 scripts/import-unihan.py --download --guangyun-repo "$RUNNER_TEMP/tshet-uinh-data"
+      - name: Archive data for manual publication
+        run: |
+          mkdir -p "$RUNNER_TEMP/han-output/assets"
+          cp -a assets/han "$RUNNER_TEMP/han-output/assets/"
+          cp assets/han/DATA-SOURCES.json "$RUNNER_TEMP/han-output/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lifestart-full-han-data
+          path: ${{ runner.temp }}/han-output/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Optional review branch for the generated database
+        if: ${{ inputs.create_review_branch }}
+        run: |
+          branch="han-data-${GITHUB_RUN_ID}"
+          git switch -c "$branch"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/han
+          git commit -m "Build Unicode 17 and CC0 Guangyun data"
+          git push origin "$branch"
+          echo "Review and merge: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch" >> "$GITHUB_STEP_SUMMARY"
