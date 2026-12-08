@@ -3,7 +3,7 @@ const KEY='study-start-japan-v01';
 const $=id=>document.getElementById(id);
 let storageOK=true, saved={};
 try { saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; } catch { storageOK=false; }
-const state={reading:['hira','kata','off'].includes(saved.reading)?saved.reading:'hira',lang:saved.lang==='ja'?'ja':'zh',stage:STAGES.some(s=>s.id===saved.stage)?saved.stage:'before',done:new Set(Array.isArray(saved.done)?saved.done.filter(id=>TASKS.some(t=>t.id===id)):[])};
+const state={reading:['hira','kata','off'].includes(saved.reading)?saved.reading:'off',lang:saved.lang==='ja'?'ja':'zh',stage:STAGES.some(s=>s.id===saved.stage)?saved.stage:'before',done:new Set(Array.isArray(saved.done)?saved.done.filter(id=>TASKS.some(t=>t.id===id)):[])};
 state.locale=LOCALE_CODES.includes(saved.locale)?saved.locale:state.lang;state.lang=['zh','zh-Hant'].includes(state.locale)?'zh':'ja';
 state.favorites=Array.isArray(saved.favorites)?saved.favorites.filter(x=>typeof x==='string').slice(0,1000):[];
 state.profile=saved.profile&&typeof saved.profile==='object'?normalizeProfile(saved.profile):null;

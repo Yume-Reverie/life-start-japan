@@ -162,7 +162,7 @@ App / 网站|App / website|앱 / 사이트|Ứng dụng / trang web|အက်ပ
 已复制|Copied|복사됨|Đã sao chép|ကူးယူပြီး
 请手动选中文字复制|Select text to copy|문자를 선택해 복사하세요|Chọn chữ để sao chép|စာသား ရွေး၍ ကူးယူပါ
 没有找到，请尝试其他关键词。|No results. Try another term.|검색 결과가 없습니다.|Không tìm thấy. Hãy thử từ khác.|မတွေ့ပါ။ အခြား စကားလုံး စမ်းပါ။
-留学生活实用工具|Student life tools|유학 생활 도구|Công cụ sinh hoạt du học|ကျောင်းသားများအတွက် ကိရိယာများ
+生活实用工具|Everyday life tools|생활 도구|Công cụ sinh hoạt|နေ့စဉ်သုံး ကိရိယာများ
 实用工具 ↓|Tools ↓|도구 ↓|Công cụ ↓|ကိရိယာများ ↓
 收藏这个工具|Save this tool|이 도구 저장|Lưu công cụ này|ဤကိရိယာ သိမ်းရန်
 房租及管理费|Rent and management fees|임대료・관리비|Tiền thuê và phí quản lý|အိမ်ငှားခနှင့် စီမံခန့်ခွဲခ
