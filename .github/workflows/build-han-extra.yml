@@ -1,0 +1,42 @@
+name: Build Wu Hokkien Go-on and Kan-on data
+on:
+  workflow_dispatch:
+    inputs:
+      create_review_branch:
+        description: Create a separate review branch (never updates main)
+        type: boolean
+        default: true
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download English Wiktionary XML dump
+        run: |
+          curl --fail --location --retry 3 --connect-timeout 30 --max-time 3000 \
+            'https://dumps.wikimedia.org/enwiktionary/latest/enwiktionary-latest-pages-articles.xml.bz2' \
+            -o "$RUNNER_TEMP/enwiktionary.xml.bz2"
+      - name: Extract explicitly classified readings
+        run: |
+          python3 scripts/build-han-extra.py "$RUNNER_TEMP/enwiktionary.xml.bz2" \
+            --source 'https://dumps.wikimedia.org/enwiktionary/latest/enwiktionary-latest-pages-articles.xml.bz2'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lifestart-han-extra
+          path: assets/han-extra/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Optional review branch for the supplementary data
+        if: ${{ inputs.create_review_branch }}
+        run: |
+          branch="han-extra-${GITHUB_RUN_ID}"
+          git switch -c "$branch"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/han-extra
+          git commit -m 'Build Wiktionary supplementary reading shards (CC BY-SA 4.0)'
+          git push origin "$branch"
+          echo "Review and merge: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch" >> "$GITHUB_STEP_SUMMARY"
