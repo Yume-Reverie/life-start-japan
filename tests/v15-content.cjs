@@ -1,0 +1,11 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),path=require('path');
+const root=path.join(__dirname,'..'),ctx=vm.createContext({});
+for(const m of fs.readFileSync(path.join(root,'index.html'),'utf8').matchAll(/<script src="([^"]+)"/g)){if(m[1]!=='app.js')vm.runInContext(fs.readFileSync(path.join(root,m[1]),'utf8'),ctx,{filename:m[1]});}
+vm.runInContext(`if(V15_GUIDES.length!==14||V15_CATS.length!==6||new Set(V15_GUIDES.map(x=>x[1])).size!==14)throw Error('guides');
+for(const g of V15_GUIDES){if(g.slice(5,9).some(x=>x.length!==3||x.some(t=>!t.trim()))||!g[10].startsWith('https://'))throw Error('guide content');if(g[11].startsWith('task:')&&!TASKS.some(t=>t.id===g[11].slice(5)))throw Error('task');}
+if(v15Diff('2024-02-28','2024-03-01')!==2||v15Shift('2024-02-28',1)!=='2024-02-29'||v15Diff('2026-02-30','2026-03-01')!==null)throw Error('dates');
+if(v15PayCalc([[1200,10,2,1,0,25,25,35,500,100]]).net!==13300||v15PayCalc([[1200,1,2,0,0,25,25,35,0,0]])!==null)throw Error('pay');
+if(v15Weekly([{date:'2026-12-01',minutes:100},{date:'2026-12-02',minutes:200},{date:'2026-12-08',minutes:240}], '2026-12-08')!==440)throw Error('weekly');
+const normalized=v15Normalize({expiry:'bad',tasks:[{id:'a',title:'task',date:'2026-12-01',done:true},{id:'a',title:'duplicate'}],hours:[{date:'2026-12-08',minutes:500},{date:'2026-12-08',minutes:1000},{date:'wrong',minutes:20}]});if(normalized.expiry||normalized.tasks.length!==1||normalized.hours.length!==1)throw Error('validation');
+if(LSJ_VERSION!=='1.5.0'||RELEASES[0][0]!=='1.5.0'||RELEASES[1][0]!=='1.4.1')throw Error('version');`,ctx);
+console.log('v1.5.0: 14 original guides, 6 topics, links, dates, pay, work log, import validation and release history passed.');
