@@ -1,72 +1,52 @@
 # LifeStart Japan｜日本生活スタートナビ
 
-**v1.0 RC 1 · Design 2.0 — 公開候補版 / 发布候选版**
+**v1.0 · 2026-12-08 · 正式发布包（本次未上线）**
 
-日本で暮らす外国人のための多言語生活支援ツールです。旧名称は StudyStart Japan。現在は留学生向けの情報を中心に提供しています。留学経験と教育学の学びをもとに個人で企画し、生成AIをコード作成・情報整理の補助として活用しています。行政機関・教育機関の公式サービスではありません。
+面向在日外国人的独立多语言生活辅助网站，目前以留学生为中心。无需注册；静态 HTML、CSS、JavaScript，无构建依赖、广告、统计追踪或外部 AI API。开发与内容整理使用生成式 AI 辅助，不是行政机关或学校的官方服务。
 
-面向在日外国人的多语言生活辅助工具，现阶段以留学生支援为中心。无需注册。当前为 Beta 测试版本，部分资料和译文仍在审核，不应作为个别行政判断或学校正式指导的唯一依据。
+## v1.0 更新
 
-## 主な機能 / 功能
+- 日语首页按语义分组，七语言响应式排版；桌面主内容区扩至最高 1480px。
+- 手机词典、情景日语、App 三个入口直接可达，紧凑导航保留至少 44px 触控高度。
+- 玻璃材质、高光及轻微动效；支持 reduced motion 与无模糊效果的回退。
+- 新增十步租房专题：预算、搜索、内见、材料、审查、费用、签约、入住、生活手续、续约退租。
+- 新增 SUUMO、アットホーム、LIFULL HOME'S、国土交通省租房资料，接入搜索、收藏和住房专题。新增内容含七套明确的语言文本。
+- 升学归入「留学与升学」，从「工作与打工」入口移出；保留 #career-study 及收藏键，旧链接可用。
+- 当前界面移除测试版标识，robots 元标签为 index,follow，保留行政与翻译免责声明。
+- 保存失败时所有页面显示可见提示；存储格式、任务编号和计算公式保持不变。
 
-- 5段階・41項目の生活ガイドと個別ロードマップ / 五阶段、41项生活指南及个性化计划
-- 7言語対応（翻訳プレビューを含む）・ふりがな（ひらがな・カタカナ） / 七种语言与假名注音（部分译文仍待完成）
-- 生活費、賃貸初期費用、勤務時間、期限の計算 / 四个计算器
-- 130語の辞典、10場面の会話、23件のアプリ・サイト / 词汇、会话与实用资源
-- サイト内検索、お気に入り、ローカル進捗保存 / 搜索、收藏、本地进度
+## 内容
 
-## 起動 / 运行
+七语言：简体中文、繁體中文、日本語、English、한국어、Tiếng Việt、မြန်မာဘာသာ。
 
-Open `index.html` in a browser. No dependencies, build command, or API key are required. For deployment, see [发布操作指南](DEPLOY.md).
+41 项原有生活任务、140 个词汇、10 组情景会话、27 项 App/网站资源，另有兼职、就职、求职实战、升学、住房专题。补充专题不计入 41 项任务的进度分母。支持个性化路线图、注音、搜索、收藏及四个计算工具。
 
-## プライバシー / 隐私
+## 运行与测试
 
-計画・進捗・設定・お気に入りはブラウザーの localStorage に保存します。計算入力はページ内メモリのみ。広告、アクセス解析、外部AI API は組み込んでいません。GitHub Pages で公開する場合、GitHub は安全確保のため訪問者のIPアドレスを記録・保存します。[GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)。公開 Issues への投稿には個人情報を記載しないでください。
+可直接打开 index.html；如需稳定验证本地保存与剪贴板，请用本地 HTTP 服务。网站无安装依赖，测试使用 Node.js：
 
-## 品質確認 / 质量状态
+```text
+node tests/qa-logic.cjs
+node tests/beta4-content.cjs
+node tests/career-content.cjs
+node tests/rc-content.cjs
+node tests/release-content.cjs
+```
 
-`node tests/qa-logic.cjs` (optional; Node.js needed only for testing). See [QA-REPORT.md](QA-REPORT.md) and [BETA-CHECKLIST.md](BETA-CHECKLIST.md). 16 of 41 guide entries have had selected core rules checked against official sources; 25 have not received that round of review. All materials, links, translations and accessibility have not been fully independently verified. No institutional adoption or certification is claimed.
+前四项是历史回归测试，按其原有模块分层统计；例如旧 career 测试只加载 130 个词、23 个资源。最终整站数量由 release-content.cjs 检查。浏览器测试见 V1-TEST-REPORT.md。
 
-## 開発履歴 / 开发记录
+## 数据与隐私
 
-[DEVELOPMENT-HISTORY.md](DEVELOPMENT-HISTORY.md) records earlier development stages and their limitations. The source is visible in the public repository; no blanket third-party redistribution license is granted by this document. Official linked materials remain subject to the relevant providers' terms. Select a project license separately if desired.
+保存键仍为 study-start-japan-v01。完成状态、语言、注音、个性化设置、手动调整与收藏只保存在当前浏览器。计算输入和搜索词不持久保存。升级无需迁移或清空数据。不同域名、协议、端口或浏览器之间不共享记录；隐私模式、清除数据及存储限制可能影响保存。
 
-## v1.0 Beta 2 — 多言語ナビゲーション（翻訳プレビュー）
+本站不接收证件、住址或收入资料。租房申请材料请向正规机构按要求办理。外部服务适用各自的隐私规则；GitHub Pages 的托管隐私说明保留。
 
-日本語・簡体字中国語の従来版に加え、英語、ネパール語、ベトナム語、ミャンマー語、シンハラ語、ベンガル語、韓国語、インドネシア語、タイ語、繁体字中国語の簡易ナビを追加。各言語に41項目のタイトルと5項目の短い案内を収録。詳細ガイド・計算ツール・辞書・会話・利用規約等は未翻訳で、従来の日中版で利用可能。各訳文はAI支援による草案で、母語話者による独立した確認は未実施。日本語用語・ふりがな、項目ID、完了状態、ブックマークは従来版と共通。言語設定は既存のローカル保存領域を利用。外部翻訳APIなし。タミル語・フィリピノ語等は追加候補。
+## 来源与范围
 
-Sources for language prioritization: JASSO 2025 enrollment survey (2026-05 release): https://www.studyinjapan.go.jp/ja/statistics/enrollment/data/2605291000.html ; ISA multilingual living guide: https://www.moj.go.jp/isa/support/portal/daily.html . This is a translation preview, not a new legal review.
+V1-SOURCE-AUDIT.md 记录本轮核查及未能直接读取的来源。RC1-AUDIT.md 保留上一版本 41 项审核记录，不代表本轮对全部译文逐字重新审定。学校、自治体、房东和服务商的个别要求须确认。译文为辅助说明，非官方认证译文；本轮未进行独立母语校对。
 
-## v1.0 Beta 3 — language selector
-Use the selector in the header to change the language without leaving the current page. Seven languages are available: Simplified Chinese, Traditional Chinese, Japanese, English, Korean, Vietnamese and Burmese. The additional languages are draft localizations: summaries and primary controls are translated, full Japanese references remain available. See `MULTILINGUAL-QA.md` for exact coverage and limitations. This independent project remains a public beta pending review.
+商业平台为各服务商的官方入口，不表示政府推荐或保证房源与审查结果。本站不提供行政许可、个别法律判断或专业咨询。
 
-## v1.0 Beta 3.1 — LifeStart Japan
+## 交付
 
-Brand rename from StudyStart Japan. The broader brand allows future expansion beyond international students; existing guidance remains student-focused. No new administrative review or full translation is claimed. Existing task IDs and browser storage key are unchanged. Feedback supports both the old `study-start-japan` and new `life-start-japan` GitHub Pages paths. A future custom domain needs an explicit feedback configuration. See [RENAME.md](RENAME.md).
-
-## Beta 4 Preview (2026-12-07)
-
-Mobile navigation and localization update; see `BETA4-QA.md` for exact coverage and limits. English structured guides and glossary definitions are available; Korean, Vietnamese and Burmese detailed translations remain partial. This remains a public beta; confirm official sources. No account or translation service is required.
-
-## Beta 4.1 Preview
-
-- Mobile navigation exposes all eight sections directly in a two-row grid with compact language-specific labels and accessible full names. No More menu.
-- Search is placed immediately below the mobile brand row. The home hero and navigation tiles have a revised visual hierarchy, light gradients, and restrained motion with reduced-motion support.
-- Translation coverage, guide sources, calculation logic, storage keys and routing are unchanged from Beta 4 Preview.
-- Browser inline test: 7 languages × 4 widths (1440, 768, 390, 320) × 11 views = 308 layout checks; eight visible navigation links, no reported document overflow, no page errors. Direct navigation and task retention across language changes checked. Real device and origin persistence not tested in this run.
-
-## Beta 4.2 Preview — localization coverage
-
-All 41 structured guides (five information fields and the main phrase), all 85 glossary definitions, and 15 supplementary phrases are now available as drafts in English, Korean, Vietnamese and Burmese. The existing Simplified Chinese and Japanese content and Traditional Chinese conversion remain. About, Schools, Privacy, Disclaimer and Feedback have localized main text and controls. The Japanese reference text is collapsed by default. These are structured translations based on the previous English edition, not a claim of sentence-for-sentence equivalence with the original Japanese/Chinese or of independent language certification. Some dynamic UI, historical release notes, and regional Traditional Chinese terminology remain to be reviewed. No change to visual design, core calculators, task IDs or storage keys. See [BETA42-QA.md](BETA42-QA.md).
-
-## Design 2.0 (Beta 4.3)
-
-A responsive home page with a locally hosted AI-generated Japan-inspired landscape (illustrative, not documentary photography), new mountain logo, topic shortcuts, four illustrated guide shortcuts, and a fixed translucent five-link mobile dock. The three other navigation items remain directly visible at the top. Help links open existing medical/support and disaster guides; this is not a new emergency service. See `DESIGN2-QA.md` for test scope and limitations.
-
-## Beta 4.4 — Interior design and employment
-
-The approved home design remains. Interior pages now share the same visual system, with tinted page headers, solid reading surfaces, cohesive form styles, and mobile navigation. Two supplementary guides (part-time work and job hunting) are linked from the life guide and work topic. They do not change the 41-task progress denominator. Adds 45 glossary terms, 12 resources, 6 example Japanese phrases and searchable/bookmarkable career pages. See [BETA44-QA.md](BETA44-QA.md).
-
-## RC 1
-- 就活実践ガイド（履歴書、求人票、待遇、面接、メール、電話）と進学ガイドを追加。7言語対応。
-- 進捗をマイ計画内に移動。中国語のホーム見出しを調整。
-- 41項目の根拠確認・一般案内の点検。詳細は `RC1-AUDIT.md`。翻訳はAI補助による校正であり、公的翻訳ではありません。
+本次未推送或部署。以后手动发布可参考 DEPLOY.md。历史版本记录和原 beta/rc 文件名保留用于兼容与追溯，不表示当前版本状态。原有素材、第三方资料的权利归属及项目授权条款不变。

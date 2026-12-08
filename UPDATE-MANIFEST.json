@@ -1,0 +1,99 @@
+{
+  "version": "1.0",
+  "baseline": "RC1",
+  "commit": "eb334d359f48b682db3215531a82cf2d6d21e57e",
+  "changed": [
+    {
+      "path": ".nojekyll",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "baselineSha256": null
+    },
+    {
+      "path": "app.js",
+      "sha256": "2fc225156a0ec2324aafe9ce3352fd2cb9508cda7f07a38119f6068121bc99ba",
+      "baselineSha256": "862304827d174f5d9a4b5529d99df0f149755a0b76c1782ffb672dc9f71f4afe"
+    },
+    {
+      "path": "beta4-ui.js",
+      "sha256": "dcad8595b0a5053fea4b05393c95d4240abc117273dbfd5bf4c98640dd3e9785",
+      "baselineSha256": "da623f82b21bde8d9f253e5f0d318c9cfce3532e684a8b1b83db15b4f66735ee"
+    },
+    {
+      "path": "career.js",
+      "sha256": "b822e759f2481ed1ef687545170531491afc2ee5c19ceec4b446840f0a43ab28",
+      "baselineSha256": "e1e51f148ffc7002f67f67cc35fb12f279a1eaf927cdcc6eed1b93a3da50884a"
+    },
+    {
+      "path": "DEPLOY.md",
+      "sha256": "fa075ffba626b3553f2b45cac7c23e32a826e5242d11ed9405f0b44804f892b8",
+      "baselineSha256": "1d04f928dbe5b536ef7df6c67fce63b80065e7b86bee4ffc72feab1e4d6ad835"
+    },
+    {
+      "path": "design2.js",
+      "sha256": "276188e8e0091558dcc66855f9112e2b763524b6f19281c76c05b7fc74f2caa3",
+      "baselineSha256": "273053602e005453391b19e12b03e9c473eb37282ad751ffb779b0f77f855220"
+    },
+    {
+      "path": "housing.js",
+      "sha256": "b361fc8c288475377651251c8a7a3ba2acaa8ac8c609aa7f34a483f46320c03b",
+      "baselineSha256": null
+    },
+    {
+      "path": "index.html",
+      "sha256": "fac82bcff2ef1b7edf1da924066f2c06c8c918145fb1de665b58c9cc94a38941",
+      "baselineSha256": "9b347c4743a6715382f3b65b8e6bf5fbb091f5e0f450d9c6606a33362202803e"
+    },
+    {
+      "path": "multilingual.js",
+      "sha256": "d2ebca936f317fc3492dd2144f7fff15f44c785ab1f03fd2af8bd0db59c2ab07",
+      "baselineSha256": "74fc16580b025ad94bab3eb958b4e0ccf9db5578483a9e2e0dd66d31691cd6be"
+    },
+    {
+      "path": "portal.js",
+      "sha256": "23b830ffc939caa36dfc0acdc7cdf888ed229453c1a43070d3d3650ae64832f3",
+      "baselineSha256": "5645f89cf0994ad7af0b224c77beeae43bac09ffa1c556803057a59a2dcf875f"
+    },
+    {
+      "path": "project.js",
+      "sha256": "2cbfcbb8b9174219f21e581b572a65a4f743ba14f58a529abaaef7cafbcf147d",
+      "baselineSha256": "1901c2f4be91c5cf7ad7f56c1f8c3fcd08387b5e603f93e305fd0c2f2f1f148c"
+    },
+    {
+      "path": "rc-audit.js",
+      "sha256": "9fee59cc70369c25d44723660e73e6f41267d35db2668d476fbd42e750211bab",
+      "baselineSha256": "34419d08db41c7c1fc1e19fc08b9568d5408242701938fa0b343bc0ca5f914a5"
+    },
+    {
+      "path": "README.md",
+      "sha256": "a001935959e69138df6f24f0c51cf28af9c2de7799a99608febabdd470d524c6",
+      "baselineSha256": "096d87eacd017d99abc1252988ff87588c7333ccb27eee975a7c62b04820bf7c"
+    },
+    {
+      "path": "release.css",
+      "sha256": "149beef64ac7062bcdaaef0900bde0915f85663f615f9f87e8bf3f87d86a1c33",
+      "baselineSha256": null
+    },
+    {
+      "path": "release.js",
+      "sha256": "b1fc8023da17f048b95c357e5058510e7e696a7d690421e53cd276ffe46c7324",
+      "baselineSha256": null
+    },
+    {
+      "path": "tests/release-content.cjs",
+      "sha256": "f24af6b88b855f13a6628032697b8be7eb7d34eb329aa85317b8f4670ed993e0",
+      "baselineSha256": null
+    },
+    {
+      "path": "V1-SOURCE-AUDIT.md",
+      "sha256": "67cf80ff35560c563398d603214d53e50ad496644e5c64b1f36441bff97856bf",
+      "baselineSha256": null
+    },
+    {
+      "path": "V1-TEST-REPORT.md",
+      "sha256": "594be6a9ea5ac86afe3f405f9673a110c0b1ae55f75c16835d6b39ba4260186a",
+      "baselineSha256": null
+    }
+  ],
+  "removed": [],
+  "totalFiles": 54
+}

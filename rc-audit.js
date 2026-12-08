@@ -39,7 +39,7 @@ const RC_SOURCE_REVIEW={
  lostcard:['入管｜紛失等による在留カード再交付','https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri10_00010.html','direct'],
  attendance:['入管｜留学生受入れガイドライン','https://www.moj.go.jp/isa/applications/resources/nyuukokukanri10_00187.html','variable'],
  tests:['JASSO｜EJU 出願方法','https://www.jasso.go.jp/ryugaku/eju/examinee/procedure/application.html','direct'],
- return:['国税庁｜出国時の所得税の精算','https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1920.htm','variable'],
+ return:['国税庁｜出国時などの納税管理人の届出','https://www.nta.go.jp/taxes/tetsuzuki/shinsei/annai/shinkoku/annai/07.htm','variable'],
  withdrawal:['日本年金機構｜脱退一時金','https://www.nenkin.go.jp/service/jukyu/seido/sonota-kyufu/dattai-ichiji/20150406.html','direct'],
  payment:['入管｜外国人生活支援ポータル','https://www.moj.go.jp/isa/support/portal/','variable']
 };
