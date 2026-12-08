@@ -1,8 +1,10 @@
 {
-  "count": 9552,
+  "schemaVersion": 2,
+  "buildId": "9b2ded339cdb4e53",
+  "count": 9596,
   "coverage": {
-    "wu": 3485,
-    "min": 6194,
+    "wu": 3955,
+    "min": 6641,
     "go": 7160,
     "kan": 7257,
     "song": 5,
@@ -1613,6 +1615,10 @@
       "url": "https://en.wiktionary.org/wiki/%E4%BD%A3",
       "revision": "95766959"
     },
+    "佩": {
+      "url": "https://en.wiktionary.org/wiki/%E4%BD%A9",
+      "revision": "93982205"
+    },
     "佪": {
       "url": "https://en.wiktionary.org/wiki/%E4%BD%AA",
       "revision": "93447134"
@@ -2249,6 +2255,10 @@
       "url": "https://en.wiktionary.org/wiki/%E5%82%94",
       "revision": "95423729"
     },
+    "傖": {
+      "url": "https://en.wiktionary.org/wiki/%E5%82%96",
+      "revision": "95423740"
+    },
     "傗": {
       "url": "https://en.wiktionary.org/wiki/%E5%82%97",
       "revision": "95423742"
@@ -2825,6 +2835,10 @@
       "url": "https://en.wiktionary.org/wiki/%E5%86%A2",
       "revision": "95450559"
     },
+    "冤": {
+      "url": "https://en.wiktionary.org/wiki/%E5%86%A4",
+      "revision": "95969115"
+    },
     "冥": {
       "url": "https://en.wiktionary.org/wiki/%E5%86%A5",
       "revision": "95944273"
@@ -2972,6 +2986,10 @@
     "凨": {
       "url": "https://en.wiktionary.org/wiki/%E5%87%A8",
       "revision": "93447304"
+    },
+    "凪": {
+      "url": "https://en.wiktionary.org/wiki/%E5%87%AA",
+      "revision": "93449244"
     },
     "凮": {
       "url": "https://en.wiktionary.org/wiki/%E5%87%AE",
@@ -3352,6 +3370,10 @@
     "劇": {
       "url": "https://en.wiktionary.org/wiki/%E5%8A%87",
       "revision": "95944317"
+    },
+    "劈": {
+      "url": "https://en.wiktionary.org/wiki/%E5%8A%88",
+      "revision": "95906383"
     },
     "劉": {
       "url": "https://en.wiktionary.org/wiki/%E5%8A%89",
@@ -4401,6 +4423,10 @@
       "url": "https://en.wiktionary.org/wiki/%E5%91%82",
       "revision": "92200102"
     },
+    "呃": {
+      "url": "https://en.wiktionary.org/wiki/%E5%91%83",
+      "revision": "95767123"
+    },
     "呆": {
       "url": "https://en.wiktionary.org/wiki/%E5%91%86",
       "revision": "95969258"
@@ -5008,6 +5034,10 @@
     "啟": {
       "url": "https://en.wiktionary.org/wiki/%E5%95%9F",
       "revision": "95799175"
+    },
+    "啡": {
+      "url": "https://en.wiktionary.org/wiki/%E5%95%A1",
+      "revision": "95767174"
     },
     "啣": {
       "url": "https://en.wiktionary.org/wiki/%E5%95%A3",
@@ -5885,6 +5915,10 @@
       "url": "https://en.wiktionary.org/wiki/%E5%9C%97",
       "revision": "93449281"
     },
+    "團": {
+      "url": "https://en.wiktionary.org/wiki/%E5%9C%98",
+      "revision": "95969265"
+    },
     "圛": {
       "url": "https://en.wiktionary.org/wiki/%E5%9C%9B",
       "revision": "93449283"
@@ -6056,6 +6090,10 @@
     "坵": {
       "url": "https://en.wiktionary.org/wiki/%E5%9D%B5",
       "revision": "93447726"
+    },
+    "坷": {
+      "url": "https://en.wiktionary.org/wiki/%E5%9D%B7",
+      "revision": "93447727"
     },
     "坸": {
       "url": "https://en.wiktionary.org/wiki/%E5%9D%B8",
@@ -6384,6 +6422,10 @@
     "塌": {
       "url": "https://en.wiktionary.org/wiki/%E5%A1%8C",
       "revision": "93449286"
+    },
+    "塍": {
+      "url": "https://en.wiktionary.org/wiki/%E5%A1%8D",
+      "revision": "89379131"
     },
     "塏": {
       "url": "https://en.wiktionary.org/wiki/%E5%A1%8F",
@@ -8049,6 +8091,10 @@
       "url": "https://en.wiktionary.org/wiki/%E5%AF%AB",
       "revision": "95968830"
     },
+    "寬": {
+      "url": "https://en.wiktionary.org/wiki/%E5%AF%AC",
+      "revision": "95944631"
+    },
     "寮": {
       "url": "https://en.wiktionary.org/wiki/%E5%AF%AE",
       "revision": "95944632"
@@ -8232,6 +8278,10 @@
     "屁": {
       "url": "https://en.wiktionary.org/wiki/%E5%B1%81",
       "revision": "93447955"
+    },
+    "屄": {
+      "url": "https://en.wiktionary.org/wiki/%E5%B1%84",
+      "revision": "95767394"
     },
     "居": {
       "url": "https://en.wiktionary.org/wiki/%E5%B1%85",
@@ -9040,6 +9090,10 @@
     "幗": {
       "url": "https://en.wiktionary.org/wiki/%E5%B9%97",
       "revision": "93024325"
+    },
+    "幛": {
+      "url": "https://en.wiktionary.org/wiki/%E5%B9%9B",
+      "revision": "95767432"
     },
     "幟": {
       "url": "https://en.wiktionary.org/wiki/%E5%B9%9F",
@@ -9948,6 +10002,10 @@
     "怊": {
       "url": "https://en.wiktionary.org/wiki/%E6%80%8A",
       "revision": "93444654"
+    },
+    "怎": {
+      "url": "https://en.wiktionary.org/wiki/%E6%80%8E",
+      "revision": "95767481"
     },
     "怐": {
       "url": "https://en.wiktionary.org/wiki/%E6%80%90",
@@ -10877,6 +10935,10 @@
       "url": "https://en.wiktionary.org/wiki/%E6%87%B6",
       "revision": "95767517"
     },
+    "懷": {
+      "url": "https://en.wiktionary.org/wiki/%E6%87%B7",
+      "revision": "95767521"
+    },
     "懸": {
       "url": "https://en.wiktionary.org/wiki/%E6%87%B8",
       "revision": "95767520"
@@ -11080,6 +11142,10 @@
     "才": {
       "url": "https://en.wiktionary.org/wiki/%E6%89%8D",
       "revision": "95944863"
+    },
+    "扎": {
+      "url": "https://en.wiktionary.org/wiki/%E6%89%8E",
+      "revision": "89781943"
     },
     "扐": {
       "url": "https://en.wiktionary.org/wiki/%E6%89%90",
@@ -11304,6 +11370,10 @@
     "抾": {
       "url": "https://en.wiktionary.org/wiki/%E6%8A%BE",
       "revision": "95767559"
+    },
+    "抿": {
+      "url": "https://en.wiktionary.org/wiki/%E6%8A%BF",
+      "revision": "95451809"
     },
     "拂": {
       "url": "https://en.wiktionary.org/wiki/%E6%8B%82",
@@ -11796,6 +11866,10 @@
     "掘": {
       "url": "https://en.wiktionary.org/wiki/%E6%8E%98",
       "revision": "95767611"
+    },
+    "掙": {
+      "url": "https://en.wiktionary.org/wiki/%E6%8E%99",
+      "revision": "95767610"
     },
     "掛": {
       "url": "https://en.wiktionary.org/wiki/%E6%8E%9B",
@@ -12420,6 +12494,10 @@
     "擗": {
       "url": "https://en.wiktionary.org/wiki/%E6%93%97",
       "revision": "95767686"
+    },
+    "擘": {
+      "url": "https://en.wiktionary.org/wiki/%E6%93%98",
+      "revision": "95767687"
     },
     "據": {
       "url": "https://en.wiktionary.org/wiki/%E6%93%9A",
@@ -13336,6 +13414,10 @@
     "暦": {
       "url": "https://en.wiktionary.org/wiki/%E6%9A%A6",
       "revision": "92200681"
+    },
+    "暨": {
+      "url": "https://en.wiktionary.org/wiki/%E6%9A%A8",
+      "revision": "93445065"
     },
     "曄": {
       "url": "https://en.wiktionary.org/wiki/%E6%9B%84",
@@ -15056,6 +15138,10 @@
     "檰": {
       "url": "https://en.wiktionary.org/wiki/%E6%AA%B0",
       "revision": "92200853"
+    },
+    "檳": {
+      "url": "https://en.wiktionary.org/wiki/%E6%AA%B3",
+      "revision": "93445249"
     },
     "檸": {
       "url": "https://en.wiktionary.org/wiki/%E6%AA%B8",
@@ -16825,6 +16911,10 @@
       "url": "https://en.wiktionary.org/wiki/%E6%BA%9C",
       "revision": "93449536"
     },
+    "溝": {
+      "url": "https://en.wiktionary.org/wiki/%E6%BA%9D",
+      "revision": "93443813"
+    },
     "溞": {
       "url": "https://en.wiktionary.org/wiki/%E6%BA%9E",
       "revision": "78706591"
@@ -17597,6 +17687,10 @@
       "url": "https://en.wiktionary.org/wiki/%E7%81%A2",
       "revision": "87591400"
     },
+    "灣": {
+      "url": "https://en.wiktionary.org/wiki/%E7%81%A3",
+      "revision": "95969066"
+    },
     "灤": {
       "url": "https://en.wiktionary.org/wiki/%E7%81%A4",
       "revision": "92539225"
@@ -17976,6 +18070,10 @@
     "煞": {
       "url": "https://en.wiktionary.org/wiki/%E7%85%9E",
       "revision": "95767968"
+    },
+    "煠": {
+      "url": "https://en.wiktionary.org/wiki/%E7%85%A0",
+      "revision": "95767967"
     },
     "煢": {
       "url": "https://en.wiktionary.org/wiki/%E7%85%A2",
@@ -18544,6 +18642,10 @@
     "状": {
       "url": "https://en.wiktionary.org/wiki/%E7%8A%B6",
       "revision": "93450620"
+    },
+    "狀": {
+      "url": "https://en.wiktionary.org/wiki/%E7%8B%80",
+      "revision": "95968863"
     },
     "狁": {
       "url": "https://en.wiktionary.org/wiki/%E7%8B%81",
@@ -19656,6 +19758,10 @@
     "疇": {
       "url": "https://en.wiktionary.org/wiki/%E7%96%87",
       "revision": "95968879"
+    },
+    "疊": {
+      "url": "https://en.wiktionary.org/wiki/%E7%96%8A",
+      "revision": "95768073"
     },
     "疋": {
       "url": "https://en.wiktionary.org/wiki/%E7%96%8B",
@@ -21321,6 +21427,10 @@
       "url": "https://en.wiktionary.org/wiki/%E7%A3%94",
       "revision": "93444651"
     },
+    "磕": {
+      "url": "https://en.wiktionary.org/wiki/%E7%A3%95",
+      "revision": "93444246"
+    },
     "磘": {
       "url": "https://en.wiktionary.org/wiki/%E7%A3%98",
       "revision": "87576818"
@@ -21444,6 +21554,10 @@
     "礞": {
       "url": "https://en.wiktionary.org/wiki/%E7%A4%9E",
       "revision": "87577122"
+    },
+    "礤": {
+      "url": "https://en.wiktionary.org/wiki/%E7%A4%A4",
+      "revision": "87577146"
     },
     "礦": {
       "url": "https://en.wiktionary.org/wiki/%E7%A4%A6",
@@ -22788,6 +22902,10 @@
     "籩": {
       "url": "https://en.wiktionary.org/wiki/%E7%B1%A9",
       "revision": "93449115"
+    },
+    "籬": {
+      "url": "https://en.wiktionary.org/wiki/%E7%B1%AC",
+      "revision": "95377689"
     },
     "籮": {
       "url": "https://en.wiktionary.org/wiki/%E7%B1%AE",
@@ -24821,6 +24939,10 @@
       "url": "https://en.wiktionary.org/wiki/%E8%85%A6",
       "revision": "95968327"
     },
+    "腩": {
+      "url": "https://en.wiktionary.org/wiki/%E8%85%A9",
+      "revision": "95589787"
+    },
     "腫": {
       "url": "https://en.wiktionary.org/wiki/%E8%85%AB",
       "revision": "95970632"
@@ -24900,6 +25022,10 @@
     "膎": {
       "url": "https://en.wiktionary.org/wiki/%E8%86%8E",
       "revision": "92709613"
+    },
+    "膏": {
+      "url": "https://en.wiktionary.org/wiki/%E8%86%8F",
+      "revision": "93449873"
     },
     "膕": {
       "url": "https://en.wiktionary.org/wiki/%E8%86%95",
@@ -25745,6 +25871,10 @@
       "url": "https://en.wiktionary.org/wiki/%E8%8D%BC",
       "revision": "95847206"
     },
+    "荽": {
+      "url": "https://en.wiktionary.org/wiki/%E8%8D%BD",
+      "revision": "93445254"
+    },
     "莆": {
       "url": "https://en.wiktionary.org/wiki/%E8%8E%86",
       "revision": "88176591"
@@ -26208,6 +26338,10 @@
     "蓄": {
       "url": "https://en.wiktionary.org/wiki/%E8%93%84",
       "revision": "93444224"
+    },
+    "蓆": {
+      "url": "https://en.wiktionary.org/wiki/%E8%93%86",
+      "revision": "93445117"
     },
     "蓉": {
       "url": "https://en.wiktionary.org/wiki/%E8%93%89",
@@ -27813,6 +27947,10 @@
       "url": "https://en.wiktionary.org/wiki/%E8%A3%B0",
       "revision": "91548465"
     },
+    "裱": {
+      "url": "https://en.wiktionary.org/wiki/%E8%A3%B1",
+      "revision": "93445215"
+    },
     "裲": {
       "url": "https://en.wiktionary.org/wiki/%E8%A3%B2",
       "revision": "87591942"
@@ -28104,6 +28242,10 @@
     "観": {
       "url": "https://en.wiktionary.org/wiki/%E8%A6%B3",
       "revision": "87592491"
+    },
+    "覷": {
+      "url": "https://en.wiktionary.org/wiki/%E8%A6%B7",
+      "revision": "95768538"
     },
     "覺": {
       "url": "https://en.wiktionary.org/wiki/%E8%A6%BA",
@@ -30185,6 +30327,10 @@
       "url": "https://en.wiktionary.org/wiki/%E8%BC%BF",
       "revision": "93597080"
     },
+    "轂": {
+      "url": "https://en.wiktionary.org/wiki/%E8%BD%82",
+      "revision": "86466332"
+    },
     "轄": {
       "url": "https://en.wiktionary.org/wiki/%E8%BD%84",
       "revision": "92201902"
@@ -30212,6 +30358,10 @@
     "轔": {
       "url": "https://en.wiktionary.org/wiki/%E8%BD%94",
       "revision": "92682214"
+    },
+    "轘": {
+      "url": "https://en.wiktionary.org/wiki/%E8%BD%98",
+      "revision": "93445824"
     },
     "轟": {
       "url": "https://en.wiktionary.org/wiki/%E8%BD%9F",
@@ -32297,6 +32447,10 @@
       "url": "https://en.wiktionary.org/wiki/%E9%8F%A8",
       "revision": "95768746"
     },
+    "鏵": {
+      "url": "https://en.wiktionary.org/wiki/%E9%8F%B5",
+      "revision": "89528940"
+    },
     "鏷": {
       "url": "https://en.wiktionary.org/wiki/%E9%8F%B7",
       "revision": "90318205"
@@ -32977,6 +33131,10 @@
       "url": "https://en.wiktionary.org/wiki/%E9%9A%8B",
       "revision": "90330839"
     },
+    "隍": {
+      "url": "https://en.wiktionary.org/wiki/%E9%9A%8D",
+      "revision": "93444420"
+    },
     "階": {
       "url": "https://en.wiktionary.org/wiki/%E9%9A%8E",
       "revision": "95947444"
@@ -33153,6 +33311,10 @@
       "url": "https://en.wiktionary.org/wiki/%E9%9B%98",
       "revision": "87583215"
     },
+    "雙": {
+      "url": "https://en.wiktionary.org/wiki/%E9%9B%99",
+      "revision": "95947457"
+    },
     "雛": {
       "url": "https://en.wiktionary.org/wiki/%E9%9B%9B",
       "revision": "95461391"
@@ -33208,6 +33370,10 @@
     "雹": {
       "url": "https://en.wiktionary.org/wiki/%E9%9B%B9",
       "revision": "95970584"
+    },
+    "雺": {
+      "url": "https://en.wiktionary.org/wiki/%E9%9B%BA",
+      "revision": "95768792"
     },
     "電": {
       "url": "https://en.wiktionary.org/wiki/%E9%9B%BB",
@@ -35360,6 +35526,10 @@
     "鱂": {
       "url": "https://en.wiktionary.org/wiki/%E9%B1%82",
       "revision": "87588187"
+    },
+    "鱅": {
+      "url": "https://en.wiktionary.org/wiki/%E9%B1%85",
+      "revision": "95799944"
     },
     "鱆": {
       "url": "https://en.wiktionary.org/wiki/%E9%B1%86",
@@ -37581,9 +37751,17 @@
       "url": "https://en.wiktionary.org/wiki/%F0%A0%83%9B",
       "revision": "84460281"
     },
+    "𠍲": {
+      "url": "https://en.wiktionary.org/wiki/%F0%A0%8D%B2",
+      "revision": "80129555"
+    },
     "𩟗": {
       "url": "https://en.wiktionary.org/wiki/%F0%A9%9F%97",
       "revision": "78689583"
+    },
+    "𧟰": {
+      "url": "https://en.wiktionary.org/wiki/%F0%A7%9F%B0",
+      "revision": "95777886"
     },
     "𣍐": {
       "url": "https://en.wiktionary.org/wiki/%F0%A3%8D%90",
