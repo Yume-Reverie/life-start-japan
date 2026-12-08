@@ -16,9 +16,50 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download English Wiktionary XML dump
         run: |
-          curl --fail --location --retry 3 --connect-timeout 30 --max-time 3000 \
-            'https://dumps.wikimedia.org/enwiktionary/latest/enwiktionary-latest-pages-articles.xml.bz2' \
-            -o "$RUNNER_TEMP/enwiktionary.xml.bz2"
+          set -euo pipefail
+          url='https://dumps.wikimedia.org/enwiktionary/latest/enwiktionary-latest-pages-articles.xml.bz2'
+          dump="$RUNNER_TEMP/enwiktionary.xml.bz2"
+          touch "$dump"
+          stalled=0
+          complete=0
+          # Recalculate the resume offset on every request. Limit individual
+          # connections to 4 minutes to avoid a possible 5-minute reset.
+          for attempt in $(seq 1 18); do
+            before=$(stat -c%s "$dump")
+            echo "Attempt $attempt: resuming at $before bytes"
+            if curl --fail --location --http1.1 --connect-timeout 30 \
+              --max-time 240 --speed-limit 16384 --speed-time 60 \
+              --continue-at - --output "$dump" "$url"; then
+              complete=1
+              break
+            else
+              status=$?
+            fi
+            after=$(stat -c%s "$dump")
+            echo "curl exit $status; retained $after bytes"
+            if [ "$status" -eq 33 ]; then
+              echo '::error::Download server does not support resuming this file.'
+              exit 1
+            fi
+            if [ "$after" -gt "$before" ]; then
+              stalled=0
+            else
+              stalled=$((stalled + 1))
+            fi
+            if [ "$stalled" -ge 4 ]; then
+              echo '::error::Four consecutive attempts made no download progress.'
+              exit 1
+            fi
+            sleep 5
+          done
+          if [ "$complete" -ne 1 ]; then
+            echo '::error::Download did not complete within the retry limit.'
+            exit 1
+          fi
+          test -s "$dump"
+          echo 'Checking bzip2 archive integrity before extracting readings...'
+          bzip2 -t "$dump"
+          echo "Complete, verified archive: $(stat -c%s "$dump") bytes"
       - name: Extract explicitly classified readings
         run: |
           python3 scripts/build-han-extra.py "$RUNNER_TEMP/enwiktionary.xml.bz2" \
