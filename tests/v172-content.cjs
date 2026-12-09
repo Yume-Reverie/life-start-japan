@@ -1,0 +1,7 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');const c=vm.createContext({URL});
+for(const m of fs.readFileSync('index.html','utf8').matchAll(/<script src="([^"]+)"/g))if(m[1]!=='app.js')vm.runInContext(fs.readFileSync(m[1],'utf8'),c,{filename:m[1]});
+vm.runInContext(`const state={locale:'ko',lang:'ja'};if(ls13Label('搬家','引越し','Moving home')!=='이사')throw Error('Korean label');state.locale='vi';if(v15T('个人生活管理','生活管理','Smart life')!=='Quản lý cuộc sống')throw Error('Vietnamese label');state.locale='my';if(v17L(V17_EVENTS[1][1])===V17_EVENTS[1][1][2])throw Error('Burmese title');
+for(const p of V172_PROBLEMS)for(const label of p[2])if(!v172ProblemMatches(label).some(q=>q[0]===p[0]))throw Error('localized query '+label);
+for(const [q,id] of [['房东不退押金怎么办','deposit'],['毕业后没有找到工作怎么办','jobless'],['银行卡被冻结了','bank'],['收到年金缴费单了','pension'],['在留カードをなくした','lost'],['unpaid wages','wages']])if(!v172ProblemMatches(q).some(p=>p[0]===id))throw Error('problem match '+q);
+if(v172ProblemMatches('zzzzzzzzz').length)throw Error('false match');if(V172_PROBLEMS.length!==16||Object.keys(V172_TRANSLATIONS).length<100)throw Error('coverage');`,c);
+assert(!fs.readFileSync('v17.js','utf8').includes("v17External('https://github.com/Yume-Reverie/life-start-japan/actions'"));console.log('v1.7.2 multilingual problem matching, translated controls, fallback and status link check passed.');
