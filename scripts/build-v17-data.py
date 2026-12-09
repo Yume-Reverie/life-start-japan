@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""Generate municipality suggestions from installed Japan Post shards, and contextual Japanese ruby from site-authored JS strings. No visitor data."""
+import pathlib,json,re,collections,argparse
+P=argparse.ArgumentParser();P.add_argument('--root',default='.');P.add_argument('--without-tokenizer',action='store_true');a=P.parse_args();root=pathlib.Path(a.root)
+municipal=collections.defaultdict(set)
+for p in (root/'assets/postal').glob('[0-9][0-9][0-9].json'):
+    for addresses in json.loads(p.read_text(encoding='utf8')).values():
+        for address in addresses:
+            parts=address.split(' ',2)
+            if len(parts)==3 and parts[0] and parts[1]: municipal[parts[0]].add(parts[1]);
+            # Postal data often uses a designated city's ward; include the city too.
+            if len(parts)==3 and re.match(r'^.+市.+区$',parts[1]): municipal[parts[0]].add(parts[1].split('市',1)[0]+'市')
+terms=collections.defaultdict(set);phrases={};ambiguous=set();kanji=re.compile(r'[\u3400-\u9fff々]');kana=re.compile(r'[ぁ-ゖァ-ヺ]');
+if not a.without_tokenizer:
+    from janome.tokenizer import Tokenizer
+    tok=Tokenizer()
+    # Conservative scan of string literals, including Japanese sentences only. Do not treat Chinese as Japanese.
+    literal=re.compile(r"'(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\"")
+    texts=set()
+    for f in root.glob('*.js'):
+        if f.name in ('v17-generated.js','sw.js','hant.js'):continue
+        for match in literal.finditer(f.read_text(encoding='utf8')):
+            s=match.group()[1:-1]
+            if 2<=len(s)<=280 and kana.search(s) and kanji.search(s) and not re.search(r'[<>\\\[\]{}]|https?://',s):texts.add(s)
+    for s in sorted(texts):
+        spans=[];pos=0
+        for t in tok.tokenize(s):
+            word=t.surface; reading=t.reading
+            if kanji.search(word) and reading!='*' and re.fullmatch('[ァ-ヺー]+',reading):
+                hira=''.join(chr(ord(c)-96) if 'ァ'<=c<='ヶ' else c for c in reading)
+                spans.append([pos,pos+len(word),hira]);
+                if len(word)>=2:terms[word].add(hira)
+            pos+=len(word)
+        if spans and pos==len(s):phrases[s]=spans
+# Conflicting token readings excluded from context-free fallback.
+output={'LSJ_MUNICIPALITIES':{k:sorted(v) for k,v in sorted(municipal.items())},'LSJ_READING_TERMS':{k:next(iter(v)) for k,v in sorted(terms.items()) if len(v)==1},'LSJ_READING_PHRASES':phrases}
+(root/'v17-generated.js').write_text('/* Generated from installed Japan Post data and site text using Janome (Apache-2.0, MeCab-IPADIC). */\n'+''.join('globalThis.'+k+'='+json.dumps(v,ensure_ascii=False,separators=(',',':'))+';\n' for k,v in output.items()),encoding='utf8')
+print('Municipality suggestions:',sum(map(len,municipal.values())),'Japanese terms:',len(output['LSJ_READING_TERMS']),'contextual strings:',len(phrases))

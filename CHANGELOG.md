@@ -1,5 +1,14 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.7.0 — Connected Life
+
+- Life Events: 9 event types, conditional plans, duplicate-safe task import.
+- Local Life: 47 prefectures, municipality suggestions derived from installed Japan Post data, official directory and local search.
+- Life & Rights: 8 system guides, 8 document explanations, payment/deduction helper.
+- Smart Life: budget, recurring costs, preparedness checklist, local backup, printable emergency card.
+- Expanded furigana (curated terms + build-time Janome), readable JST status metadata, expanded usage instructions.
+
+
 ## v1.6.3
 
 - 资源分类、生活工具、搜索结果按目标定位；分类和工具支持直接链接，保留返回目录入口。

@@ -1,0 +1,32 @@
+import http.server, threading, functools, pathlib, os
+from playwright.sync_api import sync_playwright
+root=pathlib.Path(__file__).resolve().parent.parent
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*a): pass
+server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(root)))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+url=f'http://127.0.0.1:{server.server_port}/'
+def exercise(ctx,url):
+    page=ctx.new_page(); errs=[]; page.on('pageerror',lambda e:errs.append(str(e)))
+    def go(route,lang='zh-CN'):
+        page.goto(url+'?lang='+lang+'#'+route,wait_until='load');page.wait_for_function('document.body.dataset.page.length>0')
+    go('life-events'); assert page.locator('.v17-event').count()==9
+    page.locator('[data-event=moving]').click();page.locator('#v15-page input[type=date]').fill('2027-02-01');page.locator('#v15-page select').select_option('cross');assert '跨自治体' in page.locator('.v17-plan-list').inner_text();assert '同一自治体' not in page.locator('.v17-plan-list').inner_text()
+    page.get_by_role('button',name='将选中事项加入我的生活').click();n=page.evaluate('v15State.tasks.length');assert n==5,n
+    page.get_by_role('button',name='将选中事项加入我的生活').click();assert page.evaluate('v15State.tasks.length')==n
+    go('my-life');assert '跨自治体' in page.locator('#v15-page').inner_text()
+    go('local-life');page.locator('#v15-page select').select_option('東京都');page.locator('#v15-page input[list]').fill('練馬区');page.get_by_role('button',name='保存地区').click();assert page.locator('#v15-page a[href="https://www.city.nerima.tokyo.jp/"]').count()==1
+    go('smart-life');page.locator('#v15-page input[type=number]').nth(0).fill('180000');page.locator('#v15-page input[type=number]').nth(1).fill('30000');page.get_by_role('button',name='保存预算').click();page.locator('#v15-page form input[type=text]').fill('房租');page.locator('#v15-page form input[type=number]').nth(0).fill('65000');page.get_by_role('button',name='添加固定费用').click();assert '85,000' in page.locator('.v17-number').inner_text();page.locator('#v15-page input[type=checkbox]').first.check();page.reload(wait_until='load');assert '85,000' in page.locator('.v17-number').inner_text();assert page.locator('#v15-page input[type=checkbox]').first.is_checked()
+    assert page.evaluate('v15Normalize(JSON.parse(JSON.stringify(v15State))).smart.costs[0].amount')==65000
+    go('life-rights','ja');assert page.locator('.v17-document').count()==8;page.locator('#reading-mode').select_option('hira');page.wait_for_function('document.querySelectorAll("#v15-page ruby").length>10');page.locator('#reading-mode').select_option('kata');assert page.locator('#v15-page rt').first.inner_text();page.locator('#reading-mode').select_option('off');assert page.locator('#v15-page ruby').count()==0
+    go('site-health');assert page.locator('.v17-health .v17-metric').count()==4
+    go('disclaimer');assert 'PWA' in page.locator('.v17-usage').inner_text()
+    go('home');assert page.locator('.v17-home').count()==1;assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+    assert not errs,errs;page.close()
+if __name__=='__main__':
+    with sync_playwright() as p:
+        exe=os.environ.get('CHROMIUM_EXECUTABLE'); browser=p.chromium.launch(headless=True,**({'executable_path':exe} if exe else {}),args=['--no-sandbox'])
+        for width,height in [(1440,900),(390,844)]:
+            ctx=browser.new_context(viewport={'width':width,'height':height},locale='zh-CN');exercise(ctx,url);ctx.close()
+        browser.close()
+    server.shutdown();print('v1.7 life events, local area, budget, preparedness, readings, health and usage browser tests passed.')

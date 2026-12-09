@@ -1,0 +1,9 @@
+const fs=require('fs'),vm=require('vm'),path=require('path');const root=path.join(__dirname,'..'),ctx=vm.createContext({});
+for(const m of fs.readFileSync(path.join(root,'index.html'),'utf8').matchAll(/<script src="([^"]+)"/g))if(m[1]!=='app.js')vm.runInContext(fs.readFileSync(path.join(root,m[1]),'utf8'),ctx,{filename:m[1]});
+vm.runInContext(`if(V17_EVENTS.length!==9||V17_RIGHTS.length!==8||V17_DOCS.length!==8||PREFS.length!==47||V17_PREF_READINGS.length!==47)throw Error('content');
+const state={lang:"zh",locale:"zh"};const moving=V17_EVENTS.find(e=>e[0]==='moving');const result=v17Plan(moving,'2027-02-01','cross');if(result.length!==5||result[0].date!=='2027-01-02'||result.some(r=>r.condition==='same'))throw Error('conditional plan');
+if(v17NextPayment('2027-02-01',31)!=='2027-02-28'||v17NextPayment('2027-01-31',15)!=='2027-02-15')throw Error('payment dates');
+const old=v15Normalize({tasks:[{id:'a',title:'original'}]});if(old.tasks.length!==1||old.smart.costs.length||old.smart.income!==null)throw Error('migration');
+const s=v15Normalize({smart:{income:180000,variable:-1,costs:[{name:'rent',amount:65000,day:31},{name:'bad',amount:-100}],kit:[0,0,7],review:'2027-02-29'}}).smart;if(s.income!==180000||s.variable!==null||s.costs.length!==1||s.kit.length!==1||s.review)throw Error('backup validation');
+for(const e of V17_EVENTS){if(!V17_SOURCES[e[2]])throw Error('source');for(const a of e[3]){const route=a[4]==='knowledge-address'?'knowledge-arrival':a[4];if(![...V15_ROUTES.map(r=>r[0]),'housing-guide','family-school','support-0','support-1','support-2',...V15_GUIDES.map(g=>'knowledge-'+g[1]),...V161_PRIMARY.map(t=>'tools-'+t[0]),...LS13_GROUPS.map(g=>'apps-'+g[0])].includes(route))throw Error('route '+route);}}
+`,ctx);console.log('v1.7 events, sources, routes, dates, smart data migration and validation passed.');

@@ -7,5 +7,5 @@ if(v15Diff('2024-02-28','2024-03-01')!==2||v15Shift('2024-02-28',1)!=='2024-02-2
 if(v15PayCalc([[1200,10,2,1,0,25,25,35,500,100]]).net!==13300||v15PayCalc([[1200,1,2,0,0,25,25,35,0,0]])!==null)throw Error('pay');
 if(v15Weekly([{date:'2026-12-01',minutes:100},{date:'2026-12-02',minutes:200},{date:'2026-12-08',minutes:240}], '2026-12-08')!==440)throw Error('weekly');
 const normalized=v15Normalize({expiry:'bad',tasks:[{id:'a',title:'task',date:'2026-12-01',done:true},{id:'a',title:'duplicate'}],hours:[{date:'2026-12-08',minutes:500},{date:'2026-12-08',minutes:1000},{date:'wrong',minutes:20}]});if(normalized.expiry||normalized.tasks.length!==1||normalized.hours.length!==1)throw Error('validation');
-if(LSJ_VERSION!=='1.6.3'||RELEASES[0][0]!=='1.6.3'||RELEASES[1][0]!=='1.6.2'||RELEASES[2][0]!=='1.6.1'||RELEASES[3][0]!=='1.6.0'||RELEASES[4][0]!=='1.5.0')throw Error('version');`,ctx);
+if(LSJ_VERSION!=='1.7.0'||RELEASES[0][0]!=='1.7.0'||RELEASES[1][0]!=='1.6.3'||RELEASES[2][0]!=='1.6.2'||RELEASES[3][0]!=='1.6.1'||RELEASES[4][0]!=='1.6.0'||RELEASES[5][0]!=='1.5.0')throw Error('version');`,ctx);
 console.log('v1.5.0: 14 original guides, 6 topics, links, dates, pay, work log, import validation and release history passed.');
