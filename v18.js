@@ -35,13 +35,9 @@ const v18OldChrome=renderReleaseChrome;renderReleaseChrome=function(){
    const placeholder=v172L(['手续、工具、网站、生活问题','手続き・ツール・困りごと','Search guides, tools, sites or everyday problems','절차, 도구, 사이트, 생활 문제 검색','Tìm thủ tục, công cụ, trang web hoặc vấn đề đời sống','လုပ်ထုံးလုပ်နည်း၊ ကိရိယာ၊ ဝက်ဘ်ဆိုက် သို့မဟုတ် ပြဿနာ ရှာရန်']);
    const searchText=v172L(['搜索','検索','Search','검색','Tìm kiếm','ရှာရန်']);
    const title=el('label','v181-search-label',label);title.htmlFor='site-search';
-   const details=el('details','v18-more-problems'),summary=el('summary');
-   const name=el('span','v181-faq-title',v172L(['常见问题','よくある困りごと','Common life questions','자주 묻는 생활 질문','Câu hỏi thường gặp','မေးလေ့ရှိသော မေးခွန်းများ']));
-   const examples=block.querySelector('.v172-examples');
-   summary.append(name,el('span','v181-faq-count',String(examples.children.length)));details.append(summary,examples);details.dataset.pages='home';
    block.replaceChildren(title,form);block.classList.add('v18-unified');form.classList.add('v18-search-form');
    const input=form.querySelector('input');input.placeholder=placeholder;input.setAttribute('aria-label',label);form.querySelector('button').textContent=searchText;
-   slot.append(block);slot.closest('.hero').after(details);
+   slot.append(block);
   }
  }else $('site-search-form').classList.remove('v18-search-form');
  if(V18_ROUTES.some(r=>r[0]===page)){const root=$('v15-page');const nav=v161ToolNav();root.querySelector('h1')?.after(nav);const h=el('div','ls163-tool-head');h.id='ls163-v15-content';h.append(el('h2','',v15ItemLabel(page)),ls163Back(nav));nav.after(h);if(V172_EXTRA.includes(activeLocale()))root.prepend(el('p','v172-fallback-note muted',v172Text('fallback')));v172Mark(root);}};

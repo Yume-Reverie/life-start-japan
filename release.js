@@ -17,12 +17,10 @@ KINDS.housing=['住房指南','住まいのガイド'];
 TEXT_MAP.set('专题指南',['Topic guides','주제별 안내','Hướng dẫn theo chủ đề','အကြောင်းအရာအလိုက် လမ်းညွှန်']);
 for(const [code,data] of Object.entries(B42_PROJECT)){
  data.about.sections[2][1]=RELEASE_COPY[code][3];
- data.schools.sections[2][1]=RELEASE_COPY[code][4];
  data.disclaimer.sections.at(-1)[1]=RELEASE_COPY[code][5];
 }
 for(const [i,code] of ['zh','ja'].entries()){
  PROJECT_COPY.about.sections[2][i+2]=RELEASE_COPY[code][3];
- PROJECT_COPY.schools.sections[2][i+2]=RELEASE_COPY[code][4];
  PROJECT_COPY.disclaimer.sections.at(-1)[i+2]=RELEASE_COPY[code][5];
 }
 // About design principles are maintained in PROJECT_COPY and B42_PROJECT.
@@ -30,7 +28,7 @@ function renderReleaseChrome(){
  renderStorageNotice();
  const c=releaseCopy();document.querySelector('.footer-brand > span').textContent='LifeStart Japan · v'+LSJ_VERSION;document.querySelector('.release-notice > strong').textContent='v'+LSJ_VERSION;$('release-message').textContent=c[0];$('release-more').textContent=c[1];$('footer-note').textContent=c[2];
  const status=document.querySelector('.project-status');if(status)status.textContent=c[2];
- if(activeLocale()==='zh-Hant'&&['about','schools','disclaimer'].includes(page)){
+ if(activeLocale()==='zh-Hant'&&['about','disclaimer'].includes(page)){
   const rows=document.querySelectorAll('.project-section p');if(rows.length)rows[rows.length-1].textContent=c[page==='about'?3:page==='schools'?4:5];
  }
  const feedback=$('feedback-template');if(page==='feedback'&&feedback)feedback.value=feedback.value.replace(/v?1\.0[^\n]*/i,'v'+LSJ_VERSION);

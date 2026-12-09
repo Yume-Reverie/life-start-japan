@@ -9,7 +9,7 @@ def exercise(page,url):
     def go(route,lang='zh-CN'):
         page.goto(url+'?lang='+lang+'#'+route,wait_until='load')
         page.wait_for_function('(r)=>document.body.dataset.page===r',arg='knowledge' if route.startswith('knowledge-') else route)
-    go('home');assert page.locator('.v172-examples button').count()==16
+    go('home');assert page.locator('.v172-examples button').count()==0
     assert page.locator('#reading-mode').input_value()=='off'
     page.locator('#site-search').fill('房东不退押金怎么办');page.locator('#site-search-submit').click();page.wait_for_selector('.v172-problem-card')
     assert '房东不退押金' in page.locator('.v172-problem-card').first.inner_text();page.locator('.v172-problem-card button').first.click();page.wait_for_function('document.body.dataset.page==="life-rights"');assert page.locator('#v17-right-housing-rights').is_visible()

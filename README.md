@@ -1,8 +1,8 @@
 # LifeStart Japan｜日本生活スタートナビ
 
-**v1.8.1 · Editorial Hero Refinement**
+**v1.8.2 · Education & Home Refinement**
 
-扩展首页头图，将统一搜索融入横幅并将16个常见问题默认折叠；更新七语言项目设计理念。详见 [更新说明](V1.8.1-UPDATE.md)。
+移除首页常见问题入口，保留统一搜索；更新七语言学校及教育机构使用说明与功能链接。详见 [更新说明](V1.8.2-UPDATE.md)。
 
 **v1.7.1 · Resource & Reading Refinements**
 
