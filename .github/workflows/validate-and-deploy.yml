@@ -25,7 +25,7 @@ jobs:
       - name: JavaScript and functional regression tests
         run: |
           for f in *.js; do node --check "$f"; done
-          for f in tests/{qa-logic,beta4-content,career-content,rc-content,release-content,v15-content,v16-theme,v162-content,v17-content,v171-content,v172-content}.cjs; do node "$f"; done
+          for f in tests/{qa-logic,beta4-content,career-content,rc-content,release-content,v15-content,v16-theme,v162-content,v17-content,v171-content,v172-content,v18-content}.cjs; do node "$f"; done
       - name: Validate content structure and source references
         run: node scripts/check-content.cjs
       - name: Generate offline catalog from installed data
@@ -44,6 +44,7 @@ jobs:
           python3 tests/v17-browser.py
           python3 tests/v171-browser.py
           python3 tests/v172-browser.py
+          python3 tests/v18-browser.py
       - name: Prepare site files only
         if: github.event_name != 'pull_request'
         run: |
