@@ -1,0 +1,47 @@
+name: Scheduled database maintenance
+on:
+  schedule:
+    - cron: '23 2 4 * *'
+  push:
+    branches: [main]
+    paths: ['assets/han/unihan-index.js']
+  workflow_dispatch:
+    inputs:
+      dataset:
+        description: Dataset to rebuild (review branch only)
+        type: choice
+        options: [postal, supplementary, han, baxter]
+        default: postal
+permissions:
+  contents: read
+  actions: write
+jobs:
+  request-build:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      EVENT: ${{ github.event_name }}
+      DATASET: ${{ inputs.dataset }}
+    steps:
+      - name: Request existing validated build workflows
+        run: |
+          set -euo pipefail
+          run() { gh workflow run "$1" --repo "$REPO" --ref main "${@:2}"; echo "Requested $1; check its own run and review branch." >> "$GITHUB_STEP_SUMMARY"; }
+          if [[ "$EVENT" == push ]]; then run build-han-baxter.yml
+          elif [[ "$EVENT" == workflow_dispatch ]]; then
+            case "$DATASET" in
+              postal) run build-postal-data.yml;;
+              supplementary) run build-han-extra.yml -f create_review_branch=true;;
+              han) run build-han-data.yml -f create_review_branch=true;;
+              baxter) run build-han-baxter.yml;;
+            esac
+          else
+            echo "### Unicode upstream" >> "$GITHUB_STEP_SUMMARY"
+            curl --fail --location --max-time 30 https://www.unicode.org/Public/UCD/latest/ReadMe.txt | head -30 >> "$GITHUB_STEP_SUMMARY" || echo "Upstream version check unavailable" >> "$GITHUB_STEP_SUMMARY"
+            run build-postal-data.yml
+            month=$(date -u +%m)
+            case "$month" in 01|04|07|10) run build-han-extra.yml -f create_review_branch=true;; esac
+            case "$month" in 01|07) run build-han-data.yml -f create_review_branch=true;; esac
+          fi
+          echo "No automatic merge; Unicode version is pinned in the existing builder and requires a code change for a new release." >> "$GITHUB_STEP_SUMMARY"

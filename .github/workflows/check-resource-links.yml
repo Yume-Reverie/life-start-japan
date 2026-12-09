@@ -1,0 +1,30 @@
+name: Check resource links
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check public resource URLs
+        run: python3 scripts/check-links.py
+      - name: Summarize candidates (not automatically removed)
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          r=json.load(open('link-report.json'))
+          print('## Link report',r['checkedUTC'])
+          print(r['counts'])
+          for x in r['results']:
+              if x['classification']!='ok': print('-',x['classification'], x.get('status',''), x['url'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: link-report
+          path: link-report.json
+          retention-days: 30

@@ -1,0 +1,62 @@
+name: Validate and deploy LifeStart Japan
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: life-start-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: JavaScript and functional regression tests
+        run: |
+          for f in *.js; do node --check "$f"; done
+          for f in tests/{qa-logic,beta4-content,career-content,rc-content,release-content,v15-content,v16-theme,v162-content}.cjs; do node "$f"; done
+      - name: Generate offline catalog from installed data
+        run: |
+          python3 scripts/build-language-pages.py
+          python3 tests/v162-catalog.py
+          python3 scripts/build-offline-catalog.py
+      - name: Browser smoke tests (Chromium)
+        run: |
+          python3 -m pip install playwright==1.51.0
+          python3 -m playwright install --with-deps chromium
+          python3 tests/v162-browser.py
+      - name: Prepare site files only
+        if: github.event_name != 'pull_request'
+        run: |
+          mkdir _site
+          python3 -c 'import json,datetime,os; print(json.dumps({"version":json.load(open("version.json"))["version"],"checkedUTC":datetime.datetime.now(datetime.timezone.utc).isoformat(),"commit":os.environ["GITHUB_SHA"]}))' > health.json
+          cp *.html *.js *.css manifest.webmanifest version.json offline-catalog.json sitemap.xml health.json _site/
+          cp -a assets languages _site/
+          test ! -f CNAME || cp CNAME _site/
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: _site
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy only after tests pass
+        id: deployment
+        uses: actions/deploy-pages@v4
