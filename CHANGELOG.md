@@ -1,5 +1,12 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.7.1 — Resource & Reading Refinements
+
+- 资源目录扩充至330项、27类；新增三类资源，迁移 ChatGPT 原有条目并保留收藏 ID；收录正规开放获取、研究和数字阅读平台。
+- 中日英资源说明及分类/部分资源专属使用提示，搜索与首页入口联动。
+- 对齐首页主要区块，新增模块适配五主题；改善构建时注音语料与动态日语显示，默认关闭。
+- 新增目录与注音回归测试，保留所有原有数据库、PWA 和自动维护。
+
 ## v1.7.0 — Connected Life
 
 - Life Events: 9 event types, conditional plans, duplicate-safe task import.

@@ -21,7 +21,14 @@ if not a.without_tokenizer:
         if f.name in ('v17-generated.js','sw.js','hant.js'):continue
         for match in literal.finditer(f.read_text(encoding='utf8')):
             s=match.group()[1:-1]
-            if 2<=len(s)<=280 and kana.search(s) and kanji.search(s) and not re.search(r'[<>\\\[\]{}]|https?://',s):texts.add(s)
+            if 1<=len(s)<=320 and kanji.search(s) and (kana.search(s) or re.fullmatch(r'[\u3400-\u9fff々・、。・　 0-9（）()／/]+',s)) and not re.search(r'[<>\\\[\]{}]|https?://',s):texts.add(s)
+    # Resource names and descriptions are structured; collect the explicit Japanese fields.
+    resource_src=(root/'resource-directory-data.js').read_text(encoding='utf8')
+    resource_rows=json.loads(resource_src.split('const LS13_RESOURCES=',1)[1].strip().rstrip(';'))
+    explicit={r[5] for r in resource_rows if len(r)>5 and kanji.search(r[5])}
+    # Only Japanese-script resource names with kana are safe to treat as Japanese independently of UI language.
+    explicit.update(r[1] for r in resource_rows if kana.search(r[1]) and kanji.search(r[1]))
+    texts.update(explicit)
     for s in sorted(texts):
         spans=[];pos=0
         for t in tok.tokenize(s):
@@ -29,7 +36,7 @@ if not a.without_tokenizer:
             if kanji.search(word) and reading!='*' and re.fullmatch('[ァ-ヺー]+',reading):
                 hira=''.join(chr(ord(c)-96) if 'ァ'<=c<='ヶ' else c for c in reading)
                 spans.append([pos,pos+len(word),hira]);
-                if len(word)>=2:terms[word].add(hira)
+                if len(word)>=2 and (kana.search(s) or s in explicit):terms[word].add(hira)
             pos+=len(word)
         if spans and pos==len(s):phrases[s]=spans
 # Conflicting token readings excluded from context-free fallback.

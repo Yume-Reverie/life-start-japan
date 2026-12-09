@@ -1,0 +1,26 @@
+/* v1.7.1: a shared layout rhythm, semantic surfaces and reading-safe line metrics. */
+#home-links{--home-gap:12px;--home-inset:16px}
+#home-links>.v17-home,#home-links>.v141-hub,#home-links>.v15-hub,#home-links>.v141-tools-bar{box-sizing:border-box;width:100%;margin:var(--home-gap) 0!important;padding:var(--home-inset)!important}
+#home-links>.v17-home{background:var(--ds-panel);border:1px solid var(--ds-line);border-radius:var(--ds-large);box-shadow:var(--ds-shadow)}
+#home-links>.v17-home .ls13-hub-title{margin-bottom:10px}
+#home-links>.v17-home .v17-links{grid-template-columns:repeat(4,minmax(0,1fr));margin:0;gap:10px}
+#home-links .v141-core-grid,#home-links .v15-hub-grid{gap:10px}
+#home-links>.v17-home .v17-links>a{min-height:54px;margin:0}
+:root[data-theme=editorial] #home-links>.v17-home{background:transparent;border-inline:0;border-radius:0;box-shadow:none}
+:root[data-theme=editorial] #home-links>.v17-home .ls13-hub-title h2{font-family:var(--ds-heading);border-left:3px solid var(--ds-accent);padding-left:10px;font-weight:500}
+#v15-page .v17-card-grid>a,#v15-page .v17-links>a,#v15-page .v17-event,#v15-page .v17-metric,#project-page .v17-metric,#project-page .v17-links>a,#home-links .v17-links>a{background:var(--ds-surface)!important;color:var(--ds-text)!important;border:1px solid var(--ds-line)!important;border-radius:var(--ds-radius)!important;box-shadow:var(--ds-shadow);font-weight:600}
+#v15-page .v17-event[aria-pressed=true]{background:var(--ds-soft)!important;color:var(--ds-accent)!important;border-color:var(--ds-accent)!important;outline:1px solid var(--ds-accent)}
+#v15-page .v17-links>a:hover,#v15-page .v17-event:hover,#home-links .v17-links>a:hover,#v15-page .v17-card-grid>a:hover{background:var(--ds-soft)!important;color:var(--ds-accent)!important;text-decoration:none}
+#v15-page .v17-plan-row,#v15-page .v17-document,#project-page .v17-data-row{border-color:var(--ds-line)}
+#v15-page .v17-print-card{background:var(--ds-surface);border-color:var(--ds-line);color:var(--ds-text)}
+#v15-page .v15-panel,#project-page .v17-usage,#project-page .v17-health{background:var(--ds-panel)!important;color:var(--ds-text);border-color:var(--ds-line)!important;border-radius:var(--ds-large)!important}
+.ls13-card{display:flex;flex-direction:column;min-width:0;gap:8px;overflow-wrap:anywhere}
+.ls13-card p{margin:0;line-height:1.65}.ls13-card .v171-resource-note{border-top:1px solid var(--ds-line);padding-top:9px;font-size:.85rem;color:var(--ds-muted)!important}.v171-note-label{display:block;color:var(--ds-text);font-size:.8rem;margin:0 0 3px;font-weight:600}.ls13-card .guide-link{margin-top:auto;align-self:flex-start}
+#home-links .v141-core-grid .v141-core-card{min-width:0}.v17-metric small{overflow-wrap:anywhere}.v17-health .v17-links>a{margin:0}
+ruby{ruby-align:center;ruby-position:over;line-height:1.65}rt{font-weight:400;font-size:.58em;line-height:1.1;color:var(--ds-muted);letter-spacing:0}button:has(ruby),a:has(ruby),summary:has(ruby){line-height:1.8}
+@media(max-width:1050px){#home-links>.v17-home .v17-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#home-links{--home-gap:10px;--home-inset:12px}#home-links>.v17-home .v17-links{gap:8px}#home-links>.v17-home .v17-links>a{min-height:48px;font-size:.86rem}#v15-page .v17-links>a,#v15-page .v17-card-grid>a{font-size:.87rem}}
+@media print{body.v17-printing .v17-print-card,body.v17-printing .v17-print-card *{background:white!important;color:#111!important;box-shadow:none!important}}
+/* Editorial sections share the same horizontal grid lines as the four main actions. */
+:root[data-theme=editorial] #ds-quick-slot,:root[data-theme=editorial] #home-links>.v17-home,:root[data-theme=editorial] #home-links>.v141-hub,:root[data-theme=editorial] #home-links>.v15-hub,:root[data-theme=editorial] #home-links>.v141-tools-bar{padding-inline:0!important}
+:root[data-theme=editorial] #home-links>.v17-home .ls13-hub-title h2,:root[data-theme=editorial] #home-links>.v141-hub .ls13-hub-title h2,:root[data-theme=editorial] #ds-quick-slot h2{margin-left:0}
