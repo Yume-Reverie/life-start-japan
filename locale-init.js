@@ -1,0 +1,10 @@
+/* Language selection before first render; URL override does not erase a saved choice. */
+(function(g){
+ const key='study-start-japan-v01',codes=['zh','zh-Hant','ja','en','ko','vi','my'];
+ function match(value){const s=String(value||'').trim().replace(/_/g,'-').toLowerCase();if(!s)return null;if(/^zh(?:-|$)/.test(s)){if(/(?:^|-)hant(?:-|$)/.test(s))return 'zh-Hant';if(/(?:^|-)hans(?:-|$)/.test(s))return 'zh';return /(?:^|-)(tw|hk|mo)(?:-|$)/.test(s)?'zh-Hant':'zh';}const b=s.split('-')[0];return codes.includes(b)?b:null;}
+ function choose(query,saved,languages){return match(query)||(codes.includes(saved?.locale)?saved.locale:null)||(['zh','ja'].includes(saved?.lang)?saved.lang:null)||Array.from(languages||[]).map(match).find(Boolean)||'en';}
+ g.LSJLocale={match,choose,html:c=>c==='zh'?'zh-CN':c};
+ if(typeof document==='undefined')return;
+ let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch{}
+ const q=new URL(location.href).searchParams.get('lang');const locale=choose(q,saved,[...(navigator.languages||[]),navigator.language]);g.LSJInitialLocale=locale;g.LSJLocaleOverride=match(q);g.LSJSavedLocale=codes.includes(saved.locale)?saved.locale:(['zh','ja'].includes(saved.lang)?saved.lang:null);document.documentElement.lang=g.LSJLocale.html(locale);
+})(typeof window==='undefined'?globalThis:window);
