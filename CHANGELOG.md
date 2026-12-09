@@ -1,5 +1,13 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.8.0 — Everyday Life Plus
+
+- Unify site search and everyday-problem search; compact examples, consistent homepage headings and theme tokens.
+- Expand direct municipal website hosts from 15 to 82, covering all Tokyo municipalities and 20 designated cities, and add national official-service directories.
+- Add width conversion and fiscal-year-specific tax/pension and user-entered social insurance and residence tax payment estimates. No eligibility determination.
+- Consolidate and expand document explanations to 12, with common fields, search and practical checks; deepen all 14 guides.
+- Add a local 30-day task/payment schedule; preserve original storage, PWA and CI, with dedicated regression checks.
+
 ## v1.7.2 — Quality & Accessible Life
 
 - 16种七语言生活问题与行动建议，关键词及同义词匹配，直达现有功能；无外部AI调用。

@@ -9,7 +9,7 @@ url=f'http://127.0.0.1:{server.server_port}/'
 def exercise(ctx,url):
     page=ctx.new_page(); errs=[]; page.on('pageerror',lambda e:errs.append(str(e)))
     def go(route,lang='zh-CN'):
-        page.goto(url+'?lang='+lang+'#'+route,wait_until='load');page.wait_for_function('document.body.dataset.page.length>0')
+        page.goto(url+'?lang='+lang+'#'+route,wait_until='load');page.wait_for_function('(route)=>document.body.dataset.page===route',arg=route)
     go('life-events'); assert page.locator('.v17-event').count()==9
     page.locator('[data-event=moving]').click();page.locator('#v15-page input[type=date]').fill('2027-02-01');page.locator('#v15-page select').select_option('cross');assert '跨自治体' in page.locator('.v17-plan-list').inner_text();assert '同一自治体' not in page.locator('.v17-plan-list').inner_text()
     page.get_by_role('button',name='将选中事项加入我的生活').click();n=page.evaluate('v15State.tasks.length');assert n==5,n
@@ -18,7 +18,7 @@ def exercise(ctx,url):
     go('local-life');page.locator('#v15-page select').select_option('東京都');page.locator('#v15-page input[list]').fill('練馬区');page.get_by_role('button',name='保存地区').click();assert page.locator('#v15-page a[href="https://www.city.nerima.tokyo.jp/"]').count()==1
     go('smart-life');page.locator('#v15-page input[type=number]').nth(0).fill('180000');page.locator('#v15-page input[type=number]').nth(1).fill('30000');page.get_by_role('button',name='保存预算').click();page.locator('#v15-page form input[type=text]').fill('房租');page.locator('#v15-page form input[type=number]').nth(0).fill('65000');page.get_by_role('button',name='添加固定费用').click();assert '85,000' in page.locator('.v17-number').inner_text();page.locator('#v15-page input[type=checkbox]').first.check();page.reload(wait_until='load');assert '85,000' in page.locator('.v17-number').inner_text();assert page.locator('#v15-page input[type=checkbox]').first.is_checked()
     assert page.evaluate('v15Normalize(JSON.parse(JSON.stringify(v15State))).smart.costs[0].amount')==65000
-    go('life-rights','ja');assert page.locator('.v17-document').count()==8;page.locator('#reading-mode').select_option('hira');page.wait_for_function('document.querySelectorAll("#v15-page ruby").length>10');page.locator('#reading-mode').select_option('kata');assert page.locator('#v15-page rt').first.inner_text();page.locator('#reading-mode').select_option('off');assert page.locator('#v15-page ruby').count()==0
+    go('life-rights','ja');assert page.locator('.v17-document').count()==12;page.locator('#reading-mode').select_option('hira');page.wait_for_function('document.querySelectorAll("#v15-page ruby").length>10');page.locator('#reading-mode').select_option('kata');assert page.locator('#v15-page rt').first.inner_text();page.locator('#reading-mode').select_option('off');assert page.locator('#v15-page ruby').count()==0
     go('site-health');assert page.locator('.v17-health .v17-metric').count()==4
     go('disclaimer');assert 'PWA' in page.locator('.v17-usage').inner_text()
     go('home');assert page.locator('.v17-home').count()==1;assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')

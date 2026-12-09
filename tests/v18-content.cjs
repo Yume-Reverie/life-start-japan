@@ -1,0 +1,10 @@
+const fs=require('fs'),vm=require('vm');const c=vm.createContext({URL});
+for(const m of fs.readFileSync('index.html','utf8').matchAll(/<script src="([^"]+)"/g))if(m[1]!=='app.js')vm.runInContext(fs.readFileSync(m[1],'utf8'),c,{filename:m[1]});
+vm.runInContext(`if(v18Width('ＡＢＣ１２３　ガッツ。「漢字」①','half')!=='ABC123 ｶﾞｯﾂ｡｢漢字｣①')throw Error('half width');
+if(v18Width('ABC123 ｶﾞｯﾂ｡｢漢字｣①','full')!=='ＡＢＣ１２３　ガッツ。「漢字」①')throw Error('full width');
+if(v18Width('Ａガ','half',false)!=='Aガ')throw Error('kana toggle');
+for(const [x,b] of [[0,0],[1949999,97450],[1950000,97500],[3300000,232500],[6500000,872500],[40000000,13204000]])if(v18Tax(x).base!==b)throw Error('tax '+x+' '+v18Tax(x).base);
+if(v18Tax(6500000).total!==890822||v18Tax(-1)!==null||v18Tax(NaN)!==null)throw Error('tax validation');
+if(v18Pension(2026,12)!==215040||v18Pension(2027,12)!==219480||v18Pension(2028,12)!==null||v18Pension(2026,1.2)!==null)throw Error('pension');
+if(Object.keys(V18_CITY_HOSTS['東京都']).length!==62||Object.keys(V17_CITY_HOME).length!==82)throw Error('municipality index');
+if(V18_DOCS.length!==12||Object.keys(V18_GUIDE_DEPTH).length!==14||V18_DOCS.some(d=>!V18_SOURCES[d[6]])||V15_GUIDES.some(g=>!V18_GUIDE_DEPTH[g[1]]))throw Error('content');`,c);console.log('v1.8 width, progressive tax, pension, document and guide checks passed');

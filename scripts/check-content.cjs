@@ -11,6 +11,9 @@ for(const [k,v] of Object.entries(V172_TRANSLATIONS))if(v.length!==3||v.some(x=>
 for(const r of rows)if(!validURL(r.url)||!r.z||!r.j||!r.e||!LS13_GROUPS.some(g=>g[0]===r.cat))failures.push('resource:'+r.key);
 if(new Set(rows.map(r=>r.key)).size!==rows.length)failures.push('duplicate resource key');
 for(const g of V15_GUIDES)if(!validURL(g[10])||g.slice(5,9).some(x=>x.length!==3||x.some(t=>!t.trim())))failures.push('guide:'+g[1]);
-for(const [k,v] of Object.entries(V17_SOURCES))if(!validURL(v))failures.push('source:'+k);
-({version:LSJ_VERSION,failures,counts:{resources:rows.length,resourceCategories:LS13_GROUPS.length,knowledgeGuides:V15_GUIDES.length,lifeEvents:V17_EVENTS.length,rights:V17_RIGHTS.length,documents:V17_DOCS.length,problemScenarios:V172_PROBLEMS.length,localizedControls:Object.keys(V172_TRANSLATIONS).length},scope:'structure, required fields, URL syntax, problem route/key validity; not live link, legal or translation review'})`,c);
+for(const [k,v] of Object.entries({...V17_SOURCES,...V18_SOURCES}))if(!validURL(v))failures.push('source:'+k);
+for(const [k,v] of Object.entries(V17_CITY_HOME))if(!k.includes('|')||!validURL(v))failures.push('municipality:'+k);
+for(const d of V18_DOCS)if(d.length!==7||!V18_SOURCES[d[6]])failures.push('v18-doc:'+d[0]);
+for(const g of V15_GUIDES)if(V18_GUIDE_DEPTH[g[1]]?.length!==3)failures.push('v18-guide:'+g[1]);
+({version:LSJ_VERSION,failures,counts:{resources:rows.length,resourceCategories:LS13_GROUPS.length,knowledgeGuides:V15_GUIDES.length,lifeEvents:V17_EVENTS.length,rights:V17_RIGHTS.length,documents:V18_DOCS.length,deepenedGuides:Object.keys(V18_GUIDE_DEPTH).length,directMunicipalities:Object.keys(V17_CITY_HOME).length,problemScenarios:V172_PROBLEMS.length,localizedControls:Object.keys(V172_TRANSLATIONS).length},scope:'structure, required fields, URL syntax, problem route/key validity; not live link, legal or translation review'})`,c);
 assert.deepEqual(Array.from(result.failures),[]);result.checkedUTC=new Date().toISOString();fs.writeFileSync('quality.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));

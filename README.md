@@ -1,8 +1,8 @@
 # LifeStart Japan｜日本生活スタートナビ
 
-**v1.7.2 · Quality & Accessible Life**
+**v1.8.0 · Everyday Life Plus**
 
-新增生活问题搜索、七语言重点操作、阅读辅助、内容质量检查，优化预算、计划及状态页。详见 [更新说明](V1.7.2-UPDATE.md)。
+统一搜索、地区官网直达、税务与社会保险辅助计算、文件解读、全半角转换及未来30天计划。详见 [更新说明](V1.8.0-UPDATE.md)。
 
 **v1.7.1 · Resource & Reading Refinements**
 

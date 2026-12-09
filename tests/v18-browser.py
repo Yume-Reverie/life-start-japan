@@ -1,0 +1,31 @@
+import pathlib,os,http.server,threading,functools
+from playwright.sync_api import sync_playwright
+root=pathlib.Path(__file__).resolve().parent.parent
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*a): pass
+
+def exercise(page,url):
+    errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+    def go(route):
+        page.goto(url+'?lang=zh-CN#'+route,wait_until='load');page.wait_for_function('(r)=>document.body.dataset.page===r',arg='knowledge' if route.startswith('knowledge-') else route)
+    go('home');assert page.locator('#site-search-form:visible').count()==1;assert page.locator('.v172-search-form').count()==0;assert page.locator('.v18-unified #site-search').is_visible();assert page.locator('#hero-search-slot').locator('form').count()==0
+    assert page.locator('.v18-unified .v172-examples button').count()==16
+    sizes=page.locator('#ds-quick-slot h2,#home-links .v17-home h2,.v18-unified h2').evaluate_all('(a)=>a.map(e=>getComputedStyle(e).fontSize)');assert len(set(sizes))==1,sizes
+    for theme in ['editorial','washi','liquid','frost','aurora']:
+        page.locator('#ds-theme-select').select_option(theme);assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2');assert page.locator('#site-search-form:visible').count()==1
+    page.locator('#ds-theme-select').select_option('editorial');page.locator('#site-search').fill('房东不退押金怎么办');page.locator('#site-search-submit').click();page.wait_for_selector('.v172-problem-card');assert '房东不退押金' in page.locator('.v172-problem-card').first.inner_text()
+    go('home');page.locator('#site-search').fill('全半角转换');page.locator('#site-search-submit').click();page.wait_for_selector('.result-card');assert '全半角转换' in page.locator('#search-page').inner_text()
+    go('width-tools');page.locator('.v18-panel textarea').first.fill('ＡＢＣ１２３　ガ');assert page.locator('.v18-panel textarea').last.input_value()=='ABC123 ｶﾞ';page.locator('.v18-panel select').select_option('full');page.locator('.v18-panel textarea').first.fill('ABC ｶﾞ');assert page.locator('.v18-panel textarea').last.input_value()=='ＡＢＣ　ガ'
+    go('tax-tools');p=page.locator('.v18-panel');p.nth(0).locator('input').fill('6500000');assert '890,822' in p.nth(0).inner_text();p.nth(1).locator('select').select_option('2027');assert '219,480' in p.nth(1).inner_text();p.nth(2).locator('input').nth(0).fill('200000');p.nth(2).locator('input').nth(1).fill('5');p.nth(2).locator('input').nth(2).fill('9.15');p.nth(2).locator('input').nth(3).fill('0');assert '28,300' in p.nth(2).inner_text()
+    go('local-life');page.locator('#v15-page select').first.select_option('東京都');page.locator('#v15-page input[list]').fill('板橋区');page.get_by_role('button',name='保存地区').click();assert page.locator('#v15-page a[href="https://www.city.itabashi.tokyo.jp/"]').count()==1
+    go('life-rights');assert page.locator('#v18-docs details').count()==12;page.locator('#v18-docs input').fill('住民票');assert page.locator('#v18-docs details').count()==1
+    go('knowledge-tax');assert '课税所得' in page.locator('.v18-panel').inner_text()
+    go('smart-life');assert page.locator('.v18-schedule').is_visible();assert not errors,errors
+if __name__=='__main__':
+    server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(root)));threading.Thread(target=server.serve_forever,daemon=True).start();url=f'http://127.0.0.1:{server.server_port}/'
+    with sync_playwright() as p:
+        exe=os.environ.get('CHROMIUM_EXECUTABLE');b=p.chromium.launch(headless=True,**({'executable_path':exe} if exe else {}),args=['--no-sandbox'])
+        for w,h in [(1440,900),(390,844)]:
+            ctx=b.new_context(viewport={'width':w,'height':h},locale='zh-CN');exercise(ctx.new_page(),url);ctx.close()
+        b.close()
+    server.shutdown();print('v1.8 unified search, responsive titles, conversion, tax, region and document browser checks passed')
