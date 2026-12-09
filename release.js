@@ -25,9 +25,7 @@ for(const [i,code] of ['zh','ja'].entries()){
  PROJECT_COPY.schools.sections[2][i+2]=RELEASE_COPY[code][4];
  PROJECT_COPY.disclaimer.sections.at(-1)[i+2]=RELEASE_COPY[code][5];
 }
-// The older English introduction described incomplete translations; preserve the caveat accurately.
-B42_PROJECT.en.about.sections[1][1]='Seven languages, Japanese reading aids, practical conversations and personal roadmaps support understanding and independent action. Official sources and individual guidance take priority.';
-PROJECT_COPY.about.sections[1][3]='7言語、ふりがな、場面別会話、個別ロードマップで理解と行動を支援します。行政窓口や学校の個別指導を優先してください。';
+// About design principles are maintained in PROJECT_COPY and B42_PROJECT.
 function renderReleaseChrome(){
  renderStorageNotice();
  const c=releaseCopy();document.querySelector('.footer-brand > span').textContent='LifeStart Japan · v'+LSJ_VERSION;document.querySelector('.release-notice > strong').textContent='v'+LSJ_VERSION;$('release-message').textContent=c[0];$('release-more').textContent=c[1];$('footer-note').textContent=c[2];

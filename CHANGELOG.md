@@ -1,5 +1,11 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.8.1 — Editorial Hero Refinement
+
+- 扩展首页主视觉，调整富士山背景裁切与移动端构图。
+- 将唯一搜索框融入头图；16个生活问题统一收纳于默认折叠的常见问题入口。
+- 完善七语言搜索文案与关于项目的设计理念，沿用五主题设计系统及阅读辅助。
+
 ## v1.8.0 — Everyday Life Plus
 
 - Unify site search and everyday-problem search; compact examples, consistent homepage headings and theme tokens.

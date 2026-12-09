@@ -12,3 +12,25 @@ body[data-page=home] :is(#ds-quick-slot,#home-links,.v18-unified) h2{font-family
 @media(max-width:760px){main>.v18-unified{padding:12px!important}body[data-page=home] :is(#ds-quick-slot,#home-links,.v18-unified) h2{font-size:1.15rem!important}#site-search-form.v18-search-form button{padding-inline:12px}.v18-panel .v15-row{flex-wrap:wrap}}
 /* Preserve a compact neutral style for quick search examples. */
 .v18-unified .v172-examples button{background:var(--ds-surface);border:1px solid var(--ds-line);color:var(--ds-text);border-radius:var(--ds-radius);font-weight:400;padding:8px 12px;min-height:40px}.v18-unified .v172-examples button:hover{background:var(--ds-soft);color:var(--ds-accent)}.v18-payment-total{font-size:1.1rem;font-weight:600;margin-block:8px}.v18-unified h2{scroll-margin-top:100px}
+
+/* v1.8.1: one editorial hero with integrated search, and a compact optional FAQ. */
+body[data-page=home] .hero{display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:center;gap:22px!important;min-height:clamp(320px,30vw,400px)!important;padding:clamp(28px,4vw,56px)!important;box-sizing:border-box}
+body[data-page=home] .hero>div:first-child{width:100%;max-width:min(760px,72%)!important;min-width:0}
+body[data-page=home] .hero h1{margin:0 0 14px!important;max-width:100%;text-wrap:balance}
+body[data-page=home] #hero-search-slot{display:block;width:min(680px,68%);max-width:100%;min-width:0;margin:0!important;padding:0!important}
+body[data-page=home] #hero-search-slot .v18-unified{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;width:100%;min-width:0}
+.v181-search-label{display:block;font-size:.82rem;font-weight:600;color:var(--ds-text);margin-bottom:7px}
+body[data-page=home] #hero-search-slot #site-search-form.v18-search-form{display:flex!important;max-width:none!important;width:100%;margin:0!important;padding:5px!important;gap:5px;align-items:stretch;background:var(--ds-surface)!important;border:1px solid var(--ds-line)!important;border-radius:var(--ds-radius)!important;box-shadow:var(--ds-shadow)!important}
+body[data-page=home] #hero-search-slot #site-search-form.v18-search-form input{border:0!important;min-height:48px;padding:8px 12px!important;box-shadow:none!important;font-size:1rem;background:transparent!important}
+body[data-page=home] #hero-search-slot #site-search-form.v18-search-form button{min-width:74px;min-height:48px;padding:0 17px!important;border-radius:var(--ds-radius)!important;flex-shrink:0}
+:root[data-theme=editorial] body[data-page=home] .hero{background:linear-gradient(90deg,#faf8f3 0%,#faf8f3f7 30%,#faf8f3dc 42%,#faf8f365 57%,transparent 75%),url('assets/life-spring.webp') center 34%/cover no-repeat!important}
+main>.v18-more-problems{margin:0 0 14px;padding:0 2px;border-bottom:1px solid var(--ds-line);color:var(--ds-text);font-size:.9rem;min-width:0}
+main>.v18-more-problems summary{display:flex;align-items:center;gap:10px;padding:10px 0;min-height:44px;list-style:none;cursor:pointer}
+main>.v18-more-problems summary::-webkit-details-marker{display:none}
+main>.v18-more-problems summary:before{content:'';width:8px;height:8px;flex:0 0 8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);margin:0 3px 0 2px;color:var(--ds-accent)}
+main>.v18-more-problems[open] summary:before{transform:rotate(45deg)}
+.v181-faq-title{font-weight:600}.v181-faq-count{font-size:.78rem;color:var(--ds-muted);font-variant-numeric:tabular-nums}
+main>.v18-more-problems .v172-examples{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 13px}
+main>.v18-more-problems .v172-examples button{width:100%;min-height:44px;white-space:normal;text-align:left;background:var(--ds-surface)!important;color:var(--ds-text)!important;border:1px solid var(--ds-line)!important;border-radius:var(--ds-radius)!important;padding:9px 12px;font:inherit;overflow-wrap:anywhere}
+main>.v18-more-problems .v172-examples button:hover{background:var(--ds-soft)!important;color:var(--ds-accent)!important}
+@media(max-width:760px){body[data-page=home] .hero{min-height:310px!important;padding:26px 17px!important;gap:20px!important;justify-content:flex-end}body[data-page=home] .hero>div:first-child{max-width:100%!important}body[data-page=home] #hero-search-slot{width:100%}body[data-page=home] .hero h1{max-width:100%}:root[data-theme=editorial] body[data-page=home] .hero{background:linear-gradient(0deg,#faf8f3 0%,#faf8f3fa 20%,#faf8f3da 48%,#faf8f34d 78%,transparent 100%),url('assets/life-spring.webp') 69% top/cover no-repeat!important}main>.v18-more-problems .v172-examples{grid-template-columns:repeat(2,minmax(0,1fr))}body[data-page=home] #hero-search-slot #site-search-form.v18-search-form button{min-width:58px;padding:0 10px!important}}

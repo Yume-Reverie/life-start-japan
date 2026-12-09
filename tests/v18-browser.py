@@ -8,8 +8,9 @@ def exercise(page,url):
     errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
     def go(route):
         page.goto(url+'?lang=zh-CN#'+route,wait_until='load');page.wait_for_function('(r)=>document.body.dataset.page===r',arg='knowledge' if route.startswith('knowledge-') else route)
-    go('home');assert page.locator('#site-search-form:visible').count()==1;assert page.locator('.v172-search-form').count()==0;assert page.locator('.v18-unified #site-search').is_visible();assert page.locator('#hero-search-slot').locator('form').count()==0
-    assert page.locator('.v18-unified .v172-examples button').count()==16
+    go('home');assert page.locator('#site-search-form:visible').count()==1;assert page.locator('.v172-search-form').count()==0;assert page.locator('.v18-unified #site-search').is_visible();assert page.locator('#hero-search-slot').locator('form').count()==1
+    assert page.locator('.v18-more-problems .v172-examples button').count()==16
+    faq=page.locator('main>.v18-more-problems');assert not faq.evaluate('(e)=>e.open');assert faq.locator('button:visible').count()==0;faq.locator('summary').click();assert faq.locator('button:visible').count()==16;faq.locator('button').first.click();page.wait_for_selector('.v172-problem-card');go('home');assert not page.locator('main>.v18-more-problems').evaluate('(e)=>e.open')
     sizes=page.locator('#ds-quick-slot h2,#home-links .v17-home h2,.v18-unified h2').evaluate_all('(a)=>a.map(e=>getComputedStyle(e).fontSize)');assert len(set(sizes))==1,sizes
     for theme in ['editorial','washi','liquid','frost','aurora']:
         page.locator('#ds-theme-select').select_option(theme);assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2');assert page.locator('#site-search-form:visible').count()==1
@@ -20,7 +21,10 @@ def exercise(page,url):
     go('local-life');page.locator('#v15-page select').first.select_option('東京都');page.locator('#v15-page input[list]').fill('板橋区');page.get_by_role('button',name='保存地区').click();assert page.locator('#v15-page a[href="https://www.city.itabashi.tokyo.jp/"]').count()==1
     go('life-rights');assert page.locator('#v18-docs details').count()==12;page.locator('#v18-docs input').fill('住民票');assert page.locator('#v18-docs details').count()==1
     go('knowledge-tax');assert '课税所得' in page.locator('.v18-panel').inner_text()
-    go('smart-life');assert page.locator('.v18-schedule').is_visible();assert not errors,errors
+    go('smart-life');assert page.locator('.v18-schedule').is_visible()
+    for code,needle in [('zh-CN','统一设计系统'),('zh-Hant','統一設計系統'),('ja','デザインシステム'),('en','design system'),('ko','디자인 시스템'),('vi','hệ thống thiết kế'),('my','ဒီဇိုင်းစနစ်')]:
+        page.goto(url+'?lang='+code+'#about',wait_until='load');assert needle in page.locator('#project-page').inner_text(),code
+    assert not errors,errors
 if __name__=='__main__':
     server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(root)));threading.Thread(target=server.serve_forever,daemon=True).start();url=f'http://127.0.0.1:{server.server_port}/'
     with sync_playwright() as p:
@@ -28,4 +32,4 @@ if __name__=='__main__':
         for w,h in [(1440,900),(390,844)]:
             ctx=b.new_context(viewport={'width':w,'height':h},locale='zh-CN');exercise(ctx.new_page(),url);ctx.close()
         b.close()
-    server.shutdown();print('v1.8 unified search, responsive titles, conversion, tax, region and document browser checks passed')
+    server.shutdown();print('v1.8.1 integrated hero, collapsed FAQ, responsive titles, conversion, tax, region and document checks passed')

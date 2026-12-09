@@ -1,8 +1,8 @@
 # LifeStart Japan｜日本生活スタートナビ
 
-**v1.8.0 · Everyday Life Plus**
+**v1.8.1 · Editorial Hero Refinement**
 
-统一搜索、地区官网直达、税务与社会保险辅助计算、文件解读、全半角转换及未来30天计划。详见 [更新说明](V1.8.0-UPDATE.md)。
+扩展首页头图，将统一搜索融入横幅并将16个常见问题默认折叠；更新七语言项目设计理念。详见 [更新说明](V1.8.1-UPDATE.md)。
 
 **v1.7.1 · Resource & Reading Refinements**
 
