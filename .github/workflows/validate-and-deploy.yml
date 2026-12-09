@@ -25,9 +25,11 @@ jobs:
       - name: JavaScript and functional regression tests
         run: |
           for f in *.js; do node --check "$f"; done
-          for f in tests/{qa-logic,beta4-content,career-content,rc-content,release-content,v15-content,v16-theme,v162-content}.cjs; do node "$f"; done
+          for f in tests/{qa-logic,beta4-content,career-content,rc-content,release-content,v15-content,v16-theme,v162-content,v17-content}.cjs; do node "$f"; done
       - name: Generate offline catalog from installed data
         run: |
+          python3 -m pip install Janome==0.5.0
+          python3 scripts/build-v17-data.py
           python3 scripts/build-language-pages.py
           python3 tests/v162-catalog.py
           python3 scripts/build-offline-catalog.py
@@ -36,6 +38,8 @@ jobs:
           python3 -m pip install playwright==1.51.0
           python3 -m playwright install --with-deps chromium
           python3 tests/v162-browser.py
+          python3 tests/v163-navigation.py
+          python3 tests/v17-browser.py
       - name: Prepare site files only
         if: github.event_name != 'pull_request'
         run: |
