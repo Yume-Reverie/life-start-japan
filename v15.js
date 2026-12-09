@@ -20,7 +20,7 @@ function v15Download(name,data,type){const url=URL.createObjectURL(new Blob([dat
 function v15DaysLabel(n){return n===null?'—':n<0?v15T(`已过 ${-n} 天`,`${-n}日経過`,`${-n} days overdue`):v15T(`${n} 天`,`${n}日`,`${n} days`);}
 function v15Clock(m){return `${Math.floor(m/60)}h ${String(m%60).padStart(2,'0')}m`;}
 function v15Weekly(hours,today){const start=v15Shift(today,-6);return hours.filter(h=>h.date>=start&&h.date<=today).reduce((s,h)=>s+h.minutes,0);}
-function v15Tool(tab,label){const a=v15A('tools',label);a.onclick=e=>{e.preventDefault();toolState.tab=tab;goWithFocus('tools');};return a;}
+function v15Tool(tab,label){const a=v15A('tools-'+tab,label);a.onclick=e=>{e.preventDefault();toolState.tab=tab;goWithFocus('tools');};return a;}
 function v15ItemLabel(key){if(key.startsWith('tool:')){const r=TOOL_INDEX.find(t=>t[0]===key.slice(5));return r?loc(r[1],r[2]):key;}const r=V15_ROUTES.find(x=>x[0]===key);if(r)return v15T(r[1],r[2],r[3]);const g=V15_GUIDES.find(x=>'knowledge-'+x[1]===key);return g?v15T(g[2],g[3],g[4]):key;}
 function v15KnownKey(k){return V15_ROUTES.some(r=>r[0]===k)||V15_GUIDES.some(g=>'knowledge-'+g[1]===k)||TOOL_INDEX.some(t=>'tool:'+t[0]===k);}
 function v15ItemLink(k){return k.startsWith('tool:')?v15Tool(k.slice(5),v15ItemLabel(k)):v15A(k,v15ItemLabel(k));}
