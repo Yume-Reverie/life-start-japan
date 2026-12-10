@@ -1,0 +1,34 @@
+name: Review regional and policy data
+on:
+  schedule:
+    - cron: '41 3 12 * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regional:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate parser and collect official directory
+        run: |
+          python3 scripts/build-regional-directory.py --self-test
+          python3 scripts/build-regional-directory.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regional-review
+          path: regional-review/
+  policy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare official source fingerprints
+        run: python3 scripts/check-policy-sources.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: policy-review
+          path: policy-review/
