@@ -1,8 +1,8 @@
 # LifeStart Japan｜日本生活スタートナビ
 
-**v1.9.0 · Regional Data & Maintenance**
+**v1.10.0 · Regional Data Atlas**
 
-扩充地区官网目录、47都道府县最低工资数据，新增全国目录和制度来源的人工审核维护工作流，精简教育机构介绍。详见 [更新说明](V1.9.0-UPDATE.md)。
+重构地区中心、建设工资与社保历年数据、地方服务、制度变更记录及文件栏目图解；支持国土地理院全国 CSV 本地导入。详见 [更新说明](V1.10.0-UPDATE.md)。
 
 **v1.7.1 · Resource & Reading Refinements**
 

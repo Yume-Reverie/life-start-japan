@@ -14,6 +14,12 @@ SOURCES={
  'housing':'https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000021.html',
  'childcare':'https://www.cfa.go.jp/',
  'labor':'https://www.mhlw.go.jp/general/seido/chihou/kaiketu/soudan.html',
+ 'historical-minimum-wage':'https://saiteichingin.mhlw.go.jp/table/page_list_past.html',
+ 'health-rates-2025':'https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r07/',
+ 'health-rates-2026':'https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r08/',
+ 'pension-history':'https://www.nenkin.go.jp/service/kokunen/hokenryo/hensen.html',
+ 'clair-consultation':'https://www.clair.or.jp/j/multiculture/association/consultation_list.html',
+ 'gsi-shelter-data':'https://hinanmap.gsi.go.jp/index.html',
  'municipal-directory':'https://www.j-lis.go.jp/spd/map-search/cms_1069.html'}
 class Text(HTMLParser):
  def __init__(self):super().__init__();self.parts=[];self.skip=0
