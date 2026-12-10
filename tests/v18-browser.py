@@ -18,13 +18,14 @@ def exercise(page,url):
     go('width-tools');page.locator('.v18-panel textarea').first.fill('ＡＢＣ１２３　ガ');assert page.locator('.v18-panel textarea').last.input_value()=='ABC123 ｶﾞ';page.locator('.v18-panel select').select_option('full');page.locator('.v18-panel textarea').first.fill('ABC ｶﾞ');assert page.locator('.v18-panel textarea').last.input_value()=='ＡＢＣ　ガ'
     go('tax-tools');p=page.locator('.v18-panel');p.nth(0).locator('input').fill('6500000');assert '890,822' in p.nth(0).inner_text();p.nth(1).locator('select').select_option('2027');assert '219,480' in p.nth(1).inner_text();p.nth(2).locator('input').nth(0).fill('200000');p.nth(2).locator('input').nth(1).fill('5');p.nth(2).locator('input').nth(2).fill('9.15');p.nth(2).locator('input').nth(3).fill('0');assert '28,300' in p.nth(2).inner_text()
     go('local-life');page.locator('#v15-page select').first.select_option('東京都');page.locator('#v15-page input[list]').fill('板橋区');page.get_by_role('button',name='保存地区').click();assert page.locator('#v15-page a[href="https://www.city.itabashi.tokyo.jp/"]').count()==1
+    wage=page.locator('#v19-wage');wage.locator('select').select_option('東京都');wage.locator('input[type=date]').fill('2026-10-01');assert '1,280' in wage.inner_text();wage.locator('input[type=number]').fill('1200');assert '低于地区标准' in wage.inner_text();
     go('life-rights');assert page.locator('#v18-docs details').count()==12;page.locator('#v18-docs input').fill('住民票');assert page.locator('#v18-docs details').count()==1
     go('knowledge-tax');assert '课税所得' in page.locator('.v18-panel').inner_text()
     go('smart-life');assert page.locator('.v18-schedule').is_visible()
     for code,needle in [('zh-CN','统一设计系统'),('zh-Hant','統一設計系統'),('ja','デザインシステム'),('en','design system'),('ko','디자인 시스템'),('vi','hệ thống thiết kế'),('my','ဒီဇိုင်းစနစ်')]:
         page.goto(url+'?lang='+code+'#about',wait_until='load');assert needle in page.locator('#project-page').inner_text(),code
     for code in ['zh-CN','zh-Hant','ja','en','ko','vi','my']:
-        page.goto(url+'?lang='+code+'#schools',wait_until='load');root=page.locator('#project-page');assert root.locator('.project-section').count()==6,code;assert 'PWA' in root.inner_text(),code;assert root.locator('a[href="#life-events"]').count()==1;assert root.locator('a[href="#feedback"]').count()==1
+        page.goto(url+'?lang='+code+'#schools',wait_until='load');root=page.locator('#project-page');assert root.locator('.project-section').count()==4,code;assert 'PWA' in root.inner_text(),code;assert root.locator('a[href="#life-events"]').count()==1;assert root.locator('a[href="#feedback"]').count()==1;assert root.locator('.project-section').nth(1).inner_text();assert '与学校指导配合' not in root.inner_text()
     assert not errors,errors
 if __name__=='__main__':
     server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(root)));threading.Thread(target=server.serve_forever,daemon=True).start();url=f'http://127.0.0.1:{server.server_port}/'

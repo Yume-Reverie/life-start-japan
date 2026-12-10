@@ -3,6 +3,8 @@ import concurrent.futures, urllib.request, urllib.error, urllib.parse, re, json,
 root=pathlib.Path('.')
 urls=set()
 for p in root.glob('*.js'):
+    # Nationwide municipal snapshot has a separate directory review; do not flood weekly link checks.
+    if p.name=='v19-regions.js': continue
     for u in re.findall(r'https?://[^\s\'"`<>\\]+',p.read_text(encoding='utf-8')):
         u=u.rstrip('),.;]}');x=urllib.parse.urlsplit(u)
         if x.scheme=='https' and x.hostname and '.' in x.hostname and not any(c in u for c in ['${','{','|','+','[','%s']) and not x.username:

@@ -1,8 +1,8 @@
 # LifeStart Japan｜日本生活スタートナビ
 
-**v1.8.2 · Education & Home Refinement**
+**v1.9.0 · Regional Data & Maintenance**
 
-移除首页常见问题入口，保留统一搜索；更新七语言学校及教育机构使用说明与功能链接。详见 [更新说明](V1.8.2-UPDATE.md)。
+扩充地区官网目录、47都道府县最低工资数据，新增全国目录和制度来源的人工审核维护工作流，精简教育机构介绍。详见 [更新说明](V1.9.0-UPDATE.md)。
 
 **v1.7.1 · Resource & Reading Refinements**
 
