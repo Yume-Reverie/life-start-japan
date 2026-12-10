@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Download official Japan Post UTF-8 data
         run: |
           curl --fail --location --retry 5 --retry-all-errors --connect-timeout 30 --max-time 180 -o "$RUNNER_TEMP/postal.zip" https://www.post.japanpost.jp/service/search/zipcode/download/utf/zip/utf_ken_all.zip

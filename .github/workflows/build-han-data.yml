@@ -12,7 +12,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Download CC0 Guangyun source
         run: git clone --depth 1 https://github.com/nk2028/tshet-uinh-data.git "$RUNNER_TEMP/tshet-uinh-data"
       - name: Build official Unicode 17 and Guangyun data shards
@@ -22,7 +22,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/han-output/assets"
           cp -a assets/han "$RUNNER_TEMP/han-output/assets/"
           cp assets/han/DATA-SOURCES.json "$RUNNER_TEMP/han-output/"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: lifestart-full-han-data
           path: ${{ runner.temp }}/han-output/

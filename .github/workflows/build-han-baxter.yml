@@ -8,15 +8,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
       - name: Install pinned transcription dependencies
         run: npm install --no-save --package-lock=false --ignore-scripts tshet-uinh@0.15.4 tshet-uinh-examples@20260629.0.1
       - name: Derive and validate Baxter 2014 readings
         run: node scripts/build-baxter.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: lifestart-baxter
           path: assets/han-baxter/

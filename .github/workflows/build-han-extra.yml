@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Download English Wiktionary XML dump
         run: |
           set -euo pipefail
@@ -64,7 +64,7 @@ jobs:
         run: |
           python3 scripts/build-han-extra.py "$RUNNER_TEMP/enwiktionary.xml.bz2" \
             --source 'https://dumps.wikimedia.org/enwiktionary/latest/enwiktionary-latest-pages-articles.xml.bz2'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: lifestart-han-extra
           path: assets/han-extra/

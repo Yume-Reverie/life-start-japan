@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Check public resource URLs
         run: python3 scripts/check-links.py
       - name: Summarize candidates (not automatically removed)
@@ -23,7 +23,7 @@ jobs:
           for x in r['results']:
               if x['classification']!='ok': print('-',x['classification'], x.get('status',''), x['url'])
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: link-report
           path: link-report.json

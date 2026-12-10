@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Collect review candidates
         env:
           PREF: ${{ inputs.prefecture }}
@@ -30,7 +30,7 @@ jobs:
         run: |
           python3 scripts/review-local-services.py --self-test
           python3 scripts/review-local-services.py --pref "$PREF" --offset "$OFFSET" --limit "$LIMIT"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: local-service-review
