@@ -1,0 +1,50 @@
+{
+  "checkedUTC": "2026-12-10T11:20:18.143924+00:00",
+  "sources": {
+    "minimum-wage": {
+      "url": "https://saiteichingin.mhlw.go.jp/table/page_list_nationallist.html",
+      "final": "https://saiteichingin.mhlw.go.jp/table/page_list_nationallist.html",
+      "hash": "5a5fab745233e6561b1bf468a831c07c5c79f08679fbebc2ebc4da4d875fd870"
+    },
+    "national-pension": {
+      "url": "https://www.nenkin.go.jp/service/kokunen/hokenryo/hokenryo.html",
+      "final": "https://www.nenkin.go.jp/service/kokunen/hokenryo/hokenryo.html",
+      "hash": "c67136b119f23d3d4f915022da99d00a712b31821e3e053908e0cace664138e2"
+    },
+    "student-pension": {
+      "url": "https://www.nenkin.go.jp/service/kokunen/menjo/20150514.html",
+      "final": "https://www.nenkin.go.jp/service/kokunen/menjo/20150514.html",
+      "hash": "7f3d51bb0dab87124eb5e005e799cbe0a0e2c1b1c5a57a78ba5018beaae1c12e"
+    },
+    "health-insurance": {
+      "url": "https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/premium_prefectures/r08/",
+      "final": "https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/premium_prefectures/r08/",
+      "hash": "9b98baa45de973173799485be069735bf742d0ed51b2ece31095531636907a11"
+    },
+    "immigration": {
+      "url": "https://www.moj.go.jp/isa/support/portal/",
+      "final": "https://www.moj.go.jp/isa/support/portal/",
+      "hash": "23f6a933215d33dced2a1d4c147cbd0ee5757a045ed5f8942c7e830e61165f49"
+    },
+    "moving": {
+      "url": "https://www.digital.go.jp/policies/moving_onestop_service",
+      "final": "https://www.digital.go.jp/policies/moving_onestop_service",
+      "hash": "b2a12d95710e0bd7be326c8f69c71719a56e23d34d11e497476dd3a48fc1c33e"
+    },
+    "housing": {
+      "url": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000021.html",
+      "final": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000021.html",
+      "hash": "5e71a5d8fdb37265ab77d3f215a261afa4e1c3c5819d8ecea16bd4ed3e4de1f2"
+    },
+    "childcare": {
+      "url": "https://www.cfa.go.jp/",
+      "final": "https://www.cfa.go.jp/",
+      "hash": "284731397d2e2d9354d179b6a15b8f7487311776b148b9469a6f99cdc3db9457"
+    },
+    "labor": {
+      "url": "https://www.mhlw.go.jp/general/seido/chihou/kaiketu/soudan.html",
+      "final": "https://www.mhlw.go.jp/general/seido/chihou/kaiketu/soudan.html",
+      "hash": "fcaf84c336136f224dce65517e12ec7465cae379164c5093c895b44f3c0acef9"
+    }
+  }
+}
