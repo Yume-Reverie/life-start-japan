@@ -1,5 +1,9 @@
 # LifeStart Japan｜日本生活スタートナビ
 
+**v1.10.2 · Custom Domain & Migration**
+
+兼容独立域名与旧 GitHub Pages 路径，发布时自动识别 Pages 配置并生成 SEO 元数据；升级自动测试、发布及数据维护组件。迁移、回退与数据备份见 [v1.10.2 更新说明](V1.10.2-UPDATE.md)。
+
 **v1.10.1 · Unified Interface & Navigation**
 
 重构地区中心、建设工资与社保历年数据、地方服务、制度变更记录及文件栏目图解；支持国土地理院全国 CSV 本地导入。详见 [v1.10.0 更新说明](V1.10.0-UPDATE.md)。

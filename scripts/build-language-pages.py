@@ -1,7 +1,21 @@
 #!/usr/bin/env python3
 """Localized static entry pages for crawlers and users, with real translated summaries."""
-import pathlib, html
-root=pathlib.Path('.'); base='https://yume-reverie.github.io/life-start-japan/'; output=root/'languages';output.mkdir(exist_ok=True)
+import argparse, pathlib, html
+LEGACY='https://yume-reverie.github.io/life-start-japan/'
+CUSTOM='https://lifestartjapan.com/'
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--root',type=pathlib.Path,default=pathlib.Path('.'))
+parser.add_argument('--site-url',choices=[LEGACY,CUSTOM],default=LEGACY)
+args=parser.parse_args();root=args.root;base=args.site_url
+output=root/'languages';output.mkdir(parents=True,exist_ok=True)
+# Only rewrite the two allowed canonical URL bases inside the document head.
+index=root/'index.html'; original=index.read_text(encoding='utf-8')
+head,sep,body=original.partition('</head>')
+if not sep: raise ValueError('Missing index head')
+head=head.replace(LEGACY,base).replace(CUSTOM,base)
+if f'<link rel="canonical" href="{base}">' not in head or f'<meta property="og:url" content="{base}">' not in head:
+    raise ValueError('Index canonical/OG metadata missing')
+index.write_text(head+sep+body,encoding='utf-8')
 texts={
 'ja':('日本生活スタートナビ','日本での生活を支える多言語ガイド。行政手続き、住まい、仕事、学習、緊急連絡、便利ツールをまとめています。','日本語でサイトを開く'),
 'zh-CN':('日本生活指南','在日本生活的多语言指南，涵盖行政手续、住房、工作、学习、紧急联系与生活实用工具。','打开简体中文版'),

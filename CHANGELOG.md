@@ -1,5 +1,9 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.10.2 — Custom Domain & Migration
+
+兼容独立域名与原 GitHub Pages 项目路径；构建时依据当前 Pages 配置生成 Canonical、hreflang 和 Sitemap。保留相对资源路径与本地备份，增加旧路径 PWA 跳转检查及双路径浏览器回归。将直接及间接使用 Node 20 的发布和维护 Actions 升级至 Node 24 运行时组件。
+
 ## v1.10.1 — Unified Interface & Navigation
 
 统一内页标题、组件间距和主题表单；工具和资源分类折叠，辅助链接收纳，制度专题可展开，个人生活及税务新增页内导航，情景日语按需展开，词汇辞典分批显示，求职、住房和项目长文增加页内导航。保留数据、原有入口和深链。
