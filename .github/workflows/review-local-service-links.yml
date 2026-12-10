@@ -1,0 +1,37 @@
+name: Review local service links
+on:
+  workflow_dispatch:
+    inputs:
+      prefecture:
+        description: 'Prefecture in Japanese (e.g. 東京都)'
+        required: true
+        default: '東京都'
+      offset:
+        description: 'Start offset (0 for first batch)'
+        required: true
+        default: '0'
+      limit:
+        description: 'Batch size (1–20)'
+        required: true
+        default: '12'
+permissions:
+  contents: read
+jobs:
+  candidates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect review candidates
+        env:
+          PREF: ${{ inputs.prefecture }}
+          OFFSET: ${{ inputs.offset }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          python3 scripts/review-local-services.py --self-test
+          python3 scripts/review-local-services.py --pref "$PREF" --offset "$OFFSET" --limit "$LIMIT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: local-service-review
+          path: local-service-review/
