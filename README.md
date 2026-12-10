@@ -1,8 +1,10 @@
 # LifeStart Japan｜日本生活スタートナビ
 
-**v1.10.0 · Regional Data Atlas**
+**v1.10.1 · Unified Interface & Navigation**
 
-重构地区中心、建设工资与社保历年数据、地方服务、制度变更记录及文件栏目图解；支持国土地理院全国 CSV 本地导入。详见 [更新说明](V1.10.0-UPDATE.md)。
+重构地区中心、建设工资与社保历年数据、地方服务、制度变更记录及文件栏目图解；支持国土地理院全国 CSV 本地导入。详见 [v1.10.0 更新说明](V1.10.0-UPDATE.md)。
+
+本次全站 UI 审计与导航优化详见 [v1.10.1 更新说明](V1.10.1-UPDATE.md)。
 
 **v1.7.1 · Resource & Reading Refinements**
 

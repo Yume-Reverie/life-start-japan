@@ -28,6 +28,8 @@ def exercise(page,url):
     for code in ['zh-CN','zh-Hant','ja','en','ko','vi','my']:
         page.goto(url+'?lang='+code+'#schools',wait_until='load');root=page.locator('#project-page');assert root.locator('.project-section').count()==4,code;assert 'PWA' in root.inner_text(),code;assert root.locator('a[href="#life-events"]').count()==1;assert root.locator('a[href="#feedback"]').count()==1;assert root.locator('.project-section').nth(1).inner_text();assert '与学校指导配合' not in root.inner_text()
     assert not errors,errors
+    import runpy
+    runpy.run_path(str(root/'tests/v111-audit.py'))['exercise'](page,url)
 if __name__=='__main__':
     server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(root)));threading.Thread(target=server.serve_forever,daemon=True).start();url=f'http://127.0.0.1:{server.server_port}/'
     with sync_playwright() as p:
