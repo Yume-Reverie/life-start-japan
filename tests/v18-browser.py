@@ -26,10 +26,10 @@ def exercise(page,url):
     for code,needle in [('zh-CN','统一设计系统'),('zh-Hant','統一設計系統'),('ja','デザインシステム'),('en','design system'),('ko','디자인 시스템'),('vi','hệ thống thiết kế'),('my','ဒီဇိုင်းစနစ်')]:
         page.goto(url+'?lang='+code+'#about',wait_until='load');assert needle in page.locator('#project-page').inner_text(),code
     for code in ['zh-CN','zh-Hant','ja','en','ko','vi','my']:
-        page.goto(url+'?lang='+code+'#schools',wait_until='load');root=page.locator('#project-page');assert root.locator('.project-section').count()==4,code;assert 'PWA' in root.inner_text(),code;assert root.locator('a[href="#life-events"]').count()==1;assert root.locator('a[href="#feedback"]').count()==1;assert root.locator('.project-section').nth(1).inner_text();assert '与学校指导配合' not in root.inner_text()
+        page.goto(url+'?lang='+code+'#schools',wait_until='load');project_page=page.locator('#project-page');assert project_page.locator('.project-section').count()==4,code;assert 'PWA' in project_page.inner_text(),code;assert project_page.locator('a[href="#life-events"]').count()==1;assert project_page.locator('a[href="#feedback"]').count()==1;assert project_page.locator('.project-section').nth(1).inner_text();assert '与学校指导配合' not in project_page.inner_text()
     assert not errors,errors
     import runpy
-    runpy.run_path(str(root/'tests/v111-audit.py'))['exercise'](page,url)
+    runpy.run_path(str(pathlib.Path(__file__).resolve().with_name('v111-audit.py')))['exercise'](page,url)
 if __name__=='__main__':
     server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(root)));threading.Thread(target=server.serve_forever,daemon=True).start();url=f'http://127.0.0.1:{server.server_port}/'
     with sync_playwright() as p:
