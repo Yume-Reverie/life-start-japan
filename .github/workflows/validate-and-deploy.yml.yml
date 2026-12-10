@@ -1,0 +1,135 @@
+name: Validate and deploy LifeStart Japan
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: life-start-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    permissions:
+      contents: read
+      pages: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      indexnow_urls: ${{ steps.indexnow.outputs.urls }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: JavaScript and functional regression tests
+        run: |
+          for f in *.js; do node --check "$f"; done
+          for f in tests/{qa-logic,beta4-content,career-content,rc-content,release-content,v15-content,v16-theme,v162-content,v17-content,v171-content,v172-content,v18-content,v112-worker,v1110-project}.cjs; do node "$f"; done
+      - name: Validate content structure and source references
+        run: node scripts/check-content.cjs
+      - name: Resolve configured Pages origin
+        id: site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          base="https://yume-reverie.github.io/life-start-japan/"
+          if [[ "$GITHUB_EVENT_NAME" != pull_request && "$GITHUB_REF" == refs/heads/main ]]; then
+            cname=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.cname // ""')
+            case "$cname" in
+              '') ;;
+              lifestartjapan.com) base="https://lifestartjapan.com/" ;;
+              *) echo "::error::Unexpected Pages custom domain: $cname"; exit 1 ;;
+            esac
+          fi
+          echo "url=$base" >> "$GITHUB_OUTPUT"
+          echo "Canonical site URL: $base" >> "$GITHUB_STEP_SUMMARY"
+      - name: Generate offline catalog from installed data
+        env:
+          SITE_URL: ${{ steps.site.outputs.url }}
+        run: |
+          python3 -m pip install Janome==0.5.0
+          python3 scripts/build-v17-data.py
+          python3 scripts/build-language-pages.py --site-url "$SITE_URL"
+          python3 tests/v112-metadata.py
+          node scripts/build-discovery.cjs . "$SITE_URL"
+          python3 tests/v1110-discovery.py
+          python3 tests/v1110-indexnow.py
+          python3 tests/v162-catalog.py
+          python3 scripts/build-offline-catalog.py
+      - name: Browser smoke tests (Chromium)
+        run: |
+          python3 -m pip install playwright==1.51.0
+          python3 -m playwright install --with-deps chromium
+          python3 tests/v162-browser.py
+          python3 tests/v163-navigation.py
+          python3 tests/v17-browser.py
+          python3 tests/v171-browser.py
+          python3 tests/v172-browser.py
+          python3 tests/v18-browser.py
+          python3 tests/v112-domain.py
+          python3 tests/v1110-browser.py
+      - name: Prepare site files only
+        if: github.event_name != 'pull_request'
+        run: |
+          mkdir _site
+          python3 -c 'import json,datetime,os; print(json.dumps({"version":json.load(open("version.json"))["version"],"checkedUTC":datetime.datetime.now(datetime.timezone.utc).isoformat(),"commit":os.environ["GITHUB_SHA"]}))' > health.json
+          cp *.html *.js *.css manifest.webmanifest version.json offline-catalog.json sitemap.xml health.json quality.json _site/
+          cp -a assets languages discover _site/
+          cp robots.txt discovery-index.json _site/
+          touch _site/.nojekyll
+      - name: Prepare optional IndexNow changes
+        if: github.event_name != 'pull_request'
+        id: indexnow
+        env:
+          SITE_URL: ${{ steps.site.outputs.url }}
+          INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY }}
+        run: python3 scripts/indexnow.py prepare _site
+      # Same Pages tar layout as the official upload-pages-artifact composite,
+      # but use a Node 24 upload-artifact action directly (no nested Node 20).
+      - name: Archive Pages artifact
+        if: github.event_name != 'pull_request'
+        run: |
+          tar --dereference --hard-dereference --directory _site -cvf "$RUNNER_TEMP/artifact.tar" --exclude=.git --exclude=.github --exclude=".[^/]*" .
+      - uses: actions/upload-artifact@v6
+        if: github.event_name != 'pull_request'
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy only after tests pass
+        id: deployment
+        uses: actions/deploy-pages@v5
+      - name: Read optional IndexNow notification script
+        if: needs.validate.outputs.indexnow_urls != ''
+        id: indexnow_checkout
+        continue-on-error: true
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Notify IndexNow after successful publish
+        if: needs.validate.outputs.indexnow_urls != '' && steps.indexnow_checkout.outcome == 'success'
+        continue-on-error: true
+        env:
+          INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY }}
+          INDEXNOW_URLS: ${{ needs.validate.outputs.indexnow_urls }}
+        run: python3 scripts/indexnow.py notify
