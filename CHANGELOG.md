@@ -1,5 +1,12 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.11.0 — SEO & Discoverability
+
+- 生成436个公开阅读页，保留原有8个网址；地区覆盖47都道府县×7语言，其他详细正文先采用中日英。
+- 自动生成 sitemap、robots.txt、JSON-LD、Open Graph、互相对应的 hreflang 与 404 页面。
+- 长段说明按句群拆段，删除学校及教育机构页面指定句子及其全部翻译。
+- 可选 IndexNow 变更通知；访问统计暂不接入。
+
 ## v1.10.2 — Custom Domain & Migration
 
 兼容独立域名与原 GitHub Pages 项目路径；构建时依据当前 Pages 配置生成 Canonical、hreflang 和 Sitemap。保留相对资源路径与本地备份，增加旧路径 PWA 跳转检查及双路径浏览器回归。将直接及间接使用 Node 20 的发布和维护 Actions 升级至 Node 24 运行时组件。

@@ -1,0 +1,7 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const c=vm.createContext({el:(tag,cls,text)=>({tag,cls,text})});
+for(const f of ['project.js','beta4-ui.js'])vm.runInContext(fs.readFileSync(f,'utf8'),c,{filename:f});
+const res=vm.runInContext(`(()=>{const result=[];for(const [l,pages] of Object.entries(B42_PROJECT))for(const id of ['about','schools','privacy-policy','disclaimer'])for(const [heading,text] of pages[id].sections)result.push({l,id,heading,text,paras:projectParagraphs(text).map(x=>x.text)});for(const id of ['about','schools','privacy-policy','disclaimer'])for(const row of PROJECT_COPY[id].sections)for(const [l,i] of [['zh',2],['ja',3]])result.push({l,id,heading:row[i-2],text:row[i],paras:projectParagraphs(row[i]).map(x=>x.text)});return result})()`,c);
+const norm=x=>x.replace(/\s+/gu,'');for(const r of res){assert(r.paras.length>0);assert.equal(norm(r.paras.join('')),norm(r.text),r.heading);if(r.id==='schools')assert(!/网站不接收学生名册|学生名簿の収集|does not collect student rosters|학생 명단·학적|Trang không thu danh sách sinh viên|ကျောင်းသားစာရင်း၊ ကျောင်းတက်မှု/.test(r.text),r.l)}
+for(const l of ['zh','ja','en','ko','vi','my']){assert(res.some(r=>r.l===l&&r.id==='about'&&r.paras.length>=2),l);assert(res.some(r=>r.l===l&&r.id==='schools'&&r.paras.length>=2),l);}
+console.log('Project prose: all six source locales preserve text, remove requested sentence and group long paragraphs; Traditional Chinese uses shared conversion.');

@@ -1,5 +1,9 @@
 # LifeStart Japan｜日本生活スタートナビ
 
+**v1.11.0 · SEO & Discoverability**
+
+新增七语言地区静态信息与生活问答、中日英详细阅读页、年度数据、自动生成站点地图及可选 IndexNow；保留 SPA、五主题与离线体系。详细说明见 [v1.11.0 更新说明](V1.11.0-UPDATE.md)。
+
 **v1.10.2 · Custom Domain & Migration**
 
 兼容独立域名与旧 GitHub Pages 路径，发布时自动识别 Pages 配置并生成 SEO 元数据；升级自动测试、发布及数据维护组件。迁移、回退与数据备份见 [v1.10.2 更新说明](V1.10.2-UPDATE.md)。
