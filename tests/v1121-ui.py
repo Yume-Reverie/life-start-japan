@@ -21,7 +21,7 @@ try:
         def desktop():
             page.locator('.languages .reading-controls #reading-mode').wait_for()
             assert page.locator('#reading-mode').count()==1
-            assert page.evaluate("""()=>{const r=document.querySelector('.languages .reading-controls');return r.previousElementSibling?.classList.contains('v15-header-link')&&r.nextElementSibling?.id==='locale-select'}""")
+            assert page.evaluate("""()=>{const r=document.querySelector('.languages .reading-controls');return r.nextElementSibling?.id==='locale-select'}""")
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
         def mobile():
             page.locator('.portal-utilities .reading-controls #reading-mode').wait_for()

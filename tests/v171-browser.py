@@ -6,7 +6,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 def exercise(page,url):
     errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto(url+'?lang=ja#home',wait_until='load')
-    page.wait_for_selector('.v17-home')
+    page.wait_for_selector('.v1700-journey')
     assert page.locator('#reading-mode').input_value()=='off'
     for theme in ['editorial','washi','liquid','frost','aurora']:
         page.locator('#ds-theme-select').select_option(theme)

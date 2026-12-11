@@ -20,9 +20,9 @@ try:
             page.goto(base+'?lang=zh-CN#home')
             page.locator('#ds-theme-select').select_option('modern')
             page.locator('html[data-theme="modern"]').wait_for(state='attached')
-            assert page.locator('#v1400-home .v1400-need').count()==5
-            assert page.locator('#v1400-home .v1400-tile').count()==4
-            assert page.locator('#v1400-home .v1400-needs #site-search').is_visible()
+            assert page.locator('#v1400-home .v1400-need').count()==0
+            assert page.locator('.v1700-core > *').count()==3
+            assert page.locator('#v1401-global-search').is_visible()
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),width
             page.reload()
             assert page.locator('html').get_attribute('data-theme')=='modern'

@@ -18,25 +18,27 @@ try:
             ctx=b.new_context(viewport={'width':width,'height':900},service_workers='block');page=ctx.new_page();errors=[]
             page.on('pageerror',lambda e:errors.append(str(e)))
             page.goto(base+'?lang=zh-CN#home')
-            inline=page.locator('#v1400-home .v1400-needs #site-search')
+            core=page.locator('.v1700-core')
             trigger=page.locator('#v1401-global-search')
             dialog=page.locator('#v1401-search-dialog')
-            inline.wait_for()
+            core.wait_for()
             for theme in ['editorial','washi','liquid','frost','aurora','modern']:
                 page.locator('#ds-theme-select').select_option(theme)
-                assert inline.is_visible() and trigger.is_visible()
+                assert core.is_visible() and trigger.is_visible() and not page.locator('#site-search').is_visible()
                 assert page.locator('#hero-search-slot #site-search').count()==0
                 assert page.locator('.hero .v1400-brandline').count()==1
                 assert page.locator('#site-search-form').count()==1
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(width,theme)
                 if width==1440:
                     assert page.locator('.hero').bounding_box()['height']<320,(theme,'hero')
-                    feature_height=page.locator('.v1400-feature').bounding_box()['height']
-                    needs_height=page.locator('.v1400-needs').bounding_box()['height']
-                    print(f'Home layout {width}px {theme}: feature={feature_height:.1f}px needs={needs_height:.1f}px',flush=True)
-                    assert feature_height<330,(theme,'feature',feature_height,needs_height)
+                    cards=core.locator(':scope > *')
+                    boxes=[n.bounding_box() for n in cards.all()]
+                    assert len(boxes)==3
                     if theme=='modern':
-                        assert page.locator('.shell').bounding_box()['width']<=1161,'modern content width'
+                        assert abs(boxes[0]['y']+boxes[0]['height']-(boxes[2]['y']+boxes[2]['height']))<3,boxes
+                    else:
+                        assert max(n['height'] for n in boxes)-min(n['height'] for n in boxes)<3,boxes
+                    assert page.locator('.shell').bounding_box()['width']>=1350,(theme,'wide layout')
                 trigger.click();dialog.wait_for(state='visible')
                 assert page.locator('#v1401-dialog-query').evaluate('(n)=>document.activeElement===n')
                 page.keyboard.press('Escape');dialog.wait_for(state='hidden')
@@ -63,12 +65,12 @@ try:
             dialog.locator('a[href="#life-start"]').click()
             page.locator('body[data-page="life-start"]').wait_for(state='attached')
             assert not dialog.is_visible()
-            page.goto(base+'?lang=zh-CN#home');inline.wait_for()
-            inline.fill('房东不退押金怎么办');page.locator('#site-search-submit').click()
+            page.goto(base+'?lang=zh-CN#home');core.wait_for()
+            trigger.click();dialog.wait_for(state='visible');page.locator('#v1401-dialog-query').fill('房东不退押金怎么办');page.locator('#v1401-dialog-query').press('Enter')
             page.locator('.v172-problem-card').first.wait_for()
             if width==390:
                 for lang in ['zh-CN','zh-Hant','ja','en','ko','vi','my']:
-                    page.goto(base+'?lang='+lang+'#home');inline.wait_for()
+                    page.goto(base+'?lang='+lang+'#home');core.wait_for()
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),lang
                     trigger.click();dialog.wait_for(state='visible')
                     assert page.locator('#v1401-dialog-title').inner_text()

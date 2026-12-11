@@ -1,5 +1,17 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.17.0 — Unified Life Experience
+
+- Move home search and need categories into global search; widen all six themes and replace redundant home panels with three core services. Add browser screenshot artifacts.
+
+## v1.16.0 — Unified My Life
+
+- Shared navigation for dashboard, budget, preparedness, schedule and saved items; add live task and budget metrics without migration.
+
+## v1.15.0 — Unified Life Journey
+
+- Add Life Journey and language-learning hubs, group existing guides, roadmap, diagnosis and events, preserve original URLs. Delivered together with v1.17.0.
+
 ## v1.14.1 — Compact Home & Global Search
 
 - Move homepage search into the needs list; add a global native search dialog, Ctrl/Command+K and quick links, reusing the existing search engine.
