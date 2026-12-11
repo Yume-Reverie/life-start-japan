@@ -34,6 +34,12 @@ try:
                     cards=core.locator(':scope > *')
                     boxes=[n.bounding_box() for n in cards.all()]
                     assert len(boxes)==3
+                    height=core.bounding_box()['height']
+                    print(f'Compact core {width}px {theme}: {height:.1f}px',flush=True)
+                    assert height<(290 if theme=='modern' else 230),(theme,height)
+                    assert core.locator('.v1700-shortcuts').count()==0
+                    assert core.locator('a[href="#life-journey"]').count()==1
+                    assert core.locator('.v1701-info-link').count()==8
                     if theme=='modern':
                         assert abs(boxes[0]['y']+boxes[0]['height']-(boxes[2]['y']+boxes[2]['height']))<3,boxes
                     else:

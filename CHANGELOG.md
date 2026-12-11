@@ -1,5 +1,11 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.17.1 — Compact Core Columns
+
+- Retain aligned core columns and the modern asymmetric grid; remove the four redundant home journey buttons (still available in the journey hub), reduce vertical padding, and arrange personal/tools links in two columns on wide screens.
+- Compact the Life Journey and Language Learning overview cards; eight journey routes in two desktop rows or four narrow-screen rows.
+- Preserve mobile touch targets, current wide layout, branding, all routes and storage.
+
 ## v1.17.0 — Unified Life Experience
 
 - Move home search and need categories into global search; widen all six themes and replace redundant home panels with three core services. Add browser screenshot artifacts.
