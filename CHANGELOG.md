@@ -2,7 +2,7 @@
 
 ## v1.17.1 — Compact Core Columns
 
-- Retain aligned core columns and the modern asymmetric grid; reduce vertical padding and replace empty personal/tools cards with four direct links each.
+- Retain aligned core columns and the modern asymmetric grid; remove the four redundant home journey buttons (still available in the journey hub), reduce vertical padding, and arrange personal/tools links in two columns on wide screens.
 - Preserve mobile touch targets, current wide layout, branding, all routes and storage.
 
 ## v1.17.0 — Unified Life Experience

@@ -26,7 +26,10 @@ try:
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),width
             page.reload()
             assert page.locator('html').get_attribute('data-theme')=='modern'
-            page.locator('#v1400-home a[href="#life-start"]').click()
+            assert page.locator('#v1400-home .v1700-shortcuts').count()==0
+            page.locator('#v1400-home a[href="#life-journey"]').click()
+            page.locator('body[data-page="life-journey"]').wait_for(state='attached')
+            page.locator('.v1700-hub a[href="#life-start"]').click()
             page.locator('body[data-page="life-start"]').wait_for(state='attached')
             page.locator('.v1400-stage[data-stage="week"]').click()
             assert page.locator('.v1400-stage[data-stage="week"]').get_attribute('aria-pressed')=='true'
@@ -53,7 +56,7 @@ try:
             if width==390:
                 for theme in ['editorial','washi','liquid','frost','aurora','modern']:
                     page.goto(base+'?lang=zh-CN#home');page.locator('#ds-theme-select').select_option(theme)
-                    assert page.locator('#v1400-home a[href="#life-start"]').is_visible()
+                    assert page.locator('#v1400-home a[href="#life-journey"]').is_visible()
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),theme
                 for lang in ['zh-CN','zh-Hant','ja','en','ko','vi','my']:
                     page.goto(base+'?lang='+lang+'#life-check')
