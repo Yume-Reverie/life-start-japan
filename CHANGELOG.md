@@ -1,5 +1,12 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.12.1 — Header & UI Consistency Fixes
+
+- Move the existing desktop reading-aid control between My life and language; retain its saved value and original mobile placement.
+- Replace native disclosure triangles with subtle right-aligned rotating chevrons; preserve native keyboard and accessibility semantics.
+- Normalize the eight home category icon colors across all five themes; reserve accent color for interaction and leave emergency indicators unchanged.
+- Add responsive header and disclosure regression coverage.
+
 ## v1.12.0 — Brand Identity & Visual Experience
 
 - Rebuild concept A as a scalable house, sunrise, road and blossom symbol; synchronize favicon, Apple touch and PWA icons.

@@ -52,3 +52,53 @@ body[data-page=home] .hero{min-height:clamp(290px,25vw,340px)!important;padding:
   :root[data-theme=editorial] body[data-page=home] .hero>div:first-child{max-width:100%!important}
 }
 @media(prefers-contrast:more),(forced-colors:active){:root[data-theme=editorial] body[data-page=home] .hero{background:var(--ds-surface)!important}}
+
+/* v1.12.1 — visually group display preferences without duplicating their DOM controls. */
+@media(min-width:1000px){
+  header .languages{width:auto;max-width:100%;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px!important}
+  header .languages .reading-controls{display:inline-flex;align-items:center;justify-content:flex-start;flex:0 0 auto;gap:6px;margin:0;color:var(--ds-muted);font-size:.78rem;white-space:nowrap}
+  header .languages .reading-controls label{margin:0;line-height:1.35}
+  header .languages #reading-mode{font:inherit;font-size:.82rem;min-height:36px;padding:7px;border:1px solid var(--ds-line)!important;background:var(--ds-surface)!important;color:var(--ds-text)!important;border-radius:9px}
+  header .portal-utilities:empty{display:none}
+}
+@media(min-width:1200px){
+  header .languages #reading-mode{min-height:32px}
+}
+@media(min-width:1000px) and (max-width:1199px){
+  header .languages .reading-controls{font-size:.73rem;gap:4px}
+  header .languages #reading-mode{padding:5px}
+}
+/* Native disclosure semantics remain intact. No marker on the left; one light chevron on the right. */
+body #main details>summary{
+  position:relative;display:block;list-style:none!important;box-sizing:border-box;
+  padding-inline-end:2.65rem!important;cursor:pointer;overflow-wrap:anywhere;min-height:44px;
+}
+body #main details>summary::marker{content:""}
+body #main details>summary::-webkit-details-marker{display:none}
+body #main details>summary::after{
+  content:"";display:block;position:absolute;inset-inline-end:1rem;top:50%;
+  width:.54rem;height:.54rem;box-sizing:border-box;
+  border:solid currentColor;border-width:0 1.5px 1.5px 0;
+  color:var(--ds-muted);transform:translateY(-70%) rotate(45deg);
+  transition:transform .16s ease,color .16s ease;pointer-events:none;
+}
+body #main details[open]>summary::after{transform:translateY(-30%) rotate(225deg)}
+body #main details>summary:focus-visible::after{color:var(--ds-accent)}
+body #main .v111-fold>summary{
+  margin:0!important;padding-block:10px!important;padding-inline-start:14px!important;
+  color:var(--ds-text)!important;border-bottom:0;
+}
+body #main .v111-fold[open]>summary{border-bottom:1px solid var(--ds-line)}
+@media(max-width:760px){
+  body #main .v111-fold>summary{padding-inline-start:12px!important}
+}
+/* Homepage category shortcuts are peers; their icons should not imply an active category. */
+#main .d2-quick-grid>.d2-quick-link .d2-icon{color:var(--ds-text)!important;background:var(--ds-soft)!important}
+#main .d2-quick-grid>.d2-quick-link .d2-icon svg{stroke:currentColor}
+#main .d2-quick-grid>.d2-quick-link:is(:focus-visible,:active,[aria-current="page"]) .d2-icon{color:var(--ds-accent)!important}
+@media(hover:hover) and (pointer:fine){
+  #main .d2-quick-grid>.d2-quick-link:hover .d2-icon{color:var(--ds-accent)!important}
+  body #main details>summary:hover::after{color:var(--ds-accent)}
+}
+@media(prefers-reduced-motion:reduce){body #main details>summary::after{transition:none!important}}
+@media(forced-colors:active){body #main details>summary::after{color:ButtonText}}
