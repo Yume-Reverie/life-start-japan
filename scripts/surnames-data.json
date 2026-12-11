@@ -1,0 +1,852 @@
+{
+  "reviewed": "2026-12-11",
+  "china": [
+    {
+      "year": 2019,
+      "published": "2020-01-21",
+      "source": "https://www.ynjc.gov.cn/jcqzfxxgk/gajxx/20200121/1124871.html",
+      "table": "https://www.ynjc.gov.cn/r/cms/jcqzfxxgk/202001/211525420fgj.jpg",
+      "ranks": [
+        "王",
+        "李",
+        "张",
+        "刘",
+        "陈",
+        "杨",
+        "黄",
+        "赵",
+        "吴",
+        "周",
+        "徐",
+        "孙",
+        "马",
+        "朱",
+        "胡",
+        "郭",
+        "何",
+        "林",
+        "高",
+        "罗",
+        "郑",
+        "梁",
+        "谢",
+        "宋",
+        "唐",
+        "许",
+        "邓",
+        "韩",
+        "冯",
+        "曹",
+        "彭",
+        "曾",
+        "肖",
+        "田",
+        "董",
+        "潘",
+        "袁",
+        "蔡",
+        "蒋",
+        "余",
+        "于",
+        "杜",
+        "叶",
+        "程",
+        "魏",
+        "苏",
+        "吕",
+        "丁",
+        "任",
+        "卢",
+        "姚",
+        "沈",
+        "钟",
+        "姜",
+        "崔",
+        "谭",
+        "陆",
+        "范",
+        "汪",
+        "廖",
+        "石",
+        "金",
+        "韦",
+        "贾",
+        "夏",
+        "付",
+        "方",
+        "邹",
+        "熊",
+        "白",
+        "孟",
+        "秦",
+        "邱",
+        "侯",
+        "江",
+        "尹",
+        "薛",
+        "闫",
+        "段",
+        "雷",
+        "龙",
+        "黎",
+        "史",
+        "陶",
+        "贺",
+        "毛",
+        "郝",
+        "顾",
+        "龚",
+        "邵",
+        "万",
+        "覃",
+        "武",
+        "钱",
+        "戴",
+        "严",
+        "欧",
+        "莫",
+        "孔",
+        "向"
+      ]
+    },
+    {
+      "year": 2020,
+      "published": "2021-02-08",
+      "source": "https://www.xinhuanet.com/politics/2021-02/08/c_1127079509.htm",
+      "table": "https://www.xinhuanet.com/politics/2021-02/08/1127079509_16127527731591n.jpg",
+      "ranks": [
+        "王",
+        "李",
+        "张",
+        "刘",
+        "陈",
+        "杨",
+        "黄",
+        "赵",
+        "吴",
+        "周",
+        "徐",
+        "孙",
+        "马",
+        "朱",
+        "胡",
+        "郭",
+        "何",
+        "林",
+        "罗",
+        "高",
+        "郑",
+        "梁",
+        "谢",
+        "宋",
+        "唐",
+        "许",
+        "韩",
+        "邓",
+        "冯",
+        "曹",
+        "彭",
+        "曾",
+        "肖",
+        "田",
+        "董",
+        "潘",
+        "袁",
+        "蔡",
+        "蒋",
+        "余",
+        "于",
+        "杜",
+        "叶",
+        "程",
+        "魏",
+        "苏",
+        "吕",
+        "丁",
+        "任",
+        "卢",
+        "姚",
+        "沈",
+        "钟",
+        "姜",
+        "崔",
+        "谭",
+        "陆",
+        "范",
+        "汪",
+        "廖",
+        "石",
+        "金",
+        "韦",
+        "贾",
+        "夏",
+        "付",
+        "方",
+        "邹",
+        "熊",
+        "白",
+        "孟",
+        "秦",
+        "邱",
+        "侯",
+        "江",
+        "尹",
+        "薛",
+        "闫",
+        "段",
+        "雷",
+        "龙",
+        "黎",
+        "史",
+        "陶",
+        "贺",
+        "毛",
+        "郝",
+        "顾",
+        "龚",
+        "邵",
+        "万",
+        "覃",
+        "武",
+        "钱",
+        "戴",
+        "严",
+        "莫",
+        "孔",
+        "向",
+        "常"
+      ]
+    }
+  ],
+  "china2021": "https://gat.hunan.gov.cn/gat/jwgk/jwzx/gabyw/202201/t20220126_22471460.html",
+  "japan": [
+    {
+      "snapshot": "2024-09-18",
+      "source": "https://mnk-news.net/detail.htm?articleId=38893",
+      "table": "https://mnk-news.net/images/article/20240918095224780_2.png",
+      "rows": [
+        {
+          "rank": 1,
+          "surname": "佐藤",
+          "readingExample": "さとう",
+          "estimatedPeople": 1830000
+        },
+        {
+          "rank": 2,
+          "surname": "鈴木",
+          "readingExample": "すずき",
+          "estimatedPeople": 1769000
+        },
+        {
+          "rank": 3,
+          "surname": "高橋",
+          "readingExample": "たかはし",
+          "estimatedPeople": 1383000
+        },
+        {
+          "rank": 4,
+          "surname": "田中",
+          "readingExample": "たなか",
+          "estimatedPeople": 1312000
+        },
+        {
+          "rank": 5,
+          "surname": "伊藤",
+          "readingExample": "いとう",
+          "estimatedPeople": 1053000
+        },
+        {
+          "rank": 6,
+          "surname": "渡辺",
+          "readingExample": "わたなべ",
+          "estimatedPeople": 1043000
+        },
+        {
+          "rank": 7,
+          "surname": "山本",
+          "readingExample": "やまもと",
+          "estimatedPeople": 1029000
+        },
+        {
+          "rank": 8,
+          "surname": "中村",
+          "readingExample": "なかむら",
+          "estimatedPeople": 1026000
+        },
+        {
+          "rank": 9,
+          "surname": "小林",
+          "readingExample": "こばやし",
+          "estimatedPeople": 1010000
+        },
+        {
+          "rank": 10,
+          "surname": "加藤",
+          "readingExample": "かとう",
+          "estimatedPeople": 873000
+        },
+        {
+          "rank": 11,
+          "surname": "吉田",
+          "readingExample": "よしだ",
+          "estimatedPeople": 813000
+        },
+        {
+          "rank": 12,
+          "surname": "山田",
+          "readingExample": "やまだ",
+          "estimatedPeople": 799000
+        },
+        {
+          "rank": 13,
+          "surname": "佐々木",
+          "readingExample": "ささき",
+          "estimatedPeople": 656000
+        },
+        {
+          "rank": 14,
+          "surname": "山口",
+          "readingExample": "やまぐち",
+          "estimatedPeople": 631000
+        },
+        {
+          "rank": 15,
+          "surname": "松本",
+          "readingExample": "まつもと",
+          "estimatedPeople": 616000
+        },
+        {
+          "rank": 16,
+          "surname": "井上",
+          "readingExample": "いのうえ",
+          "estimatedPeople": 603000
+        },
+        {
+          "rank": 17,
+          "surname": "木村",
+          "readingExample": "きむら",
+          "estimatedPeople": 565000
+        },
+        {
+          "rank": 18,
+          "surname": "林",
+          "readingExample": "はやし",
+          "estimatedPeople": 536000
+        },
+        {
+          "rank": 19,
+          "surname": "斎藤",
+          "readingExample": "さいとう",
+          "estimatedPeople": 532000
+        },
+        {
+          "rank": 20,
+          "surname": "清水",
+          "readingExample": "しみず",
+          "estimatedPeople": 523000
+        },
+        {
+          "rank": 21,
+          "surname": "山崎",
+          "readingExample": "やまざき",
+          "estimatedPeople": 473000
+        },
+        {
+          "rank": 22,
+          "surname": "森",
+          "readingExample": "もり",
+          "estimatedPeople": 457000
+        },
+        {
+          "rank": 23,
+          "surname": "池田",
+          "readingExample": "いけだ",
+          "estimatedPeople": 441000
+        },
+        {
+          "rank": 24,
+          "surname": "橋本",
+          "readingExample": "はしもと",
+          "estimatedPeople": 439000
+        },
+        {
+          "rank": 25,
+          "surname": "阿部",
+          "readingExample": "あべ",
+          "estimatedPeople": 432000
+        },
+        {
+          "rank": 26,
+          "surname": "石川",
+          "readingExample": "いしかわ",
+          "estimatedPeople": 420000
+        },
+        {
+          "rank": 27,
+          "surname": "山下",
+          "readingExample": "やました",
+          "estimatedPeople": 410000
+        },
+        {
+          "rank": 28,
+          "surname": "中島",
+          "readingExample": "なかじま",
+          "estimatedPeople": 394000
+        },
+        {
+          "rank": 29,
+          "surname": "石井",
+          "readingExample": "いしい",
+          "estimatedPeople": 392000
+        },
+        {
+          "rank": 30,
+          "surname": "小川",
+          "readingExample": "おがわ",
+          "estimatedPeople": 390000
+        }
+      ]
+    },
+    {
+      "snapshot": "2025-09-17",
+      "source": "https://mnk-news.net/detail.htm?articleId=46110&page=1",
+      "table": "https://mnk-news.net/images/article/20250917131820190_2.png",
+      "rows": [
+        {
+          "rank": 1,
+          "surname": "佐藤",
+          "readingExample": "さとう",
+          "estimatedPeople": 1813000
+        },
+        {
+          "rank": 2,
+          "surname": "鈴木",
+          "readingExample": "すずき",
+          "estimatedPeople": 1757000
+        },
+        {
+          "rank": 3,
+          "surname": "高橋",
+          "readingExample": "たかはし",
+          "estimatedPeople": 1372000
+        },
+        {
+          "rank": 4,
+          "surname": "田中",
+          "readingExample": "たなか",
+          "estimatedPeople": 1302000
+        },
+        {
+          "rank": 5,
+          "surname": "伊藤",
+          "readingExample": "いとう",
+          "estimatedPeople": 1045000
+        },
+        {
+          "rank": 6,
+          "surname": "渡辺",
+          "readingExample": "わたなべ",
+          "estimatedPeople": 1035000
+        },
+        {
+          "rank": 7,
+          "surname": "山本",
+          "readingExample": "やまもと",
+          "estimatedPeople": 1021000
+        },
+        {
+          "rank": 8,
+          "surname": "中村",
+          "readingExample": "なかむら",
+          "estimatedPeople": 1018000
+        },
+        {
+          "rank": 9,
+          "surname": "小林",
+          "readingExample": "こばやし",
+          "estimatedPeople": 1003000
+        },
+        {
+          "rank": 10,
+          "surname": "加藤",
+          "readingExample": "かとう",
+          "estimatedPeople": 867000
+        },
+        {
+          "rank": 11,
+          "surname": "吉田",
+          "readingExample": "よしだ",
+          "estimatedPeople": 807000
+        },
+        {
+          "rank": 12,
+          "surname": "山田",
+          "readingExample": "やまだ",
+          "estimatedPeople": 793000
+        },
+        {
+          "rank": 13,
+          "surname": "佐々木",
+          "readingExample": "ささき",
+          "estimatedPeople": 650000
+        },
+        {
+          "rank": 14,
+          "surname": "山口",
+          "readingExample": "やまぐち",
+          "estimatedPeople": 627000
+        },
+        {
+          "rank": 15,
+          "surname": "松本",
+          "readingExample": "まつもと",
+          "estimatedPeople": 611000
+        },
+        {
+          "rank": 16,
+          "surname": "井上",
+          "readingExample": "いのうえ",
+          "estimatedPeople": 599000
+        },
+        {
+          "rank": 17,
+          "surname": "木村",
+          "readingExample": "きむら",
+          "estimatedPeople": 560000
+        },
+        {
+          "rank": 18,
+          "surname": "林",
+          "readingExample": "はやし",
+          "estimatedPeople": 532000
+        },
+        {
+          "rank": 19,
+          "surname": "斎藤",
+          "readingExample": "さいとう",
+          "estimatedPeople": 528000
+        },
+        {
+          "rank": 20,
+          "surname": "清水",
+          "readingExample": "しみず",
+          "estimatedPeople": 520000
+        },
+        {
+          "rank": 21,
+          "surname": "山崎",
+          "readingExample": "やまざき",
+          "estimatedPeople": 470000
+        },
+        {
+          "rank": 22,
+          "surname": "森",
+          "readingExample": "もり",
+          "estimatedPeople": 453000
+        },
+        {
+          "rank": 23,
+          "surname": "池田",
+          "readingExample": "いけだ",
+          "estimatedPeople": 438000
+        },
+        {
+          "rank": 24,
+          "surname": "橋本",
+          "readingExample": "はしもと",
+          "estimatedPeople": 436000
+        },
+        {
+          "rank": 25,
+          "surname": "阿部",
+          "readingExample": "あべ",
+          "estimatedPeople": 428000
+        },
+        {
+          "rank": 26,
+          "surname": "石川",
+          "readingExample": "いしかわ",
+          "estimatedPeople": 417000
+        },
+        {
+          "rank": 27,
+          "surname": "山下",
+          "readingExample": "やました",
+          "estimatedPeople": 407000
+        },
+        {
+          "rank": 28,
+          "surname": "中島",
+          "readingExample": "なかじま",
+          "estimatedPeople": 391000
+        },
+        {
+          "rank": 29,
+          "surname": "石井",
+          "readingExample": "いしい",
+          "estimatedPeople": 390000
+        },
+        {
+          "rank": 30,
+          "surname": "小川",
+          "readingExample": "おがわ",
+          "estimatedPeople": 387000
+        }
+      ]
+    },
+    {
+      "snapshot": "2026-04-22",
+      "source": "https://mnk-news.net/detail.htm?articleId=50464",
+      "table": "https://mnk-news.net/images/article/20260422101626101_2.png",
+      "rows": [
+        {
+          "rank": 1,
+          "surname": "佐藤",
+          "readingExample": "さとう",
+          "estimatedPeople": 1798000
+        },
+        {
+          "rank": 2,
+          "surname": "鈴木",
+          "readingExample": "すずき",
+          "estimatedPeople": 1745000
+        },
+        {
+          "rank": 3,
+          "surname": "高橋",
+          "readingExample": "たかはし",
+          "estimatedPeople": 1361000
+        },
+        {
+          "rank": 4,
+          "surname": "田中",
+          "readingExample": "たなか",
+          "estimatedPeople": 1293000
+        },
+        {
+          "rank": 5,
+          "surname": "伊藤",
+          "readingExample": "いとう",
+          "estimatedPeople": 1037000
+        },
+        {
+          "rank": 6,
+          "surname": "渡辺",
+          "readingExample": "わたなべ",
+          "estimatedPeople": 1028000
+        },
+        {
+          "rank": 7,
+          "surname": "山本",
+          "readingExample": "やまもと",
+          "estimatedPeople": 1013000
+        },
+        {
+          "rank": 8,
+          "surname": "中村",
+          "readingExample": "なかむら",
+          "estimatedPeople": 1011000
+        },
+        {
+          "rank": 9,
+          "surname": "小林",
+          "readingExample": "こばやし",
+          "estimatedPeople": 996000
+        },
+        {
+          "rank": 10,
+          "surname": "加藤",
+          "readingExample": "かとう",
+          "estimatedPeople": 861000
+        },
+        {
+          "rank": 11,
+          "surname": "吉田",
+          "readingExample": "よしだ",
+          "estimatedPeople": 801000
+        },
+        {
+          "rank": 12,
+          "surname": "山田",
+          "readingExample": "やまだ",
+          "estimatedPeople": 787000
+        },
+        {
+          "rank": 13,
+          "surname": "佐々木",
+          "readingExample": "ささき",
+          "estimatedPeople": 644000
+        },
+        {
+          "rank": 14,
+          "surname": "山口",
+          "readingExample": "やまぐち",
+          "estimatedPeople": 622000
+        },
+        {
+          "rank": 15,
+          "surname": "松本",
+          "readingExample": "まつもと",
+          "estimatedPeople": 606000
+        },
+        {
+          "rank": 16,
+          "surname": "井上",
+          "readingExample": "いのうえ",
+          "estimatedPeople": 595000
+        },
+        {
+          "rank": 17,
+          "surname": "木村",
+          "readingExample": "きむら",
+          "estimatedPeople": 556000
+        },
+        {
+          "rank": 18,
+          "surname": "林",
+          "readingExample": "はやし",
+          "estimatedPeople": 528000
+        },
+        {
+          "rank": 19,
+          "surname": "斎藤",
+          "readingExample": "さいとう",
+          "estimatedPeople": 524000
+        },
+        {
+          "rank": 20,
+          "surname": "清水",
+          "readingExample": "しみず",
+          "estimatedPeople": 516000
+        },
+        {
+          "rank": 21,
+          "surname": "山崎",
+          "readingExample": "やまざき",
+          "estimatedPeople": 466000
+        },
+        {
+          "rank": 22,
+          "surname": "森",
+          "readingExample": "もり",
+          "estimatedPeople": 450000
+        },
+        {
+          "rank": 23,
+          "surname": "池田",
+          "readingExample": "いけだ",
+          "estimatedPeople": 435000
+        },
+        {
+          "rank": 24,
+          "surname": "橋本",
+          "readingExample": "はしもと",
+          "estimatedPeople": 433000
+        },
+        {
+          "rank": 25,
+          "surname": "阿部",
+          "readingExample": "あべ",
+          "estimatedPeople": 425000
+        },
+        {
+          "rank": 26,
+          "surname": "石川",
+          "readingExample": "いしかわ",
+          "estimatedPeople": 414000
+        },
+        {
+          "rank": 27,
+          "surname": "山下",
+          "readingExample": "やました",
+          "estimatedPeople": 403000
+        },
+        {
+          "rank": 28,
+          "surname": "中島",
+          "readingExample": "なかじま",
+          "estimatedPeople": 388000
+        },
+        {
+          "rank": 29,
+          "surname": "石井",
+          "readingExample": "いしい",
+          "estimatedPeople": 387000
+        },
+        {
+          "rank": 30,
+          "surname": "小川",
+          "readingExample": "おがわ",
+          "estimatedPeople": 384000
+        }
+      ]
+    },
+    {
+      "snapshot": "2026-10",
+      "source": "https://myoji-yurai.net/sp/prefectureRanking.htm",
+      "table": null,
+      "rows": [
+        {
+          "rank": 1,
+          "surname": "佐藤",
+          "readingExample": "さとう",
+          "estimatedPeople": 1782000
+        },
+        {
+          "rank": 2,
+          "surname": "鈴木",
+          "readingExample": "すずき",
+          "estimatedPeople": 1732000
+        },
+        {
+          "rank": 3,
+          "surname": "高橋",
+          "readingExample": "たかはし",
+          "estimatedPeople": 1351000
+        },
+        {
+          "rank": 4,
+          "surname": "田中",
+          "readingExample": "たなか",
+          "estimatedPeople": 1284000
+        },
+        {
+          "rank": 5,
+          "surname": "伊藤",
+          "readingExample": "いとう",
+          "estimatedPeople": 1029000
+        },
+        {
+          "rank": 6,
+          "surname": "渡辺",
+          "readingExample": "わたなべ",
+          "estimatedPeople": 1020000
+        },
+        {
+          "rank": 7,
+          "surname": "山本",
+          "readingExample": "やまもと",
+          "estimatedPeople": 1005000
+        },
+        {
+          "rank": 8,
+          "surname": "中村",
+          "readingExample": "なかむら",
+          "estimatedPeople": 1003000
+        },
+        {
+          "rank": 9,
+          "surname": "小林",
+          "readingExample": "こばやし",
+          "estimatedPeople": 989000
+        },
+        {
+          "rank": 10,
+          "surname": "加藤",
+          "readingExample": "かとう",
+          "estimatedPeople": 855000
+        }
+      ]
+    }
+  ]
+}

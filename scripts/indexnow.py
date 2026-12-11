@@ -25,7 +25,7 @@ def page_hashes(site,base):
 def changed(old,new):
     prior=old.get('pages',{}) if old.get('base')==new['base'] and old.get('keyId')==new['keyId'] else {}
     return sorted({u for u,h in new['pages'].items() if prior.get(u)!=h}|{u for u in prior if u not in new['pages'] and u.startswith(new['base'])})
-def prepare(site,base,key):
+def prepare(site,base,key,force=False):
     if not key or base!=BASE:
         print('IndexNow disabled or legacy URL; no submission.');return []
     if not KEY_RE.fullmatch(key):raise ValueError('INDEXNOW_KEY must contain 8–128 letters, digits or hyphens')
@@ -34,11 +34,15 @@ def prepare(site,base,key):
     (site/'indexnow-manifest.json').write_text(json.dumps(current,separators=(',',':')),encoding='utf-8')
     try:old=json.loads(get(BASE+'indexnow-manifest.json'))
     except urllib.error.HTTPError as ex:
-        if ex.code!=404:print(f'IndexNow previous manifest HTTP {ex.code}; notification skipped.');return []
+        if ex.code!=404 and not force:print(f'IndexNow previous manifest HTTP {ex.code}; notification skipped. Use manual force to retry.');return []
         old={}
-    except Exception as ex:print('IndexNow previous manifest unavailable; notification skipped:',type(ex).__name__);return []
-    if not isinstance(old,dict) or not isinstance(old.get('pages',{}),dict):return []
-    urls=changed(old,current)
+    except Exception as ex:
+        if not force:print('IndexNow previous manifest unavailable; notification skipped; use manual force to retry:',type(ex).__name__);return []
+        old={}
+    if not isinstance(old,dict) or not isinstance(old.get('pages',{}),dict):
+        if not force:return []
+        old={}
+    urls=sorted(set(current['pages'])|set(changed(old,current))) if force else changed(old,current)
     print(f'IndexNow: {len(urls)} changed public URLs eligible after deployment.');return urls
 
 def notify(key,urls):
@@ -52,7 +56,7 @@ def notify(key,urls):
 if __name__=='__main__':
     key=os.environ.get('INDEXNOW_KEY','').strip()
     if sys.argv[1]=='prepare':
-        try:urls=prepare(pathlib.Path(sys.argv[2]),os.environ['SITE_URL'],key)
+        try:urls=prepare(pathlib.Path(sys.argv[2]),os.environ['SITE_URL'],key,os.environ.get('INDEXNOW_FORCE','').lower()=='true')
         except Exception as ex:print('IndexNow preparation skipped:',type(ex).__name__,str(ex));urls=[]
         if urls:
             with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as f:f.write('urls='+json.dumps(urls,separators=(',',':'))+'\n')

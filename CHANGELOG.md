@@ -1,5 +1,11 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.11.1 — Surname Data & Analytics
+
+- Add source-dated China 2019/2020 top 100 and Japan 2024–2026 estimates, six localized public pages.
+- Optional Cloudflare Web Analytics on the custom domain, privacy text in all source languages; IndexNow manual recovery.
+- Keep exactly one deployment workflow.
+
 ## v1.11.0 — SEO & Discoverability
 
 - 生成436个公开阅读页，保留原有8个网址；地区覆盖47都道府县×7语言，其他详细正文先采用中日英。

@@ -99,3 +99,7 @@ New brand mark, warm editorial visual system, two language tools and a footer-on
 ## v1.2
 
 五个日本生活支援页面（47都道府县、紧急联系、多语言咨询、FAQ、41项材料检查清单）；保留原任务与存储标识。汉字工具扩充了 Unihan 字段与《广韵》展示，完整数据文件需要执行字库构建流程。详见 `V1.2-README.md`。
+
+### v1.11.1 publishing settings
+
+Optional GitHub Actions repository variables `INDEXNOW_KEY` and `CF_WEB_ANALYTICS_TOKEN`. No token means no analytics script. Configure only the official custom domain. IndexNow manual force is available for recovery, not routine publishing. Surname sources and frozen data: `scripts/surnames-data.json`.

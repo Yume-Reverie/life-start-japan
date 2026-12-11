@@ -10,8 +10,10 @@ with tempfile.TemporaryDirectory() as d:
     with patch.object(idx,'get',side_effect=HTTPError(base,404,'not found',None,None)):assert idx.prepare(p,base,key)==[base]
     prior=(p/'indexnow-manifest.json').read_bytes();assert (p/(key+'.txt')).read_text()==key
     with patch.object(idx,'get',return_value=prior):assert idx.prepare(p,base,key)==[]
+    with patch.object(idx,'get',return_value=prior):assert idx.prepare(p,base,key,True)==[base]
     (p/'index.html').write_text('changed')
     with patch.object(idx,'get',return_value=prior):assert idx.prepare(p,base,key)==[base]
     with patch.object(idx,'get',side_effect=TimeoutError()):assert idx.prepare(p,base,key)==[]
+    with patch.object(idx,'get',side_effect=TimeoutError()):assert idx.prepare(p,base,key,True)==[base]
     assert idx.prepare(p,'https://yume-reverie.github.io/life-start-japan/',key)==[]
 print('IndexNow opt-in, first/changed/unchanged, network failure and legacy skip passed; no real request sent.')
