@@ -43,8 +43,20 @@ try:
                     assert hub.locator(f'a[href="#{route}"]').is_visible()
                 boxes=[a.bounding_box() for a in hub.locator(':scope > a').all()]
                 assert all(44<=r['height']<125 for r in boxes),(theme,width,boxes)
-                rows=set(round(r['y']) for r in boxes)
-                assert len(rows)==(2 if width==1440 else 4),(theme,width,rows)
+                # Bounding boxes can differ slightly due to subpixel rounding,
+                # borders or focus/hover styles. Group by actual row geometry.
+                rows=[]
+                for rect in sorted(boxes,key=lambda r:r['y']):
+                    if not rows or abs(rect['y']-rows[-1][0]['y'])>2:
+                        rows.append([rect])
+                    else:
+                        rows[-1].append(rect)
+                cols=4 if width==1440 else 2
+                assert len(rows)==8//cols and all(len(row)==cols for row in rows),(theme,width,rows)
+                for row in rows:
+                    row.sort(key=lambda r:r['x'])
+                    assert all(a['x']+a['width']<=b['x']+2 for a,b in zip(row,row[1:])),(theme,width,row)
+                assert all(max(r['y']+r['height'] for r in a)<=min(r['y'] for r in b)+2 for a,b in zip(rows,rows[1:])),(theme,width,rows)
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
                 page.screenshot(path=str(shots/f'{width}-{theme}-journey.png'),animations='disabled')
             for route in expected:
