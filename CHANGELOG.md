@@ -1,5 +1,12 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.12.0 — Brand Identity & Visual Experience
+
+- Rebuild concept A as a scalable house, sunrise, road and blossom symbol; synchronize favicon, Apple touch and PWA icons.
+- Compact desktop and mobile header; preserve every route, language and reading control.
+- Reduce hero height and blend the original Fuji photograph into the editorial paper background.
+- Maintain five themes, local data, offline shell and deployment reliability.
+
 ## v1.11.2 — Publishing Reliability & Mobile Refinements
 
 - IndexNow: verify published key and manifest, bounded retry, Bing fallback, preserve acknowledged baseline via CI cache; failures are warnings, not deployment failures.
