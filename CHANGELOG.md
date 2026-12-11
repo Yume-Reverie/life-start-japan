@@ -1,5 +1,17 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.14.0 — Guided Life Start
+
+- Five arrival-relative stages and a three-question life check; use existing verified guide routes and personal task storage.
+- Optional reminder dates, explicit task selection, deduplication, and direct links to life events and existing roadmap.
+- Released together with v1.13.0; no separate intermediate deployment.
+
+## v1.13.0 — Modern Experience & Smart Navigation
+
+- Add Modern minimal as the sixth theme, with split hero, purpose-based navigation and a distinct Bento layout.
+- Add multilingual positioning, Japanese subtitle, and the shared dream slogan.
+- Preserve existing five themes, default theme, routes and personal data.
+
 ## v1.12.1 — Header & UI Consistency Fixes
 
 - Move the existing desktop reading-aid control between My life and language; retain its saved value and original mobile placement.
