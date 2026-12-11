@@ -18,7 +18,7 @@ try:
             for prefix in ['', 'life-start-japan/']:
                 for route in ['discover/index.html','discover/zh-CN/regions/tokyo.html','discover/en/guides/arrival.html','discover/my/regions/saitama.html','discover/ja/data/annual.html','discover/zh-CN/data/surnames-china.html','discover/ja/data/surnames-japan.html']:
                     resp=page.goto(base+prefix+route,wait_until='load');assert resp.status==200;assert page.locator('h1').is_visible();assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(route,width);assert page.locator('a.seo-action').is_visible()
-                page.goto(base+prefix+'discover/en/guides/arrival.html');page.locator('a.seo-action').click();page.wait_for_function('document.body.dataset.page==="knowledge"');assert page.locator('#v15-page h1').is_visible()
+                page.goto(base+prefix+'discover/en/guides/arrival.html');page.locator('a.seo-action').click();page.locator('body[data-page="knowledge"]').wait_for(state='attached');page.locator('#v15-page h1').wait_for(state='visible');assert page.locator('#v15-page h1').is_visible()
             for theme in ['editorial','washi','liquid','frost','aurora']:
                 page.evaluate('(t)=>localStorage.setItem("lifestart-theme-v1",t)',theme);page.goto(base+'discover/zh-CN/regions/tokyo.html');assert page.locator('html').get_attribute('data-theme')==theme;assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),theme
             for l in ['ja','zh-CN','zh-Hant','en','ko','vi','my']:
