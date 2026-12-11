@@ -36,7 +36,7 @@ jobs:
       - name: JavaScript and functional regression tests
         run: |
           for f in *.js; do node --check "$f"; done
-          for f in tests/{qa-logic,beta4-content,career-content,rc-content,release-content,v15-content,v16-theme,v162-content,v17-content,v171-content,v172-content,v18-content,v112-worker,v1110-project}.cjs; do node "$f"; done
+          for f in tests/{qa-logic,beta4-content,career-content,rc-content,release-content,v15-content,v16-theme,v162-content,v17-content,v171-content,v172-content,v18-content,v112-worker,v1110-project,v1400-content}.cjs; do node "$f"; done
       - name: Validate content structure and source references
         run: node scripts/check-content.cjs
       - name: Resolve configured Pages origin
@@ -87,6 +87,7 @@ jobs:
           python3 tests/v1112-mobile.py
           python3 tests/v1120-brand.py
           python3 tests/v1121-ui.py
+          python3 tests/v1400-browser.py
       - name: Prepare site files only
         if: github.event_name != 'pull_request'
         run: |

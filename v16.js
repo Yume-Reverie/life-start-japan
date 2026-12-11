@@ -1,7 +1,7 @@
 'use strict';
 /* Theme and shell layer; routes, data and feature renderers remain unchanged. */
 const DS_THEME_KEY='lifestart-theme-v1';
-const DS_THEMES=[['washi','和纸物语','和紙の物語','Washi story'],['editorial','日式杂志','和風エディトリアル','Japan editorial'],['liquid','液态玻璃','リキッドグラス','Liquid glass'],['frost','玻璃拟态','フロストグラス','Frosted glass'],['aurora','极光夜色','オーロラナイト','Aurora night']];
+const DS_THEMES=[['washi','和纸物语','和紙の物語','Washi story'],['editorial','日式杂志','和風エディトリアル','Japan editorial'],['liquid','液态玻璃','リキッドグラス','Liquid glass'],['frost','玻璃拟态','フロストグラス','Frosted glass'],['aurora','极光夜色','オーロラナイト','Aurora night'],['modern','现代简约','モダンミニマル','Modern minimal']];
 const dsText=(z,j,e)=>ls13Label(z,j,e);
 function dsSetTheme(id){if(!DS_THEMES.some(t=>t[0]===id))id='editorial';document.documentElement.dataset.theme=id;try{localStorage.setItem(DS_THEME_KEY,id);}catch{}const s=$('ds-theme-select');if(s)s.value=id;}
 function dsThemeControl(){let s=$('ds-theme-select');if(!s){const wrap=el('label','ds-theme-control');const icon=el('span','ds-theme-icon','◐');icon.setAttribute('aria-hidden','true');s=el('select');s.id='ds-theme-select';s.onchange=()=>dsSetTheme(s.value);wrap.append(icon,s);document.querySelector('.header-inner .languages').append(wrap);}s.setAttribute('aria-label',dsText('外观主题','外観テーマ','Appearance theme'));s.title=s.getAttribute('aria-label');s.replaceChildren(...DS_THEMES.map(([id,z,j,e])=>{const o=el('option','',dsText(z,j,e));o.value=id;return o;}));s.value=document.documentElement.dataset.theme||'editorial';}
