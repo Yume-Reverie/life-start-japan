@@ -171,3 +171,16 @@ body:is([data-page=life-journey],[data-page=language-learning]) #v15-page .v1700
  #v15-page .v1700-hub .v1700-card .v1700-arrow{font-size:.85rem}
  #v15-page .v1700-language-tool{min-height:66px;padding:9px}
 }
+
+/* Mobile hit areas are an invariant, independent of theme and older compact rules.
+   Leave 2px of room above the 44px measured target; never clip long labels. */
+@media(max-width:760px){
+ :root[data-theme] body[data-page=home] #v1400-home .v1701-info :is(a.v1701-info-link,a.v1701-info-head){
+  display:flex!important;box-sizing:border-box!important;
+  min-height:46px!important;min-block-size:46px!important;height:auto!important;max-height:none!important;
+  align-self:stretch;flex-shrink:0;transform:none!important;scale:none!important;
+ }
+ :root[data-theme] body[data-page=home] #v1400-home .v1701-info-links{
+  grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(46px,auto);align-items:stretch;
+ }
+}

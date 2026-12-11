@@ -31,6 +31,15 @@ try:
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(width,theme)
                 assert page.locator('#portal-nav .portal-link').count()==6
                 assert page.locator('#mobile-dock a').count()==5
+                if width==390:
+                    links=page.locator('#v1400-home .v1701-info-link')
+                    assert links.count()==8
+                    for link in links.all():
+                        link.wait_for(state='visible')
+                        box=link.bounding_box()
+                        print(f'Mobile hit area {theme} {link.get_attribute("data-info")}: {box["height"]:.2f}px',flush=True)
+                        assert box['height']>=44,(theme,link.get_attribute('data-info'),box)
+
             # All eight journey entries remain reachable in a compact two-row/four-row grid.
             go('life-journey')
             hub=page.locator('.v1701-journey-hub')
@@ -43,8 +52,20 @@ try:
                     assert hub.locator(f'a[href="#{route}"]').is_visible()
                 boxes=[a.bounding_box() for a in hub.locator(':scope > a').all()]
                 assert all(44<=r['height']<125 for r in boxes),(theme,width,boxes)
-                rows=set(round(r['y']) for r in boxes)
-                assert len(rows)==(2 if width==1440 else 4),(theme,width,rows)
+                # Bounding boxes can differ slightly due to subpixel rounding,
+                # borders or focus/hover styles. Group by actual row geometry.
+                rows=[]
+                for rect in sorted(boxes,key=lambda r:r['y']):
+                    if not rows or abs(rect['y']-rows[-1][0]['y'])>2:
+                        rows.append([rect])
+                    else:
+                        rows[-1].append(rect)
+                cols=4 if width==1440 else 2
+                assert len(rows)==8//cols and all(len(row)==cols for row in rows),(theme,width,rows)
+                for row in rows:
+                    row.sort(key=lambda r:r['x'])
+                    assert all(a['x']+a['width']<=b['x']+2 for a,b in zip(row,row[1:])),(theme,width,row)
+                assert all(max(r['y']+r['height'] for r in a)<=min(r['y'] for r in b)+2 for a,b in zip(rows,rows[1:])),(theme,width,rows)
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
                 page.screenshot(path=str(shots/f'{width}-{theme}-journey.png'),animations='disabled')
             for route in expected:
@@ -56,7 +77,12 @@ try:
                 go('home')
                 a=page.locator(f'.v1701-info-link[data-info="{key}"]')
                 assert a.is_visible()
-                if width==390:assert a.bounding_box()['height']>=44
+                if width==390:
+                    # Read final layout after navigation and theme application, not a transient frame.
+                    page.evaluate('()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))')
+                    box=a.bounding_box()
+                    actual=a.evaluate("(n)=>({minHeight:getComputedStyle(n).minHeight,transform:getComputedStyle(n).transform,theme:document.documentElement.dataset.theme,viewport:innerWidth})")
+                    assert box['height']>=44,(key,box,actual)
                 a.click()
                 page.locator(f'body[data-page="{route}"]').wait_for(state='attached')
                 page.locator(target).wait_for()
