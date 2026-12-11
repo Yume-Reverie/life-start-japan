@@ -36,3 +36,21 @@ const v111ShowOld=showEntry;showEntry=function(r){if(r.kind==='scene'){sceneQuer
 const v111WordOld=renderWords;renderWords=function(root){v111WordOld(root);const grid=root.querySelector('.word-grid'),search=root.querySelector('.word-search'),category=root.querySelector('.word-category');if(!grid)return;const actions=el('div','v111-word-actions'),status=el('p','muted');status.setAttribute('role','status');const more=el('button','secondary'),all=el('button','secondary');more.type=all.type='button';more.textContent=v111T('显示更多','もっと表示','Show more','더 보기','Xem thêm','ပိုမိုပြသရန်');all.textContent=v111T('显示全部','すべて表示','Show all','모두 보기','Xem tất cả','အားလုံး ပြသရန်');let limit=24;function draw(){const cards=[...grid.querySelectorAll('.word-card')];cards.forEach((c,i)=>c.hidden=i>=limit);status.textContent=cards.length?`${Math.min(limit,cards.length)} / ${cards.length}`:'';actions.hidden=cards.length<=limit;}more.onclick=()=>{const first=grid.querySelectorAll('.word-card')[limit];limit+=24;draw();if(first)ls163Reveal(first);};all.onclick=()=>{limit=Infinity;draw();};function reset(){limit=24;draw();}search?.addEventListener('input',reset);category?.addEventListener('change',reset);actions.append(status,more,all);grid.after(actions);draw();};
 const v111RenderOld=v15Render;v15Render=function(){v111RenderOld();v111Enhance();};
 const v111ChromeOld=renderReleaseChrome;renderReleaseChrome=function(){v111ChromeOld();v111Enhance();v111LongPages();};
+
+// v1.12.1: relocate the existing reading control; preserve its ID, listener and saved value.
+function v1121ArrangeReading(){
+  if(typeof window==='undefined'||typeof window.matchMedia!=='function')return;
+  const select=$('reading-mode'),reading=select?.closest('.reading-controls');
+  const controls=document.querySelector('header .languages'),utilities=document.querySelector('header .portal-utilities'),locale=$('locale-select');
+  if(!reading||!controls||!utilities||!locale)return;
+  if(window.matchMedia('(min-width: 1000px)').matches){
+    if(reading.parentElement!==controls||reading.nextElementSibling!==locale)controls.insertBefore(reading,locale);
+  }else if(reading.parentElement!==utilities)utilities.prepend(reading);
+}
+const v1121OldChrome=renderReleaseChrome;
+renderReleaseChrome=function(){v1121OldChrome();v1121ArrangeReading();};
+if(typeof window!=='undefined'&&typeof window.matchMedia==='function'){
+  const v1121Wide=window.matchMedia('(min-width: 1000px)');
+  if(v1121Wide.addEventListener)v1121Wide.addEventListener('change',v1121ArrangeReading);
+  else if(v1121Wide.addListener)v1121Wide.addListener(v1121ArrangeReading);
+}

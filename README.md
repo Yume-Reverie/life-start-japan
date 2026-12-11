@@ -1,6 +1,6 @@
 # LifeStart Japan｜日本生活スタートナビ
 
-**v1.12.0 · Brand Identity & Visual Experience**
+**v1.12.1 · Header & UI Consistency Fixes**
 
 [打开网站 / サイトを開く](https://lifestartjapan.com/) · [公开指南与数据](https://lifestartjapan.com/discover/index.html) · [更新记录](CHANGELOG.md) · [维护与历史文档索引](docs/README.md)
 
@@ -12,11 +12,11 @@
 - 个人生活管理、在留期限、待办、工时、预算、防灾准备与本地备份。
 - 汉字与姓名工具、日语学习、邮编、税费与生活计算、实用资源目录。
 - 七语言、五种主题、阅读辅助、可选 PWA、按需离线数据；公开指南与数据页面可由搜索引擎发现。
-- 本次更新：统一品牌图形与 PWA 图标、紧凑页眉及日式杂志首页图文融合；保留 v1.11.2 的发布可靠性与移动端优化。
+- 本次更新：桌面读音标注归入右侧设置区，统一折叠框的右侧箭头和首页分类图标颜色；保留品牌、五主题及全部功能。
 
 ## 运行、发布与隐私
 
-静态 HTML/CSS/JavaScript；使用本地 HTTP 服务验证存储、剪贴板与离线行为。CI 运行 Node.js、Python 与 Chromium 回归测试，成功后才发布到 GitHub Pages。详见 [部署说明](DEPLOY.md) 与 [当前更新说明](V1.12.0-UPDATE.md)。
+静态 HTML/CSS/JavaScript；使用本地 HTTP 服务验证存储、剪贴板与离线行为。CI 运行 Node.js、Python 与 Chromium 回归测试，成功后才发布到 GitHub Pages。详见 [部署说明](DEPLOY.md) 与 [当前更新说明](V1.12.1-UPDATE.md)。
 
 无需账号；个人计划、偏好与收藏留在浏览器。可选 Cloudflare Web Analytics 仅在正式域名发布时启用页面载入统计，不发送个人计划或计算器输入作为自定义事件。外部服务和 GitHub Pages 适用各自隐私规则。详见 [隐私说明](https://lifestartjapan.com/#privacy-policy)。
 

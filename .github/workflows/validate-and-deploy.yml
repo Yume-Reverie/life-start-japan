@@ -86,6 +86,7 @@ jobs:
           python3 tests/v1110-browser.py
           python3 tests/v1112-mobile.py
           python3 tests/v1120-brand.py
+          python3 tests/v1121-ui.py
       - name: Prepare site files only
         if: github.event_name != 'pull_request'
         run: |
