@@ -21,7 +21,7 @@ const V1401_TX={
 const v1401L=k=>{const a=V1401_TX[k],i=({zh:0,'zh-Hant':0,ja:1,en:2,ko:3,vi:4,my:5})[activeLocale()]??2;return a[i];};
 function v1401SearchIcon(){const s=el('span','v1401-search-icon');s.setAttribute('aria-hidden','true');s.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>';return s;}
 let v1401ReturnFocus=null;
-function v1401Close(){const d=$('v1401-search-dialog');if(d?.open)d.close();}
+function v1401Close(){const d=$('v1401-search-dialog');if(!d?.open)return;const previous=v1401ReturnFocus;v1401ReturnFocus=null;d.close();if(previous?.isConnected)previous.focus({preventScroll:true});}
 function v1401Open(){
  const d=$('v1401-search-dialog');if(!d||d.open)return;
  v1401ReturnFocus=document.activeElement;
@@ -30,7 +30,14 @@ function v1401Open(){
 function v1401Dialog(){
  let d=$('v1401-search-dialog');if(!d){
   d=el('dialog','v1401-dialog');d.id='v1401-search-dialog';d.setAttribute('aria-labelledby','v1401-dialog-title');
-  d.addEventListener('close',()=>{if(v1401ReturnFocus?.isConnected)v1401ReturnFocus.focus();v1401ReturnFocus=null;});
+  // Chromium search inputs may consume Escape to clear a non-empty value.
+  // Handle it before the input default action, while respecting active IME composition.
+  d.addEventListener('keydown',ev=>{
+   if(ev.key==='Escape'&&d.open&&!ev.isComposing&&ev.keyCode!==229){
+    ev.preventDefault();ev.stopPropagation();v1401Close();
+   }
+  },true);
+  d.addEventListener('cancel',ev=>{ev.preventDefault();v1401Close();});
   d.addEventListener('click',ev=>{if(ev.target===d){const r=d.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)v1401Close();}});
   document.body.append(d);
   document.addEventListener('keydown',ev=>{if((ev.ctrlKey||ev.metaKey)&&!ev.altKey&&ev.key.toLowerCase()==='k'&&!ev.isComposing){ev.preventDefault();v1401Open();}});

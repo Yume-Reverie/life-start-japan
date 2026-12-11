@@ -36,6 +36,16 @@ try:
                 assert page.locator('#v1401-dialog-query').evaluate('(n)=>document.activeElement===n')
                 page.keyboard.press('Escape');dialog.wait_for(state='hidden')
                 assert trigger.evaluate('(n)=>document.activeElement===n')
+                # Escape must also close on the first press with a non-empty search input.
+                original=page.locator('#site-search').input_value()
+                trigger.click();dialog.wait_for(state='visible')
+                page.locator('#v1401-dialog-query').fill('未提交の検索')
+                page.keyboard.press('Escape');dialog.wait_for(state='hidden')
+                assert trigger.evaluate('(n)=>document.activeElement===n')
+                assert page.locator('#site-search').input_value()==original
+            trigger.click();dialog.wait_for(state='visible')
+            dialog.locator('.v1401-close').click();dialog.wait_for(state='hidden')
+            assert trigger.evaluate('(n)=>document.activeElement===n')
             page.keyboard.press('Control+k');dialog.wait_for(state='visible')
             page.locator('#v1401-dialog-query').fill('全半角转换')
             page.locator('#v1401-dialog-query').press('Enter')
@@ -57,7 +67,9 @@ try:
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),lang
                     trigger.click();dialog.wait_for(state='visible')
                     assert page.locator('#v1401-dialog-title').inner_text()
+                    page.locator('#v1401-dialog-query').fill('未提交の検索')
                     page.keyboard.press('Escape');dialog.wait_for(state='hidden')
+                    assert trigger.evaluate('(n)=>document.activeElement===n')
             assert not errors,errors
             ctx.close()
         b.close()
