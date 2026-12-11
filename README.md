@@ -1,6 +1,6 @@
 # LifeStart Japan｜日本生活スタートナビ
 
-**v1.17.0 · Unified Life Experience**
+**v1.17.1 · Compact Core Columns**
 
 **日本生活・学习・工作综合支援平台**  
 日本での暮らし・学び・仕事を支える総合生活ナビ
@@ -18,11 +18,11 @@
 - 个人生活管理、在留期限、待办、工时、预算、防灾准备与本地备份。
 - 汉字与姓名工具、日语学习、邮编、税费与生活计算、实用资源目录。
 - 七语言、六种主题、阅读辅助、可选 PWA、按需离线数据；公开指南与数据页面可由搜索引擎发现。
-- 本次更新：合并 v1.15.0–v1.17.0，六主题宽幅、统一生活导航与个人中心、右上角生活搜索、精简首页和主导航；保留旧链接及本地数据。
+- 本次更新：首页核心服务区采用 B+C 组合，保留整齐构图、增加快捷信息栏、缩小纵向留白；六主题及原有功能保留。
 
 ## 运行、发布与隐私
 
-静态 HTML/CSS/JavaScript；使用本地 HTTP 服务验证存储、剪贴板与离线行为。CI 运行 Node.js、Python 与 Chromium 回归测试，成功后才发布到 GitHub Pages。详见 [部署说明](DEPLOY.md) 与 [当前更新说明](V1.17.0-UPDATE.md)。
+静态 HTML/CSS/JavaScript；使用本地 HTTP 服务验证存储、剪贴板与离线行为。CI 运行 Node.js、Python 与 Chromium 回归测试，成功后才发布到 GitHub Pages。详见 [部署说明](DEPLOY.md) 与 [当前更新说明](V1.17.1-UPDATE.md)。
 
 无需账号；个人计划、偏好与收藏留在浏览器。可选 Cloudflare Web Analytics 仅在正式域名发布时启用页面载入统计，不发送个人计划或计算器输入作为自定义事件。外部服务和 GitHub Pages 适用各自隐私规则。详见 [隐私说明](https://lifestartjapan.com/#privacy-policy)。
 

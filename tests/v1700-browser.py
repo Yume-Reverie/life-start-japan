@@ -31,6 +31,16 @@ try:
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(width,theme)
                 assert page.locator('#portal-nav .portal-link').count()==6
                 assert page.locator('#mobile-dock a').count()==5
+            # Verify shortcuts lead to the real existing destinations.
+            for key,route,target in [('todo','my-life','#v1700-tasks'),('expiry','my-life','#v15-expiry'),('hours','my-life','#v15-hours'),('budget','smart-life','.v17-number'),('lookup','tools','#tools-content'),('pay','money-tools','#v15-page'),('dates','date-tools','#v15-page'),('deadline','tools','#tools-content')]:
+                go('home')
+                a=page.locator(f'.v1701-info-link[data-info="{key}"]')
+                assert a.is_visible()
+                if width==390:assert a.bounding_box()['height']>=44
+                a.click()
+                page.locator(f'body[data-page="{route}"]').wait_for(state='attached')
+                page.locator(target).wait_for()
+            go('home')
             page.locator('#v1401-global-search').click()
             dialog=page.locator('#v1401-search-dialog');dialog.wait_for()
             assert dialog.locator('.v1700-cat').count()==6

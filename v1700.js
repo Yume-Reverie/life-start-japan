@@ -43,10 +43,36 @@ function v1700Label(k){return k==='knowledge'?v15ItemLabel('knowledge'):v1700L(k
 function v1700NavLink(r,k,i,cls,active){const a=el('a',cls);a.href='#'+r;a.dataset.destination=r;const label=v1700Label(k);a.setAttribute('aria-label',label);a.append(cls==='portal-link'?lsIcon(i,'nav-icon'):d2Icon(i));if(cls==='portal-link')a.append(el('span','nav-label-full',label),el('span','nav-label-short',label));else a.append(el('span','',label));if(active)a.setAttribute('aria-current','page');return a;}
 function v1700Nav(){const items=[['home','home','home'],['life-journey','journey','planner'],['my-life','personal','home'],['tools','tools','tools'],['language-learning','language','words'],['apps','resources','apps']],g=v1700Group();$('portal-nav').replaceChildren(...items.map(([r,k,i])=>v1700NavLink(r,k,i,'portal-link',g===r)));$('mobile-dock').replaceChildren(...[...items.slice(0,4),['favorites','favorites','favorites']].map(([r,k,i])=>v1700NavLink(r,k,i,'dock-link',r==='favorites'?page===r:r===g&&page!=='favorites')));document.querySelector('header .languages .v15-header-link')?.remove();}
 function v1700Card(r,k,desc,ico,cls=''){const a=el('a','v1700-card '+cls);a.href='#'+r;const c=el('div','v1700-copy');c.append(el('h2','',v1700Label(k)));if(desc)c.append(el('p','',v1700L(desc)));a.append(d2Icon(ico),c,el('span','v1700-arrow','→'));return a;}
+// v1.17.1: compact home information columns, independent of the inner hubs.
+const V1701_LABELS={
+ todo:['待办事项','予定・ToDo','Tasks','할 일','Việc cần làm','လုပ်စရာများ'],
+ expiry:['在留期限','在留期限','Residence expiry','체류 기한','Thời hạn lưu trú','နေထိုင်ခွင့် သက်တမ်း'],
+ hours:['工时记录','勤務時間の記録','Work-hour log','근무시간 기록','Ghi giờ làm','အလုပ်ချိန် မှတ်တမ်း'],
+ budget:['预算与防灾','予算・防災','Budget & safety','예산과 방재','Ngân sách và an toàn','ဘတ်ဂျက်နှင့် ဘေးကင်းရေး'],
+ lookup:['汉字与文字查询','漢字・文字の検索','Kanji & text lookup','한자·문자 검색','Tra cứu chữ Hán','စာလုံး ရှာဖွေမှု'],
+ pay:['工资计算','給与計算','Wage calculator','급여 계산','Tính lương','လုပ်ခ တွက်ချက်မှု'],
+ dates:['日期与年号','日付・年号','Dates & eras','날짜·연호','Ngày và niên hiệu','ရက်စွဲနှင့် ခေတ်အမည်'],
+ deadline:['手续期限计算','手続き期限の計算','Deadline calculator','절차 기한 계산','Tính thời hạn thủ tục','သတ်မှတ်ရက် တွက်ချက်မှု']
+};
+function v1701L(k){return v172L(V1701_LABELS[k]);}
+function v1701FocusLink(a,id){a.onclick=ev=>{ev.preventDefault();goWithFocus('my-life',()=>$(id)?.scrollIntoView({block:'start'}));};return a;}
+function v1701InfoCard(kind){
+ const personal=kind==='personal',route=personal?'my-life':'tools',card=el('article','v1700-card v1700-'+kind+' v1701-info');
+ const head=el('a','v1701-info-head');head.href='#'+route;head.append(d2Icon(personal?'home':'tools'),el('h2','',v1700L(personal?'personal':'tools')),el('span','v1700-arrow','→'));card.append(head);
+ const list=el('div','v1701-info-links');
+ const items=personal?[['my-life','todo','planner','v1700-tasks'],['my-life','expiry','admin','v15-expiry'],['my-life','hours','work','v15-hours'],['smart-life','budget','help',null]]:[['tool:han','lookup','words',null],['money-tools','pay','tools',null],['date-tools','dates','planner',null],['tool:deadline','deadline','admin',null]];
+ for(const [dest,key,ico,target] of items){
+  const a=dest.startsWith('tool:')?v15Tool(dest.slice(5),v1701L(key)):v15A(dest,v1701L(key));
+  a.className='v1701-info-link';a.dataset.info=key;
+  if(target)v1701FocusLink(a,target);
+  a.replaceChildren(d2Icon(ico),el('span','',v1701L(key)));list.append(a);
+ }
+ card.append(list);return card;
+}
 function v1700Home(){const root=$('v1400-home'),hero=document.querySelector('.hero>div:first-child');if(!root||!hero)return;hero.querySelector('.v1400-brandline')?.remove();const brand=root.querySelector('.v1400-brandline');if(brand)$('hero-description').after(brand);$('privacy').textContent=v1401L('privacy');
  const f=$('site-search-form');document.querySelector('.portal-utilities').append(f);f.hidden=true;f.classList.remove('v18-search-form');root.replaceChildren();$('hero-search-slot').replaceChildren();$('d2-major-slot').replaceChildren();
  const grid=el('div','v1700-core'),j=el('article','v1700-journey'),main=el('a','v1700-journey-main');main.href='#life-journey';main.append(el('span','v1700-kicker','LIFE JOURNEY'),el('h2','',v1700L('title')),el('p','',v1700L('desc')),el('span','v1700-arrow','→'));const shortcuts=el('div','v1700-shortcuts');for(const [r,k] of [['life-start','stages'],['life-check','check'],['planner','roadmap'],['guide','guides']])shortcuts.append(v15A(r,v1700L(k)));j.append(main,shortcuts);
- grid.append(j,v1700Card('my-life','personal','personalDesc','home','v1700-personal'),v1700Card('tools','tools','toolsDesc','tools','v1700-tools'));root.append(grid);
+ grid.append(j,v1701InfoCard('personal'),v1701InfoCard('tools'));root.append(grid);
  document.querySelectorAll('#home-links .v15-hub,#home-links .v17-home,#home-links .v172-problems,#home-links .v18-unified').forEach(n=>n.remove());if(activeLocale()==='zh-Hant'){translateTraditionalDOM(hero);translateTraditionalDOM(root);}}
 v1401Home=v1700Home;
 function v1700Hub(root,lang){const h=el('div','v1700-head');h.append(el('span','v1700-kicker',lang?'LANGUAGE':'LIFE JOURNEY'),el('h1','',v1700L(lang?'language':'title')));if(!lang)h.append(el('p','muted',v1700L('desc')));root.append(h);if(!lang)root.append(v1700Card('life-check','check','checkdesc','planner','v1700-highlight'));const grid=el('div','v1700-hub');for(const [r,k,i] of (lang?V1700_LANG:V1700_J).filter(x=>!['life-journey','life-check','language-learning'].includes(x[0])))grid.append(v1700Card(r,k,null,i));if(lang){const a=v15Tool('han',v15ItemLabel('tool:han'));a.classList.add('v1700-language-tool');grid.append(a);}root.append(grid);}

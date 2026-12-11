@@ -83,3 +83,50 @@ body:not([data-page=home]) :is(#v15-page,#career-page,#housing-page,#project-pag
  :root[data-theme=modern] body[data-page=home] .hero h1{font-size:clamp(1.8rem,7vw,2.6rem)!important}
 }
 @media(prefers-contrast:more),(forced-colors:active){:root[data-theme=modern] .v1700-journey-main{background:var(--ds-surface);color:var(--ds-text)}:root[data-theme=modern] .v1700-journey-main :is(.v1700-kicker,p,.v1700-arrow){color:var(--ds-text)}.v1700-core>*{border:2px solid currentColor!important}}
+
+/* v1.17.1: B+C — aligned columns with useful links instead of empty space.
+   Scoped to the home core. Content can grow with translation and zoom. */
+body[data-page=home] #v1400-home{margin:14px 0 18px!important}
+#v1400-home .v1700-core{gap:12px;align-items:stretch}
+#v1400-home .v1700-journey-main{min-height:0;flex:1;padding:14px 18px 8px;gap:0;justify-content:center}
+#v1400-home .v1700-kicker{font-size:.66rem;margin:0 0 5px;line-height:1.35}
+#v1400-home .v1700-journey h2,#v1400-home .v1701-info h2{font-size:clamp(1.12rem,1.5vw,1.42rem);line-height:1.3;margin:0 0 5px}
+#v1400-home .v1700-journey p{font-size:.84rem;line-height:1.45;margin:0}
+#v1400-home .v1700-journey-main>.v1700-arrow{margin:5px 0 0;font-size:1rem;line-height:1.15}
+#v1400-home .v1700-shortcuts{gap:5px;padding:0 18px 12px}
+#v1400-home .v1700-shortcuts a{min-height:31px;box-sizing:border-box;padding:4px 6px;line-height:1.25;font-size:.76rem}
+#v1400-home .v1701-info{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:14px 18px 12px;gap:7px;min-height:0}
+#v1400-home .v1701-info-head{display:flex;align-items:center;gap:8px;color:var(--ds-text);text-decoration:none;min-width:0}
+#v1400-home .v1701-info-head h2{flex:1;min-width:0;margin:0}
+#v1400-home .v1701-info-head>.d2-icon{width:28px;height:28px;box-sizing:border-box;padding:4px;background:var(--ds-soft);border-radius:6px;color:var(--ds-accent);flex:none}
+#v1400-home .v1701-info-head>.v1700-arrow{margin:0;font-size:1rem;flex:none}
+#v1400-home .v1701-info-links{display:grid;grid-template-columns:minmax(0,1fr);gap:1px;align-content:start;min-width:0}
+#v1400-home .v1701-info-link{display:flex;align-items:center;gap:7px;min-height:30px;padding:4px 0;box-sizing:border-box;border-bottom:1px solid var(--ds-line);color:var(--ds-text);font-size:.83rem;line-height:1.35;text-decoration:none;min-width:0}
+#v1400-home .v1701-info-link:last-child{border-bottom:0}
+#v1400-home .v1701-info-link>.d2-icon{width:17px;height:17px;padding:0;color:var(--ds-accent);flex:none}
+#v1400-home .v1701-info-link span{min-width:0;overflow-wrap:anywhere}
+#v1400-home .v1701-info-link:hover,#v1400-home .v1701-info-head:hover{color:var(--ds-accent)}
+:root[data-theme=editorial] #v1400-home .v1700-core{gap:0;padding-block:8px}
+:root[data-theme=modern] #v1400-home .v1700-core{gap:10px 16px}
+:root[data-theme=modern] #v1400-home .v1700-journey-main{min-height:150px;padding:18px 20px 12px;justify-content:flex-end}
+:root[data-theme=modern] #v1400-home .v1700-journey h2{font-size:clamp(1.35rem,2vw,1.85rem)}
+:root[data-theme=modern] #v1400-home .v1700-shortcuts{padding:7px 14px 12px}
+:root[data-theme=modern] #v1400-home .v1701-info{padding:11px 15px 9px;gap:4px}
+:root[data-theme=modern] #v1400-home .v1701-info-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+:root[data-theme=modern] #v1400-home .v1701-info-link{min-height:28px;padding-block:3px}
+:root[data-theme=modern] #v1400-home .v1701-info-link:nth-last-child(-n+2){border-bottom:0}
+@media(max-width:760px){
+ body[data-page=home] #v1400-home{margin:12px 0 16px!important}
+ #v1400-home .v1700-core,:root[data-theme=editorial] #v1400-home .v1700-core,:root[data-theme=modern] #v1400-home .v1700-core{gap:8px}
+ :root[data-theme=editorial] #v1400-home .v1700-core{padding:0}
+ #v1400-home .v1700-journey-main,:root[data-theme=modern] #v1400-home .v1700-journey-main{min-height:0;padding:13px 12px 9px}
+ #v1400-home .v1700-shortcuts,:root[data-theme=modern] #v1400-home .v1700-shortcuts{padding:0 10px 10px}
+ #v1400-home .v1700-shortcuts a{min-height:44px}
+ #v1400-home .v1701-info,:root[data-theme=modern] #v1400-home .v1701-info{padding:10px;gap:4px}
+ #v1400-home .v1701-info-head{gap:5px;min-height:44px}
+ #v1400-home .v1701-info-head h2{font-size:1rem}
+ #v1400-home .v1701-info-head>.d2-icon{width:23px;height:23px;padding:2px}
+ #v1400-home .v1701-info-links,:root[data-theme=modern] #v1400-home .v1701-info-links{grid-template-columns:minmax(0,1fr)}
+ #v1400-home .v1701-info-link,:root[data-theme=modern] #v1400-home .v1701-info-link{min-height:44px;font-size:.76rem;gap:5px}
+ :root[data-theme=modern] #v1400-home .v1701-info-link:nth-last-child(2){border-bottom:1px solid var(--ds-line)}
+}

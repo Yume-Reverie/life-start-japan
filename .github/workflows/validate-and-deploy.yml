@@ -94,7 +94,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: ui-review-v1.17.0
+          name: ui-review-v1.17.1
           path: ui-review/*.png
           if-no-files-found: ignore
           retention-days: 7
