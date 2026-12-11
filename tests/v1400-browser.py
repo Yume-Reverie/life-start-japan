@@ -22,7 +22,7 @@ try:
             page.locator('html[data-theme="modern"]').wait_for(state='attached')
             assert page.locator('#v1400-home .v1400-need').count()==5
             assert page.locator('#v1400-home .v1400-tile').count()==4
-            assert page.locator('#hero-search-slot #site-search').is_visible()
+            assert page.locator('#v1400-home .v1400-needs #site-search').is_visible()
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),width
             page.reload()
             assert page.locator('html').get_attribute('data-theme')=='modern'

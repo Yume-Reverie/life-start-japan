@@ -8,7 +8,7 @@ def exercise(page,url):
     errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
     def go(route):
         page.goto(url+'?lang=zh-CN#'+route,wait_until='load');page.wait_for_function('(r)=>document.body.dataset.page===r',arg='knowledge' if route.startswith('knowledge-') else route)
-    go('home');assert page.locator('#site-search-form:visible').count()==1;assert page.locator('.v172-search-form').count()==0;assert page.locator('.v18-unified #site-search').is_visible();assert page.locator('#hero-search-slot').locator('form').count()==1
+    go('home');assert page.locator('#site-search-form:visible').count()==1;assert page.locator('.v172-search-form').count()==0;assert page.locator('.v18-unified #site-search').is_visible();assert page.locator('#hero-search-slot').locator('form').count()==0;assert page.locator('#v1400-home .v1400-needs #site-search').is_visible()
     assert page.locator('.v18-more-problems,.v172-examples').count()==0
     sizes=page.locator('#ds-quick-slot h2,#home-links .v17-home h2,.v18-unified h2').evaluate_all('(a)=>a.map(e=>getComputedStyle(e).fontSize)');assert len(set(sizes))==1,sizes
     for theme in ['editorial','washi','liquid','frost','aurora']:

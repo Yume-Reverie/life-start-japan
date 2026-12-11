@@ -1,5 +1,12 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.14.1 — Compact Home & Global Search
+
+- Move homepage search into the needs list; add a global native search dialog, Ctrl/Command+K and quick links, reusing the existing search engine.
+- Integrate brand subtitle and dream slogan into the hero, shorten privacy summary and compact journey and service tiles.
+- Rebuild Modern minimal's homepage with a restrained teal-neutral palette, narrower reading width, split hero and photographic journey card using existing local artwork.
+- Preserve six themes, all routes, stored preferences, tasks, and PWA identity.
+
 ## v1.14.0 — Guided Life Start
 
 - Five arrival-relative stages and a three-question life check; use existing verified guide routes and personal task storage.

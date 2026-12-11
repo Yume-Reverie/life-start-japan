@@ -1,0 +1,82 @@
+"""Global search and compact home regression, exercising real navigation."""
+import functools,http.server,threading,pathlib,os
+from playwright.sync_api import sync_playwright
+root=pathlib.Path(__file__).resolve().parent.parent
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*args):pass
+    def copyfile(self,source,outputfile):
+        try:super().copyfile(source,outputfile)
+        except (BrokenPipeError,ConnectionResetError):pass
+server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=str(root)))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+base=f'http://127.0.0.1:{server.server_port}/'
+try:
+    with sync_playwright() as p:
+        exe=os.environ.get('CHROMIUM_EXECUTABLE')
+        b=p.chromium.launch(headless=True,**({'executable_path':exe} if exe else {}),args=['--no-sandbox'])
+        for width in [320,390,1024,1440]:
+            ctx=b.new_context(viewport={'width':width,'height':900},service_workers='block');page=ctx.new_page();errors=[]
+            page.on('pageerror',lambda e:errors.append(str(e)))
+            page.goto(base+'?lang=zh-CN#home')
+            inline=page.locator('#v1400-home .v1400-needs #site-search')
+            trigger=page.locator('#v1401-global-search')
+            dialog=page.locator('#v1401-search-dialog')
+            inline.wait_for()
+            for theme in ['editorial','washi','liquid','frost','aurora','modern']:
+                page.locator('#ds-theme-select').select_option(theme)
+                assert inline.is_visible() and trigger.is_visible()
+                assert page.locator('#hero-search-slot #site-search').count()==0
+                assert page.locator('.hero .v1400-brandline').count()==1
+                assert page.locator('#site-search-form').count()==1
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(width,theme)
+                if width==1440:
+                    assert page.locator('.hero').bounding_box()['height']<320,(theme,'hero')
+                    feature_height=page.locator('.v1400-feature').bounding_box()['height']
+                    needs_height=page.locator('.v1400-needs').bounding_box()['height']
+                    print(f'Home layout {width}px {theme}: feature={feature_height:.1f}px needs={needs_height:.1f}px',flush=True)
+                    assert feature_height<330,(theme,'feature',feature_height,needs_height)
+                    if theme=='modern':
+                        assert page.locator('.shell').bounding_box()['width']<=1161,'modern content width'
+                trigger.click();dialog.wait_for(state='visible')
+                assert page.locator('#v1401-dialog-query').evaluate('(n)=>document.activeElement===n')
+                page.keyboard.press('Escape');dialog.wait_for(state='hidden')
+                assert trigger.evaluate('(n)=>document.activeElement===n')
+                # Escape must also close on the first press with a non-empty search input.
+                original=page.locator('#site-search').input_value()
+                trigger.click();dialog.wait_for(state='visible')
+                page.locator('#v1401-dialog-query').fill('未提交の検索')
+                page.keyboard.press('Escape');dialog.wait_for(state='hidden')
+                assert trigger.evaluate('(n)=>document.activeElement===n')
+                assert page.locator('#site-search').input_value()==original
+            trigger.click();dialog.wait_for(state='visible')
+            dialog.locator('.v1401-close').click();dialog.wait_for(state='hidden')
+            assert trigger.evaluate('(n)=>document.activeElement===n')
+            page.keyboard.press('Control+k');dialog.wait_for(state='visible')
+            page.locator('#v1401-dialog-query').fill('全半角转换')
+            page.locator('#v1401-dialog-query').press('Enter')
+            page.locator('body[data-page="search"]').wait_for(state='attached')
+            page.locator('.result-card').first.wait_for()
+            assert '全半角转换' in page.locator('#search-page').inner_text()
+            assert page.locator('#site-search-form').count()==1
+            page.goto(base+'?lang=zh-CN#tools');trigger.wait_for()
+            trigger.click();dialog.wait_for(state='visible')
+            dialog.locator('a[href="#life-start"]').click()
+            page.locator('body[data-page="life-start"]').wait_for(state='attached')
+            assert not dialog.is_visible()
+            page.goto(base+'?lang=zh-CN#home');inline.wait_for()
+            inline.fill('房东不退押金怎么办');page.locator('#site-search-submit').click()
+            page.locator('.v172-problem-card').first.wait_for()
+            if width==390:
+                for lang in ['zh-CN','zh-Hant','ja','en','ko','vi','my']:
+                    page.goto(base+'?lang='+lang+'#home');inline.wait_for()
+                    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),lang
+                    trigger.click();dialog.wait_for(state='visible')
+                    assert page.locator('#v1401-dialog-title').inner_text()
+                    page.locator('#v1401-dialog-query').fill('未提交の検索')
+                    page.keyboard.press('Escape');dialog.wait_for(state='hidden')
+                    assert trigger.evaluate('(n)=>document.activeElement===n')
+            assert not errors,errors
+            ctx.close()
+        b.close()
+finally:server.shutdown()
+print('v1.14.1 compact home, global search, keyboard, quick links, actual results, six themes and seven locales passed.')
