@@ -11,7 +11,7 @@ def exercise(page,url):
         page.wait_for_function('(r)=>document.body.dataset.page===r',arg='knowledge' if route.startswith('knowledge-') else route)
     go('home');assert page.locator('.v172-examples button').count()==0
     assert page.locator('#reading-mode').input_value()=='off'
-    page.locator('#site-search').fill('房东不退押金怎么办');page.locator('#site-search-submit').click();page.wait_for_selector('.v172-problem-card')
+    page.locator('#v1401-global-search').click();page.locator('#v1401-dialog-query').fill('房东不退押金怎么办');page.locator('#v1401-dialog-query').press('Enter');page.wait_for_selector('.v172-problem-card')
     assert '房东不退押金' in page.locator('.v172-problem-card').first.inner_text();page.locator('.v172-problem-card button').first.click();page.wait_for_function('document.body.dataset.page==="life-rights"');page.locator('#v17-right-housing-rights').wait_for(state='visible');assert page.locator('#v17-right-housing-rights').is_visible()
     go('life-events','ko');assert '이사' in page.locator('[data-event=moving]').inner_text();assert page.locator('.v172-fallback-note').is_visible();page.locator('[data-event=moving]').click();assert '초기 비용' in page.locator('.v17-plan-list').inner_text();go('knowledge-renew','ko');assert page.locator('#v15-page [lang=en]').count()>0
     go('life-events');page.locator('[data-event=moving]').click();page.locator('.v17-plan-list input').first.uncheck();page.locator('#v15-page input[type=date]').fill('2027-02-01');assert not page.locator('.v17-plan-list input').first.is_checked()

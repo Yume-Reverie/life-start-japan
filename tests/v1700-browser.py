@@ -1,0 +1,63 @@
+"""Real browser snapshots, unified navigation and preserved personal data."""
+import functools,http.server,threading,pathlib,os
+from playwright.sync_api import sync_playwright
+root=pathlib.Path(__file__).resolve().parent.parent
+shots=root/'ui-review';shots.mkdir(exist_ok=True)
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*args):pass
+    def copyfile(self,source,outputfile):
+        try:super().copyfile(source,outputfile)
+        except (BrokenPipeError,ConnectionResetError):pass
+server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=str(root)))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+base=f'http://127.0.0.1:{server.server_port}/'
+try:
+    with sync_playwright() as p:
+        exe=os.environ.get('CHROMIUM_EXECUTABLE')
+        b=p.chromium.launch(headless=True,**({'executable_path':exe} if exe else {}),args=['--no-sandbox'])
+        for width in [390,1440]:
+            ctx=b.new_context(viewport={'width':width,'height':900},service_workers='block');page=ctx.new_page();errors=[]
+            page.on('pageerror',lambda e:errors.append(str(e)))
+            def go(route,lang='zh-CN'):
+                page.goto(base+'?lang='+lang+'#'+route)
+                page.locator('#v1401-global-search').wait_for()
+            go('home')
+            for theme in ['editorial','washi','liquid','frost','aurora','modern']:
+                page.locator('#ds-theme-select').select_option(theme)
+                page.locator('html[data-theme="'+theme+'"]').wait_for(state='attached')
+                page.screenshot(path=str(shots/f'{width}-{theme}-home.png'),animations='disabled')
+                assert page.locator('.v1700-core > *').count()==3
+                assert page.locator('#site-search-form').count()==1 and not page.locator('#site-search').is_visible()
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(width,theme)
+                assert page.locator('#portal-nav .portal-link').count()==6
+                assert page.locator('#mobile-dock a').count()==5
+            page.locator('#v1401-global-search').click()
+            dialog=page.locator('#v1401-search-dialog');dialog.wait_for()
+            assert dialog.locator('.v1700-cat').count()==6
+            dialog.locator('[data-category=housing]').click()
+            assert dialog.locator('.v1700-question').filter(has_text='房东').count()==1
+            page.screenshot(path=str(shots/f'{width}-search.png'),animations='disabled')
+            dialog.locator('.v1700-question').filter(has_text='房东').click()
+            page.locator('.v172-problem-card').first.wait_for()
+            for route in ['life-journey','life-start','life-check','planner','life-events','guide','knowledge','local-life','life-rights','my-life','smart-life','favorites','language-learning','words','phrases']:
+                go(route);page.locator('.v1700-subnav').wait_for()
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(width,route)
+                if route in ['life-journey','my-life','smart-life']:page.screenshot(path=str(shots/f'{width}-{route}.png'),animations='disabled')
+            go('my-life')
+            page.evaluate("""()=>{v15State.tasks.push({id:'test-unified',title:'Unified task',date:'',done:false});v15State.smart.income=200000;v15State.smart.variable=30000;v15State.smart.costs=[{name:'Rent',amount:60000,day:1}];v15Save();}""")
+            page.reload();page.locator('.v15-metrics').wait_for()
+            assert '110,000' in page.locator('.v15-metrics').inner_text()
+            assert 'Unified task' in page.locator('#v15-page').inner_text()
+            page.locator('.v1700-subnav a[href="#smart-life"]').click()
+            page.locator('.v17-number').wait_for();assert '110,000' in page.locator('.v17-number').inner_text()
+            assert page.locator('.v18-schedule').is_visible()
+            for lang in ['zh-CN','zh-Hant','ja','en','ko','vi','my']:
+                go('home',lang);assert page.locator('.v1700-core > *').count()==3
+                page.locator('#v1401-global-search').click();dialog.wait_for()
+                assert dialog.locator('.v1700-cat').count()==6
+                page.keyboard.press('Escape');dialog.wait_for(state='hidden')
+            assert not errors,errors
+            ctx.close()
+        b.close()
+finally:server.shutdown()
+print('Unified navigation, six themes, seven languages, search, legacy URLs and data passed; screenshots captured.')

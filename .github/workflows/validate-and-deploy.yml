@@ -89,6 +89,15 @@ jobs:
           python3 tests/v1121-ui.py
           python3 tests/v1400-browser.py
           python3 tests/v1401-browser.py
+          python3 tests/v1700-browser.py
+      - name: Upload browser design review screenshots
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: ui-review-v1.17.0
+          path: ui-review/*.png
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Prepare site files only
         if: github.event_name != 'pull_request'
         run: |
