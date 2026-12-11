@@ -24,6 +24,7 @@ jobs:
     timeout-minutes: 15
     outputs:
       indexnow_urls: ${{ steps.indexnow.outputs.urls }}
+      indexnow_manifest_digest: ${{ steps.indexnow.outputs.manifest_digest }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -66,6 +67,7 @@ jobs:
           node scripts/build-discovery.cjs . "$SITE_URL"
           python3 tests/v1110-discovery.py
           python3 tests/v1110-indexnow.py
+          python3 tests/v1112-indexnow.py
           python3 tests/v1111-analytics.py
           python3 tests/v1111-surnames.py
           python3 tests/v162-catalog.py
@@ -82,6 +84,7 @@ jobs:
           python3 tests/v18-browser.py
           python3 tests/v112-domain.py
           python3 tests/v1110-browser.py
+          python3 tests/v1112-mobile.py
       - name: Prepare site files only
         if: github.event_name != 'pull_request'
         run: |
@@ -97,6 +100,15 @@ jobs:
           SITE_URL: ${{ steps.site.outputs.url }}
           CF_WEB_ANALYTICS_TOKEN: ${{ vars.CF_WEB_ANALYTICS_TOKEN }}
         run: python3 scripts/configure-analytics.py _site
+      - name: Restore last acknowledged IndexNow manifest
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.INDEXNOW_KEY != ''
+        continue-on-error: true
+        uses: actions/cache/restore@v5
+        with:
+          path: .indexnow-accepted.json
+          key: indexnow-accepted-v1-main-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            indexnow-accepted-v1-main-
       - name: Prepare optional IndexNow changes
         if: github.event_name != 'pull_request'
         id: indexnow
@@ -104,6 +116,7 @@ jobs:
           SITE_URL: ${{ steps.site.outputs.url }}
           INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY }}
           INDEXNOW_FORCE: ${{ inputs.indexnow_force }}
+          INDEXNOW_ACCEPTED_PATH: .indexnow-accepted.json
         run: python3 scripts/indexnow.py prepare _site
       # Same Pages tar layout as the official upload-pages-artifact composite,
       # but use a Node 24 upload-artifact action directly (no nested Node 20).
@@ -141,9 +154,20 @@ jobs:
         with:
           persist-credentials: false
       - name: Notify IndexNow after successful publish
+        id: indexnow_notify
         if: needs.validate.outputs.indexnow_urls != '' && steps.indexnow_checkout.outcome == 'success'
         continue-on-error: true
         env:
           INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY }}
           INDEXNOW_URLS: ${{ needs.validate.outputs.indexnow_urls }}
+          INDEXNOW_MANIFEST_DIGEST: ${{ needs.validate.outputs.indexnow_manifest_digest }}
+          INDEXNOW_ACCEPTED_PATH: .indexnow-accepted.json
         run: python3 scripts/indexnow.py notify
+      - name: Save acknowledged IndexNow manifest
+        if: steps.indexnow_notify.outputs.accepted == 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v5
+        with:
+          path: .indexnow-accepted.json
+          key: indexnow-accepted-v1-main-${{ github.run_id }}-${{ github.run_attempt }}
+

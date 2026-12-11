@@ -1,5 +1,12 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.11.2 — Publishing Reliability & Mobile Refinements
+
+- IndexNow: verify published key and manifest, bounded retry, Bing fallback, preserve acknowledged baseline via CI cache; failures are warnings, not deployment failures.
+- Mobile dock: My life replaces the roadmap shortcut; the existing planner route and data remain available.
+- Refine the two glass materials and mobile dock across all five themes; add responsive and IndexNow regression tests.
+- Consolidate the repository's current README and archive index without deleting historical records.
+
 ## v1.11.1 — Surname Data & Analytics
 
 - Add source-dated China 2019/2020 top 100 and Japan 2024–2026 estimates, six localized public pages.
