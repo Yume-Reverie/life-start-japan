@@ -31,6 +31,15 @@ try:
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(width,theme)
                 assert page.locator('#portal-nav .portal-link').count()==6
                 assert page.locator('#mobile-dock a').count()==5
+                if width==390:
+                    links=page.locator('#v1400-home .v1701-info-link')
+                    assert links.count()==8
+                    for link in links.all():
+                        link.wait_for(state='visible')
+                        box=link.bounding_box()
+                        print(f'Mobile hit area {theme} {link.get_attribute("data-info")}: {box["height"]:.2f}px',flush=True)
+                        assert box['height']>=44,(theme,link.get_attribute('data-info'),box)
+
             # All eight journey entries remain reachable in a compact two-row/four-row grid.
             go('life-journey')
             hub=page.locator('.v1701-journey-hub')
@@ -68,7 +77,12 @@ try:
                 go('home')
                 a=page.locator(f'.v1701-info-link[data-info="{key}"]')
                 assert a.is_visible()
-                if width==390:assert a.bounding_box()['height']>=44
+                if width==390:
+                    # Read final layout after navigation and theme application, not a transient frame.
+                    page.evaluate('()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))')
+                    box=a.bounding_box()
+                    actual=a.evaluate("(n)=>({minHeight:getComputedStyle(n).minHeight,transform:getComputedStyle(n).transform,theme:document.documentElement.dataset.theme,viewport:innerWidth})")
+                    assert box['height']>=44,(key,box,actual)
                 a.click()
                 page.locator(f'body[data-page="{route}"]').wait_for(state='attached')
                 page.locator(target).wait_for()
