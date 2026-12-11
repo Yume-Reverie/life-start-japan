@@ -1,8 +1,4 @@
 {
-  "version": "1.14.0",
-  "name": "Modern Experience & Guided Life Start",
-  "includes": [
-    "1.13.0",
-    "1.14.0"
-  ]
+  "version": "1.14.1",
+  "name": "Compact Home & Global Search"
 }

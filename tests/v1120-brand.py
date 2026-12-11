@@ -31,7 +31,7 @@ try:
                 page.wait_for_function('document.querySelector("header .brand img")?.naturalWidth>0')
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(width,theme)
                 assert page.locator('#locale-select').is_visible() and page.locator('#ds-theme-select').is_visible()
-                assert page.locator('#hero-search-slot #site-search').is_visible()
+                assert page.locator('#v1400-home .v1400-needs #site-search').is_visible()
                 if width==1440:
                     assert abs(page.locator('header .brand').bounding_box()['y']-page.locator('#portal-nav').bounding_box()['y'])<45
                     assert page.locator('.hero').bounding_box()['height']<390
