@@ -103,3 +103,25 @@ body[data-page=home] .hero .privacy{font-size:.75rem;line-height:1.5}
  :root[data-theme=modern] #v1400-home .v1400-needs{padding:4px 0}
 }
 @media(prefers-contrast:more),(forced-colors:active){:root[data-theme=modern] #v1400-home .v1400-feature{background:var(--ds-surface);color:var(--ds-text);border:2px solid currentColor}:root[data-theme=modern] #v1400-home .v1400-feature :is(.v1400-kicker,p,.v1400-cta){color:var(--ds-text)}.v1401-dialog::backdrop{backdrop-filter:none}}
+
+/* Compact home: let each column size to its own content instead of inheriting
+   the other column's height. Keep text expandable under zoom / long locales. */
+:root[data-theme=modern] body[data-page=home] .shell{max-width:1160px!important}
+#v1400-home .v1400-needs,#v1400-home .v1400-feature{box-sizing:border-box;margin:0}
+#v1400-home .v1400-needs .v1401-inline-search{display:block;min-height:0!important;height:auto!important;max-width:100%;width:100%;box-sizing:border-box}
+#v1400-home #site-search-form.v18-search-form{min-height:0!important;height:auto!important;width:100%;max-width:100%!important}
+#v1400-home #site-search-form #site-search{flex:1 1 0;width:0;max-width:100%;line-height:1.4!important;height:auto!important}
+#v1400-home #site-search-form #site-search-submit{flex:0 0 auto;line-height:1.4!important;height:auto!important}
+#v1400-home .v1400-need{box-sizing:border-box;margin:0;line-height:1.4!important;height:auto!important}
+#v1400-home .v1400-need .d2-icon{padding:0;max-width:19px;max-height:19px}
+@media(min-width:761px){
+ #v1400-home .v1400-feature,:root[data-theme=modern] #v1400-home .v1400-feature{align-self:start;min-height:232px!important;height:auto!important;max-height:none;padding:20px}
+ #v1400-home .v1400-feature-copy{align-self:center}
+ :root[data-theme=modern] #v1400-home .v1400-feature-copy{align-self:flex-end}
+ #v1400-home .v1400-needs h2{margin:0 0 6px!important;line-height:1.35!important}
+ #v1400-home .v1400-need,:root[data-theme=modern] #v1400-home .v1400-need{min-height:36px!important;padding-block:5px!important}
+}
+@media(max-width:760px){
+ #v1400-home .v1400-feature{align-self:start}
+ #v1400-home .v1400-need,:root[data-theme=modern] #v1400-home .v1400-need{min-height:44px!important}
+}

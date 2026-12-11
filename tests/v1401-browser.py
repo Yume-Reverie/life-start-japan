@@ -31,7 +31,12 @@ try:
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(width,theme)
                 if width==1440:
                     assert page.locator('.hero').bounding_box()['height']<320,(theme,'hero')
-                    assert page.locator('.v1400-feature').bounding_box()['height']<330,(theme,'feature')
+                    feature_height=page.locator('.v1400-feature').bounding_box()['height']
+                    needs_height=page.locator('.v1400-needs').bounding_box()['height']
+                    print(f'Home layout {width}px {theme}: feature={feature_height:.1f}px needs={needs_height:.1f}px',flush=True)
+                    assert feature_height<330,(theme,'feature',feature_height,needs_height)
+                    if theme=='modern':
+                        assert page.locator('.shell').bounding_box()['width']<=1161,'modern content width'
                 trigger.click();dialog.wait_for(state='visible')
                 assert page.locator('#v1401-dialog-query').evaluate('(n)=>document.activeElement===n')
                 page.keyboard.press('Escape');dialog.wait_for(state='hidden')
