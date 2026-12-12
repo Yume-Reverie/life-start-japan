@@ -7,7 +7,7 @@ function v2020Header(){
  const header=document.querySelector('header'),row=header?.querySelector('.languages'),reading=header?.querySelector('.reading-controls'),search=$('v1401-global-search');if(!header||!row||!reading||!search)return;
  if(v2020Narrow.matches){
   header.classList.add('v2020-mobile-header');if(search.parentElement!==header)header.append(search);
-  if(reading.parentElement!==row)row.append(reading);
+  if(reading.parentElement!==header||reading.nextElementSibling!==search)header.insertBefore(reading,search);
  }else{
   header.classList.remove('v2020-mobile-header');if(search.parentElement!==row)row.append(search);
   if(typeof v1121ArrangeReading==='function')v1121ArrangeReading();

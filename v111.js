@@ -43,6 +43,8 @@ function v1121ArrangeReading(){
   const select=$('reading-mode'),reading=select?.closest('.reading-controls');
   const controls=document.querySelector('header .languages'),utilities=document.querySelector('header .portal-utilities'),locale=$('locale-select');
   if(!reading||!controls||!utilities||!locale)return;
+  // The narrow header owns placement below 761px, including direct desktop-to-phone resizes.
+  if(window.matchMedia('(max-width:760px)').matches&&reading.parentElement?.classList.contains('v2020-mobile-header'))return;
   if(window.matchMedia('(min-width: 1000px)').matches){
     if(reading.parentElement!==controls||reading.nextElementSibling!==locale)controls.insertBefore(reading,locale);
   }else if(reading.parentElement!==utilities)utilities.prepend(reading);

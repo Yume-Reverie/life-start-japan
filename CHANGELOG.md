@@ -1,5 +1,9 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.20.3 — Mobile Header Polish
+
+- Move the existing reading selector immediately left of search on mobile; three equal-width preferences on the second row. Preserve desktop layout and reading selection on resize.
+
 ## v1.20.2 — Theme Artwork & Service Compare
 
 - Washi default for new visitors; stored preferences preserved. Distinct local artwork for all seven themes, modern split hero, mobile header toolbar and Washi journey surface fix.
