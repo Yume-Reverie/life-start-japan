@@ -1,5 +1,12 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.20.0 — Modern & Seiran
+
+- Modern: blue-white photographic hero, two journey actions, compact information tiles; no duplicate search.
+- Seiran: green/ivory theme with grid-textured hero and soft panels.
+- Home links consolidated: service comparison replaces postal in quick tools; postal, surname rankings and directory in tools; policy updates in My Life; feedback in footer.
+- Other five themes retain their visual styles. Native CSS/JS, no new runtime dependencies.
+
 ## v1.19.0 — Life Services & Knowledge
 
 - Add policy timeline, searchable content directory, seven-language feedback form, consolidated China/Japan surname rankings (400 historical / 500 estimated), dedicated medical and disaster guides.

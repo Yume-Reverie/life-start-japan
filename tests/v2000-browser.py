@@ -1,0 +1,69 @@
+"""Theme isolation, persistent choice and reorganized home routes."""
+import functools,http.server,threading,pathlib,os
+from playwright.sync_api import sync_playwright
+root=pathlib.Path(__file__).resolve().parent.parent
+shots=root/'ui-review';shots.mkdir(exist_ok=True)
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*args):pass
+    def copyfile(self,source,outputfile):
+        try:super().copyfile(source,outputfile)
+        except (BrokenPipeError,ConnectionResetError):pass
+server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=str(root)))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+base=f'http://127.0.0.1:{server.server_port}/'
+try:
+    with sync_playwright() as p:
+        exe=os.environ.get('CHROMIUM_EXECUTABLE')
+        b=p.chromium.launch(headless=True,**({'executable_path':exe} if exe else {}),args=['--no-sandbox'])
+        for width in (390,1440):
+            ctx=b.new_context(viewport={'width':width,'height':900},service_workers='block',reduced_motion='reduce')
+            page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+            def go(route='home',lang='zh-CN'):
+                page.goto(base+'?lang='+lang+'#'+route)
+                page.locator(f'body[data-page="{route}"]').wait_for(state='attached')
+            go()
+            sel=page.locator('#ds-theme-select')
+            assert sel.locator('option').count()==7
+            for theme in ['editorial','washi','liquid','frost','aurora','modern','seiran']:
+                sel.select_option(theme)
+                assert page.locator('html').get_attribute('data-theme')==theme
+                new=theme in ('modern','seiran')
+                assert page.locator('.v2000-cta').is_visible()==new
+                assert page.locator('#home-links>.v1900-related').count()==0
+                assert page.locator('#ds-quick-slot .ds-quick-tile').count()==8
+                assert page.locator('#ds-quick-slot .ds-quick-tile').first.get_attribute('href')=='#service-compare'
+                assert page.locator('#project-nav a[href="#feedback"]').count()==1
+                assert page.locator('#site-search-form').count()==1
+                assert not page.locator('#site-search').is_visible()
+                assert page.locator('#v1401-global-search').is_visible()
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(theme,width)
+                if new:
+                    assert page.locator('.v1701-info-link').count()==8
+                    if width==390:assert all(a.bounding_box()['height']>=44 for a in page.locator('.v1701-info-link').all())
+                    page.screenshot(path=str(shots/f'{width}-{theme}-v2000-home.png'),animations='disabled')
+                    page.reload();page.locator('.v1700-core').wait_for()
+                    assert page.locator('html').get_attribute('data-theme')==theme
+            page.locator('#ds-quick-slot .ds-quick-tile').first.click()
+            page.locator('body[data-page="service-compare"]').wait_for(state='attached')
+            go('tools')
+            assert page.locator('#life-tools .v1900-related a[href="#surname-rankings"]').is_visible()
+            assert page.locator('#life-tools .v1900-related a[href="#content-directory"]').is_visible()
+            assert page.locator('#life-tools .v1900-related a').count()==4
+            go('my-life')
+            assert page.locator('#v15-page a[href="#policy-updates"]').is_visible()
+            go()
+            for theme in ('modern','seiran'):
+                sel.select_option(theme)
+                for lang in ('zh-CN','zh-Hant','ja','en','ko','vi','my'):
+                    go('home',lang)
+                    assert page.locator('.v2000-cta').is_visible()
+                    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(theme,lang,width)
+                    page.locator('#v1401-global-search').click()
+                    page.locator('#v1401-search-dialog').wait_for()
+                    page.keyboard.press('Escape')
+                    page.locator('#v1401-search-dialog').wait_for(state='hidden')
+            assert not errors,errors
+            ctx.close()
+        b.close()
+finally:server.shutdown()
+print('Seven themes, relocated shortcuts, global search, saved preference and mobile checks passed.')
