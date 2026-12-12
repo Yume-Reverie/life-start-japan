@@ -26,10 +26,21 @@ try:
                 if theme=='modern':
                     a=page.locator('#hero-title').bounding_box();d=page.locator('#hero-description').bounding_box()
                     assert abs(a['x']-d['x'])<3,(a,d)
-            if width==1440:
-                sel.select_option('modern')
-                art=page.locator('#hero-search-slot')
-                assert art.is_visible() and 'hero-modern.svg' in art.evaluate('(n)=>getComputedStyle(n).backgroundImage')
+                art=page.locator('#v2020-modern-art')
+                assert art.is_visible()==(theme=='modern'),(theme,width,art.evaluate('(n)=>getComputedStyle(n).display'))
+                assert not page.locator('#hero-search-slot').is_visible(),(theme,width)
+                if theme=='modern':
+                    img=art.locator('img')
+                    page.wait_for_function("()=>{const i=document.querySelector('#v2020-modern-art img');return i.complete&&i.naturalWidth>0}")
+                    assert img.get_attribute('src')=='assets/hero-modern.svg'
+                    ab=art.bounding_box()
+                    assert ab['width']>100 and ab['height']>=100,(width,ab)
+                    text_box=page.locator('.hero>div:first-child').bounding_box()
+                    if width>760:assert ab['x']>=text_box['x']+text_box['width']-2,(width,ab,text_box)
+                    else:assert ab['y']>=text_box['y']+text_box['height']-2,(width,ab,text_box)
+                    print(f'Modern artwork {width}px: {ab}',flush=True)
+                    shots=root/'ui-review';shots.mkdir(exist_ok=True)
+                    page.screenshot(path=str(shots/f'{width}-modern-v2020-art.png'),animations='disabled')
             page.goto(base+'?lang=zh-CN#language-learning')
             grid=page.locator('.v1701-language-hub')
             assert grid.locator(':scope > a.v1700-card').count()==4
