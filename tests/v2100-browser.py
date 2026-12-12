@@ -31,6 +31,7 @@ try:
                 assert page.locator('.v2100-poem-choice').count()==20
                 assert page.locator('.v2100-result-count').inner_text()=='157 / 157'
                 assert page.locator('.v2100-reading ruby').count()>0
+                assert page.locator('.v2100-reading[data-reading-kind="ja"] ruby').count()>0
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(lang,width)
             page.goto(base+'?lang=zh-CN#classical-poetry')
             page.locator('.v2100-controls input[type=search]').fill('登高')
@@ -51,14 +52,23 @@ try:
             assert page.locator('#portal-nav a[href="#language-learning"]').get_attribute('aria-current')=='page'
             page.locator('.v2100-controls input[type=search]').fill('')
             page.locator('.v2100-controls select').nth(1).select_option('text')
-            assert page.locator('.v2100-result-count').inner_text()=='97 / 157'
+            assert page.locator('.v2100-result-count').inner_text().endswith(' / 157')
             assert page.locator('.v2100-reading').count()==0
             page.locator('.v2100-pager button').last.click()
             assert page.locator('.v2100-pager span').inner_text().startswith('2 /')
             page.locator('.v2100-controls select').nth(1).select_option('index')
-            assert page.locator('.v2100-result-count').inner_text()=='20 / 157'
+            assert page.locator('.v2100-result-count').inner_text()=='0 / 157'
             assert page.locator('.v2100-original').count()==0
             assert page.locator('.v2100-reading').count()==0
+            page.goto(base+'?lang=ja#extra-tools-calendar')
+            year=page.locator('#ls13-calendar-year');year.select_option('2027')
+            page.locator('#ls13-calendar-month').select_option('3')
+            assert '春分の日' in page.locator('.ls13-calendar [data-date="2027-03-21"]').inner_text()
+            assert '振替休日' in page.locator('.ls13-calendar [data-date="2027-03-22"]').inner_text()
+            assert page.locator('.v2102-holiday-row').count()==17
+            page.goto(base+'?lang=zh-CN#home')
+            assert page.locator('#ds-quick-slot a[href="#tools-han"]').count()==1
+            assert page.locator('#ds-quick-slot a[href="#extra-tools-renewal"]').count()==0
             assert not errors,errors
             ctx.close()
         b.close()

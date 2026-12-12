@@ -1,5 +1,9 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.21.2 — Poetry Reading and Everyday Tools
+
+- Complete 157 curriculum-scope original texts, add contextual modern Japanese ruby, align poetry layout, improve year/month holiday selection and annual list, include docomo/SoftBank/au, regroup quick tools and correct default theme documentation.
+
 ## v1.21.1 — Classical Poetry Library Expansion
 
 - 157 catalog entries (75 primary, 40 junior high, 40 senior high, two Japanese supplement selections outside the indexed Chinese curriculum). 137 original texts, 40 bilingual study layers, 13 Japanese publisher-supported entries; distinct status filters, pagination, author/dynasty and source filters. Preserve original eight IDs and bookmarks.
