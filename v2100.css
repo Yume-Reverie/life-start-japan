@@ -1,0 +1,31 @@
+/* Navigation: one set of quick tools; equal-height tracks even when translated text wraps. */
+body[data-page=home] #home-links .d2-quick-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;align-items:stretch}
+body[data-page=home] #ds-quick-slot .v2100-quick-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-auto-rows:1fr;align-items:stretch;gap:8px}
+body[data-page=home] #ds-quick-slot .ds-quick-tile{min-height:76px!important;min-width:0;overflow-wrap:anywhere;line-height:1.35;justify-content:center;text-align:center}
+#v15-page .v1701-language-hub{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.v2100-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0;min-width:0}
+.v2100-controls input[type=search]{flex:1 1 210px;min-width:0;width:auto}
+.v2100-controls :is(input[type=search],select,button){min-height:44px;max-width:100%;font:inherit;color:var(--ds-text);background:var(--ds-surface);border:1px solid var(--ds-line);border-radius:var(--ds-radius);padding:7px 10px}
+.v2100-layout{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:12px;align-items:start}
+.v2100-catalog{display:grid;gap:6px;min-width:0}
+.v2100-poem-choice{display:flex;flex-direction:column;text-align:start;gap:4px;padding:10px;border:1px solid var(--ds-line);background:var(--ds-surface);color:var(--ds-text);border-radius:var(--ds-radius);min-height:48px;overflow-wrap:anywhere;cursor:pointer}
+.v2100-poem-choice[aria-pressed=true]{border-color:var(--ds-accent);background:var(--ds-soft)}
+.v2100-detail{min-width:0;padding:clamp(12px,2vw,24px)}
+.v2100-title{text-align:center;position:relative}
+.v2100-title h2{font-size:1.75rem;margin:0 0 6px}
+.v2100-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
+.v2100-check{display:flex;align-items:center;gap:5px;font-size:.85rem;min-height:44px}
+.v2100-original{text-align:center;border-block:1px solid var(--ds-line);padding:12px 2px;margin:12px 0}
+.v2100-original h3,.v2100-reading h3,.v2100-sources h3{font-size:1rem;margin:0 0 10px}
+.v2100-line{font-size:clamp(1.05rem,2.2vw,1.35rem);line-height:2.2;margin:4px 0;overflow-wrap:anywhere}
+.v2100-char{font:inherit;color:inherit;background:transparent;border:0;padding:3px 2px;min-height:40px;cursor:pointer}
+.v2100-char:hover,.v2100-char:focus-visible{color:var(--ds-accent);text-decoration:underline}
+.v2100-readings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.v2100-reading{padding:12px;border:1px solid var(--ds-line);border-radius:var(--ds-radius);background:var(--ds-surface);min-width:0;overflow-wrap:anywhere}
+.v2100-reading p{margin:5px 0;line-height:1.9}
+.v2100-reading ruby rt{font-size:.53em}
+.v2100-sources{margin:14px 0;display:grid;gap:6px;overflow-wrap:anywhere}
+@media(max-width:1000px){#v15-page .v1701-language-hub{grid-template-columns:repeat(3,minmax(0,1fr))!important}body[data-page=home] #ds-quick-slot .v2100-quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:760px){body[data-page=home] #home-links .d2-quick-grid,body[data-page=home] #ds-quick-slot .v2100-quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}#v15-page .v1701-language-hub{grid-template-columns:repeat(2,minmax(0,1fr))!important}.v2100-layout{grid-template-columns:minmax(0,1fr)}.v2100-catalog{grid-template-columns:repeat(2,minmax(0,1fr))}.v2100-catalog>p{grid-column:1/-1}.v2100-readings{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:359px){body[data-page=home] #ds-quick-slot .v2100-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media print{body[data-page=classical-poetry] header,body[data-page=classical-poetry] #mobile-dock,body[data-page=classical-poetry] .project-footer,body[data-page=classical-poetry] .v1700-subnav,body[data-page=classical-poetry] .v1700-head,body[data-page=classical-poetry] .v2100-controls,body[data-page=classical-poetry] .v2100-catalog{display:none!important}body[data-page=classical-poetry] .v2100-layout{display:block}body[data-page=classical-poetry] .v2100-detail{background:white!important;color:black!important;box-shadow:none!important}body[data-page=classical-poetry] .v2100-reading{break-inside:avoid;background:white!important;color:black!important}body[data-page=classical-poetry] .v2100-char{color:black!important}}

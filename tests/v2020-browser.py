@@ -72,8 +72,8 @@ try:
                 page.locator('#reading-mode').select_option('off')
             page.goto(base+'?lang=zh-CN#language-learning')
             grid=page.locator('.v1701-language-hub')
-            assert grid.locator(':scope > a.v1700-card').count()==4
-            assert grid.locator(':scope > a .d2-icon').count()==4
+            assert grid.locator(':scope > a.v1700-card').count()==5
+            assert grid.locator(':scope > a .d2-icon').count()==5
             assert grid.locator('a[href="#surname-rankings"]').count()==1
             assert page.locator('#v15-page > .v1900-related').count()==0
             assert not errors,errors

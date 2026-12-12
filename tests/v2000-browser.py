@@ -47,7 +47,7 @@ try:
                 assert all(a.bounding_box()['height']>=44 for a in page.locator('.v1701-info-link').all())
                 assert page.locator('.v2000-cta').is_visible()==new
                 assert page.locator('#home-links>.v1900-related').count()==0
-                assert page.locator('#ds-quick-slot .ds-quick-tile').count()==8
+                assert page.locator('#ds-quick-slot .ds-quick-tile').count()==12
                 assert page.locator('#ds-quick-slot .ds-quick-tile').first.get_attribute('href')=='#service-compare'
                 assert page.locator('#project-nav a[href="#feedback"]').count()==1
                 assert page.locator('#site-search-form').count()==1
