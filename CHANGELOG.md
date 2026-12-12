@@ -1,5 +1,10 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.20.2 — Theme Artwork & Service Compare
+
+- Washi default for new visitors; stored preferences preserved. Distinct local artwork for all seven themes, modern split hero, mobile header toolbar and Washi journey surface fix.
+- Four consistent language-learning cards. Expanded six service categories, filterable candidate cards, comparison tables and official links. No live prices or approval claims.
+
 ## v1.20.1 — Appearance & Typography
 
 - Separate palette preference from seven themes; persist selection independently. Default keeps each theme’s original palette, custom colors adjust UI accent and supporting surfaces.

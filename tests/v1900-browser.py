@@ -23,6 +23,11 @@ try:
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(route,width,lang)
             go('service-compare');r=page.locator('#v15-page')
             assert r.locator('button[data-category]').count()==6
+            assert r.locator('.v2020-service-card').count()==9
+            r.locator('button[data-filter=flex]').click()
+            assert r.locator('.v2020-service-card').count()==3
+            r.locator('button[data-filter=all]').click()
+            assert r.locator('.v2020-service-card').count()==9
             r.locator('button[data-category=bank]').click()
             assert '银行' in r.locator('.v1900-panel').first.inner_text()
             for i,v in enumerate(['1000','2000','300','0','3000','0']):
