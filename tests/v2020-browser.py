@@ -26,6 +26,10 @@ try:
                 if theme=='modern':
                     a=page.locator('#hero-title').bounding_box();d=page.locator('#hero-description').bounding_box()
                     assert abs(a['x']-d['x'])<3,(a,d)
+            if width==1440:
+                sel.select_option('modern')
+                art=page.locator('#hero-search-slot')
+                assert art.is_visible() and 'hero-modern.svg' in art.evaluate('(n)=>getComputedStyle(n).backgroundImage')
             page.goto(base+'?lang=zh-CN#language-learning')
             grid=page.locator('.v1701-language-hub')
             assert grid.locator(':scope > a.v1700-card').count()==4

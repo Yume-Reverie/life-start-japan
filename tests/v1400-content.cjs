@@ -12,3 +12,7 @@ const savedBefore=v15Save;v15Save=()=>true;v15State=V15_DEFAULT();v15State.tasks
 const items=[{id:'address',title:'Address',date:'2027-01-08'}];if(v1400Add(items)!==1||v1400Add(items)!==0||v15State.tasks.length!==2||!v15State.tasks[0].done)throw Error('dedupe or data preservation');
 v15Save=()=>false;if(v1400Add([{id:'bank',title:'Bank',date:''}])!==-1||v15State.tasks.length!==2)throw Error('storage rollback');
 v15Save=savedBefore;`,c);console.log('v1.14.0 seven themes, five stages, role/need matching, language inventory, existing data and deduplication passed.');
+
+// All scripts must load in the data-only VM without browser globals.
+vm.runInContext("if(v2020Narrow!==null)throw Error('unexpected browser media object');v2020Header();if(Object.values(V2020_SERVICES).flat().length!==44)throw Error('service inventory');for(const [key,rows] of Object.entries(V2020_SERVICES)){if(rows.some(r=>r.length!==6||!V2020_FILTERS[key].some(f=>f[0]===r[2])||(r[1]&&!r[1].startsWith('https://'))))throw Error('invalid service data '+key);}",c);
+console.log('v1.20.2 non-browser initialization and 44 comparison entries passed.');
