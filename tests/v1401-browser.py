@@ -30,7 +30,14 @@ try:
                 assert page.locator('#site-search-form').count()==1
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(width,theme)
                 if width==1440:
-                    assert page.locator('.hero').bounding_box()['height']<320,(theme,'hero')
+                    hero=page.locator('.hero')
+                    hb=hero.bounding_box()
+                    details=hero.evaluate("""n=>({height:n.getBoundingClientRect().height,display:getComputedStyle(n).display,padding:getComputedStyle(n).padding,minHeight:getComputedStyle(n).minHeight,children:[...n.firstElementChild.children].map(x=>({id:x.id,cls:x.className,height:x.getBoundingClientRect().height,width:x.getBoundingClientRect().width,display:getComputedStyle(x).display,font:getComputedStyle(x).fontSize,margin:getComputedStyle(x).margin}))})""")
+                    print(f'Hero {width}px {theme}: {hb["height"]:.2f}px',flush=True)
+                    if hb['height']>=320:
+                        out=root/'ui-review';out.mkdir(exist_ok=True)
+                        page.screenshot(path=str(out/f'{width}-{theme}-hero-failure.png'),animations='disabled')
+                    assert hb['height']<320,(theme,'hero',details)
                     cards=core.locator(':scope > *')
                     boxes=[n.bounding_box() for n in cards.all()]
                     assert len(boxes)==3
