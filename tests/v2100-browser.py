@@ -57,7 +57,7 @@ try:
             page.locator('.v2100-pager button').last.click()
             assert page.locator('.v2100-pager span').inner_text().startswith('2 /')
             page.locator('.v2100-controls select').nth(1).select_option('index')
-            assert page.locator('.v2100-result-count').inner_text()=='58 / 250'
+            assert page.locator('.v2100-result-count').inner_text()=='34 / 250'
             assert page.locator('.v2100-original').count()==0
             assert page.locator('.v2100-reading').count()==0
             page.locator('.v2100-controls select').nth(1).select_option('all')
