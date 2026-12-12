@@ -22,7 +22,7 @@ try:
             trigger=page.locator('#v1401-global-search')
             dialog=page.locator('#v1401-search-dialog')
             core.wait_for()
-            for theme in ['editorial','washi','liquid','frost','aurora','modern']:
+            for theme in ['editorial','washi','liquid','frost','aurora','modern','seiran']:
                 page.locator('#ds-theme-select').select_option(theme)
                 assert core.is_visible() and trigger.is_visible() and not page.locator('#site-search').is_visible()
                 assert page.locator('#hero-search-slot #site-search').count()==0
@@ -36,14 +36,11 @@ try:
                     assert len(boxes)==3
                     height=core.bounding_box()['height']
                     print(f'Compact core {width}px {theme}: {height:.1f}px',flush=True)
-                    assert height<(290 if theme=='modern' else 230),(theme,height)
+                    assert height<(290 if theme in ('modern','seiran') else 230),(theme,height)
                     assert core.locator('.v1700-shortcuts').count()==0
                     assert core.locator('a[href="#life-journey"]').count()==1
                     assert core.locator('.v1701-info-link').count()==8
-                    if theme=='modern':
-                        assert max(n['height'] for n in boxes)-min(n['height'] for n in boxes)<3,boxes
-                    else:
-                        assert max(n['height'] for n in boxes)-min(n['height'] for n in boxes)<3,boxes
+                    assert max(n['height'] for n in boxes)-min(n['height'] for n in boxes)<3,(theme,boxes)
                     assert page.locator('.shell').bounding_box()['width']>=1350,(theme,'wide layout')
                 trigger.click();dialog.wait_for(state='visible')
                 assert page.locator('#v1401-dialog-query').evaluate('(n)=>document.activeElement===n')
@@ -87,4 +84,4 @@ try:
             ctx.close()
         b.close()
 finally:server.shutdown()
-print('v1.14.1 compact home, global search, keyboard, quick links, actual results, six themes and seven locales passed.')
+print('v1.14.1 compact home, global search, keyboard, quick links, actual results, seven themes and seven locales passed.')
