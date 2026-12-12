@@ -1,5 +1,10 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.20.1 — Appearance & Typography
+
+- Separate palette preference from seven themes; persist selection independently. Default keeps each theme’s original palette, custom colors adjust UI accent and supporting surfaces.
+- Align home column headings; improve the five legacy shortcut grids and tool typography, including postal lookup and pay explanation wrapping.
+
 ## v1.20.0 — Modern & Seiran
 
 - Modern: blue-white photographic hero, two journey actions, compact information tiles; no duplicate search.

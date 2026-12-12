@@ -24,10 +24,27 @@ try:
             go()
             sel=page.locator('#ds-theme-select')
             assert sel.locator('option').count()==7
+            pal=page.locator('#ds-palette-select')
+            assert pal.locator('option').count()==7
+            pal.select_option('jade')
+            assert page.locator('html').get_attribute('data-palette')=='jade'
+            for t in ['editorial','aurora','modern','seiran']:
+                sel.select_option(t)
+                assert page.locator('html').get_attribute('data-palette')=='jade'
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(t,width)
+            page.reload();pal.wait_for()
+            assert pal.input_value()=='jade'
+            pal.select_option('auto')
             for theme in ['editorial','washi','liquid','frost','aurora','modern','seiran']:
                 sel.select_option(theme)
                 assert page.locator('html').get_attribute('data-theme')==theme
                 new=theme in ('modern','seiran')
+                headings=page.locator('#v1400-home .v1701-journey-head h2, #v1400-home .v1701-info-head h2')
+                assert headings.count()==3
+                if width==1440:
+                    ys=[h.bounding_box()['y'] for h in headings.all()]
+                    assert max(ys)-min(ys)<8,(theme,ys)
+                assert all(a.bounding_box()['height']>=44 for a in page.locator('.v1701-info-link').all())
                 assert page.locator('.v2000-cta').is_visible()==new
                 assert page.locator('#home-links>.v1900-related').count()==0
                 assert page.locator('#ds-quick-slot .ds-quick-tile').count()==8
