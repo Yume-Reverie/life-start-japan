@@ -71,7 +71,7 @@ function v1701InfoCard(kind){
 }
 function v1700Home(){const root=$('v1400-home'),hero=document.querySelector('.hero>div:first-child');if(!root||!hero)return;hero.querySelector('.v1400-brandline')?.remove();const brand=root.querySelector('.v1400-brandline');if(brand)$('hero-description').after(brand);$('privacy').textContent=v1401L('privacy');
  const f=$('site-search-form');document.querySelector('.portal-utilities').append(f);f.hidden=true;f.classList.remove('v18-search-form');root.replaceChildren();$('hero-search-slot').replaceChildren();$('d2-major-slot').replaceChildren();
- const grid=el('div','v1700-core'),j=el('article','v1700-journey'),main=el('a','v1700-journey-main');main.href='#life-journey';main.append(el('span','v1700-kicker','LIFE JOURNEY'),el('h2','',v1700L('title')),el('p','',v1700L('desc')),el('span','v1700-arrow','→'));j.append(main);
+ const grid=el('div','v1700-core'),j=el('article','v1700-journey'),main=el('a','v1700-journey-main');main.href='#life-journey';const heading=el('div','v1701-journey-head');heading.append(d2Icon('planner'),el('h2','',v1700L('title')),el('span','v1700-arrow','→'));main.append(heading,el('span','v1700-kicker','LIFE JOURNEY'),el('p','',v1700L('desc')));j.append(main);
  grid.append(j,v1701InfoCard('personal'),v1701InfoCard('tools'));root.append(grid);
  document.querySelectorAll('#home-links .v15-hub,#home-links .v17-home,#home-links .v172-problems,#home-links .v18-unified').forEach(n=>n.remove());if(activeLocale()==='zh-Hant'){translateTraditionalDOM(hero);translateTraditionalDOM(root);}}
 v1401Home=v1700Home;
