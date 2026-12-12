@@ -1,5 +1,9 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.21.1 — Classical Poetry Library Expansion
+
+- 157 catalog entries (75 primary, 40 junior high, 40 senior high, two Japanese supplement selections outside the indexed Chinese curriculum). 137 original texts, 40 bilingual study layers, 13 Japanese publisher-supported entries; distinct status filters, pagination, author/dynasty and source filters. Preserve original eight IDs and bookmarks.
+
 ## v1.21.0 — Classical Poetry & Navigation Refinement
 
 - One homepage quick tool grid, six common categories, shorter Japanese kana label; eight classical poems with curriculum references, original modern translations, reference kundoku, ruby, search, saved poems, recite, print and Han lookup.

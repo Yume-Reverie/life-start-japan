@@ -29,3 +29,16 @@ body[data-page=home] #ds-quick-slot .ds-quick-tile{min-height:76px!important;min
 @media(max-width:760px){body[data-page=home] #home-links .d2-quick-grid,body[data-page=home] #ds-quick-slot .v2100-quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}#v15-page .v1701-language-hub{grid-template-columns:repeat(2,minmax(0,1fr))!important}.v2100-layout{grid-template-columns:minmax(0,1fr)}.v2100-catalog{grid-template-columns:repeat(2,minmax(0,1fr))}.v2100-catalog>p{grid-column:1/-1}.v2100-readings{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:359px){body[data-page=home] #ds-quick-slot .v2100-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media print{body[data-page=classical-poetry] header,body[data-page=classical-poetry] #mobile-dock,body[data-page=classical-poetry] .project-footer,body[data-page=classical-poetry] .v1700-subnav,body[data-page=classical-poetry] .v1700-head,body[data-page=classical-poetry] .v2100-controls,body[data-page=classical-poetry] .v2100-catalog{display:none!important}body[data-page=classical-poetry] .v2100-layout{display:block}body[data-page=classical-poetry] .v2100-detail{background:white!important;color:black!important;box-shadow:none!important}body[data-page=classical-poetry] .v2100-reading{break-inside:avoid;background:white!important;color:black!important}body[data-page=classical-poetry] .v2100-char{color:black!important}}
+
+/* Expanded catalog: bounded pages and clear status, without changing header or other sections. */
+.v2100-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.v2100-stat{min-width:0;padding:10px;border:1px solid var(--ds-line);background:var(--ds-panel);border-radius:var(--ds-radius);display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}
+.v2100-stat strong{font-size:1.4rem;line-height:1.1;color:var(--ds-accent)}
+.v2100-summary .muted{font-size:.78rem}
+.v2100-pager{display:flex;align-items:center;justify-content:space-between;gap:4px;grid-column:1/-1}
+.v2100-pager button{min-height:44px;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.v2100-controls select{min-width:0}
+.v2100-poem-choice strong{overflow-wrap:anywhere}
+.v2100-original .v2100-char{padding-inline:1px}
+@media(max-width:760px){.v2100-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.v2100-controls select{flex:1 1 120px;max-width:100%}.v2100-layout{gap:10px}}
+@media print{body[data-page=classical-poetry] .v2100-summary{display:none!important}}

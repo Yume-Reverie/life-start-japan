@@ -28,7 +28,22 @@ const V2100_LABELS={
  sources:['篇目依据与参考资料','収録根拠・参考資料','Curriculum & references','수록 근거·자료','Nguồn chương trình và tham khảo','သင်ရိုးနှင့် ကိုးကားချက်'],
  lookup:['逐字查询 · 历史音韵','漢字・歴史音の検索','Character & historical sound lookup','한자·역사음 검색','Tra chữ và âm lịch sử','စာလုံးနှင့် ရှေးအသံ ရှာရန်'],
  empty:['没有匹配篇目','該当作品なし','No matching poems','검색 결과 없음','Không tìm thấy','မတွေ့ပါ'],
- note:['首批选集；课标推荐不等于教材必修。训读为参考写法，现代语译为本站原创，未逐一与教材正文校勘。','初期選集。課程の推薦と教科書必修は別。書き下し文は参考、現代語訳は独自訳で、教科書本文との全件照合は未実施。','Initial selection. Curriculum recommendations are not mandatory textbook texts. Reference kundoku and original translations are not fully collated against textbooks.','초기 선집. 교육과정 추천과 교과서 필수는 다릅니다. 훈독은 참고용이며 번역은 자체 작성했습니다.','Tuyển tập ban đầu. Khuyến nghị chương trình không đồng nghĩa bài bắt buộc; cách đọc tham khảo, bản dịch tự soạn.','ကနဦး ရွေးချယ်မှု။ သင်ရိုးအကြံပြုစာနှင့် မဖြစ်မနေ သင်ခန်းစာ မတူပါ။ ဖတ်ပုံမှာ ကိုးကားရန် ဖြစ်သည်။']
+ study:['双语学习版','対訳学習版','Bilingual study','대역 학습','Bản học song ngữ','နှစ်ဘာသာ လေ့လာရန်'],
+ text:['原文版','原文のみ','Original only','원문만','Chỉ nguyên văn','မူရင်းသာ'],
+ index:['篇目索引','題名索引','Catalog only','목록만','Chỉ mục','စာရင်းသာ'],
+ status:['内容完成度','収録状況','Content status','수록 상태','Mức độ hoàn thành','ပါဝင်မှုအခြေအနေ'],
+ period:['朝代','時代','Dynasty / period','시대','Triều đại','ခေတ်'],
+ author:['作者','作者','Author','작가','Tác giả','စာရေးသူ'],
+ previous:['上一页','前へ','Previous','이전','Trước','ယခင်'],
+ next:['下一页','次へ','Next','다음','Tiếp','နောက်'],
+ classicsJP:['日本高中古典探究','日本・高校古典探究','Japan: advanced classics','일본 고교 고전탐구','Nhật: cổ điển nâng cao','ဂျပန် အထက်တန်း ရှေးစာပေ'],
+ middleTextJP:['日本初中教科书','日本・中学校教科書','Japan: junior high textbook','일본 중학교 교과서','SGK THCS Nhật','ဂျပန် အလယ်တန်း စာအုပ်'],
+ oldSelectedJP:['日本高中精选国語総合（旧版）','日本・高校精選国語総合（旧版）','Japan: older selected Japanese','일본 고등학교 구판','SGK THPT Nhật bản cũ','ဂျပန် အထက်တန်း ယခင်စာအုပ်'],
+ oldClassicsBJP:['日本高中古典B（旧版）','日本・高校古典B（旧版）','Japan: older Classics B','일본 고교 고전 B 구판','Cổ điển B bản cũ','ဂျပန် ရှေးစာပေ B ယခင်'],
+ oldClassicsAJP:['日本高中古典A（旧版）','日本・高校古典A（旧版）','Japan: older Classics A','일본 고교 고전 A 구판','Cổ điển A bản cũ','ဂျပန် ရှေးစာပေ A ယခင်'],
+ missingText:['本条目前仅有可核对的篇目信息，原文与解读尚未录入。','題名・出典のみ。本文と解説は未収録です。','Catalog record only; original and study layers are pending.','제목과 출처만 수록했습니다.','Chỉ có tên và nguồn, chưa có văn bản.','ခေါင်းစဉ်နှင့် ရင်းမြစ်သာ ရှိသည်။'],
+ missingStudy:['本条目已收录通行原文；训读、假名、拼音与中日解读尚未补齐。','通行本文を収録。訓読・ふりがな・ピンイン・対訳は未収録です。','Common original text is available; kundoku, pinyin and translations are pending.','원문만 제공하며 훈독·병음·번역은 미수록입니다.','Có nguyên văn; chưa có kundoku, pinyin và bản dịch.','မူရင်းရှိပြီး ဖတ်ပုံနှင့် ဘာသာပြန် မပါသေးပါ။'],
+ note:['课标篇目索引：中国2022义教课标75首小学、40首初中诗词曲；高中40首依2020修订版，2025日常修订版待逐项复核。日本仅标注有明确出版社出处的篇目。通行文本、参考训读和本站原创译文尚未全部逐字校勘，不是教材官方译注。','中国2022年義務教育課程（小75・中40）、高校2020年改訂（40、2025年版は照合待ち）。日本は出版社資料で確認できた作品のみ。本文・参考訓読・独自訳は全件校訂済みではなく、教科書の公式訳注ではありません。','Chinese curriculum index: 75 primary and 40 junior-high poems (2022); 40 senior-high poems (2020, 2025 revision pending comparison). Japanese entries have identified publisher references. Common texts, reference kundoku and original translations are not fully collated or official textbook annotations.','중국 2022 의무교육 초등 75·중등 40, 고교 2020년 40 (2025년판 확인 예정). 일본은 출판사 근거가 있는 작품만. 본문·훈독·번역은 교과서 공식 해설이 아닙니다.','Chương trình Trung Quốc 2022: 75 tiểu học, 40 THCS; THPT 40 theo bản 2020, chờ đối chiếu 2025. Nhật: có nguồn nhà xuất bản. Văn bản và bản dịch tham khảo, không phải chú giải chính thức.','တရုတ် ၂၀၂၂ သင်ရိုး မူလတန်း ၇၅၊ အလယ်တန်း ၄၀၊ ၂၀၂၀ အထက်တန်း ၄၀ (၂၀၂၅ မူကို စစ်ဆေးရန်)။ ဂျပန်တွင် ထုတ်ဝေသူရင်းမြစ်ရှိသည့် ကဗျာများသာ။ ဖတ်ပုံနှင့် ဘာသာပြန်မှာ ကိုးကားရန် ဖြစ်သည်။']
 };
 const v2100L=k=>v172L(V2100_LABELS[k]);
 V1700_TX.resources=V2100_LABELS.apps;
@@ -41,41 +56,69 @@ const V2100_SOURCES={
  senior:['《普通高中语文课程标准（2017年版2020年修订）》附录1','https://www.pep.com.cn/xw/zt/rjwy/gzkb2020/202205/P020220517522412911080.pdf'],
  highJP:['三省堂『精選 言語文化 改訂版』教材一覧','https://tb.sanseido-publ.co.jp/h-school/08-seisengenbun/'],
  oldHighJP:['三省堂『高等学校国語総合 古典編 改訂版』（平成29年度）','https://tb.sanseido-publ.co.jp/h-school/hs-kokugo/29-hkokugosogo/'],
- middleJP:['三省堂 令和7年度『現代の国語1』QRデジタルテキスト','https://tbqr.sanseido-publ.co.jp/07gk1/res/txt-07-03-ch.pdf']
+ middleJP:['三省堂 令和7年度『現代の国語』小さなデジタル図書館（補充教材）','https://tbqr.sanseido-publ.co.jp/07gk2/89/'],
+ middleTextJP:['三省堂 令和7年度『現代の国語2』漢詩の世界・朗読音声（136ページ）','https://tbqr.sanseido-publ.co.jp/07gk2/136/'],
+ classicsJP:['三省堂『精選 古典探究 古文編・漢文編』教材一覧','https://tb.sanseido-publ.co.jp/h-school/05-seisenkotan/'],
+ oldSelectedJP:['三省堂 平成29年度『精選 国語総合 改訂版』教材一覧','https://tb.sanseido-publ.co.jp/29/kokugo/29seisen.html'],
+ oldClassicsBJP:['三省堂 平成30年度『高等学校古典B 改訂版』教材一覧','https://tb.sanseido-publ.co.jp/h-school/hs-kokugo/30-hkoten-b/'],
+ oldClassicsAJP:['三省堂 平成29年度『高等学校古典A』教材一覧','https://tb.sanseido-publ.co.jp/h-school/hs-kokugo/29-hkoten-a/']
 };
-const V2100_REFS={bamboo:['明治大学 加藤徹・王維の漢詩','https://www.isc.meiji.ac.jp/~katotoru/asahi20261008.html'],climbing:['関西吟詩文化協会・登高','https://www.kangin.or.jp/learning/text/chinese/k_B1_046.html']};
+const V2100_REFS={deer:['関西吟詩文化協会・鹿柴','https://www.kangin.or.jp/learning/text/chinese/k_A4_181.html'],bamboo:['三省堂・竹里館（補充教材）','https://tbqr.sanseido-publ.co.jp/07gk1/244/'],climbing:['関西吟詩文化協会・登高','https://www.kangin.or.jp/learning/text/chinese/k_B1_046.html']};
 const v2100Name=p=>activeLocale()==='ja'?p.j:activeLocale()==='zh-Hant'?p.t:p.z;
 const v2100Plain=s=>s.replace(/\[[^\]]+\]/g,'');
-const v2100Match=(p,q,filter,saved)=>{const key='poem:'+p.id;if(filter==='saved'&&!saved.includes(key)||filter==='shared'&&!(p.cn&&p.jp)||filter==='japan'&&!p.jp||['primary','middle','senior'].includes(filter)&&p.cn!==filter)return false;return !q||[p.z,p.t,p.j,p.reading,p.author,p.authorJ,p.authorReading,...p.original,...p.traditional,...p.kun.map(v2100Plain),...p.pinyin].join(' ').normalize('NFKC').toLowerCase().includes(q.normalize('NFKC').toLowerCase());};
-let v2100Selected='spring-dawn',v2100Filter='all',v2100Query='',v2100Ruby=true,v2100Recite=false,v2100Format='auto';
+const V2100_PAGE_SIZE=20;
+const V2100_PERIODS={先秦:'先秦',汉:'漢',晋:'晋',南北朝:'南北朝',唐:'唐',五代:'五代',宋:'宋',元:'元',明:'明',清:'清'};
+const v2100Period=p=>activeLocale()==='ja'?V2100_PERIODS[p]||p:p;
+const v2100Norm=s=>String(s).normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().trim();
+const v2100Match=(p,q,filter,saved,status='all',period='all',author='all')=>{
+ const key='poem:'+p.id;if(filter==='saved'&&!saved.includes(key)||filter==='shared'&&!(p.cn&&p.jp)||filter==='japan'&&!p.jp||['primary','middle','senior'].includes(filter)&&p.cn!==filter)return false;
+ if(status!=='all'&&p.level!==status||period!=='all'&&p.period!==period||author!=='all'&&p.author!==author)return false;
+ return !q||v2100Norm([p.z,p.t,p.j,p.reading,p.author,p.authorJ,p.authorReading,p.period,p.genre,p.genreJ,...p.original,...p.traditional,...p.kun.map(v2100Plain),...p.pinyin].join(' ')).includes(v2100Norm(q));
+};
+const v2100Counts=()=>({total:V2100_POEMS.length,study:V2100_POEMS.filter(p=>p.level==='study').length,text:V2100_POEMS.filter(p=>p.original.length).length,index:V2100_POEMS.filter(p=>p.level==='index').length});
+let v2100Selected='spring-dawn',v2100Filter='all',v2100Query='',v2100Ruby=true,v2100Recite=false,v2100Format='auto',v2100Status='all',v2100Era='all',v2100Author='all';
 function v2100RubyLine(text,on){const line=el('p','v2100-line');line.lang='ja';line.dataset.rubyExclude='true';let n=0;for(const m of text.matchAll(/([\p{Script=Han}々]+)\[([^\]]+)\]/gu)){line.append(document.createTextNode(text.slice(n,m.index)));if(on){const r=el('ruby');r.append(document.createTextNode(m[1]),el('rt','',m[2]));line.append(r);}else line.append(document.createTextNode(m[1]));n=m.index+m[0].length;}line.append(document.createTextNode(text.slice(n)));return line;}
 function v2100Poetry(root){
  const head=el('div','v1700-head');head.append(el('span','v1700-kicker','CLASSICAL POETRY'),el('h1','',v2100L('poetry')),el('p','muted',v2100L('note')));root.append(head);
- const controls=el('div','v2100-controls'),q=el('input'),filter=el('select'),random=el('button','secondary',v2100L('random'));q.type='search';q.placeholder=v2100L('search');q.setAttribute('aria-label',q.placeholder);q.value=v2100Query;filter.setAttribute('aria-label',v2100L('sources'));for(const k of ['all','primary','middle','senior','japan','shared','saved']){const o=el('option','',v2100L(k));o.value=k;filter.append(o);}filter.value=v2100Filter;random.type='button';controls.append(q,filter,random);root.append(controls);
+ const summary=el('div','v2100-summary'),counts=v2100Counts();for(const [k,n] of [['all',counts.total],['study',counts.study],['text',counts.text-counts.study],['index',counts.index]]){const item=el('div','v2100-stat');item.append(el('strong','',String(n)),el('span','muted',v2100L(k)));summary.append(item);}root.append(summary);
+ const controls=el('div','v2100-controls'),q=el('input'),filter=el('select'),random=el('button','secondary',v2100L('random'));q.type='search';q.placeholder=v2100L('search');q.setAttribute('aria-label',q.placeholder);q.value=v2100Query;filter.setAttribute('aria-label',v2100L('sources'));for(const k of ['all','primary','middle','senior','japan','shared','saved']){const o=el('option','',v2100L(k));o.value=k;filter.append(o);}filter.value=v2100Filter;random.type='button';
+ const select=(key,items,value)=>{const s=el('select');s.setAttribute('aria-label',v2100L(key));for(const [v,t] of [['all',v2100L(key)+' · '+v2100L('all')],...items]){const o=el('option','',t);o.value=v;s.append(o);}s.value=value;return s;};
+ const status=select('status',['study','text','index'].map(k=>[k,v2100L(k)]),v2100Status),era=select('period',Object.keys(V2100_PERIODS).map(k=>[k,v2100Period(k)]),v2100Era),authors=[...new Map(V2100_POEMS.map(p=>[p.author,activeLocale()==='ja'?p.authorJ:p.author])).entries()].sort((a,b)=>a[1].localeCompare(b[1],activeLocale()==='ja'?'ja':'zh')),author=select('author',authors,v2100Author);
+ controls.append(q,filter,status,era,author,random);root.append(controls);
  const grid=el('div','v2100-layout'),catalog=el('div','v2100-catalog'),detail=el('article','v2100-detail v15-panel');grid.append(catalog,detail);root.append(grid);
- const hits=()=>V2100_POEMS.filter(p=>v2100Match(p,v2100Query,v2100Filter,state.favorites));
+ let catalogPage=0;
+ const hits=()=>{const rows=V2100_POEMS.filter(p=>v2100Match(p,v2100Query,v2100Filter,state.favorites,v2100Status,v2100Era,v2100Author));if(v2100Query.trim()){const q=v2100Norm(v2100Query),rank=p=>[p.z,p.t,p.j].some(t=>v2100Norm(t)===q)?0:[p.z,p.t,p.j].some(t=>v2100Norm(t).includes(q))?1:2;rows.sort((a,b)=>rank(a)-rank(b));}return rows;};
  function show(p){
   detail.replaceChildren();if(!p){detail.append(el('p','muted',v2100L('empty')));return;}v2100Selected=p.id;
-  const top=el('div','v2100-title'),title=el('h2','',v2100Name(p));title.lang=activeLocale()==='ja'?'ja':activeLocale()==='zh-Hant'?'zh-Hant':'zh-CN';title.dataset.rubyExclude='true';const author=el('p','muted',p.authorJ+'（'+p.authorReading+'） · 唐 · '+(activeLocale()==='ja'?p.genreJ:p.genre));author.lang='ja';author.dataset.rubyExclude='true';top.append(title,author,bookmarkButton('poem:'+p.id));detail.append(top);
-  const tags=el('div','v2100-tags');for(const k of [p.cn,p.jp,p.cn&&p.jp?'shared':''].filter(Boolean))tags.append(el('span','v2020-kind',v2100L(k)));detail.append(tags);
+  const top=el('div','v2100-title'),title=el('h2','',v2100Name(p));title.lang=activeLocale()==='ja'?(p.reading?'ja':'zh-Hant'):activeLocale()==='zh-Hant'?'zh-Hant':'zh-CN';title.dataset.rubyExclude='true';title.dataset.hanValue='true';const author=el('p','muted',[activeLocale()==='ja'?p.authorJ:p.author,p.authorReading?'（'+p.authorReading+'）':'',v2100Period(p.period),activeLocale()==='ja'?p.genreJ:p.genre].filter(Boolean).join(' · '));author.lang=activeLocale()==='ja'?'ja':'zh-CN';author.dataset.rubyExclude='true';top.append(title,author,bookmarkButton('poem:'+p.id));detail.append(top);
+  const tags=el('div','v2100-tags');for(const k of [p.cn,...(p.jpSources||[]),p.cn&&p.jp?'shared':'',p.level].filter(Boolean))tags.append(el('span','v2020-kind',v2100L(k)));detail.append(tags);if(p.level!=='study')detail.append(el('p','tool-note',v2100L(p.level==='index'?'missingText':'missingStudy')));
   const bar=el('div','v2100-controls'),fmt=el('select');fmt.setAttribute('aria-label',v2100L('original'));for(const [k,t] of [['auto',v2100L('original')],['simplified','简体中文'],['traditional','繁體中文']]){const o=el('option','',t);o.value=k;fmt.append(o);}fmt.value=v2100Format;fmt.onchange=()=>{v2100Format=fmt.value;show(p);};
   const check=(key,value,fn)=>{const l=el('label','v2100-check'),i=el('input');i.type='checkbox';i.checked=value;i.onchange=()=>fn(i.checked);l.append(i,el('span','',v2100L(key)));return l;};
   const print=el('button','secondary',v2100L('print'));print.type='button';print.onclick=()=>window.print();
-  bar.append(fmt,check('ruby',v2100Ruby,x=>{v2100Ruby=x;show(p);}),check('recite',v2100Recite,x=>{v2100Recite=x;show(p);}),print);detail.append(bar);
-  const text=el('section','v2100-original');text.dataset.rubyExclude='true';const useT=v2100Format==='traditional'||v2100Format==='auto'&&['ja','zh-Hant'].includes(activeLocale());text.lang=useT?'zh-Hant':'zh-CN';text.append(el('h3','',v2100L('original')));if(v2100Recite){const b=el('button','secondary',v2100L('reveal'));b.type='button';b.onclick=()=>{v2100Recite=false;show(p);};text.append(b);}else for(const s of (useT?p.traditional:p.original)){const l=el('p','v2100-line');for(const ch of s){const b=el('button','v2100-char',ch);b.type='button';b.title=v2100L('lookup')+'：'+ch;b.setAttribute('aria-label',b.title);b.onclick=()=>{hanMem.char=ch;toolState.tab='han';goWithFocus('tools');};l.append(b);}text.append(l);}detail.append(text);
-  if(!v2100Recite){
+  if(p.original.length){bar.append(fmt);if(p.level==='study')bar.append(check('ruby',v2100Ruby,x=>{v2100Ruby=x;show(p);}));bar.append(check('recite',v2100Recite,x=>{v2100Recite=x;show(p);}),print);detail.append(bar);}
+  const text=el('section','v2100-original');text.dataset.rubyExclude='true';text.dataset.hanValue='true';const useT=v2100Format==='traditional'||v2100Format==='auto'&&['ja','zh-Hant'].includes(activeLocale());text.lang=useT?'zh-Hant':'zh-CN';text.append(el('h3','',v2100L('original')));if(v2100Recite){const b=el('button','secondary',v2100L('reveal'));b.type='button';b.onclick=()=>{v2100Recite=false;show(p);};text.append(b);}else for(const s of (useT?p.traditional:p.original)){const l=el('p','v2100-line');for(const ch of s){const b=el('button','v2100-char',ch);b.type='button';b.title=v2100L('lookup')+'：'+ch;b.setAttribute('aria-label',b.title);b.onclick=()=>{hanMem.char=ch;toolState.tab='han';goWithFocus('tools');};l.append(b);}text.append(l);}if(p.original.length)detail.append(text);
+  if(!v2100Recite&&p.level==='study'){
    const panels=el('div','v2100-readings');
    for(const [key,lang,rows] of [['kun','ja',p.kun],['pinyin','zh-Latn',p.pinyin],['ja','ja',p.translation],['zh','zh-CN',p.meaning]]){const panel=el('section','v2100-reading');panel.append(el('h3','',v2100L(key)));for(const s of rows){const line=key==='kun'?v2100RubyLine(s,v2100Ruby):el('p','',s);line.lang=lang;line.dataset.rubyExclude='true';panel.append(line);}panels.append(panel);}detail.append(panels);
   }
   if(p.note){const n=el('p','tool-note',p.note.split('|')[activeLocale()==='ja'?1:0]);n.lang=activeLocale()==='ja'?'ja':'zh-CN';detail.append(n);}
-  const refs=el('div','v2100-sources');refs.append(el('h3','',v2100L('sources')));for(const item of [...new Set([p.cn,p.jp].filter(Boolean))].map(k=>V2100_SOURCES[k]).concat(V2100_REFS[p.id]?[V2100_REFS[p.id]]:[])){refs.append(link(item[1],item[0]+' ↗','guide-link'));}detail.append(refs,v15Tool('han',v2100L('lookup')));
+  const refs=el('div','v2100-sources');refs.append(el('h3','',v2100L('sources')));for(const item of [...new Set([p.cn,...(p.jpSources||[])].filter(Boolean))].map(k=>V2100_SOURCES[k]).filter(Boolean).concat(V2100_REFS[p.id]?[V2100_REFS[p.id]]:[])){refs.append(link(item[1],item[0]+' ↗','guide-link'));}detail.append(refs,v15Tool('han',v2100L('lookup')));
  }
- function draw(){const rows=hits();catalog.replaceChildren();const n=el('p','muted',rows.length+' / '+V2100_POEMS.length);n.setAttribute('aria-live','polite');catalog.append(n);const chosen=rows.find(p=>p.id===v2100Selected)||rows[0];for(const p of rows){const b=el('button','v2100-poem-choice');b.type='button';b.setAttribute('aria-pressed',String(p===chosen));b.append(el('strong','',v2100Name(p)),el('small','muted',p.authorJ+' · '+(p.cn?v2100L(p.cn):v2100L(p.jp))));b.onclick=()=>{v2100Selected=p.id;v2100Recite=false;draw();detail.querySelector('h2')?.scrollIntoView({block:'nearest'});};catalog.append(b);}show(chosen);}
- q.oninput=()=>{v2100Query=q.value;draw();};filter.onchange=()=>{v2100Filter=filter.value;draw();};random.onclick=()=>{const rows=hits(),others=rows.filter(p=>p.id!==v2100Selected);const choices=others.length?others:rows;if(choices.length){v2100Selected=choices[Math.floor(Math.random()*choices.length)].id;v2100Recite=false;draw();}};draw();
+ function draw(reveal=true){
+  const rows=hits();catalog.replaceChildren();const n=el('p','muted v2100-result-count',rows.length+' / '+V2100_POEMS.length);n.setAttribute('aria-live','polite');catalog.append(n);
+  const pages=Math.max(1,Math.ceil(rows.length/V2100_PAGE_SIZE)),selectedIndex=rows.findIndex(p=>p.id===v2100Selected);
+  if(reveal&&selectedIndex>=0)catalogPage=Math.floor(selectedIndex/V2100_PAGE_SIZE);
+  catalogPage=Math.min(Math.max(0,catalogPage),pages-1);
+  const visible=rows.slice(catalogPage*V2100_PAGE_SIZE,(catalogPage+1)*V2100_PAGE_SIZE),chosen=visible.find(p=>p.id===v2100Selected)||visible[0];
+  for(const p of visible){const b=el('button','v2100-poem-choice');b.type='button';b.dataset.poemId=p.id;b.setAttribute('aria-pressed',String(p===chosen));const h=el('strong','',v2100Name(p));h.lang=activeLocale()==='ja'&&p.reading?'ja':activeLocale()==='zh-Hant'?'zh-Hant':'zh-CN';h.dataset.hanValue='true';b.append(h,el('small','muted',[activeLocale()==='ja'?p.authorJ:p.author,v2100Period(p.period),p.cn?v2100L(p.cn):v2100L(p.jp),v2100L(p.level)].join(' · ')));b.onclick=()=>{v2100Selected=p.id;v2100Recite=false;draw();detail.querySelector('h2')?.scrollIntoView({block:'nearest'});};catalog.append(b);}
+  const nav=el('div','v2100-pager'),prev=el('button','secondary',v2100L('previous')),next=el('button','secondary',v2100L('next'));prev.type=next.type='button';prev.disabled=catalogPage===0;next.disabled=catalogPage>=pages-1;prev.onclick=()=>{catalogPage--;v2100Recite=false;draw(false);};next.onclick=()=>{catalogPage++;v2100Recite=false;draw(false);};nav.append(prev,el('span','muted',(catalogPage+1)+' / '+pages),next);catalog.append(nav);show(chosen);
+ }
+ const change=()=>{catalogPage=0;v2100Selected='';v2100Recite=false;draw(false);};
+ q.oninput=()=>{v2100Query=q.value;change();};filter.onchange=()=>{v2100Filter=filter.value;change();};status.onchange=()=>{v2100Status=status.value;change();};era.onchange=()=>{v2100Era=era.value;change();};author.onchange=()=>{v2100Author=author.value;change();};random.onclick=()=>{const rows=hits(),others=rows.filter(p=>p.id!==v2100Selected);const choices=others.length?others:rows;if(choices.length){v2100Selected=choices[Math.floor(Math.random()*choices.length)].id;v2100Recite=false;draw();}};draw();
 }
 const v2100Render=v15Render;v15Render=function(){v2100Render();if(page==='classical-poetry'){const root=$('v15-page');const nav=root.querySelector('.v1700-subnav');root.replaceChildren();if(nav)root.append(nav);v2100Poetry(root);}};
-const v2100Index=portalIndex;portalIndex=function(){return [...v2100Index().map(r=>r.id==='classical-poetry'?{...r,hay:r.hay+' 古诗词 唐诗 漢詩 漢文 訓読 poetry kundoku'}:r),...V2100_POEMS.map(p=>({key:'poem:'+p.id,id:'classical-poetry',kind:'tool',z:p.z,j:p.j,zdesc:p.author,jdesc:p.authorJ,hay:[p.z,p.t,p.j,p.reading,p.author,p.authorJ,p.authorReading,...p.original,...p.traditional,...p.pinyin].join(' ')}))];};
-const v2100Show=showEntry;showEntry=function(r){if(r.key.startsWith('poem:')){v2100Selected=r.key.slice(5);v2100Filter='all';v2100Query='';v2100Recite=false;navigate('classical-poetry');return;}return v2100Show(r);};
+const v2100Index=portalIndex;portalIndex=function(){return [...v2100Index().map(r=>r.id==='classical-poetry'?{...r,hay:r.hay+' 古诗词 唐诗 漢詩 漢文 訓読 poetry kundoku'}:r),...V2100_POEMS.map(p=>({key:'poem:'+p.id,id:'classical-poetry',kind:'tool',z:p.z,j:p.j,zdesc:p.author,jdesc:p.authorJ,hay:[p.z,p.t,p.j,p.reading,p.author,p.authorJ,p.authorReading,p.period,p.genre,...p.original,...p.traditional,...p.kun.map(v2100Plain),...p.pinyin].join(' ')}))];};
+const v2100Show=showEntry;showEntry=function(r){if(r.key.startsWith('poem:')){v2100Selected=r.key.slice(5);v2100Filter='all';v2100Query='';v2100Status='all';v2100Era='all';v2100Author='all';v2100Recite=false;navigate('classical-poetry');return;}return v2100Show(r);};
 function v2100Home(){
  const links=$('home-links'),categories=links.querySelector('.d2-quick-grid');if(categories){for(const a of [...categories.children].slice(4))a.remove();for(const [route,icon,label] of [['language-learning','words',v1700L('language')],['apps','apps',v2100L('apps')]]){const a=v15A(route,'');a.className='d2-quick-link '+icon;a.append(d2Icon(icon),el('span','',label));categories.append(a);}}
  links.querySelector('.v141-tools-bar')?.remove();

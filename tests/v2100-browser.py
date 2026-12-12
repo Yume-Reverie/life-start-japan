@@ -28,18 +28,20 @@ try:
                 assert page.locator('.v1701-language-hub a[href="#classical-poetry"]').is_visible()
                 page.locator('.v1701-language-hub a[href="#classical-poetry"]').click()
                 page.locator('.v2100-detail').wait_for()
-                assert page.locator('.v2100-poem-choice').count()==8
+                assert page.locator('.v2100-poem-choice').count()==20
+                assert page.locator('.v2100-result-count').inner_text()=='157 / 157'
                 assert page.locator('.v2100-reading ruby').count()>0
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(lang,width)
             page.goto(base+'?lang=zh-CN#classical-poetry')
             page.locator('.v2100-controls input[type=search]').fill('登高')
-            assert page.locator('.v2100-poem-choice').count()==1
+            assert page.locator('.v2100-poem-choice[data-poem-id="climbing"]').count()==1
             assert page.locator('.v2100-title h2').inner_text()=='登高'
             page.locator('.v2100-controls input[type=search]').fill('')
             page.locator('.v2100-controls select').first.select_option('shared')
-            assert page.locator('.v2100-poem-choice').count()==4
+            assert page.locator('.v2100-poem-choice').count()==11
             page.locator('.v2100-controls select').first.select_option('all')
-            page.locator('.v2100-poem-choice').first.click()
+            page.locator('.v2100-controls input[type=search]').fill('春晓')
+            page.locator('.v2100-poem-choice[data-poem-id="spring-dawn"]').click()
             page.locator('.v2100-check input').first.uncheck()
             assert page.locator('.v2100-reading ruby').count()==0
             page.locator('.v2100-check input').last.check()
@@ -47,8 +49,18 @@ try:
             page.locator('.v2100-original button').click()
             assert page.locator('.v2100-char').count()==20
             assert page.locator('#portal-nav a[href="#language-learning"]').get_attribute('aria-current')=='page'
+            page.locator('.v2100-controls input[type=search]').fill('')
+            page.locator('.v2100-controls select').nth(1).select_option('text')
+            assert page.locator('.v2100-result-count').inner_text()=='97 / 157'
+            assert page.locator('.v2100-reading').count()==0
+            page.locator('.v2100-pager button').last.click()
+            assert page.locator('.v2100-pager span').inner_text().startswith('2 /')
+            page.locator('.v2100-controls select').nth(1).select_option('index')
+            assert page.locator('.v2100-result-count').inner_text()=='20 / 157'
+            assert page.locator('.v2100-original').count()==0
+            assert page.locator('.v2100-reading').count()==0
             assert not errors,errors
             ctx.close()
         b.close()
 finally:server.shutdown()
-print('v1.21.0 homepage deduplication, seven languages, poetry catalog, ruby and recitation passed.')
+print('v1.21.1 homepage deduplication, seven languages, poetry catalog, ruby and recitation passed.')
