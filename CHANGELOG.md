@@ -1,5 +1,9 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.21.0 — Classical Poetry & Navigation Refinement
+
+- One homepage quick tool grid, six common categories, shorter Japanese kana label; eight classical poems with curriculum references, original modern translations, reference kundoku, ruby, search, saved poems, recite, print and Han lookup.
+
 ## v1.20.4 — Mobile Header Alignment
 
 - Mobile: language beside search; compact horizontal reading label and selector, theme and palette right-aligned on one row. Desktop and settings preserved.

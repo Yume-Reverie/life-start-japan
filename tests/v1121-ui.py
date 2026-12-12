@@ -54,7 +54,7 @@ try:
             icons=page.locator('.d2-quick-grid>.d2-quick-link .d2-icon')
             icons.first.wait_for(state='visible')
             page.mouse.move(0,0)
-            assert icons.count()==8
+            assert icons.count()==6
             colors=icons.evaluate_all('(nodes)=>nodes.map(n=>[getComputedStyle(n).color,getComputedStyle(n).backgroundColor])')
             assert len({tuple(c) for c in colors})==1,(theme,colors)
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),theme
