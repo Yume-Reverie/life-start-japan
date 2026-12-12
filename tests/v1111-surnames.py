@@ -16,3 +16,10 @@ for j,n in zip(d['japan'],[30,30,30,10]):
     rs=j['rows'];assert len(rs)==len({r['surname'] for r in rs})==n;assert [r['rank'] for r in rs]==list(range(1,n+1));assert [r['estimatedPeople'] for r in rs]==sorted([r['estimatedPeople'] for r in rs],reverse=True);assert j['source'].startswith('https://')
 assert [r['estimatedPeople'] for r in d['japan'][-1]['rows']]==[1782000,1732000,1351000,1284000,1029000,1020000,1005000,1003000,989000,855000]
 print('Surname data: 200 household-registration ranks, 100 dated estimated ranks, annual totals, ordering and sources checked.')
+
+c=d['extended']['china'];j=d['extended']['japan'];assert c['year']==2013 and j['snapshot']=='2026-04'
+assert len(c['ranks'])==len(set(c['ranks']))==400 and len(j['ranks'])==len(set(j['ranks']))==500
+assert c['ranks'][138]=='包' and c['ranks'][190]=='卓' and c['ranks'][-1]=='由'
+assert j['ranks'][349]=='大場' and j['ranks'][499]=='小嶋'
+assert '暂' in c['note'] and '名字由来net' in j['reference']
+print('Extended historical/estimated surname data: 400 China, 500 Japan; unique names and source labels checked.')

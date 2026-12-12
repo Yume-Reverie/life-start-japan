@@ -1,5 +1,14 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.19.0 — Life Services & Knowledge
+
+- Add policy timeline, searchable content directory, seven-language feedback form, consolidated China/Japan surname rankings (400 historical / 500 estimated), dedicated medical and disaster guides.
+- Keep previous routes, data storage, PWA and existing five theme designs. Add three indexable combined surname pages with source labels.
+
+## v1.18.0 — Service Comparison (included in v1.19.0)
+
+- Add six service categories and two-option cost calculator. Modern theme uses independent blue/white palette and editorial-inspired home layout.
+
 ## v1.17.1 — Compact Core Columns
 
 - Retain aligned core columns and the modern asymmetric grid; remove the four redundant home journey buttons (still available in the journey hub), reduce vertical padding, and arrange personal/tools links in two columns on wide screens.
