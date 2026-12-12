@@ -92,11 +92,12 @@ jobs:
           python3 tests/v1700-browser.py
           python3 tests/v1900-browser.py
           python3 tests/v2000-browser.py
+          python3 tests/v2020-browser.py
       - name: Upload browser design review screenshots
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: ui-review-v1.20.1
+          name: ui-review-v1.20.2
           path: ui-review/*.png
           if-no-files-found: ignore
           retention-days: 7

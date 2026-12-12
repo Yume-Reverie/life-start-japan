@@ -24,16 +24,19 @@ try:
             assert page.evaluate("""()=>{const r=document.querySelector('.languages .reading-controls');return r.nextElementSibling?.id==='locale-select'}""")
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
         def mobile():
-            page.locator('.portal-utilities .reading-controls #reading-mode').wait_for()
+            page.locator('.languages .reading-controls #reading-mode').wait_for()
+            assert page.locator('header.v2020-mobile-header').count()==1
             assert page.locator('#reading-mode').count()==1
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
         desktop()
         page.locator('#reading-mode').evaluate('(n)=>n.dataset.testIdentity="original"')
         page.locator('#reading-mode').select_option('hira')
         assert page.locator('#reading-mode').input_value()=='hira'
-        for width in [390,1024,320,1440]:
+        for width in [390,800,1024,320,1440]:
             page.set_viewport_size({'width':width,'height':900})
-            (desktop if width>=1000 else mobile)()
+            if width>=1000:desktop()
+            elif width<=760:mobile()
+            else:page.locator('.portal-utilities .reading-controls #reading-mode').wait_for()
             assert page.locator('#reading-mode').get_attribute('data-test-identity')=='original'
             assert page.locator('#reading-mode').input_value()=='hira'
         page.locator('#reading-mode').select_option('off')
