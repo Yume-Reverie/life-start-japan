@@ -2,7 +2,7 @@
 
 ## v1.21.2 — Poetry Reading and Everyday Tools
 
-- Complete 157 curriculum-scope original texts, add contextual modern Japanese ruby, align poetry layout, improve year/month holiday selection and annual list, include docomo/SoftBank/au, regroup quick tools and correct default theme documentation.
+- Expand to 250 classical literature records, 226 original texts or specified excerpts, 76 bilingual poetry study texts including all 40 senior-high selections, add contextual modern Japanese ruby, align poetry layout, improve year/month holiday selection and annual list, include docomo/SoftBank/au, regroup quick tools and correct default theme documentation.
 
 ## v1.21.1 — Classical Poetry Library Expansion
 

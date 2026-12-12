@@ -20,5 +20,5 @@ assert.equal(lit.filter(x=>x.cn==='senior'&&x.kind==='prose').length,37);
 assert.equal(lit.filter(x=>!x.cn&&x.kind==='poetry').length,23);
 for(const x of lit){assert(x.z&&x.t&&x.author&&x.period);assert.equal(x.original.length,x.traditional.length,x.id);assert.equal(x.level,x.original.length?'text':'index',x.id);}
 assert(lit.filter(x=>x.cn==='middle').every(x=>x.original.length));
-assert.equal(lit.filter(x=>x.level==='index').length,34);
+assert.equal(lit.filter(x=>x.level==='index').length,24);
 console.log('Extended literature: 250 total records; curriculum prose and extra classics.');
