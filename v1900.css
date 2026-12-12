@@ -46,3 +46,8 @@
  :root[data-theme=modern] #v1400-home .v1701-info{padding:7px 4px}
 }
 @media(prefers-contrast:more),(forced-colors:active){:root[data-theme=modern] #v1400-home .v1700-journey-main{background:var(--ds-surface);color:var(--ds-text)}:root[data-theme=modern] #v1400-home .v1700-journey-main :is(h2,p,.v1700-kicker,.v1700-arrow){color:var(--ds-text)}}
+
+:root[data-theme=modern] #v1400-home .v1700-journey-main{min-height:0}
+:root[data-theme=modern] #v1400-home .v1700-journey{min-height:0}
+:root[data-theme=modern] #v1400-home .v1701-info-head h2{font-weight:650;letter-spacing:-.015em}
+:root[data-theme=modern] #v1400-home .v1701-info-link:hover{background:var(--ds-soft)}

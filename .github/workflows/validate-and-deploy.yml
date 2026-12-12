@@ -90,6 +90,7 @@ jobs:
           python3 tests/v1400-browser.py
           python3 tests/v1401-browser.py
           python3 tests/v1700-browser.py
+          python3 tests/v1900-browser.py
       - name: Upload browser design review screenshots
         if: always()
         uses: actions/upload-artifact@v6
