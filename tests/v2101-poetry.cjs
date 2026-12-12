@@ -12,3 +12,11 @@ for(const x of p){assert.equal(x.original.length,x.traditional.length,x.id);asse
 }
 for(const id of ['spring-dawn','quiet-night','stork-tower','river-snow','spring-view','youzhou','climbing','bamboo'])assert(p.some(x=>x.id===id&&x.level==='study'));
 console.log('v1.21.1 poetry catalog: 157 unique IDs; 155 curriculum records; 157 originals; aligned bilingual records; 13 Japanese sourced entries.');
+
+const lit=vm.runInContext('V2100_LITERATURE',c);const all=[...p,...lit];
+assert.equal(all.length,250);assert.equal(new Set(all.map(x=>x.id)).size,250);
+assert.equal(lit.filter(x=>x.cn==='middle'&&x.kind==='prose').length,22);
+assert.equal(lit.filter(x=>x.cn==='senior'&&x.kind==='prose').length,37);
+assert.equal(lit.filter(x=>!x.cn&&x.kind==='poetry').length,23);
+for(const x of lit){assert(x.z&&x.t&&x.author&&x.period);assert.equal(x.original.length,x.traditional.length,x.id);assert.equal(x.level,x.original.length?'text':'index',x.id);}
+console.log('Extended literature: 250 total records; curriculum prose and extra classics.');

@@ -29,7 +29,7 @@ try:
                 page.locator('.v1701-language-hub a[href="#classical-poetry"]').click()
                 page.locator('.v2100-detail').wait_for()
                 assert page.locator('.v2100-poem-choice').count()==20
-                assert page.locator('.v2100-result-count').inner_text()=='157 / 157'
+                assert page.locator('.v2100-result-count').inner_text()=='250 / 250'
                 assert page.locator('.v2100-reading ruby').count()>0
                 assert page.locator('.v2100-reading[data-reading-kind="ja"] ruby').count()>0
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(lang,width)
@@ -52,14 +52,19 @@ try:
             assert page.locator('#portal-nav a[href="#language-learning"]').get_attribute('aria-current')=='page'
             page.locator('.v2100-controls input[type=search]').fill('')
             page.locator('.v2100-controls select').nth(1).select_option('text')
-            assert page.locator('.v2100-result-count').inner_text().endswith(' / 157')
+            assert page.locator('.v2100-result-count').inner_text().endswith(' / 250')
             assert page.locator('.v2100-reading').count()==0
             page.locator('.v2100-pager button').last.click()
             assert page.locator('.v2100-pager span').inner_text().startswith('2 /')
             page.locator('.v2100-controls select').nth(1).select_option('index')
-            assert page.locator('.v2100-result-count').inner_text()=='0 / 157'
+            assert page.locator('.v2100-result-count').inner_text()=='58 / 250'
             assert page.locator('.v2100-original').count()==0
             assert page.locator('.v2100-reading').count()==0
+            page.locator('.v2100-controls select').nth(1).select_option('all')
+            page.locator('.v2100-controls select').nth(4).select_option('prose')
+            page.locator('.v2100-controls input[type=search]').fill('陋室铭')
+            assert page.locator('.v2103-prose').is_visible()
+            assert '山不在高' in page.locator('.v2103-prose').inner_text()
             page.goto(base+'?lang=ja#extra-tools-calendar')
             year=page.locator('#ls13-calendar-year');year.select_option('2027')
             page.locator('#ls13-calendar-month').select_option('3')

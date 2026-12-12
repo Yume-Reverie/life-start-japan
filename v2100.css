@@ -76,3 +76,8 @@ body[data-page=home] #ds-quick-slot .ds-quick-tile{min-height:76px!important;min
 .v2102-holiday-row time{font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:760px){#v15-page .v2102-reader-controls{gap:6px!important}#v15-page .v2102-reader-controls select{flex:0 1 100%!important;max-width:100%!important}.v2102-holiday-list{grid-template-columns:minmax(0,1fr)}.ls13-calendar .ls13-day{padding:3px!important}.ls13-calendar .ls13-day small{font-size:.64rem!important}.v2102-calendar-controls .ls13-field{flex:1 1 90px}}
 @media print{#v15-page .v2102-bookmark{display:none!important}}
+
+/* Long-form prose is paragraph-aligned, not set as centered verse. */
+#v15-page .v2103-prose{max-width:76ch!important;margin-inline:auto;text-align:start!important}
+#v15-page .v2103-prose .v2100-line{display:block!important;max-width:none!important;text-align:start!important;text-indent:2em;font-size:clamp(1.08rem,1.8vw,1.3rem)!important;line-height:2!important;margin:0 0 1em!important;overflow-wrap:anywhere}
+#v15-page .v2103-prose .v2100-char{display:inline!important;padding:0!important;font:inherit!important;vertical-align:baseline!important}
