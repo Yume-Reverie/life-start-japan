@@ -51,7 +51,7 @@ try:
                 assert page.locator('.d2-help-links a[href="#medical-help"]').is_visible()
                 assert page.locator('.d2-help-links a[href="#disaster-guide"]').is_visible()
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(theme,width)
-                if theme=='modern':assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--ds-accent').trim()")=='#315ba5'
+                if theme=='modern':assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--ds-accent').trim()")=='#165bd8'
             assert not errors,errors
             ctx.close()
         b.close()

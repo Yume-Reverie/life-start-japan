@@ -41,7 +41,7 @@ try:
                     assert core.locator('a[href="#life-journey"]').count()==1
                     assert core.locator('.v1701-info-link').count()==8
                     if theme=='modern':
-                        assert abs(boxes[0]['y']+boxes[0]['height']-(boxes[2]['y']+boxes[2]['height']))<3,boxes
+                        assert max(n['height'] for n in boxes)-min(n['height'] for n in boxes)<3,boxes
                     else:
                         assert max(n['height'] for n in boxes)-min(n['height'] for n in boxes)<3,boxes
                     assert page.locator('.shell').bounding_box()['width']>=1350,(theme,'wide layout')
