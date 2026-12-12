@@ -1,5 +1,9 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.20.4 — Mobile Header Alignment
+
+- Mobile: language beside search; compact horizontal reading label and selector, theme and palette right-aligned on one row. Desktop and settings preserved.
+
 ## v1.20.3 — Mobile Header Polish
 
 - Move the existing reading selector immediately left of search on mobile; three equal-width preferences on the second row. Preserve desktop layout and reading selection on resize.
