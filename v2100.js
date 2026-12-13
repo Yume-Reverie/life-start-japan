@@ -427,8 +427,8 @@ const V220_WORK_NOTES={
   ]
 };
 
-const v220B=(zh,ja,en)=>activeLocale()==='ja'?ja:['zh-CN','zh-Hant'].includes(activeLocale())?zh:en;
-const v220Content=(zh,ja)=>activeLocale()==='ja'?ja:zh;
+const v220B=(zh,ja,en)=>{const locale=activeLocale();return locale==='ja'?ja:locale==='zh-Hant'?traditional(zh):['zh','zh-CN'].includes(locale)?zh:en;};
+const v220Content=(zh,ja)=>activeLocale()==='ja'?ja:activeLocale()==='zh-Hant'?traditional(zh):zh;
 function v220Text(zh,ja,cls=''){const p=el('p',cls,v220Content(zh,ja));p.lang=activeLocale()==='ja'?'ja':'zh-CN';return p;}
 function v220Related(id,openWork){const w=V2100_WORKS.find(x=>x.id===id);if(!w)return null;const b=el('button','secondary v220-related',v2100Name(w)+' →');b.type='button';b.onclick=()=>openWork(w);return b;}
 function v220LibraryKnowledge(openWork,openAuthor){
