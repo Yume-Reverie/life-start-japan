@@ -73,3 +73,16 @@ for(const lesson of D.oer.openBook.lessons){assert.equal(lesson.grade,7);assert(
 assert.equal(D.oer.openBook.lessons.find(l=>l.id==='practice').quiz.length,3);
 assert.equal(communityLinks.filter(b=>new URL(b.official).searchParams.get('contentType')==='thematic_course').length,9);
 console.log('Four original CC BY open textbook lessons and precise official content types validated.');
+
+const versions=D.communityCatalog.versionPolicy;
+assert.equal(versions.snapshot,D.communityCatalog.snapshot);
+assert.equal(versions.sourceBlob,D.communityCatalog.blob);
+assert.equal(new Set(D.communityCatalog.records.map(b=>b.editionKey)).size,181);
+assert.equal(D.communityCatalog.records.filter(b=>b.revision==='revised').length,142);
+assert.equal(D.communityCatalog.records.filter(b=>b.revision==='current').length,35);
+assert.equal(D.communityCatalog.records.filter(b=>b.revision==='atlas').length,4);
+const details=D.communityCatalog.records.filter(b=>b.kebiao);
+assert.equal(details.length,143);assert.equal(new Set(details.map(b=>b.kebiao)).size,143);
+for(const b of D.communityCatalog.records){assert.equal(b.editionKey,[b.stage,b.subject,b.grade,b.volume,b.edition].join('|'));assert(/^[a-f0-9]{64}$/.test(b.reportedSha256));assert(Number.isSafeInteger(b.reportedBytes)&&b.reportedBytes>0);assert(b.sourceLabel);if(b.kebiao){const u=new URL(b.kebiao);assert.equal(u.origin,'https://www.kebiao.org');assert(/^\/textbooks\/ed_[a-f0-9]{20}$/.test(u.pathname));assert(!u.search&&!u.hash);}}
+assert.equal(versions.thirdPartyDetails,143);
+console.log('181 stable edition identities, 142 revised / 35 current / 4 atlases, 143 third-party detail URLs; checksums are upstream-reported, not verified files.');
