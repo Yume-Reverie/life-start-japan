@@ -3,6 +3,7 @@
 ## v1.21.3 — Classical Literature & Parallel Reading
 
 - Compact catalog filters and statistics; automatic parallel reading for long bilingual works; manual layout selection and mobile jump to reading area and back.
+- Fill all 24 previous catalog-only texts, correct the Zhuangzi selection, add five documented Japanese textbook prose works, and add 34 bilingual study editions. 255 original texts or selected excerpts; 110 bilingual study editions; 145 original-only records.
 
 ## v1.21.2 — Poetry Reading and Everyday Tools
 
