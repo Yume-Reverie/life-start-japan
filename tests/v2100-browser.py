@@ -244,6 +244,15 @@ try:
             assert series.locator('.v2300-series-card').count()==5
             series.locator('#v2300-series-stage').select_option('middle')
             assert series.locator('.v2300-series-card').count()==3
+            series.locator('#v2300-series-subject').select_option('science')
+            assert series.locator('.v2300-series-card').count()==1
+            assert '上海科学技术出版社' in series.locator('.v2300-series-card').inner_text()
+            series.locator('#v2300-series-stage').select_option('primary')
+            assert series.locator('.v2300-series-card').count()==2
+            series.locator('#v2300-series-subject').select_option('film')
+            series.locator('#v2300-series-stage').select_option('middle')
+            assert series.locator('.v2300-series-card').count()==2
+            assert series.locator('.v2300-series-card a[href$="#page=33"]').count()==2
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
             series.locator('summary').click()
 
