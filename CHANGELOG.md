@@ -1,5 +1,9 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.23.0 — Chinese Textbook Library (development)
+
+- Add 161 sourced school-adoption catalog records across grades 1–9 and 23 publisher subject entrances. Filter by stage, grade, volume, subject and publisher; bookmark and search; link to official reader catalogs and classical literature. No textbook mirrors or verified individual reader URLs yet.
+
 ## v1.22.0 — Classical Literature Learning System
 
 - Complete all 155 indexed Chinese curriculum poetry selections, all 22 junior-high prose selections, and all 23 extra-literary poetry selections. All 258 original texts and selected excerpts now have complete study-reference layers; all 37 senior-high prose selections are covered.
