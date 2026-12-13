@@ -1,5 +1,13 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.23.1 — Reading Access & Interior Refinements
+
+- Prioritize national platform and Kebiao volume candidates over publisher fallback URLs (including user-reported 403). Match 211 adoption records; 13 have multiple possible editions, and two more records have publisher-only fallbacks. Distinguish school systems; metadata matching does not verify accessibility.
+- Keep reading details in a keyboard-dismissable dialog, group progress and optional personal links, and improve the local PDF upload area.
+- Compact personal metrics, residence expiry, budget and preparedness workspaces; show income, costs and balance separately. Add official Tokyo stockpile guide link.
+- Preserve Japanese title phrases and improve heading punctuation wrapping; align classical literature references. Add four supplemental open-learning entrances, including two collaborative readers and two PhET simulations, external links only.
+- Add targeted layout, modal, source and phrase-wrap regressions. Release candidate CI pending.
+
 ## v1.23.0 — Chinese Textbook Library & Interior Design Refresh
 
 - Introduce the Chinese textbook library: 327 school adoption records, 257 national curriculum series (2024 catalog), 181 edition-level bibliographic records, 1,054 national-platform candidate detail links, 143 Kebiao detail links, 23 subject entrances and 20 publisher-listed individual links. Stable edition keys, snapshot comparison and link-audit tools; external accessibility and edition matches remain unverified.
