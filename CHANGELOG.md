@@ -1,5 +1,9 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.21.4 — Classical Literature Bilingual Study
+
+- Complete all 75 primary curriculum poetry study drafts; expand junior-high poetry to 20 of 40; preserve all 40 senior-high poetry study drafts. Add four Chinese classical prose drafts and three documented Japanese textbook/supplement works. 258 originals, 153 bilingual study drafts, 105 originals pending translation. Add selected vocabulary and textual notes.
+
 ## v1.21.3 — Classical Literature & Parallel Reading
 
 - Compact catalog filters and statistics; automatic parallel reading for long bilingual works; manual layout selection and mobile jump to reading area and back.

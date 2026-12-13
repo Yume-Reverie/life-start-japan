@@ -1,5 +1,7 @@
 'use strict';
 const V2100_LABELS={
+ taishukanClassicJP:['日本高中·大修馆（2022审定）','日本・高校大修館（2022年検定）','Japan: Taishukan high school (2022)','일본 고등학교 다이슈칸','Nhật: THPT Taishukan','ဂျပန် အထက်တန်း'],
+ chikumaReaderJP:['日本高中补充教材·筑摩书房','日本・高校副教材 筑摩書房','Japan: Chikuma supplementary reader','일본 고등학교 보충 교재','Nhật: tài liệu bổ trợ THPT','ဂျပန် ဖြည့်စွက်စာ'],
  poetry:['中日古诗文','漢詩・漢文','Classical Chinese literature','한시·한문','Văn học cổ Trung Hoa','တရုတ် ရှေးစာပေ'],
  apps:['网站与APP','サイト・アプリ','Websites & apps','웹사이트·앱','Trang web & ứng dụng','ဝက်ဘ်ဆိုက်နှင့် အက်ပ်'],
  quick:['生活快捷工具','生活クイックツール','Quick life tools','생활 바로가기','Công cụ nhanh','လူနေမှု အမြန်ကိရိယာ'],
@@ -56,7 +58,7 @@ const V2100_LABELS={
  oldClassicsAJP:['日本高中古典A（旧版）','日本・高校古典A（旧版）','Japan: older Classics A','일본 고교 고전 A 구판','Cổ điển A bản cũ','ဂျပန် ရှေးစာပေ A ယခင်'],
  missingText:['本条目前仅有可核对的篇目信息，原文与解读尚未录入。','題名・出典のみ。本文と解説は未収録です。','Catalog record only; original and study layers are pending.','제목과 출처만 수록했습니다.','Chỉ có tên và nguồn, chưa có văn bản.','ခေါင်းစဉ်နှင့် ရင်းမြစ်သာ ရှိသည်။'],
  missingStudy:['本条目已收录通行原文；训读、假名、拼音与中日解读尚未补齐。','通行本文を収録。訓読・ふりがな・ピンイン・対訳は未収録です。','Common original text is available; kundoku, pinyin and translations are pending.','원문만 제공하며 훈독·병음·번역은 미수록입니다.','Có nguyên văn; chưa có kundoku, pinyin và bản dịch.','မူရင်းရှိပြီး ဖတ်ပုံနှင့် ဘာသာပြန် မပါသေးပါ။'],
- note:['中国2022义教课标：小学75首、初中40首诗词曲及20组文言文；高中2025修订课标40首诗词曲及32组文言文。组合篇目可拆分阅读。名家拓展另计，日本仅标注有出版社出处的篇目。通行原文及本站参考训读和原创译文尚未全部专业校勘。','中国の2022年義務教育課程・2025年高校課程の推薦作品と発展作品。複数作品を含む項目は分割して表示。本文・参考訓読・独自訳は全件校訂済みではありません。','Chinese curriculum selections (2022 compulsory education and 2025 high school), supplementary classics and documented Japanese textbook selections. Grouped selections may have separate records. Reference readings and original translations are not fully collated.','중국 2022·2025 교육과정 및 심화 작품. 본문과 독자 번역은 전체 교정 전입니다.','Tác phẩm chương trình Trung Quốc 2022 và 2025 cùng tác phẩm mở rộng. Văn bản và bản dịch tham khảo chưa được hiệu đính toàn bộ.','တရုတ် ၂၀၂၂ နှင့် ၂၀၂၅ သင်ရိုး၊ ထပ်ဆင့်စာပေ။ ကိုးကားဖတ်ပုံနှင့် ဘာသာပြန်များကို အားလုံး မစစ်ဆေးရသေးပါ။']
+ note:['中国2022义教课标：小学75首、初中40首诗词曲及20组文言文；高中2025修订课标40首诗词曲及32组文言文。组合篇目可拆分阅读。名家拓展另计，日本仅标注有明确教材或副教材出处的篇目。通行原文及本站参考训读和原创译文尚未全部专业校勘。','中国の2022年義務教育課程・2025年高校課程の推薦作品と発展作品。複数作品を含む項目は分割して表示。本文・参考訓読・独自訳は全件校訂済みではありません。','Chinese curriculum selections (2022 compulsory education and 2025 high school), supplementary classics and documented Japanese textbook selections. Grouped selections may have separate records. Reference readings and original translations are not fully collated.','중국 2022·2025 교육과정 및 심화 작품. 본문과 독자 번역은 전체 교정 전입니다.','Tác phẩm chương trình Trung Quốc 2022 và 2025 cùng tác phẩm mở rộng. Văn bản và bản dịch tham khảo chưa được hiệu đính toàn bộ.','တရုတ် ၂၀၂၂ နှင့် ၂၀၂၅ သင်ရိုး၊ ထပ်ဆင့်စာပေ။ ကိုးကားဖတ်ပုံနှင့် ဘာသာပြန်များကို အားလုံး မစစ်ဆေးရသေးပါ။']
 };
 const v2100L=k=>v172L(V2100_LABELS[k]);
 const V2100_WORKS=[...V2100_POEMS,...V2100_LITERATURE];
@@ -65,6 +67,8 @@ V1700_TX.poetry=V2100_LABELS.poetry;
 V15_ROUTES.push(['classical-poetry',...V2100_LABELS.poetry.slice(0,3)]);
 V1700_LANG.push(['classical-poetry','poetry','words']);
 const V2100_SOURCES={
+ taishukanClassicJP:['大修館『精選 古典探究』2022年検定 p.211（教科書LOD）','https://jp-textbook.github.io/AA/100000036/103'],
+ chikumaReaderJP:['筑摩書房『ちくま古典講読』副教材・目次','https://file.chikumashobo.co.jp/kyoukasho/textbook/subtext/koten-koudoku.html'],
  sanseidoMiddleJP:['三省堂 令和7年度『現代の国語』1年「矛盾」教材FAQ','https://tb.sanseido-publ.co.jp/faq/qaj-school/faqj-kokugo/'],
  taishukanJP:['大修館『新編 言語文化』2021年検定編修趣意書（教科書LOD）','https://jp-textbook.github.io/AC/100000000/585/'],
  buneidoJP:['文英堂『言語文化』2021年検定「矛盾」（教科書LOD）','https://jp-textbook.github.io/AA/100000025/637'],
@@ -81,7 +85,7 @@ const V2100_SOURCES={
  oldClassicsAJP:['三省堂 平成29年度『高等学校古典A』教材一覧','https://tb.sanseido-publ.co.jp/h-school/hs-kokugo/29-hkoten-a/']
 };
 const V2100_2025=['《普通高中语文课程标准日常修订版（2017年版2025年修订）》附录1（公开副本）','https://cdn.zizzs.com/zixunzhan/%E6%99%AE%E9%80%9A%E9%AB%98%E4%B8%AD%E8%AF%AD%E6%96%87%E8%AF%BE%E7%A8%8B%E6%A0%87%E5%87%86%E6%97%A5%E5%B8%B8%E4%BF%AE%E8%AE%A2%E7%89%88%EF%BC%882017%E5%B9%B4%E7%89%882025%E5%B9%B4%E4%BF%AE%E8%AE%A2%EF%BC%891762758227192.pdf'];
-const V2100_REFS={deer:['関西吟詩文化協会・鹿柴','https://www.kangin.or.jp/learning/text/chinese/k_A4_181.html'],bamboo:['三省堂・竹里館（補充教材）','https://tbqr.sanseido-publ.co.jp/07gk1/244/'],climbing:['関西吟詩文化協会・登高','https://www.kangin.or.jp/learning/text/chinese/k_B1_046.html']};
+const V2100_REFS={'snipe-clam':['《戰國策·燕策二》中國哲學書電子化計劃','https://ctext.org/zhan-guo-ce/zhao-qie-fa-yan/zh'],souseki:['《世說新語·排調》數位經典','https://www.chineseclassic.com/content/112'],danchou:['《世説新語·黜免》識典古籍','https://www.shidianguji.com/zh/book/SBCK098/chapter/1jiesm6xpfthm'],deer:['関西吟詩文化協会・鹿柴','https://www.kangin.or.jp/learning/text/chinese/k_A4_181.html'],bamboo:['三省堂・竹里館（補充教材）','https://tbqr.sanseido-publ.co.jp/07gk1/244/'],climbing:['関西吟詩文化協会・登高','https://www.kangin.or.jp/learning/text/chinese/k_B1_046.html']};
 const v2100Name=p=>activeLocale()==='ja'?p.j:activeLocale()==='zh-Hant'?p.t:p.z;
 const v2100Plain=s=>s.replace(/\[[^\]]+\]/g,'');
 const v2100Kana=s=>state.reading==='kata'?s.replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)):s;

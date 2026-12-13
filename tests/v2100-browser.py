@@ -29,7 +29,7 @@ try:
                 page.locator('.v1701-language-hub a[href="#classical-poetry"]').click()
                 page.locator('.v2100-detail').wait_for()
                 assert page.locator('.v2100-poem-choice').count()==20
-                assert page.locator('.v2100-result-count').inner_text()=='255 / 255'
+                assert page.locator('.v2100-result-count').inner_text()=='255 / 258'
                 assert page.locator('.v2100-reading ruby').count()>0
                 assert page.locator('.v2100-reading[data-reading-kind="ja"] ruby').count()>0
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(lang,width)
@@ -52,12 +52,12 @@ try:
             assert page.locator('#portal-nav a[href="#language-learning"]').get_attribute('aria-current')=='page'
             page.locator('.v2100-controls input[type=search]').fill('')
             page.locator('.v2100-controls select').nth(1).select_option('text')
-            assert page.locator('.v2100-result-count').inner_text().endswith(' / 255')
+            assert page.locator('.v2100-result-count').inner_text().endswith(' / 258')
             assert page.locator('.v2100-reading').count()==0
             page.locator('.v2100-pager button').last.click()
             assert page.locator('.v2100-pager span').inner_text().startswith('2 /')
             page.locator('.v2100-controls select').nth(1).select_option('index')
-            assert page.locator('.v2100-result-count').inner_text()=='0 / 255'
+            assert page.locator('.v2100-result-count').inner_text()=='0 / 258'
             assert page.locator('.v2100-original').count()==0
             assert page.locator('.v2100-reading').count()==0
             page.locator('.v2100-controls select').nth(1).select_option('all')
@@ -86,6 +86,10 @@ try:
             page.locator('.v213-library-controls select').first.select_option('japan')
             assert page.locator('.v2100-title h2').inner_text()=='矛盾'
             assert page.locator('.v213-parallel-prose').count()==1
+            page.locator('.v213-library-controls input').fill('漱石枕流')
+            assert page.locator('.v2100-title h2').inner_text()=='漱石枕流'
+            assert page.locator('.v213-pair').count()==3
+            assert page.locator('.v2100-sources a[href*="100000036/103"]').count()==1
             boxes=page.locator('.v213-library-controls select').evaluate_all('(ns)=>ns.map(n=>n.getBoundingClientRect().top)')
             assert (max(boxes)-min(boxes)<2) if width==1440 else (abs(boxes[0]-boxes[1])<2)
             page.goto(base+'?lang=ja#extra-tools-calendar')
@@ -101,4 +105,4 @@ try:
             ctx.close()
         b.close()
 finally:server.shutdown()
-print('v1.21.3 homepage, seven languages, parallel reading, mobile navigation, ruby and recitation passed.')
+print('v1.21.4 homepage, seven languages, parallel reading, mobile navigation, ruby and recitation passed.')
