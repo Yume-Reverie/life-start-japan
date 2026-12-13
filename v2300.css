@@ -215,3 +215,38 @@ body:is([data-page=my-life],[data-page=smart-life]) #v15-page .v15-metric{backgr
 body:is([data-page=my-life],[data-page=smart-life]) #v15-page .v15-metric strong{color:var(--ds-accent);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 #life-apps .ls13-card,#search-page .result-card,#saved-page .result-card{background:var(--ds-surface)!important;min-width:0;border-color:var(--ds-line)!important}
 #life-apps .ls13-card p,#search-page .result-card p,#saved-page .result-card p{line-height:1.7;overflow-wrap:anywhere}
+
+/* Personal shelf and second-pass tool workspaces, with original theme tokens. */
+#v15-page .lsj-personal-shelf{display:grid;gap:12px;min-width:0}
+#v15-page .lsj-personal-shelf h2,#v15-page .lsj-personal-shelf h3,#v15-page .lsj-personal-shelf p{margin:0}
+#v15-page .lsj-shelf-filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px}
+#v15-page .lsj-shelf-filters input{width:100%;min-width:0;box-sizing:border-box;padding:10px;min-height:44px}
+#v15-page .lsj-shelf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0}
+#v15-page .lsj-shelf-card{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0;padding:12px;border:1px solid var(--ds-line);background:var(--ds-surface);border-radius:var(--ds-radius);overflow-wrap:anywhere}
+#v15-page .lsj-shelf-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;width:100%;min-width:0}
+#v15-page .lsj-shelf-card h4{margin:0;font-size:1rem;line-height:1.5;min-width:0}
+#v15-page .lsj-shelf-card p{width:100%;font-size:.83rem;line-height:1.65}
+#v15-page .lsj-shelf-card button:not(.bookmark-btn),#v15-page .lsj-shelf-card a{min-height:44px;max-width:100%;white-space:normal;margin:0}
+#v15-page .lsj-personal-library-summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+#v15-page .lsj-personal-library-summary h2{width:100%;margin:0}
+#v15-page .lsj-personal-library-summary p{flex:1 1 180px;margin:0}
+#v15-page .lsj-personal-library-summary button{min-height:44px}
+#v15-page .lsj-secondary-workspace{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px;align-items:start;margin:12px 0}
+#v15-page .lsj-secondary-workspace>.v15-panel{margin:0}
+#v15-page :is(.lsj-secondary-input,.lsj-secondary-result,.lsj-document-editor){display:grid;gap:10px;min-width:0}
+#v15-page :is(.lsj-secondary-input,.lsj-secondary-result,.lsj-document-editor)>h2{margin:0 0 4px}
+#v15-page .lsj-secondary-result{background:var(--ds-soft)!important}
+#v15-page .lsj-secondary-result p{margin:0;padding:12px;border:1px solid var(--ds-line);border-radius:var(--ds-radius);background:var(--ds-surface);font-weight:650;line-height:1.65;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#v15-page :is(.lsj-secondary-input,.lsj-secondary-result,.lsj-document-editor) :is(input:not([type=checkbox]),select,textarea){min-height:44px;min-width:0;max-width:100%}
+#v15-page .lsj-secondary-result textarea{line-height:1.8;resize:vertical}
+#v15-page .lsj-document-editor textarea{min-height:220px;line-height:1.8;resize:vertical}
+#v15-page .lsj-editor-actions{display:flex;flex-wrap:wrap;gap:8px}
+#v15-page :is(.lsj-editor-actions,.lsj-secondary-result) button{min-height:44px;justify-self:start;width:auto!important}
+#v15-page .lsj-pay-input{align-items:start}
+#v15-page .lsj-pay-input>.v15-panel{margin:0}
+#v15-page .lsj-pay-result>.v15-metric{background:var(--ds-soft)!important;min-width:0}
+#v15-page .lsj-pay-result>.v15-metric strong{font-size:clamp(1.05rem,2vw,1.6rem);color:var(--ds-accent);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#v15-page .lsj-width-workspace .lsj-text-column{display:grid;gap:8px;min-width:0}
+#v15-page .lsj-width-workspace h3{font-size:.95rem;margin:0}
+#v15-page .lsj-width-workspace textarea{min-height:170px}
+@media(max-width:760px){#v15-page :is(.lsj-shelf-grid,.lsj-shelf-filters,.lsj-secondary-workspace,.lsj-width-workspace){grid-template-columns:minmax(0,1fr)}}
