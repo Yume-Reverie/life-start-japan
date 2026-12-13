@@ -382,14 +382,26 @@ try:
                 mirror_metadata={'license':'CC BY 3.0','licenseUrl':'https://creativecommons.org/licenses/by/3.0/','level':1,'pages':2,'author':'Test author','illustrator':'Test illustrator','translator':'Test translator','attribution':'Fixture'}
                 manifest={'schema':1,'entries':[
                     dict(mirror_metadata,id='sbc-0087',title='Mirror fixture',source='https://storybookscanada.ca/stories/zh/0087/',available=True,bytes=len(mirror_bytes),sha256=hashlib.sha256(mirror_bytes).hexdigest()),
-                    dict(mirror_metadata,id='sbc-0327',title='Unavailable fixture',source='https://storybookscanada.ca/stories/zh/0327/',available=False)]}
+                    dict(mirror_metadata,id='sbc-0327',title='Unavailable fixture',source='https://storybookscanada.ca/stories/zh/0327/',available=False),
+                    dict(mirror_metadata,id='sbc-0027',title='Level two fixture',source='https://storybookscanada.ca/stories/zh/0027/',level=2,license='CC BY 4.0',licenseUrl='https://creativecommons.org/licenses/by/4.0/',available=False),
+                    dict(mirror_metadata,id='sbc-0158',title='Invalid license fixture',source='https://storybookscanada.ca/stories/zh/0158/',license='CC BY-NC 3.0',available=False)]}
                 page.route('**/assets/oer/pdf-mirrors/index.json',lambda route:route.fulfill(json=manifest))
                 page.route('**/assets/oer/pdf-mirrors/sbc-0087.pdf',lambda route:route.fulfill(status=200,content_type='application/pdf',body=mirror_bytes))
                 page.locator('#v2300-mirror-load').click()
                 page.locator('.v2300-mirror-card').first.wait_for()
-                assert page.locator('.v2300-mirror-card').count()==2
+                assert page.locator('.v2300-mirror-card').count()==3
                 assert page.locator('.v2300-mirror-read').count()==1
-                assert page.locator('#v2300-mirror-status').inner_text().startswith('1 / 2')
+                assert page.locator('#v2300-mirror-status').inner_text().startswith('1 / 3')
+                page.locator('#v2300-mirror-level').select_option('2')
+                assert page.locator('.v2300-mirror-card').count()==1
+                assert page.locator('.v2300-mirror-card').first.get_attribute('data-mirror-id')=='sbc-0027'
+                page.locator('#v2300-mirror-level').select_option('all')
+                page.locator('#v2300-mirror-query').fill('Unavailable')
+                assert page.locator('.v2300-mirror-card').count()==1
+                page.locator('#v2300-mirror-query').fill('')
+                page.locator('#v2300-mirror-available').check()
+                assert page.locator('.v2300-mirror-card').count()==1
+                page.locator('#v2300-mirror-available').uncheck()
                 assert page.locator('.v2300-mirror-card a[download]').get_attribute('href')=='assets/oer/pdf-mirrors/sbc-0087.pdf'
                 page.locator('.v2300-mirror-read').click()
                 page.wait_for_function("document.querySelector('#v2300-pdf-status').textContent.includes('第 1 页')",timeout=60000)
