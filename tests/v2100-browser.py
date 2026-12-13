@@ -229,6 +229,18 @@ try:
             page.locator('.v2300-book').first.wait_for()
             assert page.locator('.v2300-book').count()==18
             assert page.locator('.v2300-count').inner_text().startswith('327 / 327')
+            platform=page.locator('#v2300-platform-index')
+            assert platform.locator('.v2300-platform-card').count()==12
+            platform.locator('#v2300-platform-stage').select_option('小学（五•四学制）')
+            platform.locator('#v2300-platform-subject').select_option('语文')
+            platform.locator('#v2300-platform-grade').select_option('一年级')
+            platform.locator('#v2300-platform-volume').select_option('上册')
+            assert platform.locator('.v2300-platform-card').count()==1
+            assert platform.locator('.v2300-platform-reader').get_attribute('href')=='https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=7775818d-f3ac-4f53-b43d-af3918a8634a&catalogType=tchMaterial&subCatalog=tchMaterial'
+            platform.locator('#v2300-platform-query').fill('zzzz-no-candidate')
+            assert platform.locator('.v2300-platform-card').count()==0
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+
             series=page.locator('#v2300-national-series')
             series.locator('summary').click()
             assert series.locator('.v2300-series-card').count()==12
