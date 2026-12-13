@@ -233,6 +233,8 @@ try:
             page.locator('.v2300-book').first.wait_for()
             assert page.locator('.v2300-book').count()==18
             assert page.locator('.v2300-count').inner_text().startswith('327 / 327')
+            initial_layout=page.evaluate("({viewport:innerWidth,width:document.documentElement.scrollWidth})")
+            assert initial_layout['width']<=width+2,(width,initial_layout)
 
             courses=page.locator('#v2300-open-courses')
             assert courses.locator('.lsj-open-course-card').count()==10
@@ -374,7 +376,10 @@ try:
             assert platform.locator('.v2300-platform-reader').get_attribute('href')=='https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=7775818d-f3ac-4f53-b43d-af3918a8634a&catalogType=tchMaterial&subCatalog=tchMaterial'
             platform.locator('#v2300-platform-query').fill('zzzz-no-candidate')
             assert platform.locator('.v2300-platform-card').count()==0
-            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+            # Preserve the original no-overflow assertion, reporting the exact elements
+            # and viewport when a regression is caused by a dynamic catalog state.
+            layout=page.evaluate("""()=>({viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('#v15-page, #v15-page *')].filter(n=>{if(!n.getClientRects().length)return false;const r=n.getBoundingClientRect();return r.right>innerWidth+2||r.left<-2;}).slice(0,30).map(n=>({tag:n.tagName,id:n.id,cls:String(n.className).slice(0,160),left:Math.round(n.getBoundingClientRect().left),right:Math.round(n.getBoundingClientRect().right),width:Math.round(n.getBoundingClientRect().width)}))})""")
+            assert layout['documentWidth']<=width+2,(width,layout)
 
             series=page.locator('#v2300-national-series')
             series.locator('summary').click()
