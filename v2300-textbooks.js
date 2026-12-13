@@ -56,6 +56,33 @@ const V2300_TEXTBOOKS={
       "url": "https://edu.sh.gov.cn/cmsres/01/01986684fade49c686fcdda5df80cc19/55ec0fda59666ffb41a32c54c646f01b.pdf",
       "date": "2024-07-25",
       "notice": "https://edu.sh.gov.cn/mbjy_fgwx_qt/20240821/bb17bd928d244286b599eaa826ee5167.html"
+    },
+    "bnuDigital": {
+      "name": "京师讯飞 · 北师大版电子教材产品入口",
+      "url": "https://www.jsxfedu.com/js_elecbook/",
+      "date": "2026-12-14"
+    },
+    "bnuGroup": {
+      "name": "北京师范大学 · 北师大出版集团介绍",
+      "url": "https://zcgs.bnu.edu.cn/ywbk/jycb/index.htm",
+      "date": "2026-12-14"
+    },
+    "cspArchive": {
+      "name": "中国科学技术出版社 · 2020春季科普版教材公益开放公告",
+      "url": "https://www.cspbooks.com.cn/content/923",
+      "date": "2026-12-14",
+      "dateType": "retrieved"
+    },
+    "bnuArchive": {
+      "name": "北京师范大学 · 2020抗疫助学资源公告",
+      "url": "https://cit.bnu.edu.cn/kyzx/zydt/92141.html",
+      "date": "2026-12-14",
+      "dateType": "retrieved"
+    },
+    "resourceRules": {
+      "name": "教育部 · 国家智慧教育平台数字教育资源入库出库管理规范",
+      "url": "https://www.moe.gov.cn/srcsite/A16/s3342/202407/t20240703_1139249.html",
+      "date": "2024-07-03"
     }
   },
   "subjects": {
@@ -8355,5 +8382,53 @@ const V2300_TEXTBOOKS={
       "演劇（伝統劇を含む）",
       "Drama and opera"
     ]
-  }
+  },
+  "portals": [
+    {
+      "id": "bnu-digital",
+      "source": "bnuDigital",
+      "evidence": "bnuGroup",
+      "status": "product",
+      "publisher": "北京师范大学出版社",
+      "subjects": [
+        "math",
+        "english",
+        "physics",
+        "biology"
+      ],
+      "note": [
+        "北师大版电子教材产品入口；实际书目、登录和使用条件由提供方决定。",
+        "北師大版の電子教材製品入口。収録内容・利用条件は提供元で確認。",
+        "BNU digital textbook product entrance; check provider for titles and access."
+      ]
+    },
+    {
+      "id": "bnu-history",
+      "source": "bnuArchive",
+      "status": "historical",
+      "publisher": "北京师范大学出版社",
+      "subjects": [],
+      "note": [
+        "2020年疫情期间开放资源的历史公告，不保证现仍开放。",
+        "2020年の臨時公開情報。現在の利用可否は未確認。",
+        "Historical 2020 temporary-access announcement; current access unverified."
+      ]
+    },
+    {
+      "id": "csp-history",
+      "source": "cspArchive",
+      "status": "historical",
+      "publisher": "科学普及出版社",
+      "subjects": [
+        "english",
+        "geography",
+        "chemistry"
+      ],
+      "note": [
+        "2020年春季科普版教材开放公告，原公告限防疫期间在校师生非商业使用；不作为当前可读或转载许可。",
+        "2020年春の臨時公開告知。現在の閲覧・転載許可を示すものではありません。",
+        "2020 spring temporary access announcement; not a current reading or redistribution license."
+      ]
+    }
+  ]
 };
