@@ -47,6 +47,9 @@ const V2100_LABELS={
  previous:['上一页','前へ','Previous','이전','Trước','ယခင်'],
  next:['下一页','次へ','Next','다음','Tiếp','နောက်'],
  classicsJP:['日本高中古典探究','日本・高校古典探究','Japan: advanced classics','일본 고교 고전탐구','Nhật: cổ điển nâng cao','ဂျပန် အထက်တန်း ရှေးစာပေ'],
+ sanseidoMiddleJP:['日本初中·三省堂（令和7年度）','日本・中学三省堂（令和7年度）','Japan: Sanseido junior high (2025)','일본 중학교','Nhật: THCS Sanseido','ဂျပန် အလယ်တန်း'],
+ taishukanJP:['日本高中·大修馆（2021审定）','日本・高校大修館（2021年検定）','Japan: Taishukan high school (2021)','일본 고등학교','Nhật: THPT Taishukan','ဂျပန် အထက်တန်း'],
+ buneidoJP:['日本高中·文英堂（2021审定）','日本・高校文英堂（2021年検定）','Japan: Buneido high school (2021)','일본 고등학교','Nhật: THPT Buneido','ဂျပန် အထက်တန်း'],
  middleTextJP:['日本初中教科书','日本・中学校教科書','Japan: junior high textbook','일본 중학교 교과서','SGK THCS Nhật','ဂျပန် အလယ်တန်း စာအုပ်'],
  oldSelectedJP:['日本高中精选国語総合（旧版）','日本・高校精選国語総合（旧版）','Japan: older selected Japanese','일본 고등학교 구판','SGK THPT Nhật bản cũ','ဂျပန် အထက်တန်း ယခင်စာအုပ်'],
  oldClassicsBJP:['日本高中古典B（旧版）','日本・高校古典B（旧版）','Japan: older Classics B','일본 고교 고전 B 구판','Cổ điển B bản cũ','ဂျပန် ရှေးစာပေ B ယခင်'],
@@ -62,6 +65,9 @@ V1700_TX.poetry=V2100_LABELS.poetry;
 V15_ROUTES.push(['classical-poetry',...V2100_LABELS.poetry.slice(0,3)]);
 V1700_LANG.push(['classical-poetry','poetry','words']);
 const V2100_SOURCES={
+ sanseidoMiddleJP:['三省堂 令和7年度『現代の国語』1年「矛盾」教材FAQ','https://tb.sanseido-publ.co.jp/faq/qaj-school/faqj-kokugo/'],
+ taishukanJP:['大修館『新編 言語文化』2021年検定編修趣意書（教科書LOD）','https://jp-textbook.github.io/AC/100000000/585/'],
+ buneidoJP:['文英堂『言語文化』2021年検定「矛盾」（教科書LOD）','https://jp-textbook.github.io/AA/100000025/637'],
  primary:['中国教育部《义务教育语文课程标准（2022年版）》附录1','https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582344386456.pdf'],
  middle:['中国教育部《义务教育语文课程标准（2022年版）》附录1','https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582344386456.pdf'],
  senior:['《普通高中语文课程标准（2017年版2020年修订）》附录1','https://www.pep.com.cn/xw/zt/rjwy/gzkb2020/202205/P020220517522412911080.pdf'],
