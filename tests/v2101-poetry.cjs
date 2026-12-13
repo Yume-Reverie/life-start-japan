@@ -30,7 +30,10 @@ assert.equal(lit.filter(x=>x.cn==='senior'&&x.kind==='prose'&&x.level==='study')
 assert.equal(all.filter(x=>x.level==='text').length,26);
 for(const id of ['xu-shi','shipin','renjian','wolf','mencius-qi','analects-senior','free-wandering'])assert(lit.some(x=>x.id===id&&x.level==='study'&&x.note),id);
 const partial=all.filter(x=>x.paragraphDraft);
-assert.equal(partial.length,0);
+assert.equal(partial.length,26);
+assert.equal(all.filter(x=>x.level==='text'&&!x.paragraphDraft).length,0);
+assert.equal(partial.reduce((n,x)=>n+x.original.length,0),119);
+assert(all.every(x=>x.level==='study'||x.paragraphDraft),'Every original has bilingual translations');
 for(const x of partial){assert.equal(x.level,'text');assert.equal(x.paragraphDraft.length,x.original.length,x.id);assert(x.paragraphDraft.every(r=>typeof r.zh==='string'&&r.zh.trim()&&typeof r.ja==='string'&&r.ja.trim()),x.id);}
 const knowledge=fs.readFileSync('v2100.js','utf8');
 const readData=name=>JSON.parse(knowledge.match(new RegExp('const '+name+'=([\\s\\S]*?\\n[}\\]]);'))[1]);
@@ -40,4 +43,4 @@ for(const [author,profile] of Object.entries(authors)){assert(all.some(x=>x.auth
 for(const g of grammar){const work=all.find(x=>x.id===g[5]);assert(work&&work.original.join('').includes(g[4]),g[0]);}
 for(const id of Object.keys(notes))assert(all.some(x=>x.id===id),id);
 assert(all.filter(x=>x.jp).every(x=>notes[x.id]),'Japanese-source notes coverage');
-console.log('v1.22.0: 258 originals, 232 complete study drafts, 26 original-only records, 21 Japanese-source records, 19 author profiles, 27 grammar topics.');
+console.log('v1.22.0: 258 originals, 232 complete study drafts, 26 bilingual paragraph drafts, zero original-only records, 21 Japanese-source records, 19 author profiles, 27 grammar topics.');
