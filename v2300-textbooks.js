@@ -17969,7 +17969,7 @@ const V2300_TEXTBOOKS={
         "edition": "人教版（2022课标学生用书）",
         "status": "2022 课标修订版",
         "pages": 51,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=e3f6f6e0-7784-f55a-5148-caf5f284f575&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=thematic_course&contentId=e3f6f6e0-7784-f55a-5148-caf5f284f575&catalogType=tchMaterial&subCatalog=dzjc"
       },
       {
         "id": "cn-new-82",
@@ -17980,7 +17980,7 @@ const V2300_TEXTBOOKS={
         "edition": "人教版（2022课标学生用书）",
         "status": "2022 课标修订版",
         "pages": 51,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=a45e840b-a012-3a01-713a-c89fa34ec041&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=thematic_course&contentId=a45e840b-a012-3a01-713a-c89fa34ec041&catalogType=tchMaterial&subCatalog=dzjc"
       },
       {
         "id": "cn-new-83",
@@ -17991,7 +17991,7 @@ const V2300_TEXTBOOKS={
         "edition": "人教版（2022课标学生用书）",
         "status": "2022 课标修订版",
         "pages": 51,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=88300dd7-a514-692b-0b4f-6c95c4949eb0&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=thematic_course&contentId=88300dd7-a514-692b-0b4f-6c95c4949eb0&catalogType=tchMaterial&subCatalog=dzjc"
       },
       {
         "id": "cn-new-84",
@@ -18002,7 +18002,7 @@ const V2300_TEXTBOOKS={
         "edition": "人教版（2022课标学生用书）",
         "status": "2022 课标修订版",
         "pages": 51,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=e2fb1cf3-80e1-b1fc-e433-5ac5786acf5b&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=thematic_course&contentId=e2fb1cf3-80e1-b1fc-e433-5ac5786acf5b&catalogType=tchMaterial&subCatalog=dzjc"
       },
       {
         "id": "cn-new-85",
@@ -18013,7 +18013,7 @@ const V2300_TEXTBOOKS={
         "edition": "人教版（2022课标学生用书）",
         "status": "2022 课标修订版",
         "pages": 71,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=db454455-5304-f652-2b3e-ab859c1b425a&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=thematic_course&contentId=db454455-5304-f652-2b3e-ab859c1b425a&catalogType=tchMaterial&subCatalog=dzjc"
       },
       {
         "id": "cn-new-86",
@@ -18024,7 +18024,7 @@ const V2300_TEXTBOOKS={
         "edition": "人教版（2022课标学生用书）",
         "status": "2022 课标修订版",
         "pages": 63,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=2de21a35-02c2-58ae-8f4c-7f2d2c0898d8&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=thematic_course&contentId=2de21a35-02c2-58ae-8f4c-7f2d2c0898d8&catalogType=tchMaterial&subCatalog=dzjc"
       },
       {
         "id": "cn-new-87",
@@ -18915,7 +18915,7 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 67,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=46ff9ee1-db07-14e7-a18c-32fc6518edc4&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=thematic_course&contentId=46ff9ee1-db07-14e7-a18c-32fc6518edc4&catalogType=tchMaterial&subCatalog=dzjc"
       },
       {
         "id": "cn-new-168",
@@ -18926,7 +18926,7 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 67,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=27906d91-881c-cd4f-29a1-a0a66a00c63c&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=thematic_course&contentId=27906d91-881c-cd4f-29a1-a0a66a00c63c&catalogType=tchMaterial&subCatalog=dzjc"
       },
       {
         "id": "cn-new-169",
@@ -18937,7 +18937,7 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 51,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=4583f2b5-175d-9499-2a6b-837a3febfb0b&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=thematic_course&contentId=4583f2b5-175d-9499-2a6b-837a3febfb0b&catalogType=tchMaterial&subCatalog=dzjc"
       },
       {
         "id": "cn-new-170",
