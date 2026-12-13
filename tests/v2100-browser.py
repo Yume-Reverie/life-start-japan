@@ -252,6 +252,37 @@ try:
             assert community.locator('.v2300-community-card').count()==2
             assert community.locator('.v2300-community-official').first.get_attribute('href').endswith('subCatalog=dzjc')
             assert community.locator('.v2300-frame-open').count()==0
+            # Exact volume favorites use a stable edition key, separate from school adoption.
+            volume=community.locator('.v2300-community-card').first
+            volume_id=volume.get_attribute('data-community-id')
+            volume_mark=volume.locator('[data-bookmark]')
+            volume_key=volume_mark.get_attribute('data-bookmark')
+            assert volume_key.startswith('textbook-volume:')
+            volume_mark.click()
+            shelf=page.locator('#v2300-personal-shelf')
+            assert shelf.locator('.lsj-shelf-card-head [data-bookmark]').count()==1
+            assert shelf.locator('.lsj-shelf-card-head [data-bookmark]').get_attribute('data-bookmark')==volume_key
+            page.locator('#v2300-shelf-kind').select_option('adoption')
+            assert shelf.locator('.lsj-shelf-card-head [data-bookmark]').count()==0
+            page.locator('#v2300-shelf-kind').select_option('volume')
+            assert shelf.locator('.lsj-shelf-card-head [data-bookmark]').count()==1
+            page.goto(base+'?lang=zh-CN#my-life')
+            page.locator('#lsj-personal-library-summary button').click()
+            page.locator('#v2300-personal-shelf .lsj-shelf-card-head [data-bookmark]').wait_for()
+            assert page.locator('#v2300-personal-shelf .lsj-shelf-card-head [data-bookmark]').get_attribute('data-bookmark')==volume_key
+            page.locator('#v2300-personal-shelf .lsj-shelf-card button.secondary').click()
+            assert page.locator('#v2300-community-catalog').evaluate('(n)=>n.open')
+            assert page.locator('#v2300-community-catalog .v2300-community-card').count()==1
+            assert page.locator('#v2300-community-catalog .v2300-community-card').get_attribute('data-community-id')==volume_id
+            page.goto(base+'?lang=zh-CN#favorites')
+            saved_volume=page.locator('#saved-page [data-bookmark]').filter(has_text='★')
+            assert saved_volume.count()==1
+            assert saved_volume.get_attribute('data-bookmark')==volume_key
+            page.locator('#saved-page .result-card button.secondary').click()
+            community=page.locator('#v2300-community-catalog')
+            assert community.evaluate('(n)=>n.open')
+            community.locator('.v2300-community-card [data-bookmark]').click()
+            assert page.locator('#v2300-personal-shelf .lsj-shelf-card-head [data-bookmark]').count()==0
             community.locator(':scope > summary').click()
             if width==390:
                 # Test the actual local OER renderer with the committed attributed seed.
@@ -487,6 +518,7 @@ try:
             page.locator('#v2300-progress-save').click()
             assert '已保存' in page.locator('#v2300-progress-message').inner_text()
             assert '23' in page.locator('.v2300-recent-book').inner_text()
+            assert '23' in page.locator('#v2300-personal-shelf .lsj-shelf-card').inner_text()
             page.locator('#v2300-detail-close').click()
             assert detail.is_hidden()
             page.reload(wait_until='load')
