@@ -38,5 +38,7 @@ sw=ROOT/'sw.js'
 if sw.exists():
     src=sw.read_text(encoding='utf-8'); match=re.search(r'const CORE_PLACEHOLDER=(\[.*?\]);',src)
     core=json.loads(match.group(1)); digest=hashlib.sha256()
+    # Worker logic changes must also create a fresh atomic shell generation.
+    digest.update(re.sub(r"const BUILD='[^']*';", "const BUILD='';",src).encode('utf-8'))
     for f in core: digest.update(f.encode()); digest.update((ROOT/f).read_bytes())
     sw.write_text(re.sub(r"const BUILD='[^']*';", "const BUILD='"+digest.hexdigest()[:16]+"';",src),encoding='utf-8')
