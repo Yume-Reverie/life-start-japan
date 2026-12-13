@@ -63,3 +63,21 @@ if not a.without_tokenizer:
                 with package.extractfile(name) as src, (vendor/dest).open('wb') as target:
                     shutil.copyfileobj(src,target)
     print('Local Kuromoji 0.1.2 browser tokenizer and dictionaries prepared.')
+
+# On-demand PDF.js reader. Build assets are public library code, never textbook files.
+if not a.without_tokenizer:
+    vendor=root/'assets/pdf-reader'
+    vendor.mkdir(parents=True,exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run(['npm','pack','pdfjs-dist@5.4.624','--ignore-scripts','--pack-destination',tmp],check=True)
+        with tarfile.open(pathlib.Path(tmp)/'pdfjs-dist-5.4.624.tgz','r:gz') as package:
+            files={'package/build/pdf.mjs':'pdf.mjs','package/build/pdf.worker.mjs':'pdf.worker.mjs','package/LICENSE':'LICENSE'}
+            for member in package.getmembers():
+                if member.isfile() and re.fullmatch(r'package/(?:cmaps|standard_fonts|wasm|iccs)/[A-Za-z0-9_.-]+',member.name):
+                    files[member.name]=member.name.removeprefix('package/')
+            for name,dest in files.items():
+                target=vendor/dest
+                target.parent.mkdir(parents=True,exist_ok=True)
+                with package.extractfile(name) as src, target.open('wb') as out:
+                    shutil.copyfileobj(src,out)
+    print('Local PDF.js 5.4.624 reader and support assets prepared.')
