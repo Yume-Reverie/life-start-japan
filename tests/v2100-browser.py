@@ -232,9 +232,18 @@ try:
 
             if width==390:
                 pdf=page.locator('#v2300-pdf-file')
+                pdf_messages=[]
+                page.on('console',lambda msg:pdf_messages.append(msg.text) if msg.type in ('warning','error') else None)
+                page.on('requestfailed',lambda req:pdf_messages.append(f'{req.url}: {req.failure}'))
+                page.on('response',lambda res:pdf_messages.append(f'{res.status}: {res.url}') if res.status>=400 else None)
                 pdf.set_input_files({'name':'local-reader-test.pdf','mimeType':'application/pdf','buffer':local_pdf_fixture()})
                 canvas=page.locator('#v2300-pdf-viewport canvas')
-                canvas.wait_for(timeout=60000)
+                try:
+                    page.wait_for_function("""()=>{const s=document.querySelector('#v2300-pdf-status')?.textContent||'';return document.querySelector('#v2300-pdf-viewport canvas')||s.includes('无法打开PDF')||s.includes('此页无法显示')}""",timeout=60000)
+                    assert canvas.is_visible(),page.locator('#v2300-pdf-status').inner_text()
+                except Exception:
+                    print('PDF reader diagnostics:',page.locator('#v2300-pdf-status').inner_text(),pdf_messages,errors,flush=True)
+                    raise
                 assert page.locator('#v2300-pdf-total').inner_text()=='/ 2'
                 assert page.locator('#v2300-pdf-prev').is_disabled()
                 assert page.locator('#v2300-pdf-page').input_value()=='1'
