@@ -1,0 +1,76 @@
+"""Audit every registered page/deep-link at desktop and mobile sizes; capture actual page screenshots."""
+import functools,http.server,threading,pathlib,os,json,re
+from playwright.sync_api import sync_playwright
+root=pathlib.Path(__file__).resolve().parent.parent
+out=root/'ui-review'/'interior'
+out.mkdir(parents=True,exist_ok=True)
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*args):pass
+    def copyfile(self,source,outputfile):
+        try:super().copyfile(source,outputfile)
+        except (BrokenPipeError,ConnectionResetError):pass
+server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(root)))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+base=f'http://127.0.0.1:{server.server_port}/'
+report=[]
+focus={'tools','tools-budget','tools-rent','tools-work','tools-deadline','tools-han','tools-name','extra-tools','extra-tools-era','extra-tools-kana','extra-tools-forms','extra-tools-postal','extra-tools-calendar','extra-tools-renewal','textbook-library'}
+def go(page,route):
+    page.evaluate("""async route=>{if(location.hash==='#'+route){applyRoute();return;}await new Promise(resolve=>{window.addEventListener('hashchange',resolve,{once:true});location.hash=route;});}""",route)
+    page.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
+def audit(page,route,width,errors,tag='washi-zh-CN'):
+    errors.clear()
+    go(page,route)
+    result=page.evaluate("""()=>{const visible=n=>!!n.getClientRects().length&&getComputedStyle(n).visibility!=='hidden';const main=document.querySelector('main');const active=[...main.querySelectorAll('[data-pages]')].filter(visible);const over=[...main.querySelectorAll('input,select,textarea,button,table,article,section')].filter(n=>visible(n)&&n.getBoundingClientRect().right>innerWidth+3).slice(0,10).map(n=>({tag:n.tagName,id:n.id,classes:String(n.className).slice(0,100)}));return {resolved:document.body.dataset.page,activePanels:active.length,scrollWidth:document.documentElement.scrollWidth,viewport:innerWidth,overflow:over,headings:[...main.querySelectorAll('h1,h2')].filter(visible).slice(0,4).map(n=>n.textContent.slice(0,120))};}""")
+    expected='extra-tools' if route.startswith('extra-tools-') else 'tools' if route.startswith('tools-') and route!='tools' else 'apps' if route.startswith('apps-') else 'knowledge' if route.startswith('knowledge-') else route
+    name=re.sub(r'[^a-zA-Z0-9_-]','_',route)
+    target=out/f'{tag}-{width}-{name}.png'
+    page.screenshot(path=str(target),animations='disabled',timeout=15000)
+    row={'route':route,'width':width,'profile':tag,'expected':expected,**result,'pageErrors':list(errors),'screenshot':str(target.relative_to(root))}
+    report.append(row)
+    if route in focus:
+        assert result['resolved']==expected and result['activePanels']>0,row
+        assert result['scrollWidth']<=result['viewport']+2,row
+        assert not errors,row
+try:
+    with sync_playwright() as p:
+        exe=os.environ.get('CHROMIUM_EXECUTABLE')
+        browser=p.chromium.launch(headless=True,**({'executable_path':exe} if exe else {}),args=['--no-sandbox'])
+        for width in (1440,390):
+            context=browser.new_context(viewport={'width':width,'height':900},service_workers='block',reduced_motion='reduce')
+            page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+            page.goto(base+'?lang=zh-CN#home')
+            page.locator('#portal-nav').wait_for()
+            routes=page.evaluate("""()=>[...new Set([...PAGES.map(x=>x[0]),...V15_ROUTES.map(x=>x[0]),...CAREER_ROUTES,...PROJECT_PAGES.map(x=>x[0]),'search','housing-guide','family-school','extra-tools',...Array.from({length:5},(_,i)=>'support-'+i),...V141_TOOLS.map(x=>'extra-tools-'+x[0]),...V161_PRIMARY.map(x=>'tools-'+x[0]),...LS13_GROUPS.map(x=>'apps-'+x[0]),...V15_GUIDES.map(x=>'knowledge-'+x[1]).filter(x=>/^knowledge-[a-z]+$/.test(x))])]""")
+            for route in routes:
+                audit(page,route,width,errors)
+            go(page,'extra-tools-era')
+            era=page.locator('#ls13-tool-era')
+            assert era.locator('.lsj-era-directions .lsj-tool-card').count()==2
+            era.locator('input[type=date]').fill('2019-05-01')
+            era.get_by_role('button',name='→ 和暦',exact=True).click()
+            assert era.locator('.ls13-result').inner_text()=='令和元年5月1日'
+            page.screenshot(path=str(out/f'era-result-{width}.png'),animations='disabled')
+            go(page,'extra-tools-kana')
+            page.locator('#lsj-article-tab').click()
+            assert page.locator('#lsj-furigana').is_visible()
+            page.locator('#lsj-furigana-input').fill('こんにちは')
+            page.locator('#lsj-furigana-convert').click()
+            assert page.locator('#lsj-furigana-output').input_value()=='こんにちは'
+            page.screenshot(path=str(out/f'kana-article-{width}.png'),animations='disabled')
+            page.locator('#lsj-kana-tab').click()
+            assert page.locator('#lsj-kana-basic').is_visible()
+            assert page.locator('#lsj-furigana').is_hidden()
+            # Sample the redesigned page under all seven supported themes.
+            for theme in ('editorial','washi','liquid','frost','aurora','modern','seiran'):
+                page.evaluate('(theme)=>localStorage.setItem("lifestart-theme-v1",theme)',theme)
+                page.goto(base+'?lang=zh-CN#extra-tools-era')
+                page.locator('#ls13-tool-era').wait_for()
+                audit(page,'extra-tools-era',width,errors,theme+'-zh-CN')
+            context.close()
+        browser.close()
+finally:
+    server.shutdown()
+    (out/'audit.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    issues=[r for r in report if r['resolved']!=r['expected'] or r['activePanels']<1 or r['scrollWidth']>r['viewport']+2 or r['pageErrors']]
+    print('Interior route audit:',len(report),'screens; observations requiring review:',len(issues))
+    for row in issues:print(row['route'],row['width'],row['profile'],row['resolved'],row['scrollWidth'],row['pageErrors'])
