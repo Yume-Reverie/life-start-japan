@@ -43,6 +43,8 @@ try:
                 assert page.locator('.v2100-result-count').inner_text()==f'{total} / {total}'
                 assert page.locator('.v2100-reading ruby').count()>0
                 assert page.locator('.v2100-reading[data-reading-kind="ja"] ruby').count()>0
+                expected_author={'zh-CN':'名家专题','zh-Hant':'名家專題','ja':'名家特集'}.get(lang,'Author collections')
+                assert page.locator('.v220-knowledge-card').first.locator('summary').inner_text()==expected_author,(lang,width)
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(lang,width)
             page.goto(base+'?lang=zh-CN#classical-poetry')
             page.locator('.v2100-controls input[type=search]').fill('登高')
