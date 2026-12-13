@@ -68,8 +68,21 @@ try:
             page.locator('.v2100-controls select').nth(1).select_option('text')
             assert page.locator('.v2100-result-count').inner_text()==f'{text_only} / {total}'
             assert page.locator('.v2100-reading').count()==0
+            assert page.locator('.v2100-poem-choice').count()==min(20,text_only)
+            assert page.locator('.v2100-pager button').last.is_enabled()==(text_only>20)
+            if text_only>20:
+                page.locator('.v2100-pager button').last.click()
+                assert page.locator('.v2100-pager span').inner_text().startswith('2 /')
+            # Exercise real pagination independently of the shrinking unfinished subset.
+            page.locator('.v2100-controls select').nth(1).select_option('all')
+            assert page.locator('.v2100-pager button').last.is_enabled()
+            first_ids=page.locator('.v2100-poem-choice').evaluate_all('(ns)=>ns.map(n=>n.dataset.poemId)')
             page.locator('.v2100-pager button').last.click()
             assert page.locator('.v2100-pager span').inner_text().startswith('2 /')
+            second_ids=page.locator('.v2100-poem-choice').evaluate_all('(ns)=>ns.map(n=>n.dataset.poemId)')
+            assert len(second_ids)==min(20,total-20) and not set(first_ids).intersection(second_ids)
+            page.locator('.v2100-pager button').first.click()
+            assert page.locator('.v2100-pager span').inner_text().startswith('1 /')
             page.locator('.v2100-controls select').nth(1).select_option('index')
             assert page.locator('.v2100-result-count').inner_text()==f'{index_only} / {total}'
             assert page.locator('.v2100-original').count()==0
