@@ -31,3 +31,9 @@ assert(D.series.some(b=>b.subject==='science'&&b.scheme==='54'&&b.start===1&&b.e
 assert(D.series.some(b=>b.subject==='physics'&&b.publisher==='人民教育出版社'&&b.scheme==='63'&&b.volume.includes('九年级全一册')));
 assert(D.series.some(b=>b.subject==='music'&&b.variant==='简谱/五线谱'));
 assert(D.series.some(b=>b.subject==='film'&&b.page===33&&b.scheme==='54'));
+
+assert.equal(D.portals.length,3);
+assert.equal(D.portals.filter(p=>p.status==='product').length,1);
+assert.equal(D.portals.filter(p=>p.status==='historical').length,2);
+for(const p of D.portals){assert(D.sources[p.source]);assert(p.note.length===3&&p.note.every(Boolean));assert(p.subjects.every(k=>D.subjects[k]));if(p.evidence)assert(D.sources[p.evidence]);assert(!p.reader&&!p.embed);}
+console.log('Publisher product and historical notices are separately classified; no new individual reader links.');
