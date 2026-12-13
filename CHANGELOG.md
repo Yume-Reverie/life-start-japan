@@ -2,7 +2,7 @@
 
 ## v1.22.0 — Classical Literature Learning System (development)
 
-- Complete the remaining 20 junior-high poems; add seven other fully layered study drafts. All 155 indexed Chinese curriculum poetry selections now have study drafts. 258 originals, 180 fully layered drafts, seven paragraph-aligned translation drafts and 71 original-only records.
+- Complete the remaining 20 junior-high poems; add twelve other fully layered study drafts. All 155 indexed Chinese curriculum poetry selections now have study drafts. 258 originals, 185 fully layered drafts, four paragraph-aligned translation drafts and 69 original-only records.
 - Add eight author profiles, 15 grammar topics and 28 work-specific knowledge notes, including all 21 documented Japanese textbook/supplement selections. Add author and grammar links and paragraph-aligned bilingual reading.
 - Localize backup file selection and align residence renewal actions across responsive themes. Expand regression coverage. Translations and reference kundoku remain subject to editorial review.
 
