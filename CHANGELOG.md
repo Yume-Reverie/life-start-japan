@@ -2,6 +2,8 @@
 
 ## v1.23.0 — Chinese Textbook Library (development)
 
+- Add locally saved official textbook page bookmarks with strict HTTPS domain/path validation and removal of extraneous query parameters; add regional platform and historical notice links. Document the official publisher licensing/integration route and an unsent authorization inquiry. No authorized in-site publisher volumes added.
+
 - Add a per-volume reading desk with official sources, manual page/status notes, recent books and local record deletion; no external tracking or PDF persistence. Add one BNU digital textbook product entrance and two separately labeled historical notices, not additional verified reader URLs.
 
 - Expand the 2024 national curriculum index to 257 ordinary student textbook series across 19 subject categories (including atlases and three additional arts subjects). Preserve page references, grade ranges, notation variants and annual-volume rules; support cross-stage series. Exclude large-print, teacher editions and foreign language series spanning senior high. Not evidence of 2026 availability or additional reader links.
