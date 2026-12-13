@@ -89,3 +89,12 @@
 .v2300-community .v2300-platform-filters{margin-top:12px}
 .v2300-community-card,.v2300-oer-card{align-content:start}
 .v2300-oer button,.v2300-community button,.v2300-embed-reader button{min-height:44px}
+
+.v2300-open-book-buttons,.v2300-open-lesson .v2300-actions{display:flex;flex-wrap:wrap;gap:8px}
+.v2300-open-lesson{display:grid;gap:10px;min-width:0;scroll-margin-top:100px}
+.v2300-open-lesson h3,.v2300-open-lesson h4,.v2300-open-lesson p{margin:0}
+.v2300-open-quiz{display:grid;gap:10px}.v2300-open-quiz .v15-panel{display:grid;gap:8px}
+.v2300-number-explorer{display:grid;gap:12px;padding-block:12px}
+.v2300-number-explorer input[type=range]{width:100%;min-width:0}
+.v2300-number-axis{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));border-bottom:2px solid currentColor;text-align:center;font-size:clamp(10px,2.8vw,14px)}
+.v2300-number-axis span{padding:6px 0;min-width:0}.v2300-number-axis span.selected{font-weight:700;background:var(--ds-accent,#567c76);color:white;border-radius:4px 4px 0 0}
