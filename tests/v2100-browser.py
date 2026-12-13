@@ -308,6 +308,28 @@ try:
             assert page.locator('.v2300-book').count()==1
             card=page.locator('.v2300-book').first
             assert card.get_attribute('data-book-id')=='7-lower-chinese-pep'
+            card.locator('.v2300-detail-open').click()
+            detail=page.locator('#v2300-book-detail')
+            assert detail.is_visible() and detail.get_attribute('data-book-id')=='7-lower-chinese-pep'
+            page.locator('#v2300-progress-page').fill('23')
+            page.locator('#v2300-progress-save').click()
+            assert '已保存' in page.locator('#v2300-progress-message').inner_text()
+            assert '23' in page.locator('.v2300-recent-book').inner_text()
+            page.locator('#v2300-detail-close').click()
+            assert detail.is_hidden()
+            page.reload(wait_until='load')
+            page.locator('.v2300-recent-book').click()
+            assert page.locator('#v2300-progress-page').input_value()=='23'
+            assert page.locator('#v2300-book-detail').get_attribute('data-book-id')=='7-lower-chinese-pep'
+            page.locator('#v2300-progress-clear').click()
+            assert page.locator('.v2300-recent-book').count()==0
+            page.locator('#v2300-detail-close').click()
+            page.locator('#v2300-scheme').select_option('63')
+            page.locator('#v2300-grade').select_option('7')
+            page.locator('#v2300-term').select_option('lower')
+            page.locator('#v2300-subject').select_option('chinese')
+            assert card.get_attribute('data-book-id')=='7-lower-chinese-pep'
+
             assert card.locator('a[href^="https://jc.pep.com.cn/"]').count()==1
             card.locator('[data-bookmark]').click()
             page.locator('#v2300-saved-only').check()
