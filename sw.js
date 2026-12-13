@@ -13,7 +13,22 @@ async function legacyNavigation(request){
  try {return await fetch(request,{signal:controller.signal,redirect:'manual',cache:'no-cache'});}catch{return null;}finally{clearTimeout(timer);}
 }
 
-self.addEventListener('install',e=>e.waitUntil((async()=>{const cache=await caches.open(SHELL);await cache.addAll(CORE.map(p=>new Request(url(p),{cache:'reload'})));})()));
+// Limit concurrent shell requests on slow connections. Activation still requires
+// every core resource; failed resources are named and never silently skipped.
+async function cacheShell(){
+ const cache=await caches.open(SHELL);
+ async function add(paths){
+  let error;
+  for(let attempt=0;attempt<3;attempt++){
+   try{await cache.addAll(paths.map(p=>new Request(url(p),{cache:'reload'})));return;}
+   catch(e){error=e;if(attempt<2)await new Promise(resolve=>setTimeout(resolve,250*(attempt+1)));}
+  }
+  if(paths.length>1){for(const p of paths)await add([p]);return;}
+  throw new Error('Offline shell resource failed: '+paths[0]+' ('+String(error)+')');
+ }
+ for(let i=0;i<CORE.length;i+=6)await add(CORE.slice(i,i+6));
+}
+self.addEventListener('install',e=>e.waitUntil(cacheShell()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(PREFIX+'shell-')&&k!==SHELL)await caches.delete(k);await self.clients.claim();})()));
 self.addEventListener('message',e=>{if(e.data?.type==='SKIP_WAITING')self.skipWaiting();});
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==ROOT.origin||!u.pathname.startsWith(ROOT.pathname))return;const p=u.pathname.slice(ROOT.pathname.length);if(r.mode==='navigate'&&(p===''||p==='index.html')){e.respondWith((async()=>{const net=ROOT.pathname==='/life-start-japan/'?await legacyNavigation(r):null;if(net?.type==='opaqueredirect'||(net&&net.status>=300&&net.status<400&&net.headers.has('Location')))return net;const cached=await (await caches.open(SHELL)).match(url('index.html'));return cached||net||fetch(r);})());return;}
