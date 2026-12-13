@@ -86,3 +86,12 @@ assert.equal(details.length,143);assert.equal(new Set(details.map(b=>b.kebiao)).
 for(const b of D.communityCatalog.records){assert.equal(b.editionKey,[b.stage,b.subject,b.grade,b.volume,b.edition].join('|'));assert(/^[a-f0-9]{64}$/.test(b.reportedSha256));assert(Number.isSafeInteger(b.reportedBytes)&&b.reportedBytes>0);assert(b.sourceLabel);if(b.kebiao){const u=new URL(b.kebiao);assert.equal(u.origin,'https://www.kebiao.org');assert(/^\/textbooks\/ed_[a-f0-9]{20}$/.test(u.pathname));assert(!u.search&&!u.hash);}}
 assert.equal(versions.thirdPartyDetails,143);
 console.log('181 stable edition identities, 142 revised / 35 current / 4 atlases, 143 third-party detail URLs; checksums are upstream-reported, not verified files.');
+
+const {compare,current}=require('../scripts/check-textbook-editions.cjs');
+const previous=current();const next=JSON.parse(JSON.stringify(previous));next.snapshot_date='2026-12-14';
+next.books[0].sha256='a'.repeat(64);next.books[0].status='修订版测试';
+const removed=next.books.pop();next.books.push({...removed,edition:'测试不同出版社版本'});
+const diff=compare(previous,next);assert.equal(diff.changed.length,1);assert(diff.changed[0].fields.includes('sha256')&&diff.changed[0].fields.includes('status'));
+assert.equal(diff.added.length,1);assert.equal(diff.removed.length,1);assert.equal(diff.unchanged,179);
+assert.throws(()=>compare(previous,{...next,books:[...next.books,next.books[0]]}),/Duplicate/);
+console.log('Snapshot diff: revision changes, new editions and removed editions remain separate.');
