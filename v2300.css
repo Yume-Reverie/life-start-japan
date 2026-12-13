@@ -455,3 +455,26 @@ html[lang=ja] #v15-page .v1700-subnav .v1700-tab{min-width:0;max-width:100%;whit
 #v15-page .v2310-budget-stat[data-kind=balance] strong{color:var(--ds-accent)}
 #v15-page .v2310-budget-stat[data-negative=true] strong{color:var(--ds-text);text-decoration:underline;text-underline-offset:4px}
 @media(max-width:760px){#v15-page .v2310-budget-result{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Keep narrow catalog layouts bounded during filtering, opening sources and reading.
+   A 1fr track alone can expand to its children's min-content width. */
+body[data-page=textbook-library] #v15-page>:not(dialog){min-width:0;max-width:100%;box-sizing:border-box}
+body[data-page=textbook-library] #v15-page :is(.v2300-results,.v2300-portals,.v2300-platform-results,.v2300-series-list,.lsj-shelf-grid){min-width:0;max-width:100%;box-sizing:border-box}
+body[data-page=textbook-library] #v15-page :is(.v2300-actions,.v2300-related,.v2300-entrances,.v2310-card-sources,.v2310-reading-option,.v2300-platform-filters,.v2300-controls,.v2310-pdf-upload){min-width:0;max-width:100%;box-sizing:border-box}
+body[data-page=textbook-library] #v15-page :is(.v2300-actions,.v2300-related,.v2300-entrances,.v2300-pages,.lsj-library-jumps) > :is(a,button,span){min-width:0;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere}
+body[data-page=textbook-library] #v15-page :is(.v2310-card-sources,.v2310-source-details) summary{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+body[data-page=textbook-library] #v15-page .v2300-reader-filter span{min-width:0;overflow-wrap:anywhere}
+body[data-page=textbook-library] #v15-page .v2300-reader-filter input{flex:0 0 auto}
+body[data-page=textbook-library] #v15-page .v2310-pdf-upload input[type=file]{flex:1 1 180px;min-width:0;max-width:100%;box-sizing:border-box}
+@media(max-width:800px){
+ body[data-page=textbook-library] #v15-page :is(.v2300-results,.v2300-portals,.v2300-platform-results,.v2300-series-list,.lsj-shelf-grid){grid-template-columns:minmax(0,1fr)!important}
+ body[data-page=textbook-library] #v15-page :is(.v2300-platform-index,.v2300-local-reader,.v2300-desk,.v2300-oer,.v2300-open-lesson,.lsj-personal-shelf){grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:360px){
+ body[data-page=textbook-library] #v15-page .v2310-catalog-overview{gap:4px}
+ body[data-page=textbook-library] #v15-page .v2310-catalog-stat{padding:6px;min-width:0;grid-template-columns:minmax(0,1fr)}
+ body[data-page=textbook-library] #v15-page .v2310-card-actions>*{flex:1 1 100%;justify-content:center;text-align:center}
+ body[data-page=textbook-library] #v15-page .v2300-book-top{gap:6px;min-width:0}
+ body[data-page=textbook-library] #v15-page .v2310-pdf-upload input[type=file]{flex-basis:100%;width:100%!important}
+ body[data-page=textbook-library] #v15-page .v2310-progress-card .v2300-progress-form{grid-template-columns:minmax(0,1fr)}
+}
