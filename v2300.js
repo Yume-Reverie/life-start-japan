@@ -387,13 +387,73 @@ const V2300_OPEN_COURSES=[
       "香港の高校参考書。2026.1.0。原書の許諾に従う。",
       "Hong Kong senior-secondary reference, version 2026.1.0; external link only."
     ]
+  },
+  {
+    "id": "wikibooks-junior-math",
+    "subject": "math",
+    "stage": "middle",
+    "title": "初中数学",
+    "author": "中文维基教科书 contributors",
+    "url": "https://zh.wikibooks.org/zh-cn/初中數學",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "note": [
+      "算术、代数与几何协作读本；部分章节尚未完成，不等同于2022课标教材。",
+      "算術・代数・幾何の共同編集教材。未完成の章を含みます。",
+      "Collaborative arithmetic, algebra and geometry reader; incomplete, not the 2022 curriculum textbook."
+    ]
+  },
+  {
+    "id": "wikibooks-biology",
+    "subject": "biology",
+    "stage": "middle",
+    "title": "初中生物",
+    "author": "中文维基教科书 contributors",
+    "url": "https://zh.wikibooks.org/wiki/初中生物",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "note": [
+      "含生物结构等主题的协作读本；引用旧版教材，内容与课标需核对。",
+      "生物の構造等を扱う共同編集教材。現行課程との対応は要確認。",
+      "Collaborative biology reader; older curriculum references and incomplete coverage."
+    ]
+  },
+  {
+    "id": "phet-fraction",
+    "subject": "math",
+    "stage": "primary",
+    "title": "PhET · 分数构建",
+    "author": "PhET Interactive Simulations, University of Colorado Boulder",
+    "url": "https://phet.colorado.edu/bi/simulations/build-a-fraction",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://phet.colorado.edu/en/licensing",
+    "note": [
+      "互动数学模拟；可在原站选择语言，含简繁中文翻译。仅提供链接。",
+      "分数のインタラクティブ教材。原典で言語を選択。",
+      "Interactive fraction simulation; choose language at source. External link only."
+    ]
+  },
+  {
+    "id": "phet-equations",
+    "subject": "chemistry",
+    "stage": "middle",
+    "title": "PhET · 化学方程式配平",
+    "author": "PhET Interactive Simulations, University of Colorado Boulder",
+    "url": "https://phet.colorado.edu/en/simulations/balancing-chemical-equations",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://phet.colorado.edu/en/licensing",
+    "note": [
+      "通过互动模拟理解质量守恒及方程式配平。原站可选语言；仅提供链接。",
+      "化学反応式と質量保存のシミュレーション。原典へのリンクのみ。",
+      "Interactive conservation-of-mass and equation-balancing simulation; external source only."
+    ]
   }
 ];
 function v2300OpenCourses(root){
  const L=v2300L,section=el('section','v15-panel lsj-open-courses'),filters=el('div','v2300-platform-filters'),subject=el('select'),stage=el('select'),cards=el('div','v2300-platform-results'),status=el('p','muted');
  section.id='v2300-open-courses';subject.id='v2300-course-subject';stage.id='v2300-course-stage';subject.setAttribute('aria-label',L('学科','教科','Subject'));stage.setAttribute('aria-label',L('学段','学段','Stage'));
  const opts=(sel,rows)=>{for(const [v,t] of rows){const o=el('option','',t);o.value=v;sel.append(o);}};
- opts(subject,[['all',L('全部学科','全教科','All subjects')],['math',L('数学','数学','Math')],['science',L('综合科学','総合科学','Science')],['physics',L('物理','物理','Physics')],['chemistry',L('化学','化学','Chemistry')]]);
+ opts(subject,[['all',L('全部学科','全教科','All subjects')],['math',L('数学','数学','Math')],['science',L('综合科学','総合科学','Science')],['physics',L('物理','物理','Physics')],['chemistry',L('化学','化学','Chemistry')],['biology',L('生物','生物','Biology')]]);
  opts(stage,[['all',L('全部学段','全学段','All stages')],['primary',L('小学','小学校','Primary')],['middle',L('初中','中学校','Junior secondary')],['upper',L('高中补充','高校補足','Senior secondary supplement')]]);
  filters.append(subject,stage);section.append(el('h2','',L('系统学习资源 · 开放读本与课程','体系的な公開教材・学習資料','Open books & systematic study resources')),el('p','muted',L('以下为开放来源的课程目录或协作读本入口，非中国官方教材；课程体系、完整度、单页许可及第三方素材需分别核对。本站仅提供链接。','公開資料の入口です。公式教科書ではなく、完成度・個別許諾等は原典で確認してください。','External open learning routes and collaborative books, not official Chinese textbooks. Check curriculum, completeness, page licenses and third-party components at source.')),filters,status,cards);
  function draw(){const rows=V2300_OPEN_COURSES.filter(x=>(subject.value==='all'||x.subject===subject.value)&&(stage.value==='all'||x.stage===stage.value));status.textContent=rows.length+' / '+V2300_OPEN_COURSES.length;cards.replaceChildren(...rows.map(x=>{const c=el('article','v15-panel lsj-open-course-card');c.append(el('span','lsj-revision-badge',x.license),el('h3','',x.title),el('p','muted',x.author),el('p','',L(...x.note)),v2300External(x.url,L('打开课程原站','原典を開く','Open source')),v2300External(x.licenseUrl,x.license));return c;}));if(!rows.length)cards.append(el('p','muted',L('没有匹配资源。','該当なし。','No matching resource.')));}
