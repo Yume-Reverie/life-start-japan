@@ -104,6 +104,38 @@ try:
             assert page.locator('.v2100-sources a[href*="100000036/103"]').count()==1
             boxes=page.locator('.v213-library-controls select').evaluate_all('(ns)=>ns.map(n=>n.getBoundingClientRect().top)')
             assert (max(boxes)-min(boxes)<2) if width==1440 else (abs(boxes[0]-boxes[1])<2)
+            page.goto(base+'?lang=zh-CN#classical-poetry')
+            page.locator('.v220-knowledge-card').first.locator('summary').click()
+            page.locator('.v220-author-filter').filter(has_text='苏轼').click()
+            assert page.locator('.v213-library-controls select').nth(3).input_value()=='苏轼'
+            assert page.locator('.v220-work-knowledge').count()==1
+            page.locator('.v213-library-controls select').nth(3).select_option('all')
+            page.locator('.v213-library-controls input').fill('赤壁赋')
+            assert page.locator('.v220-partial-pair').count()==5
+            assert '拼音、训读与假名尚待补齐' in page.locator('.v2100-detail').inner_text()
+            page.locator('.v220-work-knowledge summary').click()
+            assert '苏轼' in page.locator('.v220-profile').inner_text()
+            page.locator('.v220-work-knowledge .v220-related').filter(has_text='短歌行').click()
+            assert page.locator('.v2100-title h2').inner_text()=='短歌行'
+            assert page.locator('.v213-pair').count()==32
+            page.locator('.v220-knowledge-card').nth(1).locator('summary').click()
+            assert page.locator('.v220-grammar-item').count()==15
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+            page.goto(base+'?lang=ja#my-life')
+            assert page.locator('#v15-expiry .v220-action-link').inner_text()=='更新ガイド →'
+            assert page.locator('#v220-backup .v220-actions button').count()==3
+            assert page.locator('#v220-backup .v220-actions button').nth(1).inner_text()=='JSON読込'
+            assert page.locator('#v220-backup input[type=file]').is_hidden()
+            assert page.locator('#v220-backup .v220-file-name').inner_text()=='ファイルが選択されていません'
+            page.locator('#v220-backup input[type=file]').set_input_files({'name':'invalid.json','mimeType':'application/json','buffer':b'{}'})
+            assert 'invalid.json' in page.locator('#v220-backup .v220-file-name').inner_text()
+            page.locator('#v220-backup p[role=status]').last.wait_for(state='visible')
+            assert '読込に失敗' in page.locator('#v220-backup p[role=status]').last.inner_text()
+            for theme in ('editorial','washi','liquid','frost','aurora','modern','seiran'):
+                page.locator('#ds-theme-select').select_option(theme)
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(theme,width)
+                assert all(h>=44 for h in page.locator('#v15-expiry .v220-actions>*').evaluate_all('(ns)=>ns.map(n=>n.getBoundingClientRect().height)'))
+                assert all(h>=44 for h in page.locator('#v220-backup .v220-actions>*').evaluate_all('(ns)=>ns.map(n=>n.getBoundingClientRect().height)'))
             page.goto(base+'?lang=ja#extra-tools-calendar')
             year=page.locator('#ls13-calendar-year');year.select_option('2027')
             page.locator('#ls13-calendar-month').select_option('3')
@@ -117,4 +149,4 @@ try:
             ctx.close()
         b.close()
 finally:server.shutdown()
-print('v1.21.4 homepage, seven languages, parallel reading, mobile navigation, ruby and recitation passed.')
+print('v1.22.0 homepage, seven languages, parallel reading, knowledge links, dashboard actions, ruby and recitation passed.')
