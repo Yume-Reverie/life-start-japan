@@ -113,15 +113,20 @@ try:
             assert page.locator('.v220-work-knowledge').count()==1
             page.locator('.v213-library-controls select').nth(3).select_option('all')
             page.locator('.v213-library-controls input').fill('赤壁赋')
-            assert page.locator('.v220-partial-pair').count()==5
-            assert '拼音、训读与假名尚待补齐' in page.locator('.v2100-detail').inner_text()
+            assert page.locator('.v2100-title h2').inner_text()=='赤壁赋'
+            assert page.locator('.v213-parallel-prose').count()==1
+            assert page.locator('.v213-pair').count()==5
+            assert page.locator('.v220-partial-pair').count()==0
+            for kind in ['original','pinyin','kun','ja','zh']:
+                assert page.locator('.v213-pair [data-reading-kind="'+kind+'"]').count()==5,kind
+            assert '拼音、训读与假名尚待补齐' not in page.locator('.v2100-detail').inner_text()
             page.locator('.v220-work-knowledge summary').click()
             assert '苏轼' in page.locator('.v220-profile').inner_text()
             page.locator('.v220-work-knowledge .v220-related').filter(has_text='短歌行').click()
             assert page.locator('.v2100-title h2').inner_text()=='短歌行'
             assert page.locator('.v213-pair').count()==32
             page.locator('.v220-knowledge-card').nth(1).locator('summary').click()
-            assert page.locator('.v220-grammar-item').count()==15
+            assert page.locator('.v220-grammar-item').count()==27
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
             page.goto(base+'?lang=ja#my-life')
             assert page.locator('#v15-expiry .v220-action-link').inner_text()=='更新ガイド →'
