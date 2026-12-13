@@ -1,6 +1,17 @@
-import functools,http.server,threading,pathlib,os
+import functools,http.server,threading,pathlib,os,json,re
 from playwright.sync_api import sync_playwright
 root=pathlib.Path(__file__).resolve().parent.parent
+# Read the release dataset independently of the rendered catalog.
+source=(root/'v2100-poems.js').read_text(encoding='utf-8')
+works=[]
+for name in ('V2100_POEMS','V2100_LITERATURE'):
+    match=re.search(r'const '+name+r'\s*=\s*(\[[\s\S]*?\n\]);',source)
+    assert match is not None,name
+    works.extend(json.loads(match.group(1)))
+total=len(works)
+shared=sum(bool(w.get('cn') and w.get('jp')) for w in works)
+text_only=sum(w['level']=='text' for w in works)
+index_only=sum(w['level']=='index' for w in works)
 class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=str(root)))
@@ -29,7 +40,7 @@ try:
                 page.locator('.v1701-language-hub a[href="#classical-poetry"]').click()
                 page.locator('.v2100-detail').wait_for()
                 assert page.locator('.v2100-poem-choice').count()==20
-                assert page.locator('.v2100-result-count').inner_text()=='255 / 258'
+                assert page.locator('.v2100-result-count').inner_text()==f'{total} / {total}'
                 assert page.locator('.v2100-reading ruby').count()>0
                 assert page.locator('.v2100-reading[data-reading-kind="ja"] ruby').count()>0
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(lang,width)
@@ -39,7 +50,8 @@ try:
             assert page.locator('.v2100-title h2').inner_text()=='登高'
             page.locator('.v2100-controls input[type=search]').fill('')
             page.locator('.v2100-controls select').first.select_option('shared')
-            assert page.locator('.v2100-poem-choice').count()==11
+            assert page.locator('.v2100-result-count').inner_text()==f'{shared} / {total}'
+            assert page.locator('.v2100-poem-choice').count()==min(20,shared)
             page.locator('.v2100-controls select').first.select_option('all')
             page.locator('.v2100-controls input[type=search]').fill('春晓')
             page.locator('.v2100-poem-choice[data-poem-id="spring-dawn"]').click()
@@ -52,12 +64,12 @@ try:
             assert page.locator('#portal-nav a[href="#language-learning"]').get_attribute('aria-current')=='page'
             page.locator('.v2100-controls input[type=search]').fill('')
             page.locator('.v2100-controls select').nth(1).select_option('text')
-            assert page.locator('.v2100-result-count').inner_text().endswith(' / 258')
+            assert page.locator('.v2100-result-count').inner_text()==f'{text_only} / {total}'
             assert page.locator('.v2100-reading').count()==0
             page.locator('.v2100-pager button').last.click()
             assert page.locator('.v2100-pager span').inner_text().startswith('2 /')
             page.locator('.v2100-controls select').nth(1).select_option('index')
-            assert page.locator('.v2100-result-count').inner_text()=='0 / 258'
+            assert page.locator('.v2100-result-count').inner_text()==f'{index_only} / {total}'
             assert page.locator('.v2100-original').count()==0
             assert page.locator('.v2100-reading').count()==0
             page.locator('.v2100-controls select').nth(1).select_option('all')
