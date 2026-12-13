@@ -202,3 +202,16 @@
 #v15-page .v2300-community-card>.v2300-book-top,#v15-page .v2300-community-card>.lsj-volume-source{width:100%;box-sizing:border-box}
 @media(max-width:760px){#v15-page .lsj-library-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#v15-page .lsj-library-jumps button{flex:1 1 40%;font-size:.84rem}}
 @media print{.lsj-library-jumps,.lsj-tool-tabs{display:none!important}}
+
+/* Reading-oriented interiors use a different rhythm than calculators and catalogs. */
+body:not([data-page=home]) :is(#project-page,#career-page,#housing-page,#family-school-page,#support-page) :is(.project-section,.career-section,.support-panel,.ls13-family-list>.ls13-card){min-width:0;background:var(--ds-surface)!important;border-color:var(--ds-line)!important;color:var(--ds-text);border-radius:var(--ds-radius)!important}
+body:not([data-page=home]) :is(#project-page,#career-page,#housing-page,#family-school-page,#support-page) :is(.project-section,.career-section,.support-panel)>h2{padding-inline-start:11px;border-inline-start:3px solid var(--ds-accent);margin-block:0 12px}
+body:not([data-page=home]) :is(#project-page,#career-page,#housing-page,#family-school-page,#support-page) :is(.project-section,.career-section,.support-panel,.learning-row,.ls13-family-list>.ls13-card) p{line-height:1.8;overflow-wrap:anywhere}
+#project-page .project-body{background:var(--ds-panel)!important;border-color:var(--ds-line)!important;box-shadow:var(--ds-shadow)!important}
+#project-page .project-section>p,#project-page .project-section>ul,#project-page .project-section>ol{max-width:82ch}
+#career-page .learning-row{padding-block:12px;border-color:var(--ds-line);min-width:0}
+#family-school-page .ls13-family-list>.ls13-card .eyebrow{display:inline-block;color:var(--ds-accent);font-weight:700;letter-spacing:.09em}
+body:is([data-page=my-life],[data-page=smart-life]) #v15-page .v15-metric{background:var(--ds-soft)!important;border-color:var(--ds-line)!important;gap:5px}
+body:is([data-page=my-life],[data-page=smart-life]) #v15-page .v15-metric strong{color:var(--ds-accent);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#life-apps .ls13-card,#search-page .result-card,#saved-page .result-card{background:var(--ds-surface)!important;min-width:0;border-color:var(--ds-line)!important}
+#life-apps .ls13-card p,#search-page .result-card p,#saved-page .result-card p{line-height:1.7;overflow-wrap:anywhere}
