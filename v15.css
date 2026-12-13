@@ -4,3 +4,8 @@
 
 /* v1.22 — aligned dashboard actions and localized file picker. */
 .v15-panel .v220-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:12px 0 6px}.v15-panel .v220-actions>button,.v15-panel .v220-actions>a.v220-action-link{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;margin:0;padding:10px 14px;font:inherit;font-weight:650;line-height:1.35;text-decoration:none;white-space:normal;text-align:center;border-radius:10px;max-width:100%}.v15-panel .v220-actions>a.v220-action-link{color:var(--ink,inherit);background:var(--soft,#eee8db);border:1px solid var(--line,#d9d0c1)}.v15-panel .v220-actions>a.v220-action-link:hover{text-decoration:underline}.v15-panel .v220-actions .v220-danger{color:#a33e36;background:transparent;border:1px solid currentColor}.v15-panel input[type=file][hidden]{display:none!important}.v220-file-name{overflow-wrap:anywhere;margin:8px 0}.v220-actions :focus-visible{outline:2px solid currentColor;outline-offset:3px}@media(max-width:480px){.v15-panel .v220-actions>button,.v15-panel .v220-actions>a.v220-action-link{flex:1 1 130px;min-width:0}}
+
+/* Match link and button theme tokens, including dark and glass variants. */
+:root[data-theme] #v15-page .v220-actions>a.v220-action-link{font-family:var(--ds-font);color:var(--ds-text);background:var(--ds-surface);border:1px solid var(--ds-line);border-radius:var(--ds-radius)}
+:root[data-theme] #v15-page .v220-actions>.v220-danger{color:var(--ds-text);border:1px solid var(--ds-line);background:transparent;text-decoration:underline;text-underline-offset:3px}
+:root[data-theme] #v15-page .v220-actions>.v220-danger:hover{color:var(--ds-accent,var(--ds-text));border-color:currentColor}
