@@ -201,6 +201,8 @@ try:
             panel.get_by_role('button',name='→ ひらがな',exact=True).click()
             assert panel.locator('textarea').nth(1).input_value()=='こんにちは'
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+            page.locator('#lsj-article-tab').click()
+            assert page.locator('#lsj-kana-basic').is_hidden()
             article=page.locator('#lsj-furigana-input')
             result=page.locator('#lsj-furigana-output')
             preview=page.locator('#lsj-furigana-preview')
@@ -233,15 +235,24 @@ try:
             assert page.locator('.v2300-count').inner_text().startswith('327 / 327')
 
             community=page.locator('#v2300-community-catalog')
-            community.locator('summary').click()
+            community.locator(':scope > summary').click()
             assert community.locator('.v2300-community-card').count()==12
             community.locator('#v2300-community-subject').select_option('语文')
             community.locator('#v2300-community-grade').select_option('1')
             assert community.locator('.v2300-community-card').count()==2
             assert community.locator('.v2300-community-official').count()==2
+            assert community.locator('.v2300-community-thirdparty').count()==2
+            assert community.locator('.v2300-community-thirdparty').first.get_attribute('href').startswith('https://www.kebiao.org/textbooks/ed_')
+            community.locator('#v2300-community-term').select_option('上册')
+            assert community.locator('.v2300-community-card').count()==1
+            community.locator('#v2300-community-revision').select_option('current')
+            assert community.locator('.v2300-community-card').count()==0
+            community.locator('#v2300-community-revision').select_option('all')
+            community.locator('#v2300-community-term').select_option('all')
+            assert community.locator('.v2300-community-card').count()==2
             assert community.locator('.v2300-community-official').first.get_attribute('href').endswith('subCatalog=dzjc')
             assert community.locator('.v2300-frame-open').count()==0
-            community.locator('summary').click()
+            community.locator(':scope > summary').click()
             if width==390:
                 # Test the actual local OER renderer with the committed attributed seed.
                 seed=(root/'assets/oer/libremath-seed.json').read_text(encoding='utf-8')
