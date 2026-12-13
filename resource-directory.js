@@ -42,7 +42,7 @@ const LS13_UI={
  no:['暂无匹配资源','該当なし','No matching resources','검색 결과 없음','Không có kết quả','ကိုက်ညီသည့် ရင်းမြစ် မရှိပါ'],
  fallback:['其他语言的新增资源说明暂用英文。','追加リソースの説明は一部英語です。','Some new descriptions are available in English only.','새 리소스의 설명은 일부 영어로 표시됩니다.','Một số mô tả mới chỉ có tiếng Anh.','ရင်းမြစ်အသစ်အချို့၏ ဖော်ပြချက်များကို အင်္ဂလိပ်ဖြင့် ပြထားပါသည်။'],
  family:['外国籍儿童公立学校入学','外国籍の子どもの公立学校就学','Public school enrolment for foreign children','외국 국적 아동 공립학교 입학','Nhập học trường công cho trẻ em nước ngoài','နိုင်ငံခြားသားကလေးများ အစိုးရကျောင်းဝင်ခွင့်'],
- kana:['平假名・片假名转换','ひらがな・カタカナ変換','Kana converter','가나 변환','Chuyển đổi kana','Kana ပြောင်းရန်'],
+ kana:['假名转换・文章注音','かな変換・ふりがな振り','Kana & furigana','가나 변환·후리가나','Đổi kana & furigana','Kana နှင့် Furigana'],
  era:['日本年号换算','和暦・西暦変換','Japanese era converter','일본 연호 변환','Đổi niên hiệu Nhật','ဂျပန်နှစ်အမည် ပြောင်းရန်'],
  calendar:['日本节假日日历','祝日カレンダー','Japan holiday calendar','일본 공휴일 달력','Lịch ngày lễ Nhật Bản','ဂျပန်အားလပ်ရက် ပြက္ခဒိန်'],
  postal:['日本邮编查询','郵便番号検索','Postal code lookup','우편번호 검색','Tra mã bưu điện','စာပို့သင်္ကေတ ရှာရန်'],
@@ -88,8 +88,70 @@ function ls13Input(type='text'){const i=el('input');i.type=type;return i;}
 function ls13Button(label,fn){const b=el('button','secondary',label);b.type='button';b.onclick=fn;return b;}
 function ls13Panel(k){const p=el('section','ls13-tool');p.id='ls13-tool-'+k;p.append(el('h3','',ls13T(k)));return p;}
 function ls13Copy(v){const b=ls13Button(ls13Label('复制','コピー','Copy'),async()=>{try{await navigator.clipboard.writeText(v());b.textContent=ls13Label('已复制','コピー済み','Copied');}catch{b.textContent=ls13Label('请手动复制','手動でコピー','Copy manually');}});return b;}
+
+/* Article readings: local Kuromoji/IPADIC, loaded only on request. */
+let lsjFuriganaEngine=null;
+function lsjLoadFurigana(){
+ if(lsjFuriganaEngine)return lsjFuriganaEngine;
+ lsjFuriganaEngine=new Promise((resolve,reject)=>{
+  let ended=false;const finish=(err,value)=>{if(ended)return;ended=true;clearTimeout(timer);err?reject(err):resolve(value);};
+  const timer=setTimeout(()=>finish(new Error('dictionary timeout')),45000);
+  const start=()=>{try{globalThis.kuromoji.builder({dicPath:new URL('assets/furigana/dict/',document.baseURI).pathname}).build((err,t)=>finish(err,t));}catch(e){finish(e);}};
+  if(globalThis.kuromoji){start();return;}
+  const script=document.createElement('script');script.src=new URL('assets/furigana/kuromoji.js',document.baseURI).href;script.async=true;script.onload=start;script.onerror=()=>{script.remove();finish(new Error('tokenizer unavailable'));};document.head.append(script);
+ }).catch(err=>{lsjFuriganaEngine=null;throw err;});
+ return lsjFuriganaEngine;
+}
+function lsjFuriganaPieces(text,tokenizer){
+ const pieces=[];
+ const plain=s=>{if(s)pieces.push({s});};
+ for(const chunk of text.split(/(\s+)/u)){
+  if(!chunk)continue;
+  if(/^\s+$/u.test(chunk)||!/\p{Script=Han}|々/u.test(chunk)){plain(chunk);continue;}
+  const tokens=tokenizer.tokenize(chunk);
+  if(tokens.map(t=>t.surface_form).join('')!==chunk){pieces.push({s:chunk,unknown:true});continue;}
+  for(const t of tokens){
+   const word=t.surface_form;
+   if(!/\p{Script=Han}|々/u.test(word)){plain(word);continue;}
+   const read=ls13Kana(t.reading||'','hira');
+   if(!/^[ぁ-ゖー]+$/u.test(read)){pieces.push({s:word,unknown:true});continue;}
+   let a=0,b=word.length,k=read;
+   while(a<b&&/[ぁ-ゖァ-ヶ]/u.test(word[a])&&k.startsWith(ls13Kana(word[a],'hira'))){a++;k=k.slice(1);}
+   while(b>a&&/[ぁ-ゖァ-ヶ]/u.test(word[b-1])&&k.endsWith(ls13Kana(word[b-1],'hira'))){b--;k=k.slice(0,-1);}
+   if(!k||a>=b){pieces.push({s:word,r:read});continue;}
+   plain(word.slice(0,a));pieces.push({s:word.slice(a,b),r:k});plain(word.slice(b));
+  }
+ }
+ return pieces;
+}
+function lsjFuriganaHTML(pieces,to='hira'){
+ const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ return pieces.map(p=>p.r?'<ruby>'+esc(p.s)+'<rt>'+esc(ls13Kana(p.r,to))+'</rt></ruby>':esc(p.s)).join('');
+}
+function lsjArticleKana(panel){
+ const L=ls13Label,wrap=el('div','lsj-furigana'),input=el('textarea'),mode=el('select'),actions=el('div','ls13-link-row'),preview=el('div','lsj-furigana-preview'),output=el('textarea'),status=el('p','muted'),count=el('small','muted'),format=el('select');
+ wrap.dataset.rubyExclude='true';wrap.id='lsj-furigana';input.id='lsj-furigana-input';input.lang='ja';input.rows=6;input.maxLength=10000;input.placeholder='日本語の文章を入力してください。';output.id='lsj-furigana-output';output.rows=4;output.readOnly=true;output.lang='ja';preview.id='lsj-furigana-preview';preview.lang='ja';preview.hidden=true;status.setAttribute('role','status');status.id='lsj-furigana-status';count.setAttribute('aria-live','polite');
+ for(const [value,label] of [['ruby-hira',L('汉字上方・平假名','ルビ（ひらがな）','Ruby (hiragana)')],['ruby-kata',L('汉字上方・片假名','ルビ（カタカナ）','Ruby (katakana)')],['all-hira',L('全文平假名','全文ひらがな','All hiragana')],['all-kata',L('全文片假名','全文カタカナ','All katakana')]]){const o=el('option','',label);o.value=value;mode.append(o);}
+ mode.id='lsj-furigana-mode';
+ for(const [value,label] of [['brackets',L('括号注音','括弧付き','Readings in brackets')],['html','HTML ruby'],['plain',L('原文','原文','Original text')]]){const o=el('option','',label);o.value=value;format.append(o);}format.id='lsj-furigana-format';
+ let pieces=null,revision=0;
+ const refresh=()=>{if(!pieces)return;const to=mode.value.endsWith('kata')?'kata':'hira',rubyMode=mode.value.startsWith('ruby');preview.replaceChildren();preview.hidden=false;format.disabled=!rubyMode;
+  for(const p of pieces){if(rubyMode&&p.r){const ruby=el('ruby');ruby.append(document.createTextNode(p.s),el('rt','',ls13Kana(p.r,to)));preview.append(ruby);}else{const str=rubyMode?p.s:ls13Kana(p.r||p.s,to);if(p.unknown){const mark=el('span','lsj-furigana-unknown',str);mark.title=L('无法确定读音','読みを特定できません','Unknown reading');preview.append(mark);}else preview.append(document.createTextNode(str));}}
+  output.value=!rubyMode?pieces.map(p=>ls13Kana(p.r||p.s,to)).join(''):format.value==='html'?lsjFuriganaHTML(pieces,to):format.value==='plain'?pieces.map(p=>p.s).join(''):pieces.map(p=>p.r?p.s+'（'+ls13Kana(p.r,to)+'）':p.s).join('');
+  const unknown=pieces.filter(p=>p.unknown).length;status.textContent=unknown?L('有 '+unknown+' 处读音未识别，已保留原文。',unknown+' 箇所の読みが不明のため原文を残しました。',unknown+' unknown readings retained.'):L('转换完成，请核对多音字与人名。','変換完了。固有名詞や複数の読みはご確認ください。','Converted. Check names and ambiguous readings.');
+ };
+ const reset=()=>{revision++;pieces=null;output.value='';preview.hidden=true;preview.replaceChildren();status.textContent='';count.textContent=input.value.length+' / 10000';convert.disabled=false;};
+ const convert=ls13Button(L('文章注音','ふりがな変換','Add readings'),async()=>{const text=input.value;if(!text.trim()){reset();return;}const id=++revision;pieces=null;output.value='';preview.hidden=true;convert.disabled=true;status.textContent=L('正在加载本地读音词典…','読み辞書を読み込み中…','Loading local reading dictionary…');
+  try{const tokenizer=/\p{Script=Han}|々/u.test(text)?await lsjLoadFurigana():null;if(id!==revision)return;pieces=tokenizer?lsjFuriganaPieces(text,tokenizer):[{s:text}];refresh();}catch{if(id===revision)status.textContent=L('词典加载失败，请联网后重试。','辞書を読み込めません。接続を確認して再試行してください。','Dictionary unavailable. Check connection and retry.');}finally{if(id===revision)convert.disabled=false;}
+ });convert.id='lsj-furigana-convert';convert.className='primary';
+ input.oninput=reset;mode.onchange=refresh;format.onchange=refresh;
+ const sample=ls13Button(L('示例','例文','Example'),()=>{input.value='今日は日本語を勉強します。\n明日、友達と図書館へ行きます。';reset();});const clear=ls13Button(L('清空','クリア','Clear'),()=>{input.value='';reset();input.focus();});
+ actions.append(convert,sample,clear);
+ wrap.append(el('h4','',L('日语文章振假名','日本語文章のふりがな振り','Japanese article readings')),el('p','muted',L('通过词法分析标注文章中的汉字。首次使用需加载词典，输入文章仅在浏览器内处理，不上传或保存。人名、地名、生僻词及特殊读音可能有误。','形態素解析で漢字にルビを振ります。初回は辞書の読み込みが必要です。入力はブラウザー内で処理し、送信・保存しません。固有名詞・難読語などは誤る場合があります。','Add ruby using morphological analysis. First use loads a dictionary; text is processed in your browser, not uploaded or saved. Names and unusual readings may be incorrect.')),ls13Field(L('日语文章','日本語の文章','Japanese text'),input),count,ls13Field(L('输出样式','表示形式','Output style'),mode),actions,status,preview,ls13Field(L('复制格式','コピー形式','Copy format'),format),ls13Field(L('可复制结果','コピー用結果','Copyable result'),output),ls13Copy(()=>output.value),el('p','muted','Kuromoji.js 0.1.2 / IPADIC · Apache-2.0 / dictionary notices'),link('assets/furigana/NOTICE.md','License / dictionary notices ↗','guide-link'));
+ panel.append(wrap);reset();
+}
 function ls13Tools(){if(page!=='extra-tools')return;const root=$('extra-tools-page');root.replaceChildren(el('h1','',ls13T('tools')),el('p','muted',ls13Label('日期、文字与地址工具。输入不保存。','日付・文字・住所のツール。入力は保存しません。','Date, text and address tools. Inputs are not saved.')));const grid=el('div','ls13-tool-grid');
- const kana=ls13Panel('kana'),input=el('textarea'),out=el('textarea');input.rows=3;out.rows=3;out.readOnly=true;input.placeholder='こんにちは / コンニチハ';const ka=el('div','ls13-link-row');ka.append(ls13Button('→ ひらがな',()=>{out.value=ls13Kana(input.value,'hira');}),ls13Button('→ カタカナ',()=>{out.value=ls13Kana(input.value,'kata');}),ls13Copy(()=>out.value));kana.append(ls13Field(ls13Label('输入','入力','Input'),input),ka,ls13Field(ls13Label('结果','結果','Result'),out));
+ const kana=ls13Panel('kana'),input=el('textarea'),out=el('textarea');input.rows=3;out.rows=3;out.readOnly=true;input.placeholder='こんにちは / コンニチハ';const ka=el('div','ls13-link-row');ka.append(ls13Button('→ ひらがな',()=>{out.value=ls13Kana(input.value,'hira');}),ls13Button('→ カタカナ',()=>{out.value=ls13Kana(input.value,'kata');}),ls13Copy(()=>out.value));kana.append(ls13Field(ls13Label('输入','入力','Input'),input),ka,ls13Field(ls13Label('结果','結果','Result'),out));lsjArticleKana(kana);
  const era=ls13Panel('era'),date=ls13Input('date'),result=el('p','ls13-result'),select=el('select');date.min='1873-01-01';for(const e of LS13_ERAS.slice().reverse()){const o=el('option','',e[0]+' / '+e[1]);o.value=e[0];select.append(o);}const year=ls13Input('number'),month=ls13Input('number'),day=ls13Input('number');year.min=month.min=day.min='1';year.value='1';month.value='5';day.value='1';month.max='12';day.max='31';const eraFields=el('div','ls13-inline-fields');eraFields.append(ls13Field('元号',select),ls13Field(ls13Label('年','年','Year'),year),ls13Field(ls13Label('月','月','Month'),month),ls13Field(ls13Label('日','日','Day'),day));const invalid=ls13Label('日期无效或不属于该年号','日付・元号が無効です','Invalid date or era');era.append(ls13Field(ls13Label('西历日期','西暦の日付','Gregorian date'),date),ls13Button('→ 和暦',()=>{const v=ls13Era(date.value);result.textContent=v?v.name+(v.year===1?'元':v.year)+'年'+Number(date.value.slice(5,7))+'月'+Number(date.value.slice(8))+'日':invalid;}),eraFields,ls13Button('→ 西暦',()=>{result.textContent=ls13Western(select.value,Number(year.value),Number(month.value),Number(day.value))||invalid;}),result,ls13Copy(()=>result.textContent),el('p','muted',ls13Label('仅支持1873年改用公历以后；按实际年号生效日期验证。','1873年の改暦以後。元号の開始日を考慮します。','Gregorian dates from 1873 only; era boundaries are checked.')));
  const cal=ls13Panel('calendar');{
  const year=el('select'),month=el('select'),calGrid=el('div','ls13-calendar'),annual=el('div','v2102-holiday-list'),bar=el('div','v2102-calendar-controls');

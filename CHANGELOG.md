@@ -1,5 +1,14 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.22.0 — Classical Literature Learning System
+
+- Complete all 155 indexed Chinese curriculum poetry selections, all 22 junior-high prose selections, and all 23 extra-literary poetry selections. All 258 original texts and selected excerpts now have complete study-reference layers; all 37 senior-high prose selections are covered.
+- Remove redundant completion statistics and status filter; retain the four catalog filters, search, pagination, and knowledge links. Add author collections and context notes for the final prose selections. Reference kundoku and paragraph translations remain subject to expert review.
+- Add 22 author or classic profiles, 27 grammar topics and 47 work-specific knowledge notes, including all 21 documented Japanese textbook/supplement selections. Add author and grammar links and paragraph-aligned bilingual reading.
+- Localize backup file selection and align residence renewal actions across responsive themes. Expand regression coverage. Translations and reference kundoku remain subject to editorial review.
+
+- Add local Japanese article furigana, full kana conversion and ruby/HTML copy with on-demand Kuromoji/IPADIC dictionary; preserve legacy kana conversion. First use downloads about 17 MB; no article is uploaded. Readings require review.
+
 ## v1.21.4 — Classical Literature Bilingual Study
 
 - Complete all 75 primary curriculum poetry study drafts; expand junior-high poetry to 20 of 40; preserve all 40 senior-high poetry study drafts. Add four Chinese classical prose drafts and three documented Japanese textbook/supplement works. 258 originals, 153 bilingual study drafts, 105 originals pending translation. Add selected vocabulary and textual notes.

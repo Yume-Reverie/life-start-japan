@@ -24,3 +24,17 @@
 .han-v14-controls,.han-v14-search,.han-v14-results{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin:.6rem 0}.han-v14-check{display:inline-flex;align-items:center;gap:.35rem;font-size:.9rem}.han-v14-check input{width:auto;min-width:0;flex:none}.han-v14-search input[type=search]{min-width:9rem;flex:1}.han-v14-reverse summary,.han-v14-notebook summary{cursor:pointer;font-weight:600}.han-note-item{display:inline-flex;gap:.15rem}.han-name-row small{overflow-wrap:anywhere}.support-checks h4{margin-top:1.2rem;padding-top:.5rem;border-top:1px solid var(--line,#ded7c9)}
 @media(max-width:600px){.han-v14-search select,.han-v14-search input[type=search]{width:100%;flex:1 1 100%}.han-v14-results button{min-height:40px}}
 .han-v14-table-scroll{overflow-x:auto;max-width:100%;margin-top:.6rem}.han-v14-table-scroll table{border-collapse:collapse;width:100%;font-size:.85rem;min-width:660px}.han-v14-table-scroll :is(th,td){padding:.45rem .55rem;border:1px solid var(--line,#ded7c9);text-align:left;vertical-align:top}.han-v14-compare summary{cursor:pointer;font-weight:600}
+
+/* Kana & article readings — same theme tokens as the existing tools. */
+#ls13-tool-kana{grid-column:1/-1;min-width:0}
+.lsj-furigana{display:grid;gap:10px;min-width:0;border-top:1px solid var(--ds-line,var(--line));padding-top:15px;margin-top:8px}
+.lsj-furigana h4,.lsj-furigana p{margin:0}
+.lsj-furigana textarea,.lsj-furigana select{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.lsj-furigana textarea{resize:vertical}
+.lsj-furigana-preview{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;padding:16px;border:1px solid var(--ds-line,var(--line));border-radius:12px;background:var(--ds-panel,var(--soft));font-size:1.15rem;line-height:2.8}
+.lsj-furigana-preview[hidden]{display:none}
+.lsj-furigana-preview ruby{ruby-align:center}
+.lsj-furigana-preview rt{font-size:.56em;line-height:1.15}
+.lsj-furigana-unknown{text-decoration:underline dotted;text-underline-offset:4px}
+.lsj-furigana .ls13-link-row{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:480px){.lsj-furigana-preview{padding:10px;font-size:1.02rem;line-height:2.6}.lsj-furigana .ls13-link-row button{flex:1 1 auto;min-height:44px}}

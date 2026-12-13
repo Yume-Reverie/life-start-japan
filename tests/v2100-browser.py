@@ -43,6 +43,8 @@ try:
                 assert page.locator('.v2100-result-count').inner_text()==f'{total} / {total}'
                 assert page.locator('.v2100-reading ruby').count()>0
                 assert page.locator('.v2100-reading[data-reading-kind="ja"] ruby').count()>0
+                expected_author={'zh-CN':'名家专题','zh-Hant':'名家專題','ja':'名家特集'}.get(lang,'Author collections')
+                assert page.locator('.v220-knowledge-card').first.locator('summary').inner_text()==expected_author,(lang,width)
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(lang,width)
             page.goto(base+'?lang=zh-CN#classical-poetry')
             page.locator('.v2100-controls input[type=search]').fill('登高')
@@ -63,21 +65,29 @@ try:
             assert page.locator('.v2100-char').count()==20
             assert page.locator('#portal-nav a[href="#language-learning"]').get_attribute('aria-current')=='page'
             page.locator('.v2100-controls input[type=search]').fill('')
-            page.locator('.v2100-controls select').nth(1).select_option('text')
-            assert page.locator('.v2100-result-count').inner_text()==f'{text_only} / {total}'
-            assert page.locator('.v2100-reading').count()==0
+            assert page.locator('.v2100-summary').count()==0
+            assert page.locator('.v213-library-controls select').count()==4
+            assert page.locator('.v213-library-controls option[value="study"]').count()==0
+            assert page.locator('.v2100-result-count').inner_text()==f'{total} / {total}'
+            assert page.locator('.v2100-pager button').last.is_enabled()
+            first_ids=page.locator('.v2100-poem-choice').evaluate_all('(ns)=>ns.map(n=>n.dataset.poemId)')
             page.locator('.v2100-pager button').last.click()
             assert page.locator('.v2100-pager span').inner_text().startswith('2 /')
-            page.locator('.v2100-controls select').nth(1).select_option('index')
-            assert page.locator('.v2100-result-count').inner_text()==f'{index_only} / {total}'
-            assert page.locator('.v2100-original').count()==0
+            second_ids=page.locator('.v2100-poem-choice').evaluate_all('(ns)=>ns.map(n=>n.dataset.poemId)')
+            assert len(second_ids)==min(20,total-20) and not set(first_ids).intersection(second_ids)
+            page.locator('.v2100-pager button').first.click()
+            assert page.locator('.v2100-pager span').inner_text().startswith('1 /')
+            page.locator('.v213-library-controls input').fill('zzzz-no-such-classic-xxxx')
+            assert page.locator('.v2100-result-count').inner_text()==f'0 / {total}'
+            assert page.locator('.v2100-poem-choice').count()==0
             assert page.locator('.v2100-reading').count()==0
-            page.locator('.v2100-controls select').nth(1).select_option('all')
-            page.locator('.v2100-controls select').nth(4).select_option('prose')
+            assert not page.locator('.v2100-pager button').last.is_enabled()
+            page.locator('.v213-library-controls input').fill('')
+            page.locator('.v213-library-controls select').nth(3).select_option('prose')
             page.locator('.v2100-controls input[type=search]').fill('陋室铭')
             assert page.locator('.v213-parallel-prose').is_visible()
             assert '山不在高' in page.locator('.v213-pair-original').first.inner_text()
-            page.locator('.v213-library-controls select').nth(4).select_option('all')
+            page.locator('.v213-library-controls select').nth(3).select_option('all')
             page.locator('.v213-library-controls input').fill('短歌行')
             page.locator('.v2100-poem-choice[data-poem-id="short-song"]').click()
             page.wait_for_function("() => {const e=document.querySelector('.v2100-title');const r=e.getBoundingClientRect();return r.top>=0&&r.top<innerHeight-120;}")
@@ -104,12 +114,94 @@ try:
             assert page.locator('.v2100-sources a[href*="100000036/103"]').count()==1
             boxes=page.locator('.v213-library-controls select').evaluate_all('(ns)=>ns.map(n=>n.getBoundingClientRect().top)')
             assert (max(boxes)-min(boxes)<2) if width==1440 else (abs(boxes[0]-boxes[1])<2)
+            page.goto(base+'?lang=zh-CN#classical-poetry')
+            page.locator('.v220-knowledge-card').first.locator('summary').click()
+            page.locator('.v220-author-filter').filter(has_text='苏轼').click()
+            assert page.locator('.v213-library-controls select').nth(2).input_value()=='苏轼'
+            assert page.locator('.v220-work-knowledge').count()==1
+            page.locator('.v213-library-controls select').nth(2).select_option('all')
+            page.locator('.v213-library-controls input').fill('赤壁赋')
+            assert page.locator('.v2100-title h2').inner_text()=='赤壁赋'
+            assert page.locator('.v213-parallel-prose').count()==1
+            assert page.locator('.v213-pair').count()==5
+            assert page.locator('.v220-partial-pair').count()==0
+            for kind in ['original','pinyin','kun','ja','zh']:
+                assert page.locator('.v213-pair [data-reading-kind="'+kind+'"]').count()==5,kind
+            assert '拼音、训读与假名尚待补齐' not in page.locator('.v2100-detail').inner_text()
+            page.locator('.v220-work-knowledge summary').click()
+            assert '苏轼' in page.locator('.v220-profile').inner_text()
+            page.locator('.v220-work-knowledge .v220-related').filter(has_text='短歌行').click()
+            assert page.locator('.v2100-title h2').inner_text()=='短歌行'
+            assert page.locator('.v213-pair').count()==32
+            page.locator('.v220-knowledge-card').nth(1).locator('summary').click()
+            assert page.locator('.v220-grammar-item').count()==27
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+            for title,work_id,rows in [('过秦论','qin-essay',5),('谏逐客书','expulsion',5),('滕王阁序','teng-pavilion',7),('上枢密韩太尉书','han-letter',4)]:
+                page.locator('.v213-library-controls input').fill(title)
+                page.locator(f'.v2100-poem-choice[data-poem-id="{work_id}"]').click()
+                assert page.locator('.v213-pair').count()==rows,work_id
+                for layer in ('original','pinyin','kun','ja','zh'):
+                    assert page.locator(f'.v213-pair [data-reading-kind="{layer}"]').count()==rows,(work_id,layer)
+                assert page.locator('.v213-pair [data-reading-kind="ja"] ruby').count()>0,work_id
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(work_id,width)
+            page.goto(base+'?lang=ja#my-life')
+            assert page.locator('#v15-expiry .v220-action-link').inner_text()=='更新ガイド →'
+            assert page.locator('#v220-backup .v220-actions button').count()==3
+            assert page.locator('#v220-backup .v220-actions button').nth(1).inner_text()=='JSON読込'
+            assert page.locator('#v220-backup input[type=file]').is_hidden()
+            assert page.locator('#v220-backup .v220-file-name').inner_text()=='ファイルが選択されていません'
+            page.locator('#v220-backup input[type=file]').set_input_files({'name':'invalid.json','mimeType':'application/json','buffer':b'{}'})
+            assert 'invalid.json' in page.locator('#v220-backup .v220-file-name').inner_text()
+            page.locator('#v220-backup p[role=status]').last.wait_for(state='visible')
+            assert '読込に失敗' in page.locator('#v220-backup p[role=status]').last.inner_text()
+            for theme in ('editorial','washi','liquid','frost','aurora','modern','seiran'):
+                page.locator('#ds-theme-select').select_option(theme)
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(theme,width)
+                assert all(h>=44 for h in page.locator('#v15-expiry .v220-actions>*').evaluate_all('(ns)=>ns.map(n=>n.getBoundingClientRect().height)'))
+                assert all(h>=44 for h in page.locator('#v220-backup .v220-actions>*').evaluate_all('(ns)=>ns.map(n=>n.getBoundingClientRect().height)'))
             page.goto(base+'?lang=ja#extra-tools-calendar')
             year=page.locator('#ls13-calendar-year');year.select_option('2027')
             page.locator('#ls13-calendar-month').select_option('3')
             assert '春分の日' in page.locator('.ls13-calendar [data-date="2027-03-21"]').inner_text()
             assert '振替休日' in page.locator('.ls13-calendar [data-date="2027-03-22"]').inner_text()
             assert page.locator('.v2102-holiday-row').count()==17
+            page.goto(base+'?lang=ja#home')
+            entry=page.locator('#ds-quick-slot a[href="#extra-tools-kana"]')
+            assert 'ふりがな' in entry.inner_text()
+            entry.click()
+            panel=page.locator('#ls13-tool-kana')
+            panel.wait_for()
+            assert 'ふりがな振り' in panel.locator('h3').inner_text()
+            old_input=panel.locator('textarea').first
+            old_input.fill('コンニチハ')
+            panel.get_by_role('button',name='→ ひらがな',exact=True).click()
+            assert panel.locator('textarea').nth(1).input_value()=='こんにちは'
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+            article=page.locator('#lsj-furigana-input')
+            result=page.locator('#lsj-furigana-output')
+            preview=page.locator('#lsj-furigana-preview')
+            mode=page.locator('#lsj-furigana-mode')
+            article.fill('こんにちは\nコンニチハ')
+            mode.select_option('all-hira')
+            page.locator('#lsj-furigana-convert').click()
+            assert result.input_value()=='こんにちは\nこんにちは'
+            if width==390:
+                article.fill('今日は日本語を勉強します。\n明日、図書館へ行きます。 <b>')
+                mode.select_option('ruby-hira')
+                page.locator('#lsj-furigana-convert').click()
+                page.wait_for_function("document.querySelector('#lsj-furigana-preview ruby') !== null",timeout=60000)
+                assert preview.locator('ruby').count()>=5
+                assert '日本語（にほんご）' in result.input_value()
+                assert preview.locator('b').count()==0
+                page.locator('#lsj-furigana-format').select_option('html')
+                assert '<ruby>' in result.input_value() and '&lt;b&gt;' in result.input_value()
+                mode.select_option('all-hira')
+                assert 'にほんご' in result.input_value() and '図書館' not in result.input_value()
+                mode.select_option('ruby-kata')
+                assert 'ニホンゴ' in preview.inner_text()
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+                article.fill('新しい文章')
+                assert result.input_value()=='' and preview.is_hidden()
             page.goto(base+'?lang=zh-CN#home')
             assert page.locator('#ds-quick-slot a[href="#tools-han"]').count()==1
             assert page.locator('#ds-quick-slot a[href="#extra-tools-renewal"]').count()==0
@@ -117,4 +209,4 @@ try:
             ctx.close()
         b.close()
 finally:server.shutdown()
-print('v1.21.4 homepage, seven languages, parallel reading, mobile navigation, ruby and recitation passed.')
+print('v1.22.0 homepage, seven languages, parallel reading, knowledge links, dashboard actions, ruby and recitation passed.')

@@ -43,3 +43,23 @@ if not a.without_tokenizer:
 output={'LSJ_MUNICIPALITIES':{k:sorted(v) for k,v in sorted(municipal.items())},'LSJ_READING_TERMS':{k:next(iter(v)) for k,v in sorted(terms.items()) if len(v)==1},'LSJ_READING_PHRASES':phrases}
 (root/'v17-generated.js').write_text('/* Generated from installed Japan Post data and site text using Janome (Apache-2.0, MeCab-IPADIC). */\n'+''.join('globalThis.'+k+'='+json.dumps(v,ensure_ascii=False,separators=(',',':'))+';\n' for k,v in output.items()),encoding='utf8')
 print('Municipality suggestions:',sum(map(len,municipal.values())),'Japanese terms:',len(output['LSJ_READING_TERMS']),'contextual strings:',len(phrases))
+
+# Pinned browser Japanese tokenizer, generated at build time, never downloaded on
+# behalf of a user's input. npm pack verifies registry package integrity.
+if not a.without_tokenizer:
+    import subprocess, tempfile, tarfile, shutil
+    vendor=root/'assets/furigana'
+    vendor.mkdir(parents=True,exist_ok=True)
+    (vendor/'dict').mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run(['npm','pack','kuromoji@0.1.2','--ignore-scripts','--pack-destination',tmp],check=True)
+        with tarfile.open(pathlib.Path(tmp)/'kuromoji-0.1.2.tgz','r:gz') as package:
+            mapping={'package/build/kuromoji.js':'kuromoji.js','package/LICENSE-2.0.txt':'LICENSE-2.0.txt','package/NOTICE.md':'NOTICE.md'}
+            for name in package.getnames():
+                if re.fullmatch(r'package/dict/[a-z_]+\.dat\.gz',name):
+                    mapping[name]='dict/'+name.rsplit('/',1)[-1]
+            assert len(mapping)==15,sorted(mapping)
+            for name,dest in mapping.items():
+                with package.extractfile(name) as src, (vendor/dest).open('wb') as target:
+                    shutil.copyfileobj(src,target)
+    print('Local Kuromoji 0.1.2 browser tokenizer and dictionaries prepared.')

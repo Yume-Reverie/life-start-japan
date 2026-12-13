@@ -1,6 +1,6 @@
 /* v1.4.1 — compact directory, direct tools and ranked local search */
 'use strict';
-const V141_TOOLS=[['kana','假名 转换 平假名 片假名 kana hiragana katakana'],['era','年号 和历 西历 令和 平成 年代 era'],['calendar','日历 假日 祝日 calendar holiday'],['postal','邮编 邮政编码 郵便番号 postcode zip address'],['forms','简繁 日文汉字 字形 异体字 simplified traditional kanji'],['renewal','在留期限 签证 到期 更新 residence expiry']];
+const V141_TOOLS=[['kana','假名 转换 平假名 片假名 文章 注音 振假名 ふりがな 振り仮名 ルビ 読み方 kana hiragana katakana furigana ruby'],['era','年号 和历 西历 令和 平成 年代 era'],['calendar','日历 假日 祝日 calendar holiday'],['postal','邮编 邮政编码 郵便番号 postcode zip address'],['forms','简繁 日文汉字 字形 异体字 simplified traditional kanji'],['renewal','在留期限 签证 到期 更新 residence expiry']];
 const V141_ALIASES=[['打工','兼职','アルバイト','バイト','part-time'],['续签','签证更新','在留更新','在留期間更新','visa renewal'],['邮编','邮政编码','郵便番号','postal code','postcode'],['报警','警察','110','police'],['急救','救护车','救急車','119','ambulance'],['年号','和历','和暦','元号','era'],['租房','住房','賃貸','部屋探し','rent'],['医院','病院','看病','hospital'],['找工作','就业','求职','就職','job search'],['工时','勤務時間','労働時間','working hours']];
 function v141Norm(s){return traditional(searchNorm(s||'')).normalize('NFKC').replace(/[\u3000\s]+/g,' ').trim();}
 function v141Terms(q){return v141Norm(q).split(/[\s,，、]+/).filter(Boolean);}
