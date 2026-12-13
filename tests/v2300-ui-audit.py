@@ -44,8 +44,12 @@ try:
         for width in (1440,390):
             context=browser.new_context(viewport={'width':width,'height':900},service_workers='block',reduced_motion='reduce')
             page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
-            page.goto(base+'?lang=zh-CN#home')
-            page.locator('#portal-nav').wait_for()
+            page.goto(base+'?lang=zh-CN#home',wait_until='load')
+            # The desktop navigation is intentionally hidden by the mobile header.
+            # Readiness is the completed route and a visible main panel, not desktop chrome.
+            page.wait_for_function("""()=>document.body.dataset.page==='home'&&typeof applyRoute==='function'&&Array.from(document.querySelectorAll('main [data-pages]')).some(n=>!n.hidden&&n.getBoundingClientRect().height>0)""")
+            page.locator('#ds-theme-select').wait_for(state='visible')
+            print(f'Interior audit: initialized {width}px viewport',flush=True)
             page.locator('#ds-theme-select').select_option('washi')
             page.wait_for_function("document.documentElement.dataset.theme==='washi'")
             routes=page.evaluate("""()=>[...new Set([...PAGES.map(x=>x[0]),...V15_ROUTES.map(x=>x[0]),...CAREER_ROUTES,...PROJECT_PAGES.map(x=>x[0]),'search','housing-guide','family-school','extra-tools',...Array.from({length:5},(_,i)=>'support-'+i),...V141_TOOLS.map(x=>'extra-tools-'+x[0]),...V161_PRIMARY.map(x=>'tools-'+x[0]),...LS13_GROUPS.map(x=>'apps-'+x[0]),...V15_GUIDES.map(x=>'knowledge-'+x[1]).filter(x=>/^knowledge-[a-z]+$/.test(x))])]""")
@@ -74,6 +78,9 @@ try:
                 page.wait_for_function('(theme)=>document.documentElement.dataset.theme===theme',arg=theme)
                 # audit() navigates to the era tool before waiting for its panel.
                 audit(page,'extra-tools-era',width,errors,'theme-'+theme+'-zh-CN')
+            completed=[r for r in report if r['width']==width]
+            assert len(completed)==len(routes)+7,(width,len(completed),len(routes))
+            print(f'Interior audit: completed {width}px viewport ({len(completed)} screens)',flush=True)
             context.close()
         browser.close()
 finally:
