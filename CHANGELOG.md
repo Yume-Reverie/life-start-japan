@@ -1,5 +1,11 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.22.0 — Classical Literature Learning System (development)
+
+- Complete the remaining 20 junior-high poems; add seven other fully layered study drafts. All 155 indexed Chinese curriculum poetry selections now have study drafts. 258 originals, 180 fully layered drafts, seven paragraph-aligned translation drafts and 71 original-only records.
+- Add eight author profiles, 15 grammar topics and 28 work-specific knowledge notes, including all 21 documented Japanese textbook/supplement selections. Add author and grammar links and paragraph-aligned bilingual reading.
+- Localize backup file selection and align residence renewal actions across responsive themes. Expand regression coverage. Translations and reference kundoku remain subject to editorial review.
+
 ## v1.21.4 — Classical Literature Bilingual Study
 
 - Complete all 75 primary curriculum poetry study drafts; expand junior-high poetry to 20 of 40; preserve all 40 senior-high poetry study drafts. Add four Chinese classical prose drafts and three documented Japanese textbook/supplement works. 258 originals, 153 bilingual study drafts, 105 originals pending translation. Add selected vocabulary and textual notes.
