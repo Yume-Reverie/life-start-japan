@@ -206,15 +206,15 @@ try:
             page.locator('.v1701-language-hub a[href="#textbook-library"]').click()
             page.locator('.v2300-book').first.wait_for()
             assert page.locator('.v2300-book').count()==18
-            assert page.locator('.v2300-count').inner_text().startswith('258 / 258')
+            assert page.locator('.v2300-count').inner_text().startswith('327 / 327')
             assert page.locator('#portal-nav a[href="#language-learning"]').get_attribute('aria-current')=='page'
             page.locator('#v2300-reader-only').check()
-            assert page.locator('.v2300-count').inner_text().startswith('20 / 258')
+            assert page.locator('.v2300-count').inner_text().startswith('20 / 327')
             assert page.locator('.v2300-book .v2300-reader').count()==18
             assert page.locator('.v2300-book .v2300-reader').first.get_attribute('href')=='https://book.pep.com.cn/1284001101241/'
             page.locator('#v2300-reader-only').uncheck()
             page.locator('#v2300-scheme').select_option('54')
-            assert page.locator('.v2300-count').inner_text().startswith('97 / 258')
+            assert page.locator('.v2300-count').inner_text().startswith('166 / 327')
             page.locator('#v2300-grade').select_option('6')
             assert page.locator('#v2300-stage').input_value()=='middle'
             assert page.locator('.v2300-book[data-book-id="54-6-upper-chinese-pep"]').count()==1
