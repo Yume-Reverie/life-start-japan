@@ -21,7 +21,7 @@ jobs:
       contents: read
       pages: read
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     outputs:
       indexnow_urls: ${{ steps.indexnow.outputs.urls }}
       indexnow_manifest_digest: ${{ steps.indexnow.outputs.manifest_digest }}
@@ -100,12 +100,15 @@ jobs:
           python3 tests/v2000-browser.py
           python3 tests/v2020-browser.py
           python3 tests/v2100-browser.py
+          python3 tests/v2300-ui-audit.py
       - name: Upload browser design review screenshots
         if: always()
         uses: actions/upload-artifact@v6
         with:
           name: ui-review-v1.23.0
-          path: ui-review/*.png
+          path: |
+            ui-review/**/*.png
+            ui-review/interior/audit.json
           if-no-files-found: ignore
           retention-days: 7
       - name: Prepare site files only
