@@ -7,11 +7,11 @@
 .v2300-portal h2,.v2300-book h3,.v2300-book p,.v2300-home h2{margin:0}
 .v2300-entrances{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
 .v2300-entrances h3{width:100%;margin:0}
-.v2300-controls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0 10px}
+.v2300-controls{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:18px 0 10px}
 .v2300-controls input[type=search]{grid-column:1/-1}
 .v2300-controls select,.v2300-controls input,.v2300-controls button{min-width:0;max-width:100%;box-sizing:border-box}
 .v2300-controls select,.v2300-controls input[type=search]{width:100%;min-height:44px}
-.v2300-saved{display:flex;align-items:center;gap:8px;grid-column:span 2}
+.v2300-saved,.v2300-reader-filter{display:flex;align-items:center;gap:8px;grid-column:span 2}
 .v2300-book-top{display:flex;align-items:flex-start;gap:12px}
 .v2300-cover{display:flex;flex-direction:column;justify-content:space-between;flex:0 0 68px;min-height:92px;box-sizing:border-box;border:1px solid var(--ds-line);border-radius:6px;padding:9px 7px;background:var(--ds-soft,var(--soft));color:var(--ds-accent,var(--deep));overflow-wrap:anywhere}
 .v2300-cover span{font-size:1.2rem;font-weight:600}
@@ -25,5 +25,7 @@
 .v2300-pages{display:flex;justify-content:center;align-items:center;gap:10px;margin:18px 0}
 .v2300-home{display:grid;gap:8px;margin:15px 0}
 .v2300-home a{justify-self:start}
-@media(max-width:800px){.v2300-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.v2300-saved{grid-column:auto}.v2300-portals,.v2300-results{grid-template-columns:1fr}}
+@media(max-width:800px){.v2300-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.v2300-saved,.v2300-reader-filter{grid-column:auto}.v2300-portals,.v2300-results{grid-template-columns:1fr}}
 @media(max-width:420px){.v2300-book-top{gap:8px}.v2300-cover{flex-basis:58px;min-height:80px}.v2300-book-copy h3{font-size:1rem}.v2300-controls{gap:6px}.v2300-controls select{font-size:.9rem}}
+
+.v2300-reader{font-weight:700;border:1px solid var(--ds-accent,var(--deep));border-radius:8px;padding:6px 10px}.v2300-reader-filter{min-width:0;overflow-wrap:anywhere}
