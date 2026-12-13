@@ -259,6 +259,10 @@ try:
             volume_key=volume_mark.get_attribute('data-bookmark')
             assert volume_key.startswith('textbook-volume:')
             volume_mark.click()
+            # Bookmark updates must not replace the current navigation with its legacy version.
+            assert page.locator('#portal-nav a[href="#language-learning"]').get_attribute('aria-current')=='page'
+            assert page.locator('#mobile-dock a[href="#life-journey"]').count()==1
+            assert page.locator('#mobile-dock a[href="#favorites"]').count()==1
             shelf=page.locator('#v2300-personal-shelf')
             assert shelf.locator('.lsj-shelf-card-head [data-bookmark]').count()==1
             assert shelf.locator('.lsj-shelf-card-head [data-bookmark]').get_attribute('data-bookmark')==volume_key
@@ -282,6 +286,8 @@ try:
             community=page.locator('#v2300-community-catalog')
             assert community.evaluate('(n)=>n.open')
             community.locator('.v2300-community-card [data-bookmark]').click()
+            assert page.locator('#portal-nav a[href="#language-learning"]').get_attribute('aria-current')=='page'
+            assert page.locator('#mobile-dock a[href="#life-journey"]').count()==1
             assert page.locator('#v2300-personal-shelf .lsj-shelf-card-head [data-bookmark]').count()==0
             community.locator(':scope > summary').click()
             if width==390:
