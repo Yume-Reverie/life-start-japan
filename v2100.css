@@ -124,3 +124,25 @@ body[data-page=home] #ds-quick-slot .ds-quick-tile{min-height:76px!important;min
 #v15-page .v213-library-note summary{cursor:pointer;color:var(--ds-muted,var(--ds-text));width:fit-content}
 #v15-page .v213-library-note p{max-width:100%!important;margin:6px 0!important;font-size:.83rem!important;line-height:1.6!important}
 @media(min-width:761px){#v15-page .v213-parallel-prose .v213-pair{grid-template-columns:repeat(2,minmax(0,1fr))}#v15-page .v213-parallel-prose .v213-pair>.v2100-reading{grid-row:auto!important;grid-column:auto!important}#v15-page .v213-parallel-prose .v213-pair>.v2100-reading:nth-child(n+3){border-top:1px dashed var(--ds-line)!important}#v15-page .v213-parallel-prose .v213-pair>.v2100-reading:nth-child(3){border-inline-start:0!important}}
+
+/* v1.22: compact knowledge cards, contextual examples and partial prose translations. */
+#v15-page .v220-knowledge{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 14px;align-items:start}
+#v15-page .v220-knowledge-card{min-width:0;padding:10px 12px;border:1px solid var(--ds-line);border-radius:var(--ds-radius);background:var(--ds-surface);overflow-wrap:anywhere}
+#v15-page .v220-knowledge-card>summary{cursor:pointer;font-size:.9rem;font-weight:650;color:var(--ds-text);margin:0;padding:4px 0}
+#v15-page .v220-knowledge-card[open]>summary{margin-bottom:10px}
+#v15-page .v220-chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+#v15-page .v220-chips button,#v15-page .v220-related,#v15-page .v220-author-all{min-height:40px;margin:0;padding:6px 10px;white-space:normal;max-width:100%;font-size:.82rem}
+#v15-page .v220-grammar-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+#v15-page .v220-grammar-item,#v15-page .v220-context,#v15-page .v220-profile{border-top:1px solid var(--ds-line);padding:10px 0;margin:6px 0}
+#v15-page .v220-knowledge-card h3,#v15-page .v220-partial-pair h3{font-size:.84rem!important;margin:0 0 5px!important;line-height:1.4}
+#v15-page .v220-knowledge-card p,#v15-page .v220-partial-pair p{font-size:.9rem!important;line-height:1.75;max-width:none;margin:5px 0;overflow-wrap:anywhere}
+#v15-page .v220-example{font-family:var(--ds-heading);font-weight:650;color:var(--ds-accent,var(--ds-text))}
+#v15-page .v220-work-knowledge{margin:12px 0}
+#v15-page .v220-partial-parallel{display:grid;gap:8px;margin:12px 0}
+#v15-page .v220-partial-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--ds-line);border-radius:var(--ds-radius);background:var(--ds-surface);overflow:hidden;break-inside:avoid}
+#v15-page .v220-partial-pair>div{padding:10px 12px;min-width:0}
+#v15-page .v220-partial-original{grid-column:1/-1;border-bottom:1px solid var(--ds-line)}
+#v15-page .v220-partial-cell+div{border-inline-start:1px solid var(--ds-line)}
+#v15-page .v220-partial-original .v2100-char{display:inline!important;min-height:0!important;min-width:0!important;width:auto!important;height:auto!important;padding:0 .04em!important;margin:0!important;border:0!important;box-shadow:none!important;font:inherit!important;color:inherit!important;background:transparent!important}
+@media(max-width:760px){#v15-page .v220-knowledge{grid-template-columns:minmax(0,1fr);gap:6px}#v15-page .v220-partial-pair{grid-template-columns:minmax(0,1fr)}#v15-page .v220-partial-cell+div{border-inline-start:0;border-top:1px dashed var(--ds-line)}}
+@media print{#v15-page .v220-knowledge,#v15-page .v220-work-knowledge button{display:none!important}}
