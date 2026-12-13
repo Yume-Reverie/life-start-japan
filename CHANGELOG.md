@@ -2,7 +2,7 @@
 
 ## v1.22.0 — Classical Literature Learning System (development)
 
-- Complete all 155 indexed Chinese curriculum poetry selections, all 22 junior-high prose selections, and all 23 extra-literary poetry selections. 258 originals, 230 fully layered study drafts, zero partial translation records and 28 original-only records (24 senior-high and four additional prose selections).
+- Complete all 155 indexed Chinese curriculum poetry selections, all 22 junior-high prose selections, and all 23 extra-literary poetry selections. 258 originals, 232 fully layered study drafts, zero partial translation records and 26 original-only records (22 senior-high and four additional prose selections).
 - Add 19 author or classic profiles, 27 grammar topics and 43 work-specific knowledge notes, including all 21 documented Japanese textbook/supplement selections. Add author and grammar links and paragraph-aligned bilingual reading.
 - Localize backup file selection and align residence renewal actions across responsive themes. Expand regression coverage. Translations and reference kundoku remain subject to editorial review.
 
