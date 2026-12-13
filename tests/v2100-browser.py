@@ -311,6 +311,15 @@ try:
             card.locator('.v2300-detail-open').click()
             detail=page.locator('#v2300-book-detail')
             assert detail.is_visible() and detail.get_attribute('data-book-id')=='7-lower-chinese-pep'
+            personal=page.locator('#v2300-personal-url')
+            personal.fill('https://book.pep.com.cn.evil.example/1284001101241/')
+            page.locator('#v2300-personal-save').click()
+            assert page.locator('#v2300-personal-open').count()==0
+            personal.fill('https://basic.smartedu.cn/tchMaterial/detail?contentId=00000000-0000-4000-8000-000000000001&token=discard-this-test')
+            page.locator('#v2300-personal-save').click()
+            assert page.locator('#v2300-personal-open').count()==1
+            assert 'discard-this-test' not in personal.input_value()
+            assert 'discard-this-test' not in page.evaluate("localStorage.getItem('lsj-textbook-official-links-v1')")
             page.locator('#v2300-progress-page').fill('23')
             page.locator('#v2300-progress-save').click()
             assert '已保存' in page.locator('#v2300-progress-message').inner_text()
@@ -321,6 +330,10 @@ try:
             page.locator('.v2300-recent-book').click()
             assert page.locator('#v2300-progress-page').input_value()=='23'
             assert page.locator('#v2300-book-detail').get_attribute('data-book-id')=='7-lower-chinese-pep'
+            assert page.locator('#v2300-personal-open').count()==1
+            assert '00000000-0000-4000-8000-000000000001' in page.locator('#v2300-personal-url').input_value()
+            page.locator('#v2300-personal-clear').click()
+            assert page.locator('#v2300-personal-open').count()==0
             page.locator('#v2300-progress-clear').click()
             assert page.locator('.v2300-recent-book').count()==0
             page.locator('#v2300-detail-close').click()
