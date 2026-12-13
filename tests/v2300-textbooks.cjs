@@ -67,3 +67,9 @@ assert.equal(D.oer.license,'CC BY 4.0');assert.equal(D.oer.embedPolicy.official.
 assert(D.oer.embedPolicy.open.every(p=>p.license==='CC BY 4.0'&&p.evidence.startsWith('https://')));
 const oerSeed=JSON.parse(fs.readFileSync('assets/oer/libremath-seed.json','utf8'));assert.equal(oerSeed.entries.length,3);assert.equal(oerSeed.mode,'adapted-seed');assert(oerSeed.entries.every(e=>e.url.startsWith('https://libremath.cn/')&&e.summary&&e.examples));
 console.log('181 community bibliographic records, 158 official candidates, 108 new resource IDs; OER source and embed policy validated.');
+
+assert.equal(D.oer.openBook.lessons.length,4);
+for(const lesson of D.oer.openBook.lessons){assert.equal(lesson.grade,7);assert(lesson.markdown.startsWith('# '));assert(lesson.source.startsWith('https://github.com/knightren/open-textbook-library/'));assert(/^[a-f0-9]{40}$/.test(lesson.blob));}
+assert.equal(D.oer.openBook.lessons.find(l=>l.id==='practice').quiz.length,3);
+assert.equal(communityLinks.filter(b=>new URL(b.official).searchParams.get('contentType')==='thematic_course').length,9);
+console.log('Four original CC BY open textbook lessons and precise official content types validated.');
