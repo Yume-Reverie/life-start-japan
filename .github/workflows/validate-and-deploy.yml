@@ -21,7 +21,7 @@ jobs:
       contents: read
       pages: read
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     outputs:
       indexnow_urls: ${{ steps.indexnow.outputs.urls }}
       indexnow_manifest_digest: ${{ steps.indexnow.outputs.manifest_digest }}
@@ -37,6 +37,8 @@ jobs:
         run: |
           for f in *.js; do node --check "$f"; done
           node tests/v2101-poetry.cjs
+          node tests/v2300-textbooks.cjs
+          node scripts/audit-textbook-links.cjs --output ui-review/interior/textbook-links.json
           for f in tests/{qa-logic,beta4-content,career-content,rc-content,release-content,v15-content,v16-theme,v162-content,v17-content,v171-content,v172-content,v18-content,v112-worker,v1110-project,v1400-content}.cjs; do node "$f"; done
       - name: Validate content structure and source references
         run: node scripts/check-content.cjs
@@ -63,6 +65,10 @@ jobs:
         run: |
           python3 -m pip install Janome==0.5.0
           python3 scripts/build-v17-data.py
+          python3 scripts/build-oer.py
+          python3 tests/v2300-oer.py
+          python3 tests/v2300-pdf-mirrors.py
+          python3 scripts/build-pdf-mirrors.py
           python3 scripts/build-language-pages.py --site-url "$SITE_URL"
           python3 tests/v112-metadata.py
           node scripts/build-discovery.cjs . "$SITE_URL"
@@ -74,6 +80,7 @@ jobs:
           python3 tests/v162-catalog.py
           python3 scripts/build-offline-catalog.py
       - name: Browser smoke tests (Chromium)
+        id: browser_smoke
         run: |
           python3 -m pip install playwright==1.51.0
           python3 -m playwright install --with-deps chromium
@@ -95,12 +102,18 @@ jobs:
           python3 tests/v2000-browser.py
           python3 tests/v2020-browser.py
           python3 tests/v2100-browser.py
+      - name: Interior route screenshot audit
+        if: ${{ !cancelled() && (steps.browser_smoke.outcome == 'success' || steps.browser_smoke.outcome == 'failure') }}
+        run: python3 tests/v2300-ui-audit.py
       - name: Upload browser design review screenshots
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: ui-review-v1.22.0
-          path: ui-review/*.png
+          name: ui-review-v1.23.0
+          path: |
+            ui-review/**/*.png
+            ui-review/interior/audit.json
+            ui-review/interior/textbook-links.json
           if-no-files-found: ignore
           retention-days: 7
       - name: Prepare site files only

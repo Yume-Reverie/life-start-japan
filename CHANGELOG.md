@@ -1,5 +1,13 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.23.0 — Chinese Textbook Library & Interior Design Refresh
+
+- Introduce the Chinese textbook library: 327 school adoption records, 257 national curriculum series (2024 catalog), 181 edition-level bibliographic records, 1,054 national-platform candidate detail links, 143 Kebiao detail links, 23 subject entrances and 20 publisher-listed individual links. Stable edition keys, snapshot comparison and link-audit tools; external accessibility and edition matches remain unverified.
+- Personal shelf, search and favorites integration; manual reading notes and locally saved official links. PDF.js local reader with single/double-page layout, outline, text search (first 500 pages, no OCR), zoom and fullscreen. Five licensed open PDF readers, version-specific local progress and resume; no unlicensed official textbook mirrors.
+- Integrate LibreMath structured OER (1,003 entries in CI #280), four original open math lessons and six external open-course/reader entrances. Sources and limitations identified; not a complete mirror of official textbooks.
+- Refresh tool workspaces, language-learning cards, regional and life guides, service comparison, personal dashboard and classical-literature reading surfaces. Preserve seven themes, existing routing and business logic. 
+- CI #280 passed all functional and Chromium tests and 578 route/theme/locale screenshot checks with zero reported route/overflow/JS observations. This is automated coverage, not exhaustive visual or accessibility certification. Final release preparation synchronizes version history and includes deletion of new reading records in privacy controls.
+
 ## v1.22.0 — Classical Literature Learning System
 
 - Complete all 155 indexed Chinese curriculum poetry selections, all 22 junior-high prose selections, and all 23 extra-literary poetry selections. All 258 original texts and selected excerpts now have complete study-reference layers; all 37 senior-high prose selections are covered.
@@ -281,3 +289,9 @@
 - 七语言响应式优化、租房指南、官方资源与升学分类调整。
 
 更早的开发历史见 [DEVELOPMENT-HISTORY.md](DEVELOPMENT-HISTORY.md) 或站内版本记录。
+
+### v1.23.0 mixed-source library additions
+
+- Add 181 community bibliographic records from the December 2026 catalog, with 158 exact official page candidates (108 new IDs, 50 overlapping the existing index); no mirror PDF URLs or textbook files.
+- Import LibreMath CC BY 4.0 structured K–9 resources at build time, with three attributed adapted starter lessons if unavailable. Include four original CC BY 4.0 GitHub lessons with reimplemented interaction and source attribution.
+- Add permission-gated, user-initiated source framing, always retain official or original external links. No authorized publisher textbook frames at present. Real external iframe compatibility unverified.

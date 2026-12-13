@@ -8,6 +8,30 @@ for name in ('V2100_POEMS','V2100_LITERATURE'):
     match=re.search(r'const '+name+r'\s*=\s*(\[[\s\S]*?\n\]);',source)
     assert match is not None,name
     works.extend(json.loads(match.group(1)))
+def local_pdf_fixture():
+    # Original synthetic two-page fixture. No textbook material or network requests.
+    def stream(text):
+        payload=f'BT /F1 24 Tf 40 200 Td ({text}) Tj ET'.encode('ascii')
+        return b'<< /Length '+str(len(payload)).encode()+b' >>\nstream\n'+payload+b'\nendstream'
+    objects=[
+        b'<< /Type /Catalog /Pages 2 0 R /Outlines 8 0 R >>',
+        b'<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >>',
+        b'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 300] /Resources << /Font << /F1 5 0 R >> >> /Contents 6 0 R >>',
+        b'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 300] /Resources << /Font << /F1 5 0 R >> >> /Contents 7 0 R >>',
+        b'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+        stream('Local reader page one'),stream('Local reader page two'),
+        b'<< /Type /Outlines /First 9 0 R /Last 9 0 R /Count 1 >>',
+        b'<< /Title (Second chapter) /Parent 8 0 R /Dest [4 0 R /Fit] >>']
+    pdf=b'%PDF-1.4\n';offsets=[0]
+    for i,obj in enumerate(objects,1):
+        offsets.append(len(pdf))
+        pdf+=str(i).encode()+b' 0 obj\n'+obj+b'\nendobj\n'
+    start=len(pdf)
+    pdf+=b'xref\n0 '+str(len(offsets)).encode()+b'\n0000000000 65535 f \n'
+    for offset in offsets[1:]:
+        pdf+=f'{offset:010d} 00000 n \n'.encode()
+    return pdf+b'trailer\n<< /Size '+str(len(offsets)).encode()+b' /Root 1 0 R >>\nstartxref\n'+str(start).encode()+b'\n%%EOF\n'
+
 total=len(works)
 shared=sum(bool(w.get('cn') and w.get('jp')) for w in works)
 text_only=sum(w['level']=='text' for w in works)
@@ -177,6 +201,8 @@ try:
             panel.get_by_role('button',name='→ ひらがな',exact=True).click()
             assert panel.locator('textarea').nth(1).input_value()=='こんにちは'
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+            page.locator('#lsj-article-tab').click()
+            assert page.locator('#lsj-kana-basic').is_hidden()
             article=page.locator('#lsj-furigana-input')
             result=page.locator('#lsj-furigana-output')
             preview=page.locator('#lsj-furigana-preview')
@@ -202,9 +228,373 @@ try:
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
                 article.fill('新しい文章')
                 assert result.input_value()=='' and preview.is_hidden()
+            page.goto(base+'?lang=zh-CN#language-learning')
+            page.locator('.v1701-language-hub a[href="#textbook-library"]').click()
+            page.locator('.v2300-book').first.wait_for()
+            assert page.locator('.v2300-book').count()==18
+            assert page.locator('.v2300-count').inner_text().startswith('327 / 327')
+
+            courses=page.locator('#v2300-open-courses')
+            assert courses.locator('.lsj-open-course-card').count()==6
+            courses.locator('#v2300-course-subject').select_option('physics')
+            assert courses.locator('.lsj-open-course-card').count()==1
+            assert courses.locator('a[href^="https://zh.wikibooks.org/wiki/"]').count()==1
+            courses.locator('#v2300-course-stage').select_option('primary')
+            assert courses.locator('.lsj-open-course-card').count()==0
+            courses.locator('#v2300-course-stage').select_option('all')
+            courses.locator('#v2300-course-subject').select_option('all')
+            community=page.locator('#v2300-community-catalog')
+            community.locator(':scope > summary').click()
+            assert community.locator('.v2300-community-card').count()==12
+            community.locator('#v2300-community-subject').select_option('语文')
+            community.locator('#v2300-community-grade').select_option('1')
+            assert community.locator('.v2300-community-card').count()==2
+            assert community.locator('.v2300-community-official').count()==2
+            assert community.locator('.v2300-community-thirdparty').count()==2
+            assert community.locator('.v2300-community-thirdparty').first.get_attribute('href').startswith('https://www.kebiao.org/textbooks/ed_')
+            community.locator('#v2300-community-term').select_option('上册')
+            assert community.locator('.v2300-community-card').count()==1
+            community.locator('#v2300-community-revision').select_option('current')
+            assert community.locator('.v2300-community-card').count()==0
+            community.locator('#v2300-community-revision').select_option('all')
+            community.locator('#v2300-community-term').select_option('all')
+            assert community.locator('.v2300-community-card').count()==2
+            assert community.locator('.v2300-community-official').first.get_attribute('href').endswith('subCatalog=dzjc')
+            assert community.locator('.v2300-frame-open').count()==0
+            # Exact volume favorites use a stable edition key, separate from school adoption.
+            volume=community.locator('.v2300-community-card').first
+            volume_id=volume.get_attribute('data-community-id')
+            volume_mark=volume.locator('[data-bookmark]')
+            volume_key=volume_mark.get_attribute('data-bookmark')
+            assert volume_key.startswith('textbook-volume:')
+            volume_mark.click()
+            # Bookmark updates must not replace the current navigation with its legacy version.
+            assert page.locator('#portal-nav a[href="#language-learning"]').get_attribute('aria-current')=='page'
+            assert page.locator('#mobile-dock a[href="#life-journey"]').count()==1
+            assert page.locator('#mobile-dock a[href="#favorites"]').count()==1
+            shelf=page.locator('#v2300-personal-shelf')
+            assert shelf.locator('.lsj-shelf-card-head [data-bookmark]').count()==1
+            assert shelf.locator('.lsj-shelf-card-head [data-bookmark]').get_attribute('data-bookmark')==volume_key
+            page.locator('#v2300-shelf-kind').select_option('adoption')
+            assert shelf.locator('.lsj-shelf-card-head [data-bookmark]').count()==0
+            page.locator('#v2300-shelf-kind').select_option('volume')
+            assert shelf.locator('.lsj-shelf-card-head [data-bookmark]').count()==1
+            page.goto(base+'?lang=zh-CN#my-life')
+            page.locator('#lsj-personal-library-summary button').click()
+            page.locator('#v2300-personal-shelf .lsj-shelf-card-head [data-bookmark]').wait_for()
+            assert page.locator('#v2300-personal-shelf .lsj-shelf-card-head [data-bookmark]').get_attribute('data-bookmark')==volume_key
+            page.locator('#v2300-personal-shelf .lsj-shelf-card button.secondary').click()
+            assert page.locator('#v2300-community-catalog').evaluate('(n)=>n.open')
+            assert page.locator('#v2300-community-catalog .v2300-community-card').count()==1
+            assert page.locator('#v2300-community-catalog .v2300-community-card').get_attribute('data-community-id')==volume_id
+            page.goto(base+'?lang=zh-CN#favorites')
+            saved_volume=page.locator('#saved-page [data-bookmark]').filter(has_text='★')
+            assert saved_volume.count()==1
+            assert saved_volume.get_attribute('data-bookmark')==volume_key
+            page.locator('#saved-page .result-card button.secondary').click()
+            community=page.locator('#v2300-community-catalog')
+            assert community.evaluate('(n)=>n.open')
+            community.locator('.v2300-community-card [data-bookmark]').click()
+            assert page.locator('#portal-nav a[href="#language-learning"]').get_attribute('aria-current')=='page'
+            assert page.locator('#mobile-dock a[href="#life-journey"]').count()==1
+            assert page.locator('#v2300-personal-shelf .lsj-shelf-card-head [data-bookmark]').count()==0
+            community.locator(':scope > summary').click()
+            if width==390:
+                # Test the actual local OER renderer with the committed attributed seed.
+                seed=(root/'assets/oer/libremath-seed.json').read_text(encoding='utf-8')
+                page.route('**/assets/oer/libremath.json',lambda route:route.fulfill(status=200,content_type='application/json',body=seed))
+                page.locator('#v2300-oer-load').click()
+                page.locator('.v2300-oer-card').first.wait_for()
+                assert page.locator('.v2300-oer-card').count()==3
+                page.locator('#v2300-oer-query').fill('凑十法')
+                assert page.locator('.v2300-oer-card').count()==1
+                page.locator('.v2300-oer-read').click()
+                assert page.locator('#v2300-oer-detail').is_visible()
+                assert 'CC BY 4.0' in page.locator('#v2300-oer-detail').inner_text()
+                assert page.locator('#v2300-oer-detail a[href^="https://basic.smartedu.cn/"]').count()>0
+                assert page.evaluate("!v2300EmbedAllowed('https://basic.smartedu.cn/tchMaterial/detail?contentId=test','official')")
+                assert page.evaluate("!v2300EmbedAllowed('https://libremath.cn.evil.example/','open')")
+                # Playwright's service_workers='block' init script reads navigator.serviceWorker
+                # in every frame. A sandbox without allow-same-origin throws SecurityError
+                # even on an empty document. Isolate the iframe test in a fresh context and
+                # block registration only in the top-level site, without changing its sandbox.
+                frame_ctx=b.new_context(viewport={'width':width,'height':900},service_workers='allow',reduced_motion='reduce')
+                try:
+                    frame_ctx.add_init_script("""if (window === window.top && navigator.serviceWorker) {
+                        navigator.serviceWorker.register = async () => undefined;
+                    }""")
+                    frame_ctx.route('**/assets/oer/libremath.json',lambda route:route.fulfill(status=200,content_type='application/json',body=seed))
+                    # Context-level routing also covers cross-origin child frames.
+                    # This fixture is not proof of the external site's real framing headers.
+                    frame_ctx.route('https://libremath.cn/**',lambda route:route.fulfill(status=200,content_type='text/html',body='<html><body>OER frame fixture</body></html>'))
+                    frame_page=frame_ctx.new_page()
+                    frame_errors=[]
+                    frame_page.on('pageerror',lambda e:frame_errors.append(str(e)))
+                    frame_page.goto(base+'?lang=zh-CN#textbook-library')
+                    frame_page.locator('#v2300-oer-load').click()
+                    frame_page.locator('.v2300-oer-card').first.wait_for()
+                    frame_page.locator('#v2300-oer-query').fill('凑十法')
+                    frame_page.locator('.v2300-oer-read').click()
+                    frame_page.locator('#v2300-oer-detail .v2300-frame-open').click()
+                    frame=frame_page.locator('#v2300-embedded-reader iframe')
+                    assert frame.is_visible() and frame.get_attribute('sandbox')=='allow-scripts'
+                    assert frame.get_attribute('src').startswith('https://libremath.cn/')
+                    frame.scroll_into_view_if_needed()
+                    frame_page.frame_locator('#v2300-embedded-reader iframe').get_by_text('OER frame fixture',exact=True).wait_for()
+                    assert frame_page.locator('#v2300-embedded-reader a[href^="https://libremath.cn/"]').count()==1
+                    frame_page.locator('#v2300-embedded-reader button').click()
+                    assert frame_page.locator('#v2300-embedded-reader').is_hidden()
+                    assert frame_page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+                    assert not frame_errors,frame_errors
+                finally:
+                    frame_ctx.close()
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+
+            if width==390:
+                assert page.locator('.v2300-open-lesson-button').count()==4
+                page.locator('.v2300-open-lesson-button[data-lesson-id="number-line"]').click()
+                lesson=page.locator('#v2300-open-lesson')
+                assert lesson.is_visible() and lesson.get_attribute('data-lesson-id')=='number-line'
+                page.locator('#v2300-number-slider').fill('-4')
+                assert lesson.locator('.v2300-number-axis .selected').inner_text()=='-4'
+                assert lesson.locator('a[href^="https://basic.smartedu.cn/"]').count()>0
+                page.locator('.v2300-open-lesson-button[data-lesson-id="practice"]').click()
+                assert lesson.locator('.v2300-open-quiz section').count()==3
+                lesson.locator('.v2300-open-quiz section').first.get_by_role('button',name='−3 米',exact=True).click()
+                assert '回答正确' in lesson.locator('.v2300-open-quiz section').first.inner_text()
+                assert lesson.locator('a[href$="/LICENSE"]').count()==1
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+            platform=page.locator('#v2300-platform-index')
+            assert platform.locator('.v2300-platform-card').count()==12
+            platform.locator('#v2300-platform-stage').select_option('小学（五•四学制）')
+            platform.locator('#v2300-platform-subject').select_option('语文')
+            platform.locator('#v2300-platform-grade').select_option('一年级')
+            platform.locator('#v2300-platform-volume').select_option('上册')
+            assert platform.locator('.v2300-platform-card').count()==1
+            assert platform.locator('.v2300-platform-reader').get_attribute('href')=='https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=7775818d-f3ac-4f53-b43d-af3918a8634a&catalogType=tchMaterial&subCatalog=tchMaterial'
+            platform.locator('#v2300-platform-query').fill('zzzz-no-candidate')
+            assert platform.locator('.v2300-platform-card').count()==0
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+
+            series=page.locator('#v2300-national-series')
+            series.locator('summary').click()
+            assert series.locator('.v2300-series-card').count()==12
+            series.locator('#v2300-series-subject').select_option('math')
+            series.locator('#v2300-series-query').fill('苏教版')
+            assert series.locator('.v2300-series-card').count()==1
+            assert '江苏凤凰教育出版社' in series.locator('.v2300-series-card').inner_text()
+            assert series.locator('.v2300-series-card a[href$="#page=2"]').count()==1
+            series.locator('#v2300-series-query').fill('')
+            series.locator('#v2300-series-scheme').select_option('54')
+            assert series.locator('.v2300-series-card').count()==5
+            series.locator('#v2300-series-subject').select_option('english')
+            assert series.locator('.v2300-series-card').count()==5
+            series.locator('#v2300-series-stage').select_option('middle')
+            assert series.locator('.v2300-series-card').count()==3
+            series.locator('#v2300-series-subject').select_option('science')
+            assert series.locator('.v2300-series-card').count()==1
+            assert '上海科学技术出版社' in series.locator('.v2300-series-card').inner_text()
+            series.locator('#v2300-series-stage').select_option('primary')
+            assert series.locator('.v2300-series-card').count()==2
+            series.locator('#v2300-series-subject').select_option('film')
+            series.locator('#v2300-series-stage').select_option('middle')
+            assert series.locator('.v2300-series-card').count()==2
+            assert series.locator('.v2300-series-card a[href$="#page=33"]').count()==2
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+            series.locator('summary').click()
+
+
+            if width==390:
+                pdf=page.locator('#v2300-pdf-file')
+                pdf_messages=[]
+                page.on('console',lambda msg:pdf_messages.append(msg.text) if msg.type in ('warning','error') else None)
+                page.on('requestfailed',lambda req:pdf_messages.append(f'{req.url}: {req.failure}'))
+                page.on('response',lambda res:pdf_messages.append(f'{res.status}: {res.url}') if res.status>=400 else None)
+                pdf.set_input_files({'name':'local-reader-test.pdf','mimeType':'application/pdf','buffer':local_pdf_fixture()})
+                canvas=page.locator('#v2300-pdf-viewport canvas')
+                try:
+                    page.wait_for_function("""()=>{const s=document.querySelector('#v2300-pdf-status')?.textContent||'';return document.querySelector('#v2300-pdf-viewport canvas')||s.includes('无法打开PDF')||s.includes('此页无法显示')}""",timeout=60000)
+                    assert canvas.is_visible(),page.locator('#v2300-pdf-status').inner_text()
+                except Exception:
+                    print('PDF reader diagnostics:',page.locator('#v2300-pdf-status').inner_text(),pdf_messages,errors,flush=True)
+                    raise
+                assert page.locator('#v2300-pdf-total').inner_text()=='/ 2'
+                assert page.locator('#v2300-pdf-prev').is_disabled()
+                page.locator('#v2300-pdf-spread').select_option('double')
+                page.wait_for_function("document.querySelectorAll('#v2300-pdf-viewport canvas').length===2 && document.querySelector('#v2300-pdf-status').textContent.includes('1–2')")
+                assert page.locator('#v2300-pdf-next').is_disabled()
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+                page.locator('#v2300-pdf-spread').select_option('single')
+                page.wait_for_function("document.querySelectorAll('#v2300-pdf-viewport canvas').length===1 && document.querySelector('#v2300-pdf-status').textContent.includes('第 1 页')")
+                page.locator('#v2300-pdf-extras summary').click()
+                page.locator('#v2300-pdf-outline button',has_text='Second chapter').wait_for()
+                page.locator('#v2300-pdf-search').fill('page two')
+                page.locator('#v2300-pdf-search-go').click()
+                page.wait_for_function("document.querySelector('#v2300-pdf-search-status').textContent.includes('1 个匹配页')")
+                assert page.locator('#v2300-pdf-search-results button').count()==1
+                page.locator('#v2300-pdf-search-results button').click()
+                page.wait_for_function("document.querySelector('#v2300-pdf-status').textContent.includes('第 2 页')")
+                page.locator('#v2300-pdf-prev').click()
+                page.wait_for_function("document.querySelector('#v2300-pdf-status').textContent.includes('第 1 页')")
+                page.locator('#v2300-pdf-outline button',has_text='Second chapter').click()
+                page.wait_for_function("document.querySelector('#v2300-pdf-status').textContent.includes('第 2 页')")
+                page.locator('#v2300-pdf-prev').click()
+                page.wait_for_function("document.querySelector('#v2300-pdf-status').textContent.includes('第 1 页')")
+                page.locator('#v2300-pdf-extras summary').click()
+                assert page.evaluate("localStorage.getItem('lsj-open-pdf-progress-v1')===null")
+                assert page.locator('#v2300-pdf-page').input_value()=='1'
+                page.locator('#v2300-pdf-next').click()
+                page.wait_for_function("document.querySelector('#v2300-pdf-status').textContent.includes('第 2 页')")
+                assert page.locator('#v2300-pdf-next').is_disabled()
+                page.locator('.v2300-pdf-text summary').click()
+                page.wait_for_function("document.querySelector('.v2300-pdf-text pre').textContent.includes('Local reader page two')")
+                page.locator('#v2300-pdf-page').fill('1')
+                page.locator('#v2300-pdf-jump').click()
+                page.wait_for_function("document.querySelector('#v2300-pdf-status').textContent.includes('第 1 页')")
+                page.locator('#v2300-pdf-zoom').select_option('2')
+                page.wait_for_function("document.querySelector('#v2300-pdf-viewport canvas')?.style.width==='600px'")
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+                page.locator('#v2300-pdf-close').click()
+                assert page.locator('#v2300-pdf-viewport').is_hidden()
+                assert pdf.input_value()==''
+                # Exercise a same-origin hosted PDF and a failed mirror independently of network.
+                import hashlib
+                mirror_bytes=local_pdf_fixture()
+                mirror_metadata={'license':'CC BY 3.0','licenseUrl':'https://creativecommons.org/licenses/by/3.0/','level':1,'pages':2,'author':'Test author','illustrator':'Test illustrator','translator':'Test translator','attribution':'Fixture'}
+                manifest={'schema':1,'entries':[
+                    dict(mirror_metadata,id='sbc-0087',title='Mirror fixture',source='https://storybookscanada.ca/stories/zh/0087/',available=True,bytes=len(mirror_bytes),sha256=hashlib.sha256(mirror_bytes).hexdigest()),
+                    dict(mirror_metadata,id='sbc-0327',title='Unavailable fixture',source='https://storybookscanada.ca/stories/zh/0327/',available=False),
+                    dict(mirror_metadata,id='sbc-0027',title='Level two fixture',source='https://storybookscanada.ca/stories/zh/0027/',level=2,license='CC BY 4.0',licenseUrl='https://creativecommons.org/licenses/by/4.0/',available=False),
+                    dict(mirror_metadata,id='sbc-0158',title='Invalid license fixture',source='https://storybookscanada.ca/stories/zh/0158/',license='CC BY-NC 3.0',available=False)]}
+                page.route('**/assets/oer/pdf-mirrors/index.json',lambda route:route.fulfill(json=manifest))
+                page.route('**/assets/oer/pdf-mirrors/sbc-0087.pdf',lambda route:route.fulfill(status=200,content_type='application/pdf',body=mirror_bytes))
+                page.locator('#v2300-mirror-load').click()
+                page.locator('.v2300-mirror-card').first.wait_for()
+                assert page.locator('.v2300-mirror-card').count()==3
+                assert page.locator('.v2300-mirror-read').count()==1
+                assert page.locator('#v2300-mirror-status').inner_text().startswith('1 / 3')
+                page.locator('#v2300-mirror-level').select_option('2')
+                assert page.locator('.v2300-mirror-card').count()==1
+                assert page.locator('.v2300-mirror-card').first.get_attribute('data-mirror-id')=='sbc-0027'
+                page.locator('#v2300-mirror-level').select_option('all')
+                page.locator('#v2300-mirror-query').fill('Unavailable')
+                assert page.locator('.v2300-mirror-card').count()==1
+                page.locator('#v2300-mirror-query').fill('')
+                page.locator('#v2300-mirror-available').check()
+                assert page.locator('.v2300-mirror-card').count()==1
+                page.locator('#v2300-mirror-available').uncheck()
+                assert page.locator('.v2300-mirror-card a[download]').get_attribute('href')=='assets/oer/pdf-mirrors/sbc-0087.pdf'
+                page.locator('.v2300-mirror-read').click()
+                page.wait_for_function("document.querySelector('#v2300-pdf-status').textContent.includes('第 1 页')",timeout=60000)
+                assert canvas.is_visible() and page.locator('#v2300-pdf-total').inner_text()=='/ 2'
+                page.locator('#v2300-pdf-next').click()
+                page.wait_for_function("document.querySelector('#v2300-pdf-status').textContent.includes('第 2 页')")
+                page.locator('#v2300-pdf-close').click()
+                assert page.locator('#v2300-pdf-viewport').is_hidden()
+                assert page.locator('#v2300-shelf-pdf-history .lsj-pdf-shelf-card').count()==1
+                assert '第2页' in page.locator('#v2300-shelf-pdf-history').inner_text()
+                page.locator('#v2300-shelf-pdf-history .lsj-pdf-shelf-card button').click()
+                page.wait_for_function("document.querySelector('#v2300-pdf-status').textContent.includes('第 2 页')",timeout=60000)
+                assert page.locator('#v2300-pdf-page').input_value()=='2'
+                page.locator('#v2300-pdf-extras summary').click()
+                page.locator('#v2300-pdf-forget').click()
+                assert page.evaluate("Object.keys(JSON.parse(localStorage.getItem('lsj-open-pdf-progress-v1'))).length===0")
+                assert page.locator('#v2300-shelf-pdf-history .lsj-pdf-shelf-card').count()==0
+                page.locator('#v2300-pdf-close').click()
+                assert page.locator('#v2300-pdf-viewport').is_hidden()
+                page.locator('.v2300-mirror-read').click()
+                page.wait_for_function("document.querySelector('#v2300-pdf-status').textContent.includes('第 1 页')",timeout=60000)
+                page.locator('#v2300-pdf-close').click()
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+            assert page.locator('#portal-nav a[href="#language-learning"]').get_attribute('aria-current')=='page'
+            page.locator('#v2300-reader-only').check()
+            assert page.locator('.v2300-count').inner_text().startswith('20 / 327')
+            assert page.locator('.v2300-book .v2300-reader').count()==18
+            assert page.locator('.v2300-book .v2300-reader').first.get_attribute('href')=='https://book.pep.com.cn/1284001101241/'
+            page.locator('#v2300-reader-only').uncheck()
+            page.locator('#v2300-scheme').select_option('54')
+            assert page.locator('.v2300-count').inner_text().startswith('166 / 327')
+            page.locator('#v2300-grade').select_option('6')
+            assert page.locator('#v2300-stage').input_value()=='middle'
+            assert page.locator('.v2300-book[data-book-id="54-6-upper-chinese-pep"]').count()==1
+            page.locator('#v2300-scheme').select_option('63')
+            assert page.locator('#v2300-stage').input_value()=='primary'
+            page.locator('#v2300-grade').select_option('7')
+            assert page.locator('#v2300-stage').input_value()=='middle'
+            page.locator('#v2300-term').select_option('lower')
+            page.locator('#v2300-subject').select_option('chinese')
+            assert page.locator('.v2300-book').count()==1
+            card=page.locator('.v2300-book').first
+            assert card.get_attribute('data-book-id')=='7-lower-chinese-pep'
+            card.locator('.v2300-detail-open').click()
+            detail=page.locator('#v2300-book-detail')
+            assert detail.is_visible() and detail.get_attribute('data-book-id')=='7-lower-chinese-pep'
+            personal=page.locator('#v2300-personal-url')
+            personal.fill('https://book.pep.com.cn.evil.example/1284001101241/')
+            page.locator('#v2300-personal-save').click()
+            assert page.locator('#v2300-personal-open').count()==0
+            personal.fill('https://basic.smartedu.cn/tchMaterial/detail?contentId=00000000-0000-4000-8000-000000000001&token=discard-this-test')
+            page.locator('#v2300-personal-save').click()
+            assert page.locator('#v2300-personal-open').count()==1
+            assert 'discard-this-test' not in personal.input_value()
+            assert 'discard-this-test' not in page.evaluate("localStorage.getItem('lsj-textbook-official-links-v1')")
+            page.locator('#v2300-progress-page').fill('23')
+            page.locator('#v2300-progress-save').click()
+            assert '已保存' in page.locator('#v2300-progress-message').inner_text()
+            assert '23' in page.locator('.v2300-recent-book').inner_text()
+            assert '23' in page.locator('#v2300-personal-shelf .lsj-shelf-card').inner_text()
+            page.locator('#v2300-detail-close').click()
+            assert detail.is_hidden()
+            page.reload(wait_until='load')
+            page.locator('.v2300-recent-book').click()
+            assert page.locator('#v2300-progress-page').input_value()=='23'
+            assert page.locator('#v2300-book-detail').get_attribute('data-book-id')=='7-lower-chinese-pep'
+            assert page.locator('#v2300-personal-open').count()==1
+            assert '00000000-0000-4000-8000-000000000001' in page.locator('#v2300-personal-url').input_value()
+            page.locator('#v2300-personal-clear').click()
+            assert page.locator('#v2300-personal-open').count()==0
+            page.locator('#v2300-progress-clear').click()
+            assert page.locator('.v2300-recent-book').count()==0
+            page.locator('#v2300-detail-close').click()
+            page.locator('#v2300-scheme').select_option('63')
+            page.locator('#v2300-grade').select_option('7')
+            page.locator('#v2300-term').select_option('lower')
+            page.locator('#v2300-subject').select_option('chinese')
+            assert card.get_attribute('data-book-id')=='7-lower-chinese-pep'
+
+            assert card.locator('a[href^="https://jc.pep.com.cn/"]').count()==1
+            card.locator('[data-bookmark]').click()
+            page.locator('#v2300-saved-only').check()
+            assert card.count()==1
+            card.locator('[data-bookmark]').click()
+            page.locator('#v2300-saved-only').uncheck()
+            page.locator('#v2300-query').fill('zzzz-no-book-xxxx')
+            assert page.locator('.v2300-book').count()==0
+            page.locator('#v2300-query').fill('')
+            card.locator('a[href="#classical-poetry"]').click()
+            page.locator('.v2100-detail').wait_for()
+            assert page.locator('.v2300-classics-link').count()==1
+            page.locator('.v2300-classics-link').click()
+            page.locator('.v2300-book').first.wait_for()
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+            for lang in ('ja','en','zh-Hant','ko','vi','my'):
+                page.goto(base+'?lang='+lang+'#textbook-library')
+                page.locator('.v2300-book').first.wait_for()
+                assert page.locator('#v2300-grade').count()==1
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(lang,width)
             page.goto(base+'?lang=zh-CN#home')
             assert page.locator('#ds-quick-slot a[href="#tools-han"]').count()==1
             assert page.locator('#ds-quick-slot a[href="#extra-tools-renewal"]').count()==0
+            page.goto(base+'?lang=zh-CN#releases')
+            assert '1054' in page.locator('.release-entry').first.inner_text()
+            assert '143' in page.locator('.release-entry').first.inner_text()
+            page.goto(base+'?lang=zh-CN#privacy-policy')
+            keys=['lsj-textbook-progress-v1','lsj-textbook-official-links-v1','lsj-open-pdf-progress-v1']
+            page.evaluate("(keys)=>keys.forEach(k=>localStorage.setItem(k,'{}'))",keys)
+            page.once('dialog',lambda dialog:dialog.accept())
+            with page.expect_navigation(wait_until='load'):
+                page.get_by_role('button',name='删除本站本地数据',exact=True).click()
+            assert page.evaluate("(keys)=>keys.every(k=>localStorage.getItem(k)===null)",keys)
             assert not errors,errors
             ctx.close()
         b.close()

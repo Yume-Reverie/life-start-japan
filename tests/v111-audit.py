@@ -36,7 +36,20 @@ def exercise(page,url=None):
         page.locator('#ds-theme-select').select_option(theme)
         for r in REPRESENTATIVE:go(r);check((theme,r))
     page.locator('#ds-theme-select').select_option('editorial')
-    go('tools-work');fold=page.locator('#life-tools .v111-tool-fold');assert not fold.evaluate('(e)=>e.open');page.locator('#tools-content .ls163-directory-back').click();assert fold.evaluate('(e)=>e.open');assert page.locator('#life-tools .v161-tool-nav a[href="#tax-tools"]').is_visible()
+    go('tools-work')
+    fold=page.locator('#life-tools .v111-tool-fold')
+    wide=page.evaluate("matchMedia('(min-width:1080px)').matches")
+    # v1.23 desktop workspace opens its side directory; mobile remains collapsed.
+    assert fold.evaluate('(e)=>e.open')==wide,('tool directory initial state',wide)
+    if wide:
+        nav=page.locator('#life-tools > .v161-tool-nav')
+        content=page.locator('#tools-content')
+        assert nav.bounding_box()['x']<content.bounding_box()['x']
+        fold.locator(':scope > summary').click()
+        assert not fold.evaluate('(e)=>e.open')
+    page.locator('#tools-content .ls163-directory-back').click()
+    assert fold.evaluate('(e)=>e.open')
+    assert page.locator('#life-tools .v161-tool-nav a[href="#tax-tools"]').is_visible()
     go('apps-bank');fold=page.locator('.v111-category-fold');assert not fold.evaluate('(e)=>e.open');page.locator('#ls163-resource-results button').click();assert fold.evaluate('(e)=>e.open');assert page.locator('.ls13-category-grid').is_visible()
     go('planner');assert page.locator('#planner .v111-guide-extras').count()==1;assert not page.locator('#planner .v111-guide-extras').evaluate('(e)=>e.open');assert page.locator('#profile-form').is_visible()
     go('guide');assert not page.locator('#career-entry-slot .v111-guide-extras').evaluate('(e)=>e.open');assert page.locator('#stages').is_visible()

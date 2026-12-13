@@ -1,0 +1,37 @@
+name: Textbook external link audit
+on:
+  workflow_dispatch:
+    inputs:
+      offset:
+        description: Start position in the distinct-link inventory (0-based)
+        type: number
+        default: 0
+      limit:
+        description: Number of HEAD requests (1 to 50)
+        type: number
+        default: 20
+permissions:
+  contents: read
+concurrency:
+  group: textbook-link-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Check structure and bounded HTTP reachability
+        env:
+          OFFSET: ${{ inputs.offset }}
+          LIMIT: ${{ inputs.limit }}
+        run: node scripts/audit-textbook-links.cjs --network --offset "$OFFSET" --limit "$LIMIT" --output ui-review/textbook-links.json
+      - uses: actions/upload-artifact@v6
+        with:
+          name: textbook-link-audit
+          path: ui-review/textbook-links.json
+          retention-days: 14
+          if-no-files-found: error
