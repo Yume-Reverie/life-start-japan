@@ -585,6 +585,16 @@ try:
             page.goto(base+'?lang=zh-CN#home')
             assert page.locator('#ds-quick-slot a[href="#tools-han"]').count()==1
             assert page.locator('#ds-quick-slot a[href="#extra-tools-renewal"]').count()==0
+            page.goto(base+'?lang=zh-CN#releases')
+            assert '1054' in page.locator('.release-entry').first.inner_text()
+            assert '143' in page.locator('.release-entry').first.inner_text()
+            page.goto(base+'?lang=zh-CN#privacy-policy')
+            keys=['lsj-textbook-progress-v1','lsj-textbook-official-links-v1','lsj-open-pdf-progress-v1']
+            page.evaluate("(keys)=>keys.forEach(k=>localStorage.setItem(k,'{}'))",keys)
+            page.once('dialog',lambda dialog:dialog.accept())
+            with page.expect_navigation(wait_until='load'):
+                page.get_by_role('button',name='删除本站本地数据',exact=True).click()
+            assert page.evaluate("(keys)=>keys.every(k=>localStorage.getItem(k)===null)",keys)
             assert not errors,errors
             ctx.close()
         b.close()
