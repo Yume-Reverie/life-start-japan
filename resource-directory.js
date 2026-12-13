@@ -96,7 +96,7 @@ function lsjLoadFurigana(){
  lsjFuriganaEngine=new Promise((resolve,reject)=>{
   let ended=false;const finish=(err,value)=>{if(ended)return;ended=true;clearTimeout(timer);err?reject(err):resolve(value);};
   const timer=setTimeout(()=>finish(new Error('dictionary timeout')),45000);
-  const start=()=>{try{globalThis.kuromoji.builder({dicPath:new URL('assets/furigana/dict/',document.baseURI).href}).build((err,t)=>finish(err,t));}catch(e){finish(e);}};
+  const start=()=>{try{globalThis.kuromoji.builder({dicPath:new URL('assets/furigana/dict/',document.baseURI).pathname}).build((err,t)=>finish(err,t));}catch(e){finish(e);}};
   if(globalThis.kuromoji){start();return;}
   const script=document.createElement('script');script.src=new URL('assets/furigana/kuromoji.js',document.baseURI).href;script.async=true;script.onload=start;script.onerror=()=>{script.remove();finish(new Error('tokenizer unavailable'));};document.head.append(script);
  }).catch(err=>{lsjFuriganaEngine=null;throw err;});
