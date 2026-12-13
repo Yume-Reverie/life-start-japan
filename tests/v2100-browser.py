@@ -234,6 +234,15 @@ try:
             assert page.locator('.v2300-book').count()==18
             assert page.locator('.v2300-count').inner_text().startswith('327 / 327')
 
+            courses=page.locator('#v2300-open-courses')
+            assert courses.locator('.lsj-open-course-card').count()==6
+            courses.locator('#v2300-course-subject').select_option('physics')
+            assert courses.locator('.lsj-open-course-card').count()==1
+            assert courses.locator('a[href^="https://zh.wikibooks.org/wiki/"]').count()==1
+            courses.locator('#v2300-course-stage').select_option('primary')
+            assert courses.locator('.lsj-open-course-card').count()==0
+            courses.locator('#v2300-course-stage').select_option('all')
+            courses.locator('#v2300-course-subject').select_option('all')
             community=page.locator('#v2300-community-catalog')
             community.locator(':scope > summary').click()
             assert community.locator('.v2300-community-card').count()==12
@@ -411,6 +420,12 @@ try:
                     raise
                 assert page.locator('#v2300-pdf-total').inner_text()=='/ 2'
                 assert page.locator('#v2300-pdf-prev').is_disabled()
+                page.locator('#v2300-pdf-spread').select_option('double')
+                page.wait_for_function("document.querySelectorAll('#v2300-pdf-viewport canvas').length===2 && document.querySelector('#v2300-pdf-status').textContent.includes('1–2')")
+                assert page.locator('#v2300-pdf-next').is_disabled()
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+                page.locator('#v2300-pdf-spread').select_option('single')
+                page.wait_for_function("document.querySelectorAll('#v2300-pdf-viewport canvas').length===1 && document.querySelector('#v2300-pdf-status').textContent.includes('第 1 页')")
                 page.locator('#v2300-pdf-extras summary').click()
                 page.locator('#v2300-pdf-outline button',has_text='Second chapter').wait_for()
                 page.locator('#v2300-pdf-search').fill('page two')
@@ -476,12 +491,15 @@ try:
                 page.wait_for_function("document.querySelector('#v2300-pdf-status').textContent.includes('第 2 页')")
                 page.locator('#v2300-pdf-close').click()
                 assert page.locator('#v2300-pdf-viewport').is_hidden()
-                page.locator('.v2300-mirror-read').click()
+                assert page.locator('#v2300-shelf-pdf-history .lsj-pdf-shelf-card').count()==1
+                assert '第2页' in page.locator('#v2300-shelf-pdf-history').inner_text()
+                page.locator('#v2300-shelf-pdf-history .lsj-pdf-shelf-card button').click()
                 page.wait_for_function("document.querySelector('#v2300-pdf-status').textContent.includes('第 2 页')",timeout=60000)
                 assert page.locator('#v2300-pdf-page').input_value()=='2'
                 page.locator('#v2300-pdf-extras summary').click()
                 page.locator('#v2300-pdf-forget').click()
                 assert page.evaluate("Object.keys(JSON.parse(localStorage.getItem('lsj-open-pdf-progress-v1'))).length===0")
+                assert page.locator('#v2300-shelf-pdf-history .lsj-pdf-shelf-card').count()==0
                 page.locator('#v2300-pdf-close').click()
                 assert page.locator('#v2300-pdf-viewport').is_hidden()
                 page.locator('.v2300-mirror-read').click()
