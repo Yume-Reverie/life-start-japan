@@ -294,3 +294,9 @@
 - 七语言响应式优化、租房指南、官方资源与升学分类调整。
 
 更早的开发历史见 [DEVELOPMENT-HISTORY.md](DEVELOPMENT-HISTORY.md) 或站内版本记录。
+
+### v1.23.0 mixed-source library additions
+
+- Add 181 community bibliographic records from the December 2026 catalog, with 158 exact official page candidates (108 new IDs, 50 overlapping the existing index); no mirror PDF URLs or textbook files.
+- Import LibreMath CC BY 4.0 structured K–9 resources at build time, with three attributed adapted starter lessons if unavailable. Include four original CC BY 4.0 GitHub lessons with reimplemented interaction and source attribution.
+- Add permission-gated, user-initiated source framing, always retain official or original external links. No authorized publisher textbook frames at present. Real external iframe compatibility unverified.
