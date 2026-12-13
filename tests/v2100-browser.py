@@ -165,6 +165,43 @@ try:
             assert '春分の日' in page.locator('.ls13-calendar [data-date="2027-03-21"]').inner_text()
             assert '振替休日' in page.locator('.ls13-calendar [data-date="2027-03-22"]').inner_text()
             assert page.locator('.v2102-holiday-row').count()==17
+            page.goto(base+'?lang=ja#home')
+            entry=page.locator('#ds-quick-slot a[href="#extra-tools-kana"]')
+            assert 'ふりがな' in entry.inner_text()
+            entry.click()
+            panel=page.locator('#ls13-tool-kana')
+            panel.wait_for()
+            assert 'ふりがな振り' in panel.locator('h3').inner_text()
+            old_input=panel.locator('textarea').first
+            old_input.fill('コンニチハ')
+            panel.get_by_role('button',name='→ ひらがな',exact=True).click()
+            assert panel.locator('textarea').nth(1).input_value()=='こんにちは'
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+            article=page.locator('#lsj-furigana-input')
+            result=page.locator('#lsj-furigana-output')
+            preview=page.locator('#lsj-furigana-preview')
+            mode=page.locator('#lsj-furigana-mode')
+            article.fill('こんにちは\nコンニチハ')
+            mode.select_option('all-hira')
+            page.locator('#lsj-furigana-convert').click()
+            assert result.input_value()=='こんにちは\nこんにちは'
+            if width==390:
+                article.fill('今日は日本語を勉強します。\n明日、図書館へ行きます。 <b>')
+                mode.select_option('ruby-hira')
+                page.locator('#lsj-furigana-convert').click()
+                page.wait_for_function("document.querySelector('#lsj-furigana-preview ruby') !== null",timeout=60000)
+                assert preview.locator('ruby').count()>=5
+                assert '日本語（にほんご）' in result.input_value()
+                assert preview.locator('b').count()==0
+                page.locator('#lsj-furigana-format').select_option('html')
+                assert '<ruby>' in result.input_value() and '&lt;b&gt;' in result.input_value()
+                mode.select_option('all-hira')
+                assert 'にほんご' in result.input_value() and '図書館' not in result.input_value()
+                mode.select_option('ruby-kata')
+                assert 'ニホンゴ' in preview.inner_text()
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+                article.fill('新しい文章')
+                assert result.input_value()=='' and preview.is_hidden()
             page.goto(base+'?lang=zh-CN#home')
             assert page.locator('#ds-quick-slot a[href="#tools-han"]').count()==1
             assert page.locator('#ds-quick-slot a[href="#extra-tools-renewal"]').count()==0
