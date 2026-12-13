@@ -37,6 +37,7 @@ jobs:
         run: |
           for f in *.js; do node --check "$f"; done
           node tests/v2101-poetry.cjs
+          node tests/v2300-textbooks.cjs
           for f in tests/{qa-logic,beta4-content,career-content,rc-content,release-content,v15-content,v16-theme,v162-content,v17-content,v171-content,v172-content,v18-content,v112-worker,v1110-project,v1400-content}.cjs; do node "$f"; done
       - name: Validate content structure and source references
         run: node scripts/check-content.cjs
@@ -99,7 +100,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: ui-review-v1.22.0
+          name: ui-review-v1.23.0
           path: ui-review/*.png
           if-no-files-found: ignore
           retention-days: 7
