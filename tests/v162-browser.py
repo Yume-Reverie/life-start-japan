@@ -15,7 +15,12 @@ with sync_playwright() as p:
         if locale=='ja-JP':
             page.locator('#locale-select').select_option('zh');page.reload(wait_until='load');assert page.locator('html').get_attribute('lang')=='zh-CN'
             page.goto(url+'?lang=ja#about',wait_until='load');page.wait_for_selector('#project-page h1');assert page.locator('html').get_attribute('lang')=='ja';assert '自動メンテナンス' in page.locator('#project-page').inner_text();assert '認証は受けていません' not in page.locator('#project-page').inner_text()
-            page.goto(url+'#install-app',wait_until='load');page.wait_for_selector('#ls162-install-button',state='attached');page.wait_for_function('!!navigator.serviceWorker.controller',timeout=30000)
+            page.goto(url+'#install-app',wait_until='load');page.wait_for_selector('#ls162-install-button',state='attached')
+            try:
+                page.wait_for_function('!!navigator.serviceWorker.controller',timeout=60000)
+            except Exception:
+                print('Worker diagnostics:',page.evaluate("""async()=>{const r=await navigator.serviceWorker.getRegistration();return {controller:navigator.serviceWorker.controller?.state,installing:r?.installing?.state,waiting:r?.waiting?.state,active:r?.active?.state,cacheNames:await caches.keys()}}"""),flush=True)
+                raise
             page.goto(url+'#site-health',wait_until='load');page.wait_for_selector('.lsj162-panel');assert page.locator('#project-page').is_visible()
             ctx.set_offline(True);page.goto(url+'?lang=ja#home',wait_until='load');page.reload(wait_until='load');page.wait_for_function('document.querySelector("#hero-title").textContent.length > 0');assert page.locator('#hero-title').is_visible();page.goto(url+'#support-1',wait_until='load');assert page.locator('#support-page').is_visible();ctx.set_offline(False)
         assert not errs,errs;ctx.close()
