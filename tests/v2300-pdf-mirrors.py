@@ -15,10 +15,13 @@ with tempfile.TemporaryDirectory() as tmp:
     def fetch(e):
         return sample if e['id']=='sbc-0087' else b'<html>not a PDF</html>'
     rows=m.build(out,fetch)['entries']
-    assert len(rows)==2 and rows[0]['available'] and not rows[1]['available']
+    assert len(rows)==5 and sum(x['available'] for x in rows)==1
+    assert len({x['id'] for x in rows})==5
+    assert {x['level'] for x in rows}=={1,2,3}
+    assert {x['license'] for x in rows}=={'CC BY 3.0','CC BY 4.0'}
     assert (out/'sbc-0087.pdf').read_bytes()==sample
     assert rows[0]['sha256']==hashlib.sha256(sample).hexdigest()
-    assert not (out/'sbc-0327.pdf').exists()
+    assert all(not (out/(x['id']+'.pdf')).exists() for x in rows if not x['available'])
     assert all(not x['available'] for x in m.build(out,lambda e:b'bad')['entries'])
     assert not (out/'sbc-0087.pdf').exists()
 print('PDF mirror byte preservation, availability and invalid response tests passed.')
