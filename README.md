@@ -1,6 +1,6 @@
 # LifeStart Japan｜日本生活スタートナビ
 
-**v1.22.0 · Classical Literature Learning System**
+**v1.23.0 · Chinese Textbook Library（开发候选版）**
 
 **日本生活・学习・工作综合支援平台**  
 日本での暮らし・学び・仕事を支える総合生活ナビ
@@ -24,7 +24,7 @@
 
 ## 运行、发布与隐私
 
-静态 HTML/CSS/JavaScript；使用本地 HTTP 服务验证存储、剪贴板与离线行为。CI 运行 Node.js、Python 与 Chromium 回归测试，成功后才发布到 GitHub Pages。详见 [部署说明](DEPLOY.md) 与 [当前更新说明](V1.22.0-UPDATE.md)。
+静态 HTML/CSS/JavaScript；使用本地 HTTP 服务验证存储、剪贴板与离线行为。CI 运行 Node.js、Python 与 Chromium 回归测试，成功后才发布到 GitHub Pages。详见 [部署说明](DEPLOY.md) 与 [当前更新说明](V1.23.0-UPDATE.md)。
 
 无需账号；个人计划、偏好与收藏留在浏览器。可选 Cloudflare Web Analytics 仅在正式域名发布时启用页面载入统计，不发送个人计划或计算器输入作为自定义事件。外部服务和 GitHub Pages 适用各自隐私规则。详见 [隐私说明](https://lifestartjapan.com/#privacy-policy)。
 
@@ -32,3 +32,7 @@
 
 历史版本与测试报告保留原路径，避免破坏引用。[完整文档索引](docs/README.md) 区分当前维护、历史版本、审核与测试资料。旧报告仅反映当时的范围；来源与行政条件以负责机关最新公告为准。生成式 AI 辅助开发和内容整理；译文与数据仍需持续核验。
 
+
+### 中国教科书在线阅读图书馆
+
+初始目录为2026年四份学校公开选用目录的161条教材记录及人教社23项官方分科入口；小学、初中一至九年级，春秋两季与全一册。官方分科入口不等同于逐册阅读链接；不托管教材PDF、不绕过登录限制。尚待扩充全国多版本及五四学制。见 V1.23.0-UPDATE.md。
