@@ -229,6 +229,24 @@ try:
             page.locator('.v2300-book').first.wait_for()
             assert page.locator('.v2300-book').count()==18
             assert page.locator('.v2300-count').inner_text().startswith('327 / 327')
+            series=page.locator('#v2300-national-series')
+            series.locator('summary').click()
+            assert series.locator('.v2300-series-card').count()==12
+            series.locator('#v2300-series-subject').select_option('math')
+            series.locator('#v2300-series-query').fill('苏教版')
+            assert series.locator('.v2300-series-card').count()==1
+            assert '江苏凤凰教育出版社' in series.locator('.v2300-series-card').inner_text()
+            assert series.locator('.v2300-series-card a[href$="#page=2"]').count()==1
+            series.locator('#v2300-series-query').fill('')
+            series.locator('#v2300-series-scheme').select_option('54')
+            assert series.locator('.v2300-series-card').count()==5
+            series.locator('#v2300-series-subject').select_option('english')
+            assert series.locator('.v2300-series-card').count()==5
+            series.locator('#v2300-series-stage').select_option('middle')
+            assert series.locator('.v2300-series-card').count()==3
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+            series.locator('summary').click()
+
 
             if width==390:
                 pdf=page.locator('#v2300-pdf-file')
