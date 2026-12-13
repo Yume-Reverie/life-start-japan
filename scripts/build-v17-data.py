@@ -71,7 +71,7 @@ if not a.without_tokenizer:
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run(['npm','pack','pdfjs-dist@5.4.624','--ignore-scripts','--pack-destination',tmp],check=True)
         with tarfile.open(pathlib.Path(tmp)/'pdfjs-dist-5.4.624.tgz','r:gz') as package:
-            files={'package/build/pdf.mjs':'pdf.mjs','package/build/pdf.worker.mjs':'pdf.worker.mjs','package/LICENSE':'LICENSE'}
+            files={'package/legacy/build/pdf.mjs':'pdf.mjs','package/legacy/build/pdf.worker.mjs':'pdf.worker.mjs','package/LICENSE':'LICENSE'}
             for member in package.getmembers():
                 if member.isfile() and re.fullmatch(r'package/(?:cmaps|standard_fonts|wasm|iccs)/[A-Za-z0-9_.-]+',member.name):
                     files[member.name]=member.name.removeprefix('package/')
@@ -80,4 +80,4 @@ if not a.without_tokenizer:
                 target.parent.mkdir(parents=True,exist_ok=True)
                 with package.extractfile(name) as src, target.open('wb') as out:
                     shutil.copyfileobj(src,out)
-    print('Local PDF.js 5.4.624 reader and support assets prepared.')
+    print('Local PDF.js 5.4.624 legacy-compatible reader and support assets prepared.')
