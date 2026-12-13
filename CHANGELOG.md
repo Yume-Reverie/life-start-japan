@@ -1,5 +1,9 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.21.3 — Classical Literature & Parallel Reading
+
+- Compact catalog filters and statistics; automatic parallel reading for long bilingual works; manual layout selection and mobile jump to reading area and back.
+
 ## v1.21.2 — Poetry Reading and Everyday Tools
 
 - Expand to 250 classical literature records, 226 original texts or specified excerpts, 76 bilingual poetry study texts including all 40 senior-high selections, add contextual modern Japanese ruby, align poetry layout, improve year/month holiday selection and annual list, include docomo/SoftBank/au, regroup quick tools and correct default theme documentation.
