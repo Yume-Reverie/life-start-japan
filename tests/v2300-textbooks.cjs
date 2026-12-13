@@ -40,3 +40,17 @@ console.log('Publisher product and historical notices are separately classified;
 
 assert.equal(D.portals.filter(p=>p.status==='regional').length,3);
 assert.equal(D.integration.status,'authorization-required');assert.equal(D.integration.authorizedVolumeCount,0);assert(D.sources[D.integration.source]&&D.sources[D.integration.terms]);
+
+const index=D.platformIndex;
+assert.equal(index.records.length,946);
+assert.equal(index.snapshot,'2026-06-15');
+assert.equal(index.license,'MIT');
+assert.equal(new Set(index.records.map(a=>a[5])).size,946);
+for(const a of index.records){assert.equal(a.length,7);assert(['小学','初中','小学（五•四学制）','初中（五•四学制）'].includes(a[0]));assert(a.every(x=>typeof x==='string'&&x.trim()));assert(/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(a[5]));assert(a[3]!=='教师用书'&&!/教师用书|教师教学用书/.test(a[6]));assert(!a.some(x=>/^https?:\/\//.test(x)));}
+assert.equal(index.records.filter(a=>a[0]==='小学').length,168);
+assert.equal(index.records.filter(a=>a[0]==='小学（五•四学制）').length,102);
+assert.equal(index.records.filter(a=>a[0]==='初中').length,519);
+assert.equal(index.records.filter(a=>a[0]==='初中（五•四学制）').length,157);
+assert.equal(new Set(index.records.map(a=>a[1])).size,22);
+assert(fs.readFileSync('assets/textbook-index-license.txt','utf8').includes('Copyright (c) 2025 Textbook Library Contributors'));
+console.log('946 third-party resource-ID candidates, no remote file URLs, and upstream index license validated.');
