@@ -1,0 +1,29 @@
+/* Textbook library — theme-neutral, mobile-first. */
+#v15-page .v2300-head{margin-bottom:12px}
+#v15-page .v2300-notice{border:1px solid var(--ds-line);border-radius:12px;padding:12px;margin:10px 0}
+.v2300-notice summary{cursor:pointer;font-weight:600}
+.v2300-portals,.v2300-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.v2300-portal,.v2300-book{min-width:0;display:flex;flex-direction:column;gap:9px}
+.v2300-portal h2,.v2300-book h3,.v2300-book p,.v2300-home h2{margin:0}
+.v2300-entrances{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.v2300-entrances h3{width:100%;margin:0}
+.v2300-controls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0 10px}
+.v2300-controls input[type=search]{grid-column:1/-1}
+.v2300-controls select,.v2300-controls input,.v2300-controls button{min-width:0;max-width:100%;box-sizing:border-box}
+.v2300-controls select,.v2300-controls input[type=search]{width:100%;min-height:44px}
+.v2300-saved{display:flex;align-items:center;gap:8px;grid-column:span 2}
+.v2300-book-top{display:flex;align-items:flex-start;gap:12px}
+.v2300-cover{display:flex;flex-direction:column;justify-content:space-between;flex:0 0 68px;min-height:92px;box-sizing:border-box;border:1px solid var(--ds-line);border-radius:6px;padding:9px 7px;background:var(--ds-soft,var(--soft));color:var(--ds-accent,var(--deep));overflow-wrap:anywhere}
+.v2300-cover span{font-size:1.2rem;font-weight:600}
+.v2300-cover strong{font-size:.8rem;line-height:1.3}
+.v2300-book-copy{flex:1;min-width:0;overflow-wrap:anywhere}
+.v2300-book-copy h3{font-size:1.06rem;line-height:1.45}
+.v2300-book-copy p,.v2300-source{font-size:.8rem;overflow-wrap:anywhere}
+.v2300-actions,.v2300-related{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.v2300-actions a,.v2300-entrances a,.v2300-related a{min-height:44px;display:inline-flex;align-items:center}
+.v2300-related h2{width:100%;margin:12px 0 0}
+.v2300-pages{display:flex;justify-content:center;align-items:center;gap:10px;margin:18px 0}
+.v2300-home{display:grid;gap:8px;margin:15px 0}
+.v2300-home a{justify-self:start}
+@media(max-width:800px){.v2300-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.v2300-saved{grid-column:auto}.v2300-portals,.v2300-results{grid-template-columns:1fr}}
+@media(max-width:420px){.v2300-book-top{gap:8px}.v2300-cover{flex-basis:58px;min-height:80px}.v2300-book-copy h3{font-size:1rem}.v2300-controls{gap:6px}.v2300-controls select{font-size:.9rem}}
