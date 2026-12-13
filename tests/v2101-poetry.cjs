@@ -10,7 +10,7 @@ for(const id of ['snipe-clam','souseki','danchou'])assert(lit.some(x=>x.id===id&
 assert.equal(lit.filter(x=>x.cn==='middle'&&x.kind==='prose').length,22);
 assert.equal(lit.filter(x=>x.cn==='senior'&&x.kind==='prose').length,37);
 assert.equal(lit.filter(x=>!x.cn&&x.kind==='poetry').length,23);
-assert.equal(all.filter(x=>x.level==='study').length,180);assert.equal(all.filter(x=>x.level==='index').length,0);
+assert.equal(all.filter(x=>x.level==='study').length,185);assert.equal(all.filter(x=>x.level==='index').length,0);
 assert.equal(all.filter(x=>x.jp).length,21);assert.equal(all.filter(x=>x.cn&&x.jp).length,11);
 for(const x of all){
  assert(x.z&&x.t&&x.j&&x.author&&x.period,x.id);assert.equal(Boolean(x.jp),Boolean(x.jpSources.length),x.id);
@@ -23,8 +23,9 @@ for(const x of all){
 }
 assert.equal(lit.filter(x=>x.jp&&x.kind==='prose'&&x.level==='study').length,8);
 assert(lit.find(x=>x.z.startsWith('逍遥游')).original.join('').includes('魏王贻我大瓠之种'));
+for(const id of ['three-gorges','horse','snow-lake','mencius-duty','zhuangzi-fish'])assert(lit.some(x=>x.id===id&&x.level==='study'&&!x.paragraphDraft),id);
 const partial=all.filter(x=>x.paragraphDraft);
-assert.equal(partial.length,7);
+assert.equal(partial.length,4);
 for(const x of partial){assert.equal(x.level,'text');assert.equal(x.paragraphDraft.length,x.original.length,x.id);assert(x.paragraphDraft.every(r=>typeof r.zh==='string'&&r.zh.trim()&&typeof r.ja==='string'&&r.ja.trim()),x.id);}
 const knowledge=fs.readFileSync('v2100.js','utf8');
 const readData=name=>JSON.parse(knowledge.match(new RegExp('const '+name+'=([\\s\\S]*?\\n[}\\]]);'))[1]);
@@ -34,4 +35,4 @@ for(const [author,profile] of Object.entries(authors)){assert(all.some(x=>x.auth
 for(const g of grammar){const work=all.find(x=>x.id===g[5]);assert(work&&work.original.join('').includes(g[4]),g[0]);}
 for(const id of Object.keys(notes))assert(all.some(x=>x.id===id),id);
 assert(all.filter(x=>x.jp).every(x=>notes[x.id]),'Japanese-source notes coverage');
-console.log('v1.22.0: 258 originals, 180 complete study drafts, 7 paragraph translation drafts, 21 Japanese-source records, 8 author profiles, 15 grammar topics.');
+console.log('v1.22.0: 258 originals, 185 complete study drafts, 4 paragraph translation drafts, 21 Japanese-source records, 8 author profiles, 15 grammar topics.');
