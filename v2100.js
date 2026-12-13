@@ -5,7 +5,7 @@ const V2100_LABELS={
  poetry:['中日古诗文','漢詩・漢文','Classical Chinese literature','한시·한문','Văn học cổ Trung Hoa','တရုတ် ရှေးစာပေ'],
  apps:['网站与APP','サイト・アプリ','Websites & apps','웹사이트·앱','Trang web & ứng dụng','ဝက်ဘ်ဆိုက်နှင့် အက်ပ်'],
  quick:['生活快捷工具','生活クイックツール','Quick life tools','생활 바로가기','Công cụ nhanh','လူနေမှု အမြန်ကိရိယာ'],
- kana:['假名转换','かな変換','Kana converter','가나 변환','Đổi kana','Kana ပြောင်းရန်'],
+ kana:['假名・文章注音','かな・ふりがな','Kana & furigana','가나·후리가나','Kana & furigana','Kana နှင့် Furigana'],
  primary:['中国小学','中国・小学校','China: primary','중국 초등학교','Tiểu học Trung Quốc','တရုတ် မူလတန်း'],
  middle:['中国初中','中国・中学校','China: junior high','중국 중학교','THCS Trung Quốc','တရုတ် အလယ်တန်း'],
  senior:['中国高中（2025修订课标）','中国・高校（2025年改訂課程）','China: high school (2025 standards)','중국 고등학교 (2025)','THPT Trung Quốc (2025)','တရုတ် အထက်တန်း (2025)'],
