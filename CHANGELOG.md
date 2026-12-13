@@ -2,7 +2,8 @@
 
 ## v1.23.0 — Chinese Textbook Library (development)
 
-- Add 258 sourced school-adoption records (161 in the 6+3 system and 97 in the 5+4 system), 23 publisher subject entrances and 20 publisher-listed individual reader links. Filter by school system, stage, grade, volume, subject, publisher/edition and individual-link availability. Reader accessibility and edition match remain unverified; no textbook mirrors.
+- Add 327 sourced school-adoption records (161 in the 6+3 system and 166 in the 5+4 system), 23 publisher subject entrances and 20 publisher-listed individual reader links. Filter by school system, stage, grade, volume, subject, publisher/edition and individual-link availability. Reader accessibility and edition match remain unverified; no textbook mirrors.
+- Add an in-site local PDF.js reader (5.4.624), page navigation, fit/zoom and page text extraction with no document upload or storage. Includes synthetic two-page browser regression; not an authorization to embed publisher resources.
 
 ## v1.22.0 — Classical Literature Learning System
 
