@@ -255,15 +255,40 @@ try:
                 assert page.locator('#v2300-oer-detail a[href^="https://basic.smartedu.cn/"]').count()>0
                 assert page.evaluate("!v2300EmbedAllowed('https://basic.smartedu.cn/tchMaterial/detail?contentId=test','official')")
                 assert page.evaluate("!v2300EmbedAllowed('https://libremath.cn.evil.example/','open')")
-                # Frame behavior tested using a local mock; not proof of external framing headers.
-                page.route('https://libremath.cn/**',lambda route:route.fulfill(status=200,content_type='text/html',body='<html><body>OER frame fixture</body></html>'))
-                page.locator('#v2300-oer-detail .v2300-frame-open').click()
-                frame=page.locator('#v2300-embedded-reader iframe')
-                assert frame.is_visible() and frame.get_attribute('sandbox')=='allow-scripts'
-                assert frame.get_attribute('src').startswith('https://libremath.cn/')
-                assert page.locator('#v2300-embedded-reader a[href^="https://libremath.cn/"]').count()==1
-                page.locator('#v2300-embedded-reader button').click()
-                assert page.locator('#v2300-embedded-reader').is_hidden()
+                # Playwright's service_workers='block' init script reads navigator.serviceWorker
+                # in every frame. A sandbox without allow-same-origin throws SecurityError
+                # even on an empty document. Isolate the iframe test in a fresh context and
+                # block registration only in the top-level site, without changing its sandbox.
+                frame_ctx=b.new_context(viewport={'width':width,'height':900},service_workers='allow',reduced_motion='reduce')
+                try:
+                    frame_ctx.add_init_script("""if (window === window.top && navigator.serviceWorker) {
+                        navigator.serviceWorker.register = async () => undefined;
+                    }""")
+                    frame_ctx.route('**/assets/oer/libremath.json',lambda route:route.fulfill(status=200,content_type='application/json',body=seed))
+                    # Context-level routing also covers cross-origin child frames.
+                    # This fixture is not proof of the external site's real framing headers.
+                    frame_ctx.route('https://libremath.cn/**',lambda route:route.fulfill(status=200,content_type='text/html',body='<html><body>OER frame fixture</body></html>'))
+                    frame_page=frame_ctx.new_page()
+                    frame_errors=[]
+                    frame_page.on('pageerror',lambda e:frame_errors.append(str(e)))
+                    frame_page.goto(base+'?lang=zh-CN#textbook-library')
+                    frame_page.locator('#v2300-oer-load').click()
+                    frame_page.locator('.v2300-oer-card').first.wait_for()
+                    frame_page.locator('#v2300-oer-query').fill('凑十法')
+                    frame_page.locator('.v2300-oer-read').click()
+                    frame_page.locator('#v2300-oer-detail .v2300-frame-open').click()
+                    frame=frame_page.locator('#v2300-embedded-reader iframe')
+                    assert frame.is_visible() and frame.get_attribute('sandbox')=='allow-scripts'
+                    assert frame.get_attribute('src').startswith('https://libremath.cn/')
+                    frame.scroll_into_view_if_needed()
+                    frame_page.frame_locator('#v2300-embedded-reader iframe').get_by_text('OER frame fixture',exact=True).wait_for()
+                    assert frame_page.locator('#v2300-embedded-reader a[href^="https://libremath.cn/"]').count()==1
+                    frame_page.locator('#v2300-embedded-reader button').click()
+                    assert frame_page.locator('#v2300-embedded-reader').is_hidden()
+                    assert frame_page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+                    assert not frame_errors,frame_errors
+                finally:
+                    frame_ctx.close()
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
 
             if width==390:
