@@ -13,19 +13,20 @@ server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,d
 threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{server.server_port}/'
 report=[]
-focus={'tools','tools-budget','tools-rent','tools-work','tools-deadline','tools-han','tools-name','extra-tools','extra-tools-era','extra-tools-kana','extra-tools-forms','extra-tools-postal','extra-tools-calendar','extra-tools-renewal','textbook-library','money-tools','date-tools','address-tools','document-tools','waste-tools','width-tools','my-life'}
+focus={'tools','tools-budget','tools-rent','tools-work','tools-deadline','tools-han','tools-name','extra-tools','extra-tools-era','extra-tools-kana','extra-tools-forms','extra-tools-postal','extra-tools-calendar','extra-tools-renewal','textbook-library','money-tools','date-tools','address-tools','document-tools','waste-tools','width-tools','my-life','smart-life','words','phrases','local-life','life-rights','life-events','service-compare','career-study','classical-poetry'}
+representative=('extra-tools-era','tools-han','tools-name','words','phrases','local-life','life-events','life-rights','service-compare','my-life','career-study','classical-poetry','textbook-library')
 def go(page,route):
     page.evaluate("""async route=>{if(location.hash==='#'+route){applyRoute();return;}await new Promise(resolve=>{window.addEventListener('hashchange',resolve,{once:true});location.hash=route;});}""",route)
     page.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
-def audit(page,route,width,errors,tag='washi-zh-CN'):
+def audit(page,route,width,errors,tag='washi-zh-CN',theme='washi',locale='zh-CN'):
     errors.clear()
     go(page,route)
     # Check the selected deep-link panel only after navigation has completed.
     if route.startswith('extra-tools-'):
         panel=page.locator('#ls13-tool-'+route.removeprefix('extra-tools-'))
         panel.wait_for(state='visible',timeout=5000)
-    expected_theme=tag.removeprefix('theme-').removesuffix('-zh-CN')
-    assert page.evaluate('document.documentElement.dataset.theme')==expected_theme,(route,tag)
+    assert page.evaluate('document.documentElement.dataset.theme')==theme,(route,tag)
+    assert page.evaluate('document.documentElement.lang')==locale,(route,tag)
     result=page.evaluate("""()=>{const visible=n=>!!n.getClientRects().length&&getComputedStyle(n).visibility!=='hidden';const main=document.querySelector('main');const active=[...main.querySelectorAll('[data-pages]')].filter(visible);const over=[...main.querySelectorAll('input,select,textarea,button,table,article,section')].filter(n=>visible(n)&&n.getBoundingClientRect().right>innerWidth+3).slice(0,10).map(n=>({tag:n.tagName,id:n.id,classes:String(n.className).slice(0,100)}));return {resolved:document.body.dataset.page,activePanels:active.length,scrollWidth:document.documentElement.scrollWidth,viewport:innerWidth,overflow:over,headings:[...main.querySelectorAll('h1,h2')].filter(visible).slice(0,4).map(n=>n.textContent.slice(0,120))};}""")
     expected='extra-tools' if route.startswith('extra-tools-') else 'tools' if route.startswith('tools-') and route!='tools' else 'apps' if route.startswith('apps-') else 'knowledge' if route.startswith('knowledge-') else route
     name=re.sub(r'[^a-zA-Z0-9_-]','_',route)
@@ -98,14 +99,39 @@ try:
             pair.locator('textarea').first.fill('ＡＢＣ')
             assert pair.locator('textarea').last.input_value()=='ABC'
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
-            # Sample the redesigned page under all seven supported themes.
+            go(page,'words')
+            page.locator('#tools-content .word-card:visible .lsj-word-category').first.wait_for()
+            go(page,'phrases')
+            page.locator('#phrase-page .v111-scene-fold summary').first.click()
+            page.locator('#phrase-page .lsj-dialogue-original:visible').first.wait_for()
+            page.screenshot(path=str(out/f'dialogue-{width}.png'),animations='disabled')
+            go(page,'life-events')
+            assert page.locator('.lsj-event-selector .v17-event[aria-pressed=true]').count()==1
+            assert page.locator('.lsj-event-workspace .v17-plan-row').count()>0
+            go(page,'local-life')
+            assert page.locator('.v110-area-controls').is_visible()
+            assert page.locator('.v110-service-card').count()==8
+            go(page,'service-compare')
+            assert page.locator('.lsj-service-tabs button[aria-pressed=true]').count()==1
+            assert page.locator('.lsj-service-workspace .v2020-service-card').count()>0
+            # Check all seven themes across the representative final-pass interiors.
             for theme in ('editorial','washi','liquid','frost','aurora','modern','seiran'):
                 page.locator('#ds-theme-select').select_option(theme)
                 page.wait_for_function('(theme)=>document.documentElement.dataset.theme===theme',arg=theme)
-                # audit() navigates to the era tool before waiting for its panel.
-                audit(page,'extra-tools-era',width,errors,'theme-'+theme+'-zh-CN')
+                for route in representative:
+                    audit(page,route,width,errors,'theme-'+theme+'-zh-CN',theme=theme)
+            # Seven locale coverage on the same representative pages under the default theme.
+            for locale in ('zh-CN','zh-Hant','ja','en','ko','vi','my'):
+                errors.clear()
+                page.goto(base+'?lang='+locale+'#home',wait_until='load')
+                page.wait_for_function('(locale)=>document.documentElement.lang===locale&&document.body.dataset.page==="home"',arg=locale)
+                page.locator('#ds-theme-select').select_option('washi')
+                page.wait_for_function("document.documentElement.dataset.theme==='washi'")
+                assert not errors,(locale,errors)
+                for route in representative:
+                    audit(page,route,width,errors,'locale-'+locale,locale=locale)
             completed=[r for r in report if r['width']==width]
-            assert len(completed)==len(routes)+7,(width,len(completed),len(routes))
+            assert len(completed)==len(routes)+14*len(representative),(width,len(completed),len(routes))
             print(f'Interior audit: completed {width}px viewport ({len(completed)} screens)',flush=True)
             context.close()
         browser.close()
