@@ -19086,7 +19086,107 @@ const V2300_TEXTBOOKS={
       "url": "https://knightren.github.io/open-textbook-library/main/",
       "source": "https://github.com/knightren/open-textbook-library",
       "license": "CC BY 4.0",
-      "scope": "原创互动教材示例及目录骨架；不是官方教材；未验证嵌入响应头"
+      "scope": "原创互动教材示例及目录骨架；不是官方教材；未验证嵌入响应头",
+      "lessons": [
+        {
+          "id": "positive-negative",
+          "title": "正数和负数",
+          "grade": 7,
+          "term": "上",
+          "source": "https://github.com/knightren/open-textbook-library/blob/main/book/chapter1/positive-negative.md",
+          "blob": "2d7370bffeee0578a4d10379b7b200c42665d99f",
+          "url": "https://knightren.github.io/open-textbook-library/main/chapter1/positive-negative.html",
+          "markdown": "# 正数和负数\n\n## 观察：同一个“3”，意思一样吗？\n\n下面四句话都出现了数字 3：\n\n- 今天最高气温是 **零上 3 ℃**；\n- 冰柜温度是 **零下 3 ℃**；\n- 小林本周 **收入 3 元**；\n- 小林本周 **支出 3 元**。\n\n“零上”和“零下”、“收入”和“支出”表示相反的方向。数学上，我们在其中一类量前写上“$+$”，在另一类量前写上“$-$”。\n\n```{prf:definition} 正数、负数和零\n:label: positive-negative-definition\n像 $+3$、$+1.5$、$+\\frac{2}{3}$ 这样的数叫作**正数**；像 $-3$、$-1.5$、$-\\frac{2}{3}$ 这样的数叫作**负数**。\n\n$0$ 既不是正数，也不是负数，它是正数和负数的分界。\n```\n\n正数前的“$+$”通常可以省略，所以 $+5$ 可以写成 $5$；负号不能随意省略。\n\n## 例题：把真实情境翻译成数学语言\n\n```{prf:example}\n:label: bank-example\n某账户存入 200 元记作 $+200$ 元，那么取出 80 元应记作多少？\n```\n\n存入和取出是相反意义的量。既然存入用正数表示，取出就用负数表示，因此应记作 $-80$ 元。\n\n```{admonition} 判断符号的三步法\n:class: tip\n1. 找到题目中的基准；\n2. 判断两类量是否意义相反；\n3. 先约定一种方向为正，再用负号表示相反方向。\n```\n\n## 试一试\n\n珠穆朗玛峰海拔约 8848.86 米。如果把海平面的高度记作 0 米，那么低于海平面 154 米的地点应怎样记？\n\n```{dropdown} 查看提示\n“高于海平面”和“低于海平面”是一对相反意义的量。\n```\n\n```{dropdown} 查看答案\n应记作 $-154$ 米。\n```\n\n## 想一想\n\n“比标准重量少 0.2 克”记作 $-0.2$ 克，那么“恰好达到标准重量”该记作多少？这说明了 $0$ 在这里代表什么？\n\n> $0$ 不总是表示“什么也没有”。在许多情境中，它表示一个人为选定的**基准**。\n"
+        },
+        {
+          "id": "number-line",
+          "title": "数轴",
+          "grade": 7,
+          "term": "上",
+          "source": "https://github.com/knightren/open-textbook-library/blob/main/book/chapter1/number-line.md",
+          "blob": "4bd49b865c4d72818434173fc9b0735b00551f4f",
+          "url": "https://knightren.github.io/open-textbook-library/main/chapter1/number-line.html",
+          "markdown": "# 数轴\n\n## 把数放到一条线上\n\n温度计启发我们：数不仅有大小，还可以对应一条直线上的位置。\n\n```{prf:definition} 数轴\n:label: number-line-definition\n规定了**原点、正方向和单位长度**的直线叫作数轴。\n```\n\n<div class=\"number-line\" role=\"img\" aria-label=\"从负四到正四的数轴，零为原点，正方向向右\">\n  <div class=\"axis-arrow\"></div>\n  <div class=\"ticks\">\n    <span data-label=\"−4\"></span><span data-label=\"−3\"></span><span data-label=\"−2\"></span><span data-label=\"−1\"></span><span class=\"origin\" data-label=\"0\"></span><span data-label=\"1\"></span><span data-label=\"2\"></span><span data-label=\"3\"></span><span data-label=\"4\"></span>\n  </div>\n</div>\n\n- 原点表示 $0$；\n- 通常规定向右为正方向；\n- 相邻刻度之间的距离表示 1 个单位长度。\n\n## 数轴上的大小关系\n\n在数轴上，右边的数总比左边的数大。因此：\n\n$-3 < -1 < 0 < 2.$\n\n```{prf:example}\n:label: compare-negative\n比较 $-2$ 和 $-5$ 的大小。\n```\n\n在数轴上，$-2$ 位于 $-5$ 的右边，所以 $-2>-5$。\n\n```{admonition} 常见误区\n:class: warning\n不要只看数字部分的大小。$5>2$，但 $-5<-2$。对于负数，离原点越远，数反而越小。\n```\n\n## 动手探索\n\n拖动下面的点，观察它所表示的数怎样变化。\n\n<div class=\"explorer\" data-number-explorer>\n  <label for=\"number-slider\">点 A 表示：<strong data-slider-value>0</strong></label>\n  <input id=\"number-slider\" type=\"range\" min=\"-6\" max=\"6\" step=\"1\" value=\"0\" aria-label=\"拖动选择负六到正六之间的整数\">\n  <p data-slider-reading>点 A 在原点。</p>\n</div>\n\n```{admonition} 发现\n:class: tip\n点向右移动，表示的数变大；点向左移动，表示的数变小。\n```\n"
+        },
+        {
+          "id": "absolute-value",
+          "title": "相反数和绝对值",
+          "grade": 7,
+          "term": "上",
+          "source": "https://github.com/knightren/open-textbook-library/blob/main/book/chapter1/absolute-value.md",
+          "blob": "4cbb8276c900d4c38cdf04bc945919cb746f577a",
+          "url": "https://knightren.github.io/open-textbook-library/main/chapter1/absolute-value.html",
+          "markdown": "# 相反数和绝对值\n\n## 关于原点对称的两个数\n\n$3$ 和 $-3$ 分别位于原点两侧，并且到原点的距离都是 3 个单位长度。它们只有符号不同。\n\n```{prf:definition} 相反数\n:label: opposite-definition\n只有符号不同的两个数互为相反数。$a$ 的相反数是 $-a$。\n```\n\n特别地，$0$ 的相反数仍然是 $0$。\n\n## 距离不会是负数\n\n```{prf:definition} 绝对值\n:label: absolute-value-definition\n数轴上表示数 $a$ 的点与原点的距离，叫作 $a$ 的绝对值，记作 $|a|$。\n```\n\n例如：\n\n$|4|=4,\\qquad |-4|=4,\\qquad |0|=0.$\n\n由距离的意义可知：\n\n$\n|a|=\\begin{cases}\na, & a>0,\\\\\n0, & a=0,\\\\\n-a, & a<0.\n\\end{cases}\n$\n\n```{prf:example}\n:label: absolute-example\n求 $|-7|$，并说明它表示什么。\n```\n\n$-7$ 在数轴上对应的点到原点有 7 个单位长度，所以 $|-7|=7$。\n\n## 试一试\n\n下列说法正确吗？“一个数的绝对值一定比这个数大。”\n\n```{dropdown} 查看分析\n分别检查正数、零和负数。例如 $|3|=3$，并不比 3 大；$|0|=0$；只有负数的绝对值比它本身大。\n```\n\n```{dropdown} 查看答案\n不正确。更准确的说法是：任意数的绝对值都大于或等于 0，并且 $|a|\\ge a$。\n```\n\n## 联系生活\n\n如果把教室位置看作原点，小明向东走 6 米记作 $+6$ 米，小华向西走 6 米记作 $-6$ 米。两人的方向相反，但他们离教室的距离相同：\n\n$|+6|=|-6|=6.$\n"
+        },
+        {
+          "id": "practice",
+          "title": "本章自测",
+          "grade": 7,
+          "term": "上",
+          "source": "https://github.com/knightren/open-textbook-library/blob/main/book/chapter1/practice.md",
+          "blob": "73a0182eef0a4c17c0ba1421868ab6419bd5e670",
+          "url": "https://knightren.github.io/open-textbook-library/main/chapter1/practice.html",
+          "markdown": "# 本章自测\n\n先在心里或草稿纸上完成，再点击选项。系统会给出即时反馈；你的结果只保存在当前浏览器中。\n\n<div class=\"quiz\" data-quiz>\n  <section class=\"quiz-question\" data-answer=\"b\">\n    <p><strong>1.</strong> 如果向东走 5 米记作 +5 米，那么向西走 3 米应记作：</p>\n    <div class=\"quiz-options\">\n      <button type=\"button\" data-choice=\"a\">+3 米</button>\n      <button type=\"button\" data-choice=\"b\">−3 米</button>\n      <button type=\"button\" data-choice=\"c\">0 米</button>\n    </div>\n    <p class=\"quiz-feedback\" aria-live=\"polite\"></p>\n  </section>\n\n  <section class=\"quiz-question\" data-answer=\"c\">\n    <p><strong>2.</strong> 在 −4、0、2、−1 中，最小的数是：</p>\n    <div class=\"quiz-options\">\n      <button type=\"button\" data-choice=\"a\">−1</button>\n      <button type=\"button\" data-choice=\"b\">0</button>\n      <button type=\"button\" data-choice=\"c\">−4</button>\n    </div>\n    <p class=\"quiz-feedback\" aria-live=\"polite\"></p>\n  </section>\n\n  <section class=\"quiz-question\" data-answer=\"a\">\n    <p><strong>3.</strong> $|-8|$ 的值是：</p>\n    <div class=\"quiz-options\">\n      <button type=\"button\" data-choice=\"a\">8</button>\n      <button type=\"button\" data-choice=\"b\">−8</button>\n      <button type=\"button\" data-choice=\"c\">0</button>\n    </div>\n    <p class=\"quiz-feedback\" aria-live=\"polite\"></p>\n  </section>\n\n  <div class=\"quiz-result\">\n    <strong data-quiz-score>完成 0 / 3</strong>\n    <button type=\"button\" class=\"reset-quiz\" data-reset-quiz>重新作答</button>\n  </div>\n</div>\n\n## 开放题\n\n某仓库把“比计划库存多”记作正数，“比计划库存少”记作负数。连续四天的记录是 $+8,-3,0,+5$（单位：箱）。\n\n1. 哪一天的实际库存恰好等于计划库存？\n2. 哪一天与计划库存相差最大？\n3. 四天合计比计划多还是少？相差多少箱？\n\n```{dropdown} 参考答案\n1. 第三天，因为记录为 $0$；\n2. 第一天，因为 $|+8|=8$ 最大；\n3. $8-3+0+5=10$，四天合计比计划多 10 箱。\n```\n\n## 本章小结\n\n```{admonition} 一张关系图\n:class: tip\n- 正数、零、负数共同扩展了我们表示数量的方式；\n- 数轴用位置表示数，用左右关系比较大小；\n- 相反数位于原点两侧且距离相等；\n- 绝对值刻画一个数到原点的距离。\n```\n",
+          "quiz": [
+            {
+              "prompt": "1. 如果向东走 5 米记作 +5 米，那么向西走 3 米应记作：",
+              "options": [
+                {
+                  "key": "a",
+                  "text": "+3 米"
+                },
+                {
+                  "key": "b",
+                  "text": "−3 米"
+                },
+                {
+                  "key": "c",
+                  "text": "0 米"
+                }
+              ],
+              "answer": "b"
+            },
+            {
+              "prompt": "2. 在 −4、0、2、−1 中，最小的数是：",
+              "options": [
+                {
+                  "key": "a",
+                  "text": "−1"
+                },
+                {
+                  "key": "b",
+                  "text": "0"
+                },
+                {
+                  "key": "c",
+                  "text": "−4"
+                }
+              ],
+              "answer": "c"
+            },
+            {
+              "prompt": "3. |-8| 的值是：",
+              "options": [
+                {
+                  "key": "a",
+                  "text": "8"
+                },
+                {
+                  "key": "b",
+                  "text": "−8"
+                },
+                {
+                  "key": "c",
+                  "text": "0"
+                }
+              ],
+              "answer": "a"
+            }
+          ]
+        }
+      ],
+      "author": "knightren / 开放教材馆",
+      "licenseSource": "https://github.com/knightren/open-textbook-library/blob/main/LICENSE"
     },
     "embedPolicy": {
       "official": [],
