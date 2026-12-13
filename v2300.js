@@ -72,9 +72,9 @@ function v2300NormalizeOfficialLink(value){
   if(u.protocol!=='https:'||u.username||u.password||u.port)return '';
   if(u.origin==='https://book.pep.com.cn'&&/^\/[0-9]{13}\/(?:mobile\/index\.html)?$/.test(u.pathname))return u.origin+u.pathname;
   if(u.origin==='https://basic.smartedu.cn'&&u.pathname==='/tchMaterial/detail'){
-   const id=u.searchParams.get('contentId'),type=u.searchParams.get('contentType')||'assets_document';
+   const id=u.searchParams.get('contentId'),type=u.searchParams.get('contentType')||'assets_document',sub=['dzjc','tchMaterial'].includes(u.searchParams.get('subCatalog'))?u.searchParams.get('subCatalog'):'tchMaterial';
    if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id||'')||!['assets_document','thematic_course','tchMaterial_course'].includes(type))return '';
-   return u.origin+u.pathname+'?'+new URLSearchParams({contentType:type,contentId:id,catalogType:'tchMaterial',subCatalog:'tchMaterial'}).toString();
+   return u.origin+u.pathname+'?'+new URLSearchParams({contentType:type,contentId:id,catalogType:'tchMaterial',subCatalog:sub}).toString();
   }
  }catch{}
  return '';
@@ -122,7 +122,7 @@ function v2300ReadingDesk(root,openEmbedded){
 
 
 /* Third-party resource identifiers, not downloaded textbooks or confirmed reader URLs. */
-function v2300PlatformURL(id){if(!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id))return '';const u=new URL('https://basic.smartedu.cn/tchMaterial/detail');u.searchParams.set('contentType','assets_document');u.searchParams.set('contentId',id);u.searchParams.set('catalogType','tchMaterial');u.searchParams.set('subCatalog','tchMaterial');return u.href;}
+function v2300PlatformURL(id){if(!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id))return '';const known=V2300_TEXTBOOKS.communityCatalog.records.find(b=>b.official&&new URL(b.official).searchParams.get('contentId')===id);if(known)return known.official;const u=new URL('https://basic.smartedu.cn/tchMaterial/detail');u.searchParams.set('contentType','assets_document');u.searchParams.set('contentId',id);u.searchParams.set('catalogType','tchMaterial');u.searchParams.set('subCatalog','tchMaterial');return u.href;}
 function v2300PlatformIndex(root,open){
  const D=V2300_TEXTBOOKS.platformIndex,L=v2300L,section=el('section','v15-panel v2300-platform-index'),filters=el('div','v2300-platform-filters'),query=el('input'),stage=el('select'),subject=el('select'),edition=el('select'),grade=el('select'),volume=el('select'),result=el('div','v2300-platform-results'),count=el('p','muted'),nav=el('div','v2300-pages');
  section.id='v2300-platform-index';section.append(el('h2','',L('国家平台逐册入口 · 候选索引','国家プラットフォーム個別教材リンク（候補）','National platform individual links · candidate index')),el('p','muted',L('来自第三方公开目录2026年6月15日快照，按资源ID生成'+D.records.length+'条国家智慧教育平台详情页候选链接。不是教育部实时书目，也未逐册验证可访问性、版次或登录条件；如链接失效，请回到官方目录查找。仅跳转官方网页，不获取或托管教材文件。','2026年6月15日の第三者公開目録から、教材IDに基づく'+D.records.length+'件の公式詳細ページ候補を作成しました。各リンクの閲覧可否・版・ログイン条件は未確認。閲覧できない場合は公式目録をご利用ください。教材ファイルを取得・転載しません。','From a third-party catalog snapshot dated 2026-06-15: '+D.records.length+' candidate official detail URLs generated from resource IDs. Individual availability, editions and sign-in requirements remain unverified. Use the official catalog if a link fails. No textbook files are fetched or hosted.')),v2300External(D.sourceRepo,L('索引项目及来源','索引プロジェクト・出典','Index project and source')),v2300External('assets/textbook-index-license.txt',L('索引许可及版权说明','索引のライセンス・著作権','Index license and copyright notice')),v2300External(V2300_TEXTBOOKS.sources.national.url,L('官方教材总目录','公式教科書総目録','Official textbook catalog')));
