@@ -202,6 +202,39 @@ try:
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
                 article.fill('新しい文章')
                 assert result.input_value()=='' and preview.is_hidden()
+            page.goto(base+'?lang=zh-CN#language-learning')
+            page.locator('.v1701-language-hub a[href="#textbook-library"]').click()
+            page.locator('.v2300-book').first.wait_for()
+            assert page.locator('.v2300-book').count()==18
+            assert page.locator('.v2300-count').inner_text().startswith('161 / 161')
+            assert page.locator('#portal-nav a[href="#language-learning"]').get_attribute('aria-current')=='page'
+            page.locator('#v2300-grade').select_option('7')
+            assert page.locator('#v2300-stage').input_value()=='middle'
+            page.locator('#v2300-term').select_option('lower')
+            page.locator('#v2300-subject').select_option('chinese')
+            assert page.locator('.v2300-book').count()==1
+            card=page.locator('.v2300-book').first
+            assert card.get_attribute('data-book-id')=='7-lower-chinese-pep'
+            assert card.locator('a[href^="https://jc.pep.com.cn/"]').count()==1
+            card.locator('[data-bookmark]').click()
+            page.locator('.v2300-saved input').check()
+            assert card.count()==1
+            card.locator('[data-bookmark]').click()
+            page.locator('.v2300-saved input').uncheck()
+            page.locator('#v2300-query').fill('zzzz-no-book-xxxx')
+            assert page.locator('.v2300-book').count()==0
+            page.locator('#v2300-query').fill('')
+            card.locator('a[href="#classical-poetry"]').click()
+            page.locator('.v2100-detail').wait_for()
+            assert page.locator('.v2300-classics-link').count()==1
+            page.locator('.v2300-classics-link').click()
+            page.locator('.v2300-book').first.wait_for()
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+            for lang in ('ja','en','zh-Hant','ko','vi','my'):
+                page.goto(base+'?lang='+lang+'#textbook-library')
+                page.locator('.v2300-book').first.wait_for()
+                assert page.locator('#v2300-grade').count()==1
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(lang,width)
             page.goto(base+'?lang=zh-CN#home')
             assert page.locator('#ds-quick-slot a[href="#tools-han"]').count()==1
             assert page.locator('#ds-quick-slot a[href="#extra-tools-renewal"]').count()==0
