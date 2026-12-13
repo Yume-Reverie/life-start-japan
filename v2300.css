@@ -78,3 +78,14 @@
 .v2300-platform-card h3{font-size:1.05rem;line-height:1.4}
 .v2300-platform-reader{font-weight:700}
 @media(max-width:800px){.v2300-platform-results{grid-template-columns:1fr}.v2300-platform-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Mixed source reader, OER and community bibliography. */
+.v2300-oer,.v2300-embed-reader{display:grid;gap:12px;min-width:0;margin-block:12px}
+.v2300-oer h2,.v2300-oer h3,.v2300-oer h4,.v2300-oer p,.v2300-community-card h3,.v2300-community-card p{margin:0;overflow-wrap:anywhere}
+.v2300-oer-detail,.v2300-oer-card,.v2300-community-card{display:grid;gap:8px;min-width:0}
+.v2300-oer-content{white-space:pre-wrap;overflow-wrap:anywhere}
+.v2300-source-frame{width:100%;height:clamp(440px,75vh,850px);border:1px solid var(--ds-line);border-radius:8px;display:block;background:#fff}
+.v2300-embed-reader[hidden],.v2300-oer [hidden]{display:none!important}
+.v2300-community .v2300-platform-filters{margin-top:12px}
+.v2300-community-card,.v2300-oer-card{align-content:start}
+.v2300-oer button,.v2300-community button,.v2300-embed-reader button{min-height:44px}
