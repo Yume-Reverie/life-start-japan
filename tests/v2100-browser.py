@@ -376,6 +376,29 @@ try:
                 page.locator('#v2300-pdf-close').click()
                 assert page.locator('#v2300-pdf-viewport').is_hidden()
                 assert pdf.input_value()==''
+                # Exercise a same-origin hosted PDF and a failed mirror independently of network.
+                import hashlib
+                mirror_bytes=local_pdf_fixture()
+                shared={'license':'CC BY 3.0','licenseUrl':'https://creativecommons.org/licenses/by/3.0/','level':1,'pages':2,'author':'Test author','illustrator':'Test illustrator','translator':'Test translator','attribution':'Fixture'}
+                manifest={'schema':1,'entries':[
+                    dict(shared,id='sbc-0087',title='Mirror fixture',source='https://storybookscanada.ca/stories/zh/0087/',available=True,bytes=len(mirror_bytes),sha256=hashlib.sha256(mirror_bytes).hexdigest()),
+                    dict(shared,id='sbc-0327',title='Unavailable fixture',source='https://storybookscanada.ca/stories/zh/0327/',available=False)]}
+                page.route('**/assets/oer/pdf-mirrors/index.json',lambda route:route.fulfill(json=manifest))
+                page.route('**/assets/oer/pdf-mirrors/sbc-0087.pdf',lambda route:route.fulfill(status=200,content_type='application/pdf',body=mirror_bytes))
+                page.locator('#v2300-mirror-load').click()
+                page.locator('.v2300-mirror-card').first.wait_for()
+                assert page.locator('.v2300-mirror-card').count()==2
+                assert page.locator('.v2300-mirror-read').count()==1
+                assert page.locator('#v2300-mirror-status').inner_text().startswith('1 / 2')
+                assert page.locator('.v2300-mirror-card a[download]').get_attribute('href')=='assets/oer/pdf-mirrors/sbc-0087.pdf'
+                page.locator('.v2300-mirror-read').click()
+                page.wait_for_function("document.querySelector('#v2300-pdf-status').textContent.includes('第 1 页')",timeout=60000)
+                assert canvas.is_visible() and page.locator('#v2300-pdf-total').inner_text()=='/ 2'
+                page.locator('#v2300-pdf-next').click()
+                page.wait_for_function("document.querySelector('#v2300-pdf-status').textContent.includes('第 2 页')")
+                page.locator('#v2300-pdf-close').click()
+                assert page.locator('#v2300-pdf-viewport').is_hidden()
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
             assert page.locator('#portal-nav a[href="#language-learning"]').get_attribute('aria-current')=='page'
             page.locator('#v2300-reader-only').check()
             assert page.locator('.v2300-count').inner_text().startswith('20 / 327')
