@@ -10,7 +10,7 @@ for(const id of ['snipe-clam','souseki','danchou'])assert(lit.some(x=>x.id===id&
 assert.equal(lit.filter(x=>x.cn==='middle'&&x.kind==='prose').length,22);
 assert.equal(lit.filter(x=>x.cn==='senior'&&x.kind==='prose').length,37);
 assert.equal(lit.filter(x=>!x.cn&&x.kind==='poetry').length,23);
-assert.equal(all.filter(x=>x.level==='study').length,228);assert.equal(all.filter(x=>x.level==='index').length,0);
+assert.equal(all.filter(x=>x.level==='study').length,230);assert.equal(all.filter(x=>x.level==='index').length,0);
 assert.equal(all.filter(x=>x.jp).length,21);assert.equal(all.filter(x=>x.cn&&x.jp).length,11);
 for(const x of all){
  assert(x.z&&x.t&&x.j&&x.author&&x.period,x.id);assert.equal(Boolean(x.jp),Boolean(x.jpSources.length),x.id);
@@ -26,9 +26,9 @@ assert(lit.find(x=>x.z.startsWith('逍遥游')).original.join('').includes('魏�
 for(const id of ['three-gorges','horse','snow-lake','mencius-duty','zhuangzi-fish'])assert(lit.some(x=>x.id===id&&x.level==='study'&&!x.paragraphDraft),id);
 assert.equal(lit.filter(x=>x.cn==='middle'&&x.kind==='prose'&&x.level==='study').length,22);
 assert.equal(lit.filter(x=>!x.cn&&x.kind==='poetry'&&x.level==='study').length,23);
-assert.equal(lit.filter(x=>x.cn==='senior'&&x.kind==='prose'&&x.level==='study').length,12);
-assert.equal(all.filter(x=>x.level==='text').length,30);
-for(const id of ['xu-shi','shipin','renjian'])assert(lit.some(x=>x.id===id&&x.level==='study'&&x.note),id);
+assert.equal(lit.filter(x=>x.cn==='senior'&&x.kind==='prose'&&x.level==='study').length,13);
+assert.equal(all.filter(x=>x.level==='text').length,28);
+for(const id of ['xu-shi','shipin','renjian','wolf','mencius-qi'])assert(lit.some(x=>x.id===id&&x.level==='study'&&x.note),id);
 const partial=all.filter(x=>x.paragraphDraft);
 assert.equal(partial.length,0);
 for(const x of partial){assert.equal(x.level,'text');assert.equal(x.paragraphDraft.length,x.original.length,x.id);assert(x.paragraphDraft.every(r=>typeof r.zh==='string'&&r.zh.trim()&&typeof r.ja==='string'&&r.ja.trim()),x.id);}
@@ -40,4 +40,4 @@ for(const [author,profile] of Object.entries(authors)){assert(all.some(x=>x.auth
 for(const g of grammar){const work=all.find(x=>x.id===g[5]);assert(work&&work.original.join('').includes(g[4]),g[0]);}
 for(const id of Object.keys(notes))assert(all.some(x=>x.id===id),id);
 assert(all.filter(x=>x.jp).every(x=>notes[x.id]),'Japanese-source notes coverage');
-console.log('v1.22.0: 258 originals, 228 complete study drafts, 30 original-only records, 21 Japanese-source records, 19 author profiles, 27 grammar topics.');
+console.log('v1.22.0: 258 originals, 230 complete study drafts, 28 original-only records, 21 Japanese-source records, 19 author profiles, 27 grammar topics.');
