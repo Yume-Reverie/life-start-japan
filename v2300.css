@@ -64,3 +64,5 @@
 .v2300-publisher-entry{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(--ds-line)}
 .v2300-publisher-entry h3,.v2300-publisher-entry p{margin:0}
 .v2300-desk-reader{font-weight:700}
+
+.v2300-personal-link{display:grid;gap:8px;min-width:0;padding-block:10px;border-top:1px solid var(--ds-line)}.v2300-personal-link input{width:100%;min-width:0;box-sizing:border-box;min-height:44px}.v2300-personal-link button{min-height:44px}.v2300-personal-open{overflow-wrap:anywhere}
