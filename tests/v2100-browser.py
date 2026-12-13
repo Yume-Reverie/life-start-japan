@@ -471,7 +471,7 @@ try:
             page.locator('#v2300-saved-only').check()
             assert card.count()==1
             card.locator('[data-bookmark]').click()
-            page.locator('.v2300-saved input').uncheck()
+            page.locator('#v2300-saved-only').uncheck()
             page.locator('#v2300-query').fill('zzzz-no-book-xxxx')
             assert page.locator('.v2300-book').count()==0
             page.locator('#v2300-query').fill('')
