@@ -206,8 +206,20 @@ try:
             page.locator('.v1701-language-hub a[href="#textbook-library"]').click()
             page.locator('.v2300-book').first.wait_for()
             assert page.locator('.v2300-book').count()==18
-            assert page.locator('.v2300-count').inner_text().startswith('161 / 161')
+            assert page.locator('.v2300-count').inner_text().startswith('258 / 258')
             assert page.locator('#portal-nav a[href="#language-learning"]').get_attribute('aria-current')=='page'
+            page.locator('#v2300-reader-only').check()
+            assert page.locator('.v2300-count').inner_text().startswith('20 / 258')
+            assert page.locator('.v2300-book .v2300-reader').count()==18
+            assert page.locator('.v2300-book .v2300-reader').first.get_attribute('href')=='https://book.pep.com.cn/1284001101241/'
+            page.locator('#v2300-reader-only').uncheck()
+            page.locator('#v2300-scheme').select_option('54')
+            assert page.locator('.v2300-count').inner_text().startswith('97 / 258')
+            page.locator('#v2300-grade').select_option('6')
+            assert page.locator('#v2300-stage').input_value()=='middle'
+            assert page.locator('.v2300-book[data-book-id="54-6-upper-chinese-pep"]').count()==1
+            page.locator('#v2300-scheme').select_option('63')
+            assert page.locator('#v2300-stage').input_value()=='primary'
             page.locator('#v2300-grade').select_option('7')
             assert page.locator('#v2300-stage').input_value()=='middle'
             page.locator('#v2300-term').select_option('lower')
@@ -217,7 +229,7 @@ try:
             assert card.get_attribute('data-book-id')=='7-lower-chinese-pep'
             assert card.locator('a[href^="https://jc.pep.com.cn/"]').count()==1
             card.locator('[data-bookmark]').click()
-            page.locator('.v2300-saved input').check()
+            page.locator('#v2300-saved-only').check()
             assert card.count()==1
             card.locator('[data-bookmark]').click()
             page.locator('.v2300-saved input').uncheck()
