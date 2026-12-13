@@ -38,9 +38,9 @@ for(const x of partial){assert.equal(x.level,'text');assert.equal(x.paragraphDra
 const knowledge=fs.readFileSync('v2100.js','utf8');
 const readData=name=>JSON.parse(knowledge.match(new RegExp('const '+name+'=([\\s\\S]*?\\n[}\\]]);'))[1]);
 const authors=readData('V220_AUTHOR_PROFILES'),grammar=readData('V220_GRAMMAR'),notes=readData('V220_WORK_NOTES');
-assert.equal(Object.keys(authors).length,19);assert.equal(grammar.length,27);assert.equal(Object.keys(notes).length,43);
+assert.equal(Object.keys(authors).length,22);assert.equal(grammar.length,27);assert.equal(Object.keys(notes).length,47);
 for(const [author,profile] of Object.entries(authors)){assert(all.some(x=>x.author===author),author);assert(profile[4].startsWith('https://'));}
 for(const g of grammar){const work=all.find(x=>x.id===g[5]);assert(work&&work.original.join('').includes(g[4]),g[0]);}
 for(const id of Object.keys(notes))assert(all.some(x=>x.id===id),id);
 assert(all.filter(x=>x.jp).every(x=>notes[x.id]),'Japanese-source notes coverage');
-console.log('v1.22.0: 258 originals, 258 complete study drafts, 0 bilingual paragraph drafts, zero original-only records, 21 Japanese-source records, 19 author profiles, 27 grammar topics.');
+console.log('v1.22.0: 258 originals, 258 complete study drafts, 0 bilingual paragraph drafts, zero original-only records, 21 Japanese-source records, 22 author profiles, 27 grammar topics.');
