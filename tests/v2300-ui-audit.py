@@ -13,7 +13,7 @@ server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,d
 threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{server.server_port}/'
 report=[]
-focus={'tools','tools-budget','tools-rent','tools-work','tools-deadline','tools-han','tools-name','extra-tools','extra-tools-era','extra-tools-kana','extra-tools-forms','extra-tools-postal','extra-tools-calendar','extra-tools-renewal','textbook-library'}
+focus={'tools','tools-budget','tools-rent','tools-work','tools-deadline','tools-han','tools-name','extra-tools','extra-tools-era','extra-tools-kana','extra-tools-forms','extra-tools-postal','extra-tools-calendar','extra-tools-renewal','textbook-library','money-tools','date-tools','address-tools','document-tools','waste-tools','width-tools','my-life'}
 def go(page,route):
     page.evaluate("""async route=>{if(location.hash==='#'+route){applyRoute();return;}await new Promise(resolve=>{window.addEventListener('hashchange',resolve,{once:true});location.hash=route;});}""",route)
     page.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
@@ -72,6 +72,32 @@ try:
             page.locator('#lsj-kana-tab').click()
             assert page.locator('#lsj-kana-basic').is_visible()
             assert page.locator('#lsj-furigana').is_hidden()
+            # Exercise second-pass workspaces using the existing form logic.
+            go(page,'date-tools')
+            dates=page.locator('.lsj-secondary-input input[type=date]')
+            dates.nth(0).fill('2026-12-01')
+            dates.nth(1).fill('2026-12-14')
+            page.locator('.lsj-secondary-input input[type=number]').fill('30')
+            result=page.locator('.lsj-secondary-result')
+            assert '13' in result.inner_text() and '2026-12-31' in result.inner_text()
+            page.screenshot(path=str(out/f'date-result-{width}.png'),animations='disabled')
+            go(page,'address-tools')
+            inputs=page.locator('.lsj-secondary-input input')
+            inputs.nth(0).fill('Test')
+            inputs.nth(1).fill('100-0001')
+            inputs.nth(2).fill('東京都')
+            assert '100-0001' in page.locator('.lsj-secondary-result textarea').input_value()
+            page.screenshot(path=str(out/f'address-result-{width}.png'),animations='disabled')
+            go(page,'document-tools')
+            editor=page.locator('.lsj-document-editor')
+            editor.locator('select').select_option('1')
+            assert editor.locator('textarea').input_value()
+            assert editor.locator('.lsj-editor-actions button').count()==2
+            go(page,'width-tools')
+            pair=page.locator('.lsj-width-workspace')
+            pair.locator('textarea').first.fill('ＡＢＣ')
+            assert pair.locator('textarea').last.input_value()=='ABC'
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
             # Sample the redesigned page under all seven supported themes.
             for theme in ('editorial','washi','liquid','frost','aurora','modern','seiran'):
                 page.locator('#ds-theme-select').select_option(theme)
