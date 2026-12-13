@@ -65,16 +65,10 @@ try:
             assert page.locator('.v2100-char').count()==20
             assert page.locator('#portal-nav a[href="#language-learning"]').get_attribute('aria-current')=='page'
             page.locator('.v2100-controls input[type=search]').fill('')
-            page.locator('.v2100-controls select').nth(1).select_option('text')
-            assert page.locator('.v2100-result-count').inner_text()==f'{text_only} / {total}'
-            assert page.locator('.v2100-reading').count()==0
-            assert page.locator('.v2100-poem-choice').count()==min(20,text_only)
-            assert page.locator('.v2100-pager button').last.is_enabled()==(text_only>20)
-            if text_only>20:
-                page.locator('.v2100-pager button').last.click()
-                assert page.locator('.v2100-pager span').inner_text().startswith('2 /')
-            # Exercise real pagination independently of the shrinking unfinished subset.
-            page.locator('.v2100-controls select').nth(1).select_option('all')
+            assert page.locator('.v2100-summary').count()==0
+            assert page.locator('.v213-library-controls select').count()==4
+            assert page.locator('.v213-library-controls option[value="study"]').count()==0
+            assert page.locator('.v2100-result-count').inner_text()==f'{total} / {total}'
             assert page.locator('.v2100-pager button').last.is_enabled()
             first_ids=page.locator('.v2100-poem-choice').evaluate_all('(ns)=>ns.map(n=>n.dataset.poemId)')
             page.locator('.v2100-pager button').last.click()
@@ -83,16 +77,17 @@ try:
             assert len(second_ids)==min(20,total-20) and not set(first_ids).intersection(second_ids)
             page.locator('.v2100-pager button').first.click()
             assert page.locator('.v2100-pager span').inner_text().startswith('1 /')
-            page.locator('.v2100-controls select').nth(1).select_option('index')
-            assert page.locator('.v2100-result-count').inner_text()==f'{index_only} / {total}'
-            assert page.locator('.v2100-original').count()==0
+            page.locator('.v213-library-controls input').fill('zzzz-no-such-classic-xxxx')
+            assert page.locator('.v2100-result-count').inner_text()==f'0 / {total}'
+            assert page.locator('.v2100-poem-choice').count()==0
             assert page.locator('.v2100-reading').count()==0
-            page.locator('.v2100-controls select').nth(1).select_option('all')
-            page.locator('.v2100-controls select').nth(4).select_option('prose')
+            assert not page.locator('.v2100-pager button').last.is_enabled()
+            page.locator('.v213-library-controls input').fill('')
+            page.locator('.v213-library-controls select').nth(3).select_option('prose')
             page.locator('.v2100-controls input[type=search]').fill('陋室铭')
             assert page.locator('.v213-parallel-prose').is_visible()
             assert '山不在高' in page.locator('.v213-pair-original').first.inner_text()
-            page.locator('.v213-library-controls select').nth(4).select_option('all')
+            page.locator('.v213-library-controls select').nth(3).select_option('all')
             page.locator('.v213-library-controls input').fill('短歌行')
             page.locator('.v2100-poem-choice[data-poem-id="short-song"]').click()
             page.wait_for_function("() => {const e=document.querySelector('.v2100-title');const r=e.getBoundingClientRect();return r.top>=0&&r.top<innerHeight-120;}")
@@ -122,9 +117,9 @@ try:
             page.goto(base+'?lang=zh-CN#classical-poetry')
             page.locator('.v220-knowledge-card').first.locator('summary').click()
             page.locator('.v220-author-filter').filter(has_text='苏轼').click()
-            assert page.locator('.v213-library-controls select').nth(3).input_value()=='苏轼'
+            assert page.locator('.v213-library-controls select').nth(2).input_value()=='苏轼'
             assert page.locator('.v220-work-knowledge').count()==1
-            page.locator('.v213-library-controls select').nth(3).select_option('all')
+            page.locator('.v213-library-controls select').nth(2).select_option('all')
             page.locator('.v213-library-controls input').fill('赤壁赋')
             assert page.locator('.v2100-title h2').inner_text()=='赤壁赋'
             assert page.locator('.v213-parallel-prose').count()==1
@@ -141,6 +136,14 @@ try:
             page.locator('.v220-knowledge-card').nth(1).locator('summary').click()
             assert page.locator('.v220-grammar-item').count()==27
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+            for title,work_id,rows in [('过秦论','qin-essay',5),('谏逐客书','expulsion',5),('滕王阁序','teng-pavilion',7),('上枢密韩太尉书','han-letter',4)]:
+                page.locator('.v213-library-controls input').fill(title)
+                page.locator(f'.v2100-poem-choice[data-poem-id="{work_id}"]').click()
+                assert page.locator('.v213-pair').count()==rows,work_id
+                for layer in ('original','pinyin','kun','ja','zh'):
+                    assert page.locator(f'.v213-pair [data-reading-kind="{layer}"]').count()==rows,(work_id,layer)
+                assert page.locator('.v213-pair [data-reading-kind="ja"] ruby').count()>0,work_id
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(work_id,width)
             page.goto(base+'?lang=ja#my-life')
             assert page.locator('#v15-expiry .v220-action-link').inner_text()=='更新ガイド →'
             assert page.locator('#v220-backup .v220-actions button').count()==3
