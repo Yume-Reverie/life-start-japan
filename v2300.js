@@ -19,7 +19,7 @@ let v2300Filters={scheme:'all',stage:'all',grade:'all',term:'all',subject:'all',
 function v2300External(url,label){const a=link(url,label+' ↗','guide-link');a.target='_blank';a.rel='noopener noreferrer';return a;}
 function v2300Matches(b,f,saved){return (f.scheme==='all'||b.scheme===f.scheme)&&(!f.reader||!!b.reader)&&(f.stage==='all'||b.stage===f.stage)&&(f.grade==='all'||String(b.grade)===f.grade)&&(f.term==='all'||b.term===f.term)&&(f.subject==='all'||b.subject===f.subject)&&(f.publisher==='all'||b.publisher===f.publisher)&&(!f.saved||saved.includes('textbook:'+b.id))&&(!f.query||f.query.trim().split(/\s+/u).every(term=>v2300Search(v2300BookHay(b)).includes(v2300Search(term))));}
 
-/* Private local PDF viewer. No remote textbook URL, upload or durable file storage. */
+/* Private local PDF viewer plus explicitly licensed, same-origin PDF copies. */
 let v2300DisposePdf=()=>{};
 let v2300PdfModule=null;
 function v2300LocalReader(root){
@@ -45,6 +45,24 @@ function v2300LocalReader(root){
  file.onchange=()=>open(file.files[0]);pageInput.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();jump.click();}};zoom.onchange=draw;let timer;const resize=()=>{clearTimeout(timer);if(doc&&zoom.value==='fit')timer=setTimeout(draw,150);};window.addEventListener('resize',resize);v2300DisposePdf=()=>{disposed=true;seq++;clearTimeout(timer);window.removeEventListener('resize',resize);release();};
  tools.append(prev,pageInput,total,jump,next,zoom);readText.append(el('summary','',L('本页可提取文字','ページの抽出テキスト','Extractable page text')),transcript);
  section.append(el('h2','',L('站内PDF阅读器','サイト内PDFビューアー','In-site PDF reader')),el('p','muted',L('选择你有权使用的本地教材PDF，即可在此翻页、跳页与缩放（最大100 MB）。文件只在本机浏览器处理，不上传或保存；离开此页面后需重新选择。目录中的官方电子教材仍使用出版社阅读入口。','利用権限のあるPDFを端末から選択すると、ページ移動・拡大ができます（最大100 MB）。ファイルは端末内のみで処理され、送信・保存しません。離れると再選択が必要です。公式教材は提供元の閲覧先を利用します。','Choose a PDF you are entitled to use (up to 100 MB). Read, jump and zoom locally; no file upload or storage. Re-select after leaving this page. Official textbooks remain external links.')),file,name,close,status,tools,viewport,readText,v2300External('assets/pdf-reader/LICENSE','PDF.js 5.4.624 · Apache-2.0'));root.append(section);sync();
+ return entry=>{const url=new URL('assets/oer/pdf-mirrors/'+entry.id+'.pdf',document.baseURI);if(url.origin!==location.origin||!/^sbc-(0087|0327)$/.test(entry.id)||!entry.available||!Number.isSafeInteger(entry.bytes)||entry.bytes<=0||entry.bytes>20*1024*1024)return;file.value='';section.scrollIntoView({block:'start'});return open({name:entry.title+' · '+entry.license,size:entry.bytes,arrayBuffer:async()=>{const res=await fetch(url,{redirect:'error'});if(!res.ok)throw Error('Mirror unavailable');const bytes=await res.arrayBuffer();if(bytes.byteLength!==entry.bytes)throw Error('Mirror size mismatch');const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');if(digest!==entry.sha256)throw Error('Mirror integrity mismatch');return bytes;}});};
+}
+
+/* Licensed PDF shelf: only built, same-origin copies of reviewed files. */
+function v2300MirrorShelf(root,openPdf){
+ const L=v2300L,section=el('section','v15-panel v2300-oer'),status=el('p','muted'),cards=el('div','v2300-platform-results'),load=el('button','secondary',L('载入开放PDF书架','公開PDF書架を読み込む','Load open PDF shelf'));
+ section.id='v2300-mirror-shelf';status.id='v2300-mirror-status';status.setAttribute('role','status');load.type='button';load.id='v2300-mirror-load';
+ section.append(el('h2','',L('开放PDF图书馆 · 本站镜像','公開PDFライブラリー・サイト内配信','Open PDF library · hosted copies')),el('p','muted',L('仅收录明确允许再分发的原始PDF，保留署名和原许可。首批为中文分级阅读补充资料，并非中国大陆官方教材。未取得转载授权的官方教材仍保留官方入口。','再配布が認められた原本PDFのみ。出典とライセンスを保持します。初回は中国語の補助読本で、中国大陸の公式教科書ではありません。','Only original PDFs with redistribution permission, retaining credits and licenses. The first items are supplementary Chinese graded readers, not official mainland textbooks.')),load,status,cards);
+ const ids={'sbc-0087':'https://storybookscanada.ca/stories/zh/0087/','sbc-0327':'https://storybookscanada.ca/stories/zh/0327/'};
+ load.onclick=async()=>{load.disabled=true;status.textContent=L('正在载入书目…','書目を読み込み中…','Loading catalog…');try{
+  const r=await fetch(new URL('assets/oer/pdf-mirrors/index.json',document.baseURI));if(!r.ok)throw Error('Catalog unavailable');const data=await r.json();if(data.schema!==1||!Array.isArray(data.entries))throw Error('Invalid catalog');
+  if(!section.isConnected)return;
+  const rows=data.entries.filter(x=>Object.hasOwn(ids,x.id)&&x.source===ids[x.id]&&x.license==='CC BY 3.0'&&x.licenseUrl==='https://creativecommons.org/licenses/by/3.0/');
+  const ready=x=>x.available===true&&Number.isSafeInteger(x.bytes)&&x.bytes>0&&x.bytes<=20*1024*1024&&/^[a-f0-9]{64}$/.test(x.sha256);
+  cards.replaceChildren();status.textContent=rows.filter(ready).length+' / '+rows.length+' '+L('本站PDF可读','サイト内閲覧可能','PDFs hosted');
+  for(const x of rows){const card=el('article','v15-panel v2300-mirror-card');card.dataset.mirrorId=x.id;const title=el('h3','',x.title);title.lang='zh-CN';card.append(title,el('p','muted',L('中文分级阅读 · 第1级','中国語補助読本・レベル1','Chinese graded reader · Level 1')+' · '+x.pages+' '+L('页','ページ','pages')),el('p','muted',L('作者：','著者：','Author: ')+x.author+' · '+L('插图：','挿絵：','Illustrator: ')+x.illustrator+' · '+L('译者：','翻訳：','Translator: ')+x.translator),el('p','muted',x.attribution+' · '+x.license),v2300External(x.source,L('原始作品与署名','原典・クレジット','Original and credits')),v2300External(x.licenseUrl,x.license));if(ready(x)){const actions=el('div','v2300-actions'),read=el('button','primary v2300-mirror-read',L('站内阅读PDF','サイト内で読む','Read PDF here')),download=link('assets/oer/pdf-mirrors/'+x.id+'.pdf',L('下载原始PDF','原本PDFを保存','Download original PDF'),'guide-link');read.type='button';read.onclick=()=>openPdf(x);download.download=x.id+'.pdf';actions.append(read,download);card.append(actions);}else card.append(el('p','muted',L('本次构建未能取得原始PDF；可访问原站。','今回のビルドではPDFを取得できませんでした。原典をご利用ください。','This build could not retrieve the original PDF; use the source site.')));cards.append(card);}
+ }catch{status.textContent=L('镜像目录暂不可用。','ミラー目録を取得できません。','Mirror catalog unavailable.');}finally{load.disabled=false;}};
+ root.insertBefore(section,root.querySelector('#v2300-oer')||null);
 }
 
 /* National approved series, distinct from school adoption records and reader links. */
@@ -141,7 +159,7 @@ function v2300PlatformIndex(root,open){
 
 
 /* Mixed-source library: official candidates, open educational materials, and a
- * permission-gated iframe. Never load mirror PDFs or bypass frame restrictions. */
+ * permission-gated iframe. Never load unauthorized PDFs or bypass frame restrictions. */
 function v2300EmbedAllowed(value,kind){
  try{const u=new URL(value);if(u.protocol!=='https:'||u.username||u.password||u.port)return false;
  const policy=V2300_TEXTBOOKS.oer.embedPolicy[kind]||[];
@@ -221,7 +239,7 @@ function v2300Library(root){
  const portals=el('section','v2300-portals');for(const [key,z,j,e,descZ,descJ,descE] of [['national','国家中小学智慧教育平台','国家中小学校智慧教育プラットフォーム','National Smart Education Platform','多出版社、多学段；在官方目录选择具体册次。','複数出版社・学段。公式目録で巻を選択。','Multiple publishers; select a volume on the official site.'],['pep','人民教育出版社','人民教育出版社','People’s Education Press','官方电子教材分类；实际阅读条件以原站为准。','公式電子教科書の分類。閲覧条件は提供元に従います。','Official textbook categories; access depends on the provider.']]){
  const card=el('article','v15-panel v2300-portal');card.append(el('h2','',L(z,j,e)),el('p','muted',L(descZ,descJ,descE)),v2300External(D.sources[key].url,L('打开官方平台','公式サイトを開く','Open official platform')));portals.append(card);}root.append(portals);
  const quick=el('details','v2300-notice');quick.append(el('summary','',L('人教社官方电子教材分科入口（23项）','人教社の教科別公式入口（23件）','PEP subject entrances (23)')));
- for(const stage of ['primary','middle']){const group=el('div','v2300-entrances');group.append(el('h3','',v2300Stage(stage)));for(const item of D.entries.filter(x=>x.stage===stage))group.append(v2300External(item.url,v2300Subject(item.subject)));quick.append(group);}root.append(quick);const openEmbedded=v2300EmbeddedReader(root);v2300Oer(root,openEmbedded);v2300CommunityBooks(root,openEmbedded);v2300PlatformIndex(root,openEmbedded);v2300PublisherEntrances(root);v2300NationalSeries(root);const openDesk=v2300ReadingDesk(root,openEmbedded);v2300LocalReader(root);
+ for(const stage of ['primary','middle']){const group=el('div','v2300-entrances');group.append(el('h3','',v2300Stage(stage)));for(const item of D.entries.filter(x=>x.stage===stage))group.append(v2300External(item.url,v2300Subject(item.subject)));quick.append(group);}root.append(quick);const openEmbedded=v2300EmbeddedReader(root);v2300Oer(root,openEmbedded);v2300CommunityBooks(root,openEmbedded);v2300PlatformIndex(root,openEmbedded);v2300PublisherEntrances(root);v2300NationalSeries(root);const openDesk=v2300ReadingDesk(root,openEmbedded);const openPdf=v2300LocalReader(root);v2300MirrorShelf(root,openPdf);
  const controls=el('section','v2300-controls'),q=el('input'),results=el('div','v2300-results'),status=el('p','muted v2300-count'),pages=el('div','v2300-pages');q.type='search';q.placeholder=L('搜索语文、七年级、人教版、北师大…','教科・学年・出版社を検索…','Search subject, grade or publisher…');q.setAttribute('aria-label',q.placeholder);q.value=v2300Filters.query;q.id='v2300-query';controls.append(q);
  const fields={};function select(key,label,items){const s=el('select');s.id='v2300-'+key;s.setAttribute('aria-label',label);for(const [value,title] of [['all',label+' · '+L('全部','すべて','All')],...items]){const o=el('option','',title);o.value=value;s.append(o);}s.value=v2300Filters[key];fields[key]=s;controls.append(s);return s;}
  select('scheme',L('学制','学制','School system'),['63','54'].map(k=>[k,v2300Scheme(k)]));
