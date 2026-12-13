@@ -4,7 +4,7 @@
 
 - Complete all 155 indexed Chinese curriculum poetry selections, all 22 junior-high prose selections, and all 23 extra-literary poetry selections. All 258 original texts and selected excerpts now have complete study-reference layers; all 37 senior-high prose selections are covered.
 - Remove redundant completion statistics and status filter; retain the four catalog filters, search, pagination, and knowledge links. Add author collections and context notes for the final prose selections. Reference kundoku and paragraph translations remain subject to expert review.
-- Add 19 author or classic profiles, 27 grammar topics and 43 work-specific knowledge notes, including all 21 documented Japanese textbook/supplement selections. Add author and grammar links and paragraph-aligned bilingual reading.
+- Add 22 author or classic profiles, 27 grammar topics and 47 work-specific knowledge notes, including all 21 documented Japanese textbook/supplement selections. Add author and grammar links and paragraph-aligned bilingual reading.
 - Localize backup file selection and align residence renewal actions across responsive themes. Expand regression coverage. Translations and reference kundoku remain subject to editorial review.
 
 ## v1.21.4 — Classical Literature Bilingual Study
