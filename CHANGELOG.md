@@ -2,7 +2,7 @@
 
 ## v1.23.0 — Chinese Textbook Library (development)
 
-- Add 161 sourced school-adoption catalog records across grades 1–9 and 23 publisher subject entrances. Filter by stage, grade, volume, subject and publisher; bookmark and search; link to official reader catalogs and classical literature. No textbook mirrors or verified individual reader URLs yet.
+- Add 258 sourced school-adoption records (161 in the 6+3 system and 97 in the 5+4 system), 23 publisher subject entrances and 20 publisher-listed individual reader links. Filter by school system, stage, grade, volume, subject, publisher/edition and individual-link availability. Reader accessibility and edition match remain unverified; no textbook mirrors.
 
 ## v1.22.0 — Classical Literature Learning System
 
