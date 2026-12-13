@@ -235,7 +235,7 @@ try:
             assert page.locator('.v2300-count').inner_text().startswith('327 / 327')
 
             courses=page.locator('#v2300-open-courses')
-            assert courses.locator('.lsj-open-course-card').count()==6
+            assert courses.locator('.lsj-open-course-card').count()==10
             courses.locator('#v2300-course-subject').select_option('physics')
             assert courses.locator('.lsj-open-course-card').count()==1
             assert courses.locator('a[href^="https://zh.wikibooks.org/wiki/"]').count()==1
@@ -508,9 +508,13 @@ try:
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
             assert page.locator('#portal-nav a[href="#language-learning"]').get_attribute('aria-current')=='page'
             page.locator('#v2300-reader-only').check()
-            assert page.locator('.v2300-count').inner_text().startswith('20 / 327')
-            assert page.locator('.v2300-book .v2300-reader').count()==18
-            assert page.locator('.v2300-book .v2300-reader').first.get_attribute('href')=='https://book.pep.com.cn/1284001101241/'
+            assert page.locator('.v2300-count').inner_text().startswith('213 / 327')
+            first=page.locator('.v2300-book[data-book-id="1-upper-ethics-pep"]')
+            assert first.locator('.v2310-national').get_attribute('href').startswith('https://basic.smartedu.cn/tchMaterial/detail?')
+            assert first.locator('.v2310-kebiao').get_attribute('href')=='https://www.kebiao.org/textbooks/ed_f7992bf9ce09b3760ce8'
+            assert first.locator('.v2310-card-sources a[href="https://book.pep.com.cn/1284001101241/"]').count()==1
+            assert not first.locator('.v2310-card-sources').evaluate('(e)=>e.open')
+            assert first.locator('.v2310-card-sources a[href="https://book.pep.com.cn/1284001101241/"]').is_hidden()
             page.locator('#v2300-reader-only').uncheck()
             page.locator('#v2300-scheme').select_option('54')
             assert page.locator('.v2300-count').inner_text().startswith('166 / 327')
@@ -529,6 +533,10 @@ try:
             card.locator('.v2300-detail-open').click()
             detail=page.locator('#v2300-book-detail')
             assert detail.is_visible() and detail.get_attribute('data-book-id')=='7-lower-chinese-pep'
+            assert detail.evaluate('(e)=>e.open && e.matches(":modal")')
+            assert detail.locator('.v2310-national').count()==1
+            assert detail.locator('.v2310-kebiao').count()==1
+            detail.locator('.v2300-personal-link > summary').click()
             personal=page.locator('#v2300-personal-url')
             personal.fill('https://book.pep.com.cn.evil.example/1284001101241/')
             page.locator('#v2300-personal-save').click()
@@ -549,6 +557,8 @@ try:
             page.locator('.v2300-recent-book').click()
             assert page.locator('#v2300-progress-page').input_value()=='23'
             assert page.locator('#v2300-book-detail').get_attribute('data-book-id')=='7-lower-chinese-pep'
+            assert detail.evaluate('(e)=>e.open')
+            assert detail.locator('.v2300-personal-link').evaluate('(e)=>e.open')
             assert page.locator('#v2300-personal-open').count()==1
             assert '00000000-0000-4000-8000-000000000001' in page.locator('#v2300-personal-url').input_value()
             page.locator('#v2300-personal-clear').click()
@@ -561,7 +571,10 @@ try:
             page.locator('#v2300-term').select_option('lower')
             page.locator('#v2300-subject').select_option('chinese')
             assert card.get_attribute('data-book-id')=='7-lower-chinese-pep'
-
+            card.locator('.v2300-detail-open').click()
+            page.keyboard.press('Escape')
+            assert detail.is_hidden()
+            assert card.locator('.v2300-detail-open').evaluate('(e)=>document.activeElement===e')
             assert card.locator('a[href^="https://jc.pep.com.cn/"]').count()==1
             card.locator('[data-bookmark]').click()
             page.locator('#v2300-saved-only').check()
