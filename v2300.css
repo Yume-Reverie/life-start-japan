@@ -349,7 +349,7 @@ body:is([data-page=my-life],[data-page=smart-life]) #v15-page .v17-number{backgr
 
 /* v1.23.1 — tighter dashboard, useful workspaces and accessible volume dialog. */
 body[data-page=my-life] #v15-page .v15-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
-body[data-page=my-life] #v15-page .v15-metric{min-height:0!important;justify-content:start;align-content:center;gap:3px!important;padding:10px 14px!important}
+body[data-page=my-life] #v15-page .v15-metric{min-height:0!important;height:auto!important;justify-content:start;align-content:center;gap:3px!important;padding:10px 14px!important}
 body[data-page=my-life] #v15-page .v15-metric span{font-size:.79rem;line-height:1.4}
 body[data-page=my-life] #v15-page .v15-metric strong{font-size:clamp(1.12rem,2.1vw,1.55rem)!important;line-height:1.25}
 body:is([data-page=my-life],[data-page=smart-life]) #v15-page>.v15-panel{margin:9px 0!important;padding:clamp(12px,1.5vw,19px)!important;min-height:0}
@@ -367,7 +367,7 @@ body[data-page=my-life] #v15-page .v1400-dashboard h2{margin:0 8px 0 0!important
 #v15-expiry .v2310-expiry-summary{display:grid;align-content:center;gap:5px;padding:10px 14px;border-radius:var(--ds-radius);background:var(--ds-soft);border:1px solid var(--ds-line);min-width:0}
 #v15-expiry .v2310-expiry-summary strong{font-size:1.25rem;color:var(--ds-accent);overflow-wrap:anywhere}
 #v15-expiry .v2310-expiry-actions{gap:6px}
-#v15-expiry .v2310-expiry-actions>*{margin:0!important;width:auto!important;min-height:40px}
+#v15-expiry .v2310-expiry-actions>*{margin:0!important;width:auto!important;min-height:44px}
 #v15-page .v2310-budget-fields,#v15-page .v2310-kit-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-width:820px}
 #v15-page .v2310-budget-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0}
 #v15-page .v2310-budget-actions button{margin:0!important;min-height:42px}
@@ -389,7 +389,7 @@ body[data-page=my-life] #v15-page .v1400-dashboard h2{margin:0 8px 0 0!important
 #v15-page .v2300-book .v2300-cover strong{font-size:.78rem;line-height:1.35}
 #v15-page .v2300-book .v2300-book-copy h3{margin:3px 0!important}
 #v15-page .v2310-card-actions{gap:6px;margin:4px 0}
-#v15-page :is(.v2310-card-actions,.v2310-reading-option) :is(a,button){margin:0!important;min-height:42px;padding:7px 10px;box-sizing:border-box;white-space:normal;line-height:1.45;overflow-wrap:anywhere}
+#v15-page :is(.v2310-card-actions,.v2310-reading-option) :is(a,button){margin:0!important;min-height:44px;padding:7px 10px;box-sizing:border-box;white-space:normal;line-height:1.45;overflow-wrap:anywhere}
 #v15-page .v2310-national{background:var(--ds-action)!important;color:var(--ds-on-action)!important;border:1px solid var(--ds-action)!important;border-radius:var(--ds-radius);font-weight:650;text-decoration:none}
 #v15-page .v2310-kebiao{background:var(--ds-soft)!important;color:var(--ds-text)!important;border:1px solid var(--ds-line);border-radius:var(--ds-radius);text-decoration:none}
 #v15-page .v2310-card-sources,#v15-page .v2310-source-details{border-top:1px solid var(--ds-line);padding:6px 0;min-width:0}
@@ -409,7 +409,7 @@ body[data-page=my-life] #v15-page .v1400-dashboard h2{margin:0 8px 0 0!important
 #v15-page .v2310-progress-card h4{margin:0 0 9px}
 #v15-page .v2310-progress-card .v2300-progress-form{display:grid;grid-template-columns:minmax(75px,.7fr) minmax(100px,1fr) auto;align-items:end;gap:8px}
 #v15-page .v2310-progress-card input,#v15-page .v2310-detail-dialog input[type=url]{width:100%!important;min-width:0;min-height:42px;border:1px solid var(--ds-line)!important;background:var(--ds-surface)!important;color:var(--ds-text)!important;border-radius:var(--ds-radius);padding:9px}
-#v15-page .v2310-progress-card .v2300-actions button{margin:0!important;min-height:42px}
+#v15-page .v2310-progress-card .v2300-actions button{margin:0!important;min-height:44px}
 #v15-page .v2310-detail-dialog .v2300-personal-link{display:block;padding:8px 0}
 #v15-page .v2310-detail-dialog .v2300-personal-link[open]{display:grid;gap:8px}
 #v15-page .v2310-detail-dialog p:empty,#v15-page .v2310-detail-dialog .v2300-personal-open:empty,#v15-page .v2300-local-reader p:empty{display:none!important}
