@@ -8,6 +8,28 @@ for name in ('V2100_POEMS','V2100_LITERATURE'):
     match=re.search(r'const '+name+r'\s*=\s*(\[[\s\S]*?\n\]);',source)
     assert match is not None,name
     works.extend(json.loads(match.group(1)))
+def local_pdf_fixture():
+    # Original synthetic two-page fixture. No textbook material or network requests.
+    def stream(text):
+        payload=f'BT /F1 24 Tf 40 200 Td ({text}) Tj ET'.encode('ascii')
+        return b'<< /Length '+str(len(payload)).encode()+b' >>\nstream\n'+payload+b'\nendstream'
+    objects=[
+        b'<< /Type /Catalog /Pages 2 0 R >>',
+        b'<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >>',
+        b'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 300] /Resources << /Font << /F1 5 0 R >> >> /Contents 6 0 R >>',
+        b'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 300] /Resources << /Font << /F1 5 0 R >> >> /Contents 7 0 R >>',
+        b'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+        stream('Local reader page one'),stream('Local reader page two')]
+    pdf=b'%PDF-1.4\n';offsets=[0]
+    for i,obj in enumerate(objects,1):
+        offsets.append(len(pdf))
+        pdf+=str(i).encode()+b' 0 obj\n'+obj+b'\nendobj\n'
+    start=len(pdf)
+    pdf+=b'xref\n0 '+str(len(offsets)).encode()+b'\n0000000000 65535 f \n'
+    for offset in offsets[1:]:
+        pdf+=f'{offset:010d} 00000 n \n'.encode()
+    return pdf+b'trailer\n<< /Size '+str(len(offsets)).encode()+b' /Root 1 0 R >>\nstartxref\n'+str(start).encode()+b'\n%%EOF\n'
+
 total=len(works)
 shared=sum(bool(w.get('cn') and w.get('jp')) for w in works)
 text_only=sum(w['level']=='text' for w in works)
@@ -207,6 +229,29 @@ try:
             page.locator('.v2300-book').first.wait_for()
             assert page.locator('.v2300-book').count()==18
             assert page.locator('.v2300-count').inner_text().startswith('327 / 327')
+
+            if width==390:
+                pdf=page.locator('#v2300-pdf-file')
+                pdf.set_input_files({'name':'local-reader-test.pdf','mimeType':'application/pdf','buffer':local_pdf_fixture()})
+                canvas=page.locator('#v2300-pdf-viewport canvas')
+                canvas.wait_for(timeout=60000)
+                assert page.locator('#v2300-pdf-total').inner_text()=='/ 2'
+                assert page.locator('#v2300-pdf-prev').is_disabled()
+                assert page.locator('#v2300-pdf-page').input_value()=='1'
+                page.locator('#v2300-pdf-next').click()
+                page.wait_for_function("document.querySelector('#v2300-pdf-status').textContent.includes('第 2 页')")
+                assert page.locator('#v2300-pdf-next').is_disabled()
+                page.locator('.v2300-pdf-text summary').click()
+                page.wait_for_function("document.querySelector('.v2300-pdf-text pre').textContent.includes('Local reader page two')")
+                page.locator('#v2300-pdf-page').fill('1')
+                page.locator('#v2300-pdf-jump').click()
+                page.wait_for_function("document.querySelector('#v2300-pdf-status').textContent.includes('第 1 页')")
+                page.locator('#v2300-pdf-zoom').select_option('2')
+                page.wait_for_function("document.querySelector('#v2300-pdf-viewport canvas')?.style.width==='600px'")
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+                page.locator('#v2300-pdf-close').click()
+                assert page.locator('#v2300-pdf-viewport').is_hidden()
+                assert pdf.input_value()==''
             assert page.locator('#portal-nav a[href="#language-learning"]').get_attribute('aria-current')=='page'
             page.locator('#v2300-reader-only').check()
             assert page.locator('.v2300-count').inner_text().startswith('20 / 327')
