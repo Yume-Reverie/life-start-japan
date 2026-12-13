@@ -229,6 +229,42 @@ try:
             page.locator('.v2300-book').first.wait_for()
             assert page.locator('.v2300-book').count()==18
             assert page.locator('.v2300-count').inner_text().startswith('327 / 327')
+
+            community=page.locator('#v2300-community-catalog')
+            community.locator('summary').click()
+            assert community.locator('.v2300-community-card').count()==12
+            community.locator('#v2300-community-subject').select_option('语文')
+            community.locator('#v2300-community-grade').select_option('1')
+            assert community.locator('.v2300-community-card').count()==2
+            assert community.locator('.v2300-community-official').count()==2
+            assert community.locator('.v2300-community-official').first.get_attribute('href').endswith('subCatalog=dzjc')
+            assert community.locator('.v2300-frame-open').count()==0
+            community.locator('summary').click()
+            if width==390:
+                # Test the actual local OER renderer with the committed attributed seed.
+                seed=(root/'assets/oer/libremath-seed.json').read_text(encoding='utf-8')
+                page.route('**/assets/oer/libremath.json',lambda route:route.fulfill(status=200,content_type='application/json',body=seed))
+                page.locator('#v2300-oer-load').click()
+                page.locator('.v2300-oer-card').first.wait_for()
+                assert page.locator('.v2300-oer-card').count()==3
+                page.locator('#v2300-oer-query').fill('凑十法')
+                assert page.locator('.v2300-oer-card').count()==1
+                page.locator('.v2300-oer-read').click()
+                assert page.locator('#v2300-oer-detail').is_visible()
+                assert 'CC BY 4.0' in page.locator('#v2300-oer-detail').inner_text()
+                assert page.locator('#v2300-oer-detail a[href^="https://basic.smartedu.cn/"]').count()>0
+                assert page.evaluate("!v2300EmbedAllowed('https://basic.smartedu.cn/tchMaterial/detail?contentId=test','official')")
+                assert page.evaluate("!v2300EmbedAllowed('https://libremath.cn.evil.example/','open')")
+                # Frame behavior tested using a local mock; not proof of external framing headers.
+                page.route('https://libremath.cn/**',lambda route:route.fulfill(status=200,content_type='text/html',body='<html><body>OER frame fixture</body></html>'))
+                page.locator('#v2300-oer-detail .v2300-frame-open').click()
+                frame=page.locator('#v2300-embedded-reader iframe')
+                assert frame.is_visible() and frame.get_attribute('sandbox')=='allow-scripts'
+                assert frame.get_attribute('src').startswith('https://libremath.cn/')
+                assert page.locator('#v2300-embedded-reader a[href^="https://libremath.cn/"]').count()==1
+                page.locator('#v2300-embedded-reader button').click()
+                assert page.locator('#v2300-embedded-reader').is_hidden()
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
             platform=page.locator('#v2300-platform-index')
             assert platform.locator('.v2300-platform-card').count()==12
             platform.locator('#v2300-platform-stage').select_option('小学（五•四学制）')
