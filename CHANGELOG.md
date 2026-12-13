@@ -2,6 +2,8 @@
 
 ## v1.23.0 — Chinese Textbook Library (development)
 
+- Add 946 individually indexed national platform detail-page candidates from an attributed third-party June 2026 catalog snapshot. Ordinary official page navigation only; no file access, mirroring, embedding, or verified availability claims. Filter by stage, subject, edition, grade, volume and title.
+
 - Add locally saved official textbook page bookmarks with strict HTTPS domain/path validation and removal of extraneous query parameters; add regional platform and historical notice links. Document the official publisher licensing/integration route and an unsent authorization inquiry. No authorized in-site publisher volumes added.
 
 - Add a per-volume reading desk with official sources, manual page/status notes, recent books and local record deletion; no external tracking or PDF persistence. Add one BNU digital textbook product entrance and two separately labeled historical notices, not additional verified reader URLs.
