@@ -54,3 +54,16 @@ assert.equal(index.records.filter(a=>a[0]==='初中（五•四学制）').lengt
 assert.equal(new Set(index.records.map(a=>a[1])).size,22);
 assert(fs.readFileSync('assets/textbook-index-license.txt','utf8').includes('Copyright (c) 2025 Textbook Library Contributors'));
 console.log('946 third-party resource-ID candidates, no remote file URLs, and upstream index license validated.');
+
+assert.equal(D.communityCatalog.records.length,181);
+assert.equal(D.communityCatalog.snapshot,'2026-12-13');
+const communityLinks=D.communityCatalog.records.filter(x=>x.official);
+assert.equal(communityLinks.length,158);
+const officialIds=new Set(communityLinks.map(x=>new URL(x.official).searchParams.get('contentId')));
+assert.equal(officialIds.size,158);
+assert.equal([...officialIds].filter(id=>index.records.some(x=>x[5]===id)).length,50);
+for(const b of D.communityCatalog.records){assert(b.grade>=1&&b.grade<=9&&b.edition&&b.subject);assert(!b.pdf&&!b.path&&!b.download);if(b.official){const u=new URL(b.official);assert.equal(u.origin,'https://basic.smartedu.cn');assert.equal(u.pathname,'/tchMaterial/detail');assert.equal(u.searchParams.get('subCatalog'),'dzjc');}}
+assert.equal(D.oer.license,'CC BY 4.0');assert.equal(D.oer.embedPolicy.official.length,0);
+assert(D.oer.embedPolicy.open.every(p=>p.license==='CC BY 4.0'&&p.evidence.startsWith('https://')));
+const oerSeed=JSON.parse(fs.readFileSync('assets/oer/libremath-seed.json','utf8'));assert.equal(oerSeed.entries.length,3);assert.equal(oerSeed.mode,'adapted-seed');assert(oerSeed.entries.every(e=>e.url.startsWith('https://libremath.cn/')&&e.summary&&e.examples));
+console.log('181 community bibliographic records, 158 official candidates, 108 new resource IDs; OER source and embed policy validated.');
