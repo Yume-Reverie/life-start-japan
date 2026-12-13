@@ -337,3 +337,12 @@ body:is([data-page=my-life],[data-page=smart-life]) #v15-page .v17-number{backgr
  #v15-page .lsj-service-tabs button{flex:1 1 44%;min-height:44px}
  #v15-page .v2020-service-card p{font-size:.86rem}
 }
+
+/* The installed local directory supersedes the original v17 local renderer. */
+#v15-page .v110-area-controls{padding:12px;background:var(--ds-soft);border:1px solid var(--ds-line);border-radius:var(--ds-radius);gap:10px}
+#v15-page .v110-region-header{padding:14px;background:var(--ds-soft);border:1px solid var(--ds-line);border-radius:var(--ds-radius);margin-bottom:12px}
+#v15-page .v110-region-header h2{font-size:clamp(1.15rem,2vw,1.5rem);margin:6px 0}
+#v15-page .v110-service-card{background:var(--ds-surface)!important;border-color:var(--ds-line)!important;min-width:0;padding:12px;line-height:1.6}
+#v15-page .v110-service-card small{color:var(--ds-muted);overflow-wrap:anywhere}
+#v15-page .v110-directory-grid{gap:8px;min-width:0}
+@media(max-width:760px){#v15-page .v110-area-controls{align-items:stretch}}
