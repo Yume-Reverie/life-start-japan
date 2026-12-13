@@ -98,3 +98,13 @@
 .v2300-number-explorer input[type=range]{width:100%;min-width:0}
 .v2300-number-axis{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));border-bottom:2px solid currentColor;text-align:center;font-size:clamp(10px,2.8vw,14px)}
 .v2300-number-axis span{padding:6px 0;min-width:0}.v2300-number-axis span.selected{font-weight:700;background:var(--ds-accent,#567c76);color:white;border-radius:4px 4px 0 0}
+
+/* PDF document tools, bounded to the reading panel. */
+.v2300-pdf-extras{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.v2300-pdf-extras summary{cursor:pointer;padding-block:8px}
+.v2300-pdf-extras .v2300-pdf-tools input[type=search]{flex:1 1 180px;width:auto;max-width:100%;min-width:0}
+.v2300-pdf-outline,.v2300-pdf-search-results{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;max-height:16rem;overflow:auto}
+.v2300-pdf-outline h3,.v2300-pdf-outline p{width:100%}
+.v2300-pdf-outline button,.v2300-pdf-search-results button{max-width:100%;white-space:normal;overflow-wrap:anywhere;min-height:44px}
+.v2300-local-reader:fullscreen{overflow:auto;background:var(--paper,#fff);padding:16px;box-sizing:border-box}
+.v2300-local-reader:fullscreen .v2300-pdf-viewport{max-height:72vh}
