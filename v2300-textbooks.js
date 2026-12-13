@@ -83,6 +83,50 @@ const V2300_TEXTBOOKS={
       "name": "教育部 · 国家智慧教育平台数字教育资源入库出库管理规范",
       "url": "https://www.moe.gov.cn/srcsite/A16/s3342/202407/t20240703_1139249.html",
       "date": "2024-07-03"
+    },
+    "pepSdk": {
+      "name": "人教数字出版有限公司 · 数字教材垂直服务平台",
+      "url": "https://szgs.pep.com.cn/cpzx/jjfa/202509/t20250919_2003826.html",
+      "date": "2025-09-10"
+    },
+    "pepDigitalTerms": {
+      "name": "人教数字教材 · 数字教材使用协议",
+      "url": "https://czpt.mypep.cn/pep.html",
+      "date": "2026-12-14",
+      "dateType": "retrieved"
+    },
+    "shDigitalNotice": {
+      "name": "上海市教委 · 关于电子教材建议的答复",
+      "url": "https://edu.sh.gov.cn/xxgk2_zhzw_jyta_02/20231024/4fc69936201a44c88bd29352687a5d53.html",
+      "date": "2023-10-24"
+    },
+    "shDigital2026": {
+      "name": "上海市教委 · 2026年秋季中小学教学用书通知",
+      "url": "https://edu.sh.gov.cn/xxgk2_zdgz_jcjy_04/20260810/339e915d906842caaf98736d562df96a.html",
+      "date": "2026-08-10"
+    },
+    "shPlatform": {
+      "name": "上海智慧教育平台",
+      "url": "https://www.sh.smartedu.cn/",
+      "date": "2026-12-14",
+      "dateType": "retrieved"
+    },
+    "shGenius": {
+      "name": "上海数字教材标准版",
+      "url": "https://www.sh-genius.cn/",
+      "date": "2026-12-14",
+      "dateType": "retrieved"
+    },
+    "shPep": {
+      "name": "上海中小学数字教材人教版",
+      "url": "https://shszjc.mypep.cn/",
+      "date": "2026-12-14",
+      "dateType": "retrieved"
+    },
+    "moe2020Links": {
+      "name": "教育部2020年电子版链接通告（CERNET转载）",
+      "url": "https://www.cernet.edu.cn/info/zt/fk/202002/t20200214_1711689.shtml",
+      "date": "2020-02-14"
     }
   },
   "subjects": {
@@ -8429,6 +8473,70 @@ const V2300_TEXTBOOKS={
         "2020年春の臨時公開告知。現在の閲覧・転載許可を示すものではありません。",
         "2020 spring temporary access announcement; not a current reading or redistribution license."
       ]
+    },
+    {
+      "id": "sh-digital-standard",
+      "source": "shGenius",
+      "evidence": "shDigitalNotice",
+      "status": "regional",
+      "publisher": "上海数字教材标准版",
+      "subjects": [],
+      "note": [
+        "上海市教委公布的区域教材平台，上海市基础教育统一身份认证账号登录；境外及非上海师生可用性未核实。",
+        "上海市の地域教材サービス。市内の統一認証が必要。対象外の利用可否は未確認。",
+        "Shanghai regional textbook service; local education account required, outside access unverified."
+      ]
+    },
+    {
+      "id": "sh-digital-pep",
+      "source": "shPep",
+      "evidence": "shDigitalNotice",
+      "status": "regional",
+      "publisher": "上海中小学数字教材人教版",
+      "subjects": [
+        "chinese",
+        "history",
+        "ethics"
+      ],
+      "note": [
+        "上海市教委公布的三科数字教材平台，面向上海师生，登录后使用。",
+        "上海市向けの3教科の教材サービス。ログインが必要。",
+        "Three-subject digital textbook platform for Shanghai teachers and students; sign-in required."
+      ]
+    },
+    {
+      "id": "sh-smartedu",
+      "source": "shPlatform",
+      "evidence": "shDigital2026",
+      "status": "regional",
+      "publisher": "上海智慧教育平台",
+      "subjects": [],
+      "note": [
+        "2026年秋季上海市教学用书通知列明的配套音视频资源入口，并非逐册阅读链接。",
+        "2026年秋の通知にある音声・映像資料の入口。個別教材リンクではありません。",
+        "Companion audiovisual resource entrance cited in the 2026 autumn notice, not individual book links."
+      ]
+    },
+    {
+      "id": "moe-2020-announcement",
+      "source": "moe2020Links",
+      "status": "historical",
+      "publisher": "教育部 · 出版单位电子版链接通告",
+      "subjects": [],
+      "note": [
+        "2020年疫情期间统一公布的链接和技术服务联系方式；现行有效性与授权范围需向权利方确认。",
+        "2020年の臨時公開リンク・連絡先。現在の有効性と許諾範囲は要確認。",
+        "Historical 2020 temporary-access link and support directory; current availability and permissions unverified."
+      ]
     }
-  ]
+  ],
+  "integration": {
+    "provider": "人教数字出版有限公司",
+    "source": "pepSdk",
+    "terms": "pepDigitalTerms",
+    "status": "authorization-required",
+    "contact": "400-699-6958",
+    "contactHours": "周一至周五 9:00–17:00（中国时间）",
+    "authorizedVolumeCount": 0
+  }
 };
