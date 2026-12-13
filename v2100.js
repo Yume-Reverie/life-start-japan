@@ -235,6 +235,27 @@ const V220_AUTHOR_PROFILES={
     "東晋の書家。行書で知られる。『蘭亭集序』は雅集の風景から生命と時間への思索に移る。伝世の書跡には模本・刻帖が多い。",
     "Columbia University: JAANUS 王羲之",
     "https://projects.mcah.columbia.edu/jaanus/record/ogishi"
+  ],
+  "贾谊": [
+    "约前200–约前168",
+    "西汉政治思想家、文学家，曾任长沙王太傅，政论关注秦亡教训及汉代治理。《过秦论》以秦国兴亡反思政治秩序。",
+    "前漢の政治思想家・文学者。長沙王の太傅を務めた。秦の滅亡と漢の統治を論じ、『過秦論』では興亡の原因を考察する。",
+    "Chinese Text Project：賈誼",
+    "https://ctext.org/datawiki.pl?if=en&res=805107"
+  ],
+  "李斯": [
+    "约前280–前208",
+    "战国末至秦代政治家，原为楚人，入秦后参与秦国统一与帝国治理。《谏逐客书》以客卿的历史贡献论证接纳人才的必要性。",
+    "戦国末から秦代の政治家。楚の出身で秦に仕え、統一と帝国統治に関わった。『諫逐客書』は客卿の功績から人材登用を論じる。",
+    "Columbia University：The Qin Dynasty and the First Chinese Emperor",
+    "https://video.afe.easia.columbia.edu/teaching-guides/the-qin-dynasty-and-the-first-chinese-emperor-viewing-guide/"
+  ],
+  "王勃": [
+    "约650–约676",
+    "字子安，初唐四杰之一，擅诗文。《滕王阁序》以骈文铺陈山水、宴集与人生感慨。生卒年有不同记载。",
+    "字は子安。初唐四傑の一人で、詩文に秀でた。『滕王閣序』は駢文で山水、宴、人生の感慨を描く。生没年には諸説がある。",
+    "国立文化財機構 e国宝：王勃集",
+    "https://emuseum.nich.go.jp/detail?content_base_id=100228&content_part_id=4&content_pict_id=0&langId=en&webView="
   ]
 };
 const V220_GRAMMAR=[
