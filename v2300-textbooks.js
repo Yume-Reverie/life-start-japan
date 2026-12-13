@@ -17078,7 +17078,7 @@ const V2300_TEXTBOOKS={
     "repository": "https://github.com/NBrangerF/China-Textbook-New",
     "blob": "7c0da47e386a3f2bfd01fa6b0a4a45446227ec26",
     "snapshot": "2026-12-13",
-    "scope": "bibliographic facts and official page identifiers only; no mirror URLs or textbook files",
+    "scope": "bibliographic facts, reported file metadata and external detail page links only; no PDF URLs or textbook files",
     "records": [
       {
         "id": "cn-new-1",
@@ -17089,7 +17089,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "2022 课标修订版",
         "pages": 118,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=1c73b348-e8b6-47d6-84b0-6dbacbe28268&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=1c73b348-e8b6-47d6-84b0-6dbacbe28268&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|语文|1|上册|统编版",
+        "revision": "revised",
+        "reportedSha256": "f8a9bba537d1925c16eced2ff79c6a2ae28804a12caf3ea362c5bbe51062013b",
+        "reportedBytes": 18000269,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_6f5882dc3ce287c83613"
       },
       {
         "id": "cn-new-2",
@@ -17100,7 +17106,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "2022 课标修订版",
         "pages": 127,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=b87e153f-a64c-451a-aa6c-6ed9ac7d6821&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=b87e153f-a64c-451a-aa6c-6ed9ac7d6821&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|语文|1|下册|统编版",
+        "revision": "revised",
+        "reportedSha256": "a503884e543a48d0a9763a42c37425665b7893897662b3f029f368ddb1b92269",
+        "reportedBytes": 16304911,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_0a6e1c6b5a1b0a6964d7"
       },
       {
         "id": "cn-new-3",
@@ -17111,7 +17123,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "2022 课标修订版",
         "pages": 126,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=2ce8f153-7bff-4c97-b6db-9aac414fea19&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=2ce8f153-7bff-4c97-b6db-9aac414fea19&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|语文|2|上册|统编版",
+        "revision": "revised",
+        "reportedSha256": "0d1f2132731d53ff3ded1d3c1faee325f527dca1a081b9e18a6256a8d8924b9a",
+        "reportedBytes": 18904596,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_b6fd1fcab83cfe42492b"
       },
       {
         "id": "cn-new-4",
@@ -17122,7 +17140,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "2022 课标修订版",
         "pages": 130,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=0f93b83e-b3c2-4a5d-8acd-ea460ab962d4&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=0f93b83e-b3c2-4a5d-8acd-ea460ab962d4&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|语文|2|下册|统编版",
+        "revision": "revised",
+        "reportedSha256": "86f5a17b3d3703e7a49c1f44aab3612d58590070753fbe80b6dd09953cf0fa19",
+        "reportedBytes": 19835956,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_4a114a6b7c341f1d8ddf"
       },
       {
         "id": "cn-new-5",
@@ -17133,7 +17157,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "2022 课标修订版",
         "pages": 123,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=837f368e-fd4e-404a-ae3f-342d75bc0227&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=837f368e-fd4e-404a-ae3f-342d75bc0227&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|语文|3|上册|统编版",
+        "revision": "revised",
+        "reportedSha256": "35169d6d9646a87be2ea84ea5b01de38a92774e26338d43810e8d8f22a558ac3",
+        "reportedBytes": 17598139,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_d2ad540d24538183615d"
       },
       {
         "id": "cn-new-6",
@@ -17144,7 +17174,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "2022 课标修订版",
         "pages": 126,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=8e107655-5128-451f-84e5-d158725c537b&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=8e107655-5128-451f-84e5-d158725c537b&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|语文|3|下册|统编版",
+        "revision": "revised",
+        "reportedSha256": "af911d41b10c46908fd82610ecb0ec0f2c62fa8f609947b9748d00ab0d58e141",
+        "reportedBytes": 13981443,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_fd12a07ca60f79e50bb8"
       },
       {
         "id": "cn-new-7",
@@ -17155,7 +17191,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "2022 课标修订版",
         "pages": 138,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=5cd7e623-5c38-4602-871a-3fba8a551db2&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=5cd7e623-5c38-4602-871a-3fba8a551db2&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|语文|4|上册|统编版",
+        "revision": "revised",
+        "reportedSha256": "a79c9ef08600c799c5fe455c27cf5c79437cbc668a86aec2cce6b15fdf9f7981",
+        "reportedBytes": 18952430,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_61e94d087b64c600ad3f"
       },
       {
         "id": "cn-new-8",
@@ -17166,7 +17208,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 151,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=53d6315e-5f90-42c4-904f-2d4e95fe99ed&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=53d6315e-5f90-42c4-904f-2d4e95fe99ed&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|语文|4|下册|统编版",
+        "revision": "current",
+        "reportedSha256": "b5fd20a972e18a63c6e1f76ab03f9f189d25b8326ed1b5650358e2cab3e8dac1",
+        "reportedBytes": 17426049,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_f224aa5dcbf9093eee05"
       },
       {
         "id": "cn-new-9",
@@ -17177,7 +17225,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "2022 课标修订版",
         "pages": 130,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=aabf2e4a-3ceb-4e86-8804-22c10223cc57&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=aabf2e4a-3ceb-4e86-8804-22c10223cc57&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|语文|5|上册|统编版",
+        "revision": "revised",
+        "reportedSha256": "86303735a78bed9df039cfb2183c354642d93a5bd6faa2366d94e4196a95b438",
+        "reportedBytes": 15981540,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_9d4028e2ab482520d0aa"
       },
       {
         "id": "cn-new-10",
@@ -17188,7 +17242,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 131,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=98172dc9-8fba-4da6-9fae-6a3d1166f038&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=98172dc9-8fba-4da6-9fae-6a3d1166f038&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|语文|5|下册|统编版",
+        "revision": "current",
+        "reportedSha256": "8fb0db8d5364c8118eefada554b90182ec7f6de923e43779eaa7c98efca20f47",
+        "reportedBytes": 24193161,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_6c94586d24eda166162b"
       },
       {
         "id": "cn-new-11",
@@ -17199,7 +17259,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "2022 课标修订版",
         "pages": 138,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=2e3dc199-9c42-486b-bbee-7731bd0ee227&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=2e3dc199-9c42-486b-bbee-7731bd0ee227&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|语文|6|上册|统编版",
+        "revision": "revised",
+        "reportedSha256": "e148a13518a9f081d1faa296c88f349ebceb81d426aa3d357958e93cbe752bd4",
+        "reportedBytes": 20472762,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_a0ba1d8afed523f42f3f"
       },
       {
         "id": "cn-new-12",
@@ -17210,7 +17276,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 130,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=06422d77-21f1-45c3-b409-fa2947eee424&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=06422d77-21f1-45c3-b409-fa2947eee424&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|语文|6|下册|统编版",
+        "revision": "current",
+        "reportedSha256": "878f8d7fba64b1f1277be9a5729952ecccbe1cb2c4ba135f9eb668724d20a683",
+        "reportedBytes": 14097056,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_65220055b0e922eb6a1e"
       },
       {
         "id": "cn-new-13",
@@ -17221,7 +17293,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 118,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=c3e06fe4-c6b3-49cb-8727-4f8ff69bbfbc&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=c3e06fe4-c6b3-49cb-8727-4f8ff69bbfbc&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|数学|1|上册|人教版",
+        "revision": "revised",
+        "reportedSha256": "8245215f3e8f15db664590c8588ffed34beaff4afdaf20cb5f9535fa0e5d0607",
+        "reportedBytes": 23071647,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_390c425094d7420b8aec"
       },
       {
         "id": "cn-new-14",
@@ -17232,7 +17310,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 98,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=6bf8ae7e-d987-40b4-8fb3-bbb98fcb50b5&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=6bf8ae7e-d987-40b4-8fb3-bbb98fcb50b5&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|数学|1|下册|人教版",
+        "revision": "revised",
+        "reportedSha256": "bd394a03f26e5a08dca867a4cc80701466d247fa6797e393a8141ddbdd645c80",
+        "reportedBytes": 17807766,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_0104742f3f9d88bc5c04"
       },
       {
         "id": "cn-new-15",
@@ -17243,7 +17327,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 107,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=8cfc5a2a-425c-4b9a-a97c-e78d4a4c1e3a&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=8cfc5a2a-425c-4b9a-a97c-e78d4a4c1e3a&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|数学|2|上册|人教版",
+        "revision": "revised",
+        "reportedSha256": "b7c84671803bec668a9f581185780f2295e7fca32f0ed5147854477d1aca0f98",
+        "reportedBytes": 17519975,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_22e1b88b6b37064c3b0f"
       },
       {
         "id": "cn-new-16",
@@ -17254,7 +17344,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 106,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=c1897b18-b302-4e8d-9fd4-40915c4b05c2&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=c1897b18-b302-4e8d-9fd4-40915c4b05c2&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|数学|2|下册|人教版",
+        "revision": "revised",
+        "reportedSha256": "5dd2894ca4d2e1fcbdf7b58c217189e74ebf211bc3d0712317d7749c4caa659b",
+        "reportedBytes": 14496305,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_53a4df4ad1d6428c5988"
       },
       {
         "id": "cn-new-17",
@@ -17265,7 +17361,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 114,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=33c8d495-9862-4e19-aab9-61d2af08608a&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=33c8d495-9862-4e19-aab9-61d2af08608a&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|数学|3|上册|人教版",
+        "revision": "revised",
+        "reportedSha256": "74cf6bb0cb4335ba8ab6da340c8db0a4525f03d1446311472eb4aa4da74428a4",
+        "reportedBytes": 25883108,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_f589d57b7a6621f69e55"
       },
       {
         "id": "cn-new-18",
@@ -17276,7 +17378,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 114,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=8666a8bd-a0e7-49aa-ba07-bf419ceead24&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=8666a8bd-a0e7-49aa-ba07-bf419ceead24&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|数学|3|下册|人教版",
+        "revision": "revised",
+        "reportedSha256": "bb7f86398b92e0278545715913a0494e843b74d980ebf1abc1924f1ae90e2571",
+        "reportedBytes": 11677562,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_833ce42b24662dbd40af"
       },
       {
         "id": "cn-new-19",
@@ -17287,7 +17395,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 127,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=654e3d1e-c995-4340-81c5-abd7881d835b&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=654e3d1e-c995-4340-81c5-abd7881d835b&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|数学|4|上册|人教版",
+        "revision": "revised",
+        "reportedSha256": "b8c56400784534fc89ab2b7c6835d7ade229d158d88f13302c28b2c6c5b3b7e2",
+        "reportedBytes": 15724558,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_dda80e43104244896faa"
       },
       {
         "id": "cn-new-20",
@@ -17298,7 +17412,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 123,
-        "official": ""
+        "official": "",
+        "editionKey": "小学|数学|4|下册|人教版",
+        "revision": "current",
+        "reportedSha256": "6f8fc1dc5a5105c91dcd65221232041f9a89de232fb26009bfee42b35f6ebe02",
+        "reportedBytes": 14949022,
+        "sourceLabel": "TapXWorld/ChinaTextbook（平台尚无新版时沿用）",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_e8d4a6502261fd8416ff"
       },
       {
         "id": "cn-new-21",
@@ -17309,7 +17429,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 126,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=d0d6252f-2233-4f66-9ac9-440638d56fec&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=d0d6252f-2233-4f66-9ac9-440638d56fec&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|数学|5|上册|人教版",
+        "revision": "revised",
+        "reportedSha256": "b5569e8f3eac29fedc3251815a787d547611595b361f63657076bf56984b9a64",
+        "reportedBytes": 16959071,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_6f696b62cd631c35e5d0"
       },
       {
         "id": "cn-new-22",
@@ -17320,7 +17446,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 131,
-        "official": ""
+        "official": "",
+        "editionKey": "小学|数学|5|下册|人教版",
+        "revision": "current",
+        "reportedSha256": "657e1547074668dbb50f2bf37f13c20f292127be64c26c5334190aa34d06de83",
+        "reportedBytes": 14621452,
+        "sourceLabel": "TapXWorld/ChinaTextbook（平台尚无新版时沿用）",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_1bb9d396d4d884aee79e"
       },
       {
         "id": "cn-new-23",
@@ -17331,7 +17463,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 126,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=845136d4-e27b-4e7e-b9a9-00cadf4f9e20&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=845136d4-e27b-4e7e-b9a9-00cadf4f9e20&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|数学|6|上册|人教版",
+        "revision": "revised",
+        "reportedSha256": "02c91713adf5ed904f099f35aef813fc55ec2455a1e699581012db21da2b2b82",
+        "reportedBytes": 22057658,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_1ba8117dec0624e11c0e"
       },
       {
         "id": "cn-new-24",
@@ -17342,7 +17480,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 122,
-        "official": ""
+        "official": "",
+        "editionKey": "小学|数学|6|下册|人教版",
+        "revision": "current",
+        "reportedSha256": "7e0e76e739c7ac65013c7eb9bfad0f7ef632b2d05cc8d5a1d0970c4b93aab18b",
+        "reportedBytes": 13134464,
+        "sourceLabel": "TapXWorld/ChinaTextbook（平台尚无新版时沿用）",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_10296c173573f69db498"
       },
       {
         "id": "cn-new-25",
@@ -17353,7 +17497,13 @@ const V2300_TEXTBOOKS={
         "edition": "苏教版",
         "status": "2022 课标修订版",
         "pages": 106,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=932af069-bc0a-41b7-aa94-1eaff1c99323&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=932af069-bc0a-41b7-aa94-1eaff1c99323&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|数学|1|上册|苏教版",
+        "revision": "revised",
+        "reportedSha256": "ee1c881e838e90fed5660078c52205bece5b25c1eab5f607ffaaa778fe08ef7d",
+        "reportedBytes": 16641118,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-26",
@@ -17364,7 +17514,13 @@ const V2300_TEXTBOOKS={
         "edition": "苏教版",
         "status": "2022 课标修订版",
         "pages": 110,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=e62ac75c-971b-4487-bbb3-ba6b5014172b&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=e62ac75c-971b-4487-bbb3-ba6b5014172b&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|数学|1|下册|苏教版",
+        "revision": "revised",
+        "reportedSha256": "daec516a49658b8225a574494d1fb40775299e1a52c9efb1ad9dfdff791d884b",
+        "reportedBytes": 8733990,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-27",
@@ -17375,7 +17531,13 @@ const V2300_TEXTBOOKS={
         "edition": "苏教版",
         "status": "2022 课标修订版",
         "pages": 120,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=d9874022-3a12-40d0-88be-db1692079535&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=d9874022-3a12-40d0-88be-db1692079535&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|数学|2|上册|苏教版",
+        "revision": "revised",
+        "reportedSha256": "ecfb8d377f02aadfc9dfe5fd86aeee7a0c00da0ad12db36dbf0411d89051ffcf",
+        "reportedBytes": 15340710,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-28",
@@ -17386,7 +17548,13 @@ const V2300_TEXTBOOKS={
         "edition": "苏教版",
         "status": "2022 课标修订版",
         "pages": 118,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=da861684-c034-4000-973d-d3f26120bdfd&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=da861684-c034-4000-973d-d3f26120bdfd&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|数学|2|下册|苏教版",
+        "revision": "revised",
+        "reportedSha256": "d36c854d5b4cabe596978f8431c708650d27308a976628cddccc7c96fe1f7c00",
+        "reportedBytes": 19680278,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-29",
@@ -17397,7 +17565,13 @@ const V2300_TEXTBOOKS={
         "edition": "苏教版",
         "status": "2022 课标修订版",
         "pages": 122,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=c0cc18a9-e27d-40ab-96dd-b9236e19080c&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=c0cc18a9-e27d-40ab-96dd-b9236e19080c&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|数学|3|上册|苏教版",
+        "revision": "revised",
+        "reportedSha256": "c70eb7bec3c667f172c461bbd4faca6fc5dd392f1069f17d0941a8ed03c439d8",
+        "reportedBytes": 25100058,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-30",
@@ -17408,7 +17582,13 @@ const V2300_TEXTBOOKS={
         "edition": "苏教版",
         "status": "2022 课标修订版",
         "pages": 130,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=5f8e164a-5510-466f-b58b-4728edd09eb2&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=5f8e164a-5510-466f-b58b-4728edd09eb2&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|数学|3|下册|苏教版",
+        "revision": "revised",
+        "reportedSha256": "9864c8110d13d233aba0ff9059c960f01928edd77a9f424869d4092f29d5a907",
+        "reportedBytes": 15878365,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-31",
@@ -17419,7 +17599,13 @@ const V2300_TEXTBOOKS={
         "edition": "苏教版",
         "status": "2022 课标修订版",
         "pages": 131,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=07c75bda-7fff-4c4b-a271-9be638af37de&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=07c75bda-7fff-4c4b-a271-9be638af37de&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|数学|4|上册|苏教版",
+        "revision": "revised",
+        "reportedSha256": "5886b093080d68d3a7cfdaf0ce0ca63218d6d5784791a87cdfed9fbd4a53ff75",
+        "reportedBytes": 12627501,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-32",
@@ -17430,7 +17616,13 @@ const V2300_TEXTBOOKS={
         "edition": "苏教版",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 127,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=27458ba8-dbf1-4860-a6cc-a0571756292d&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=27458ba8-dbf1-4860-a6cc-a0571756292d&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|数学|4|下册|苏教版",
+        "revision": "current",
+        "reportedSha256": "1e645760738385906aac891d0c3154404ba596b63d67c4d8d7b4212be511d0ed",
+        "reportedBytes": 12536447,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-33",
@@ -17441,7 +17633,13 @@ const V2300_TEXTBOOKS={
         "edition": "苏教版",
         "status": "2022 课标修订版",
         "pages": 140,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=92406f69-3b1b-404a-82c8-95adecae875f&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=92406f69-3b1b-404a-82c8-95adecae875f&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|数学|5|上册|苏教版",
+        "revision": "revised",
+        "reportedSha256": "953dac7afe21822838ac66ae6dfdda058b5397c201d5b4b777f1b465ef85a392",
+        "reportedBytes": 14862654,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-34",
@@ -17452,7 +17650,13 @@ const V2300_TEXTBOOKS={
         "edition": "苏教版",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 131,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=14d4c93e-0a6a-4e2f-8b7a-24f0be4c64fc&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=14d4c93e-0a6a-4e2f-8b7a-24f0be4c64fc&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|数学|5|下册|苏教版",
+        "revision": "current",
+        "reportedSha256": "f01cb2f18248eaf53416cceb32f3d81b95e852d59026a6839ee0b0b697c88e48",
+        "reportedBytes": 12257227,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-35",
@@ -17463,7 +17667,13 @@ const V2300_TEXTBOOKS={
         "edition": "苏教版",
         "status": "2022 课标修订版",
         "pages": 132,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=b75ce244-1cf7-4ae7-b256-c6036e4d83e5&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=b75ce244-1cf7-4ae7-b256-c6036e4d83e5&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|数学|6|上册|苏教版",
+        "revision": "revised",
+        "reportedSha256": "5c56363188a7403fd6619a8f34ecfc6923cada1ff00ef610e05ff9ac4277e7a9",
+        "reportedBytes": 12555613,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-36",
@@ -17474,7 +17684,13 @@ const V2300_TEXTBOOKS={
         "edition": "苏教版",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 121,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=5ed4f298-793d-4502-a4e3-f53bbf493deb&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=5ed4f298-793d-4502-a4e3-f53bbf493deb&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|数学|6|下册|苏教版",
+        "revision": "current",
+        "reportedSha256": "ff50f4afbeeb470b29096b5b7257734b2228860c40f8f10a1fd3a98e5b677e96",
+        "reportedBytes": 11156049,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-37",
@@ -17485,7 +17701,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版 PEP（三年级起点）",
         "status": "2022 课标修订版",
         "pages": 98,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=dd6173ba-579a-356e-900c-cb53e152229c&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=dd6173ba-579a-356e-900c-cb53e152229c&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|英语|3|上册|人教版 PEP（三年级起点）",
+        "revision": "revised",
+        "reportedSha256": "1ff52c56c22d1f5bb612d4f6e426b2edb49d3bb2282113805fa0357556df683b",
+        "reportedBytes": 20776724,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_97b9c1a173bf9c3f5fea"
       },
       {
         "id": "cn-new-38",
@@ -17496,7 +17718,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版 PEP（三年级起点）",
         "status": "2022 课标修订版",
         "pages": 98,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=9eb54ff2-1c7b-4441-abff-c44b714a2302&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=9eb54ff2-1c7b-4441-abff-c44b714a2302&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|英语|3|下册|人教版 PEP（三年级起点）",
+        "revision": "revised",
+        "reportedSha256": "39a5adbf520ce1992bcdfa1730d9cc41ff575d9e796bb940e35d19315205da72",
+        "reportedBytes": 16598098,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_bd2c45b5e8fc08bf234e"
       },
       {
         "id": "cn-new-39",
@@ -17507,7 +17735,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版 PEP（三年级起点）",
         "status": "2022 课标修订版",
         "pages": 94,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=be6e00c8-0068-8453-927f-646f6f753a5a&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=be6e00c8-0068-8453-927f-646f6f753a5a&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|英语|4|上册|人教版 PEP（三年级起点）",
+        "revision": "revised",
+        "reportedSha256": "33689ed0e15e72da7df4ce1a1309dd5d60ce26a59d05f648fcf84160081df235",
+        "reportedBytes": 19586319,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_14d3051be175a07856d0"
       },
       {
         "id": "cn-new-40",
@@ -17518,7 +17752,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版 PEP（三年级起点）",
         "status": "2022 课标修订版",
         "pages": 98,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=18b54350-f833-4b5c-a1b9-ebbf02cf4545&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=18b54350-f833-4b5c-a1b9-ebbf02cf4545&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|英语|4|下册|人教版 PEP（三年级起点）",
+        "revision": "revised",
+        "reportedSha256": "43b34ef98365d59c292bef60d5e5d963db8251774c5a8843ff273e74d6504539",
+        "reportedBytes": 17568442,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_33e1117f4e3b64658cf7"
       },
       {
         "id": "cn-new-41",
@@ -17529,7 +17769,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版 PEP（三年级起点）",
         "status": "2022 课标修订版",
         "pages": 95,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=9f1cda77-2dc7-442b-82f1-97243f7ec39d&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=9f1cda77-2dc7-442b-82f1-97243f7ec39d&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|英语|5|上册|人教版 PEP（三年级起点）",
+        "revision": "revised",
+        "reportedSha256": "b47ee47d590565e4d5644cdca3f5f7bebae09289833b54dcd865fb4bcf361c44",
+        "reportedBytes": 12910169,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_90f2374ef0262b495d15"
       },
       {
         "id": "cn-new-42",
@@ -17540,7 +17786,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版 PEP（三年级起点）",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 87,
-        "official": ""
+        "official": "",
+        "editionKey": "小学|英语|5|下册|人教版 PEP（三年级起点）",
+        "revision": "current",
+        "reportedSha256": "aecbc56ad3009e0d25cb723bc6a350c5e3544c49b5d80d5ab9f4646814709b5e",
+        "reportedBytes": 9420980,
+        "sourceLabel": "TapXWorld/ChinaTextbook（平台尚无新版时沿用）",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_78c753ec351358d87f55"
       },
       {
         "id": "cn-new-43",
@@ -17551,7 +17803,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版 PEP（三年级起点）",
         "status": "2022 课标修订版",
         "pages": 99,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=9e2878bf-964d-47fb-85ba-937cf61159a5&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=9e2878bf-964d-47fb-85ba-937cf61159a5&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|英语|6|上册|人教版 PEP（三年级起点）",
+        "revision": "revised",
+        "reportedSha256": "cdc0d34792cfa00543cd588ea2c298c14bf9071d91e894b61b4187ed8b51c8d0",
+        "reportedBytes": 13527377,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_4fea6fca40d21be4914c"
       },
       {
         "id": "cn-new-44",
@@ -17562,7 +17820,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版 PEP（三年级起点）",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 78,
-        "official": ""
+        "official": "",
+        "editionKey": "小学|英语|6|下册|人教版 PEP（三年级起点）",
+        "revision": "current",
+        "reportedSha256": "2e6e1f362999619f174cd51498e60a486c3f8222b543b31b99f30c2bc131d041",
+        "reportedBytes": 8525157,
+        "sourceLabel": "TapXWorld/ChinaTextbook（平台尚无新版时沿用）",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_dfebe6a6e8107355cb57"
       },
       {
         "id": "cn-new-45",
@@ -17573,7 +17837,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "2022 课标修订版",
         "pages": 70,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=bdc00134-465d-454b-a541-dcd0cec4d86e&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=bdc00134-465d-454b-a541-dcd0cec4d86e&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|道德与法治|1|上册|统编版",
+        "revision": "revised",
+        "reportedSha256": "016eb15d6b0d8dd303524c958bdf93a6c95c58d9d25766c052ddebc44c426a59",
+        "reportedBytes": 22620491,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_f7992bf9ce09b3760ce8"
       },
       {
         "id": "cn-new-46",
@@ -17584,7 +17854,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "2022 课标修订版",
         "pages": 70,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=1e04e52e-41df-4689-b12a-f3b7315a4243&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=1e04e52e-41df-4689-b12a-f3b7315a4243&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|道德与法治|1|下册|统编版",
+        "revision": "revised",
+        "reportedSha256": "583f8a6005caed27cba0a1daf5bae351eee01b472ea714739be3981e075bd926",
+        "reportedBytes": 31439863,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_cfcb4ce7864d417c80b2"
       },
       {
         "id": "cn-new-47",
@@ -17595,7 +17871,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "2022 课标修订版",
         "pages": 74,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=cfdc0cbb-d23a-4b1d-ab28-a4d59b991dc6&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=cfdc0cbb-d23a-4b1d-ab28-a4d59b991dc6&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|道德与法治|2|上册|统编版",
+        "revision": "revised",
+        "reportedSha256": "ddc97dd04ef39df13aea98bc4275daca8b2e052928e1be88cf95e3709e14a584",
+        "reportedBytes": 38067298,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_e0415d58f2a7c2ec1a23"
       },
       {
         "id": "cn-new-48",
@@ -17606,7 +17888,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "2022 课标修订版",
         "pages": 70,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=9d7e48c5-1d0c-4bad-99b6-d30f6f6d5d07&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=9d7e48c5-1d0c-4bad-99b6-d30f6f6d5d07&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|道德与法治|2|下册|统编版",
+        "revision": "revised",
+        "reportedSha256": "a450e7fc585a40ebbeed7e790598051db160a7798441b7f61ea5adeb7df3dc0a",
+        "reportedBytes": 25037508,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_7ac003a6d2fbc0550980"
       },
       {
         "id": "cn-new-49",
@@ -17617,7 +17905,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "2022 课标修订版",
         "pages": 95,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=87b8e557-b0b8-4456-ab8d-9d48bbdf302c&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=87b8e557-b0b8-4456-ab8d-9d48bbdf302c&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|道德与法治|3|上册|统编版",
+        "revision": "revised",
+        "reportedSha256": "49daef9b4d3a616d5a13128836d3a7301348395d39c4f5e49c7d5622a02955d2",
+        "reportedBytes": 17913692,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_49c68a8031fd5b545d9f"
       },
       {
         "id": "cn-new-50",
@@ -17628,7 +17922,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "2022 课标修订版",
         "pages": 86,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=298c4008-cc8e-4ab4-ba45-a52c346e7a26&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=298c4008-cc8e-4ab4-ba45-a52c346e7a26&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|道德与法治|3|下册|统编版",
+        "revision": "revised",
+        "reportedSha256": "0190d67ceb539081f72e15209c930f2206e921442dca85e8ee87f436e134a896",
+        "reportedBytes": 19415479,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_abbd5db6223f36ab3c5c"
       },
       {
         "id": "cn-new-51",
@@ -17639,7 +17939,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "2022 课标修订版",
         "pages": 94,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=d0b4fc66-7de6-4e81-b965-7cc6f34a48be&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=d0b4fc66-7de6-4e81-b965-7cc6f34a48be&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|道德与法治|4|上册|统编版",
+        "revision": "revised",
+        "reportedSha256": "a808260bbc53ff1f0e09ec9e556c4dfb2b7fd5b98652e6e00f26ba85d2a465e9",
+        "reportedBytes": 34675579,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_b23dbf8aedd84cd3888f"
       },
       {
         "id": "cn-new-52",
@@ -17650,7 +17956,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 103,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=2e9e59bd-c983-46e2-ad5d-4840ea0a0f5a&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=2e9e59bd-c983-46e2-ad5d-4840ea0a0f5a&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|道德与法治|4|下册|统编版",
+        "revision": "current",
+        "reportedSha256": "7c2d6eea39b95f226d19584c78014ba5ccc40830721d6236cf19f9487f677d9d",
+        "reportedBytes": 28435790,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_7751decca7f37a1d323e"
       },
       {
         "id": "cn-new-53",
@@ -17661,7 +17973,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "2022 课标修订版",
         "pages": 82,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=5f380546-7207-4ac7-b3e0-1f66dc9fd575&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=5f380546-7207-4ac7-b3e0-1f66dc9fd575&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|道德与法治|5|上册|统编版",
+        "revision": "revised",
+        "reportedSha256": "69f278aef600bc43f433d364160b490de332a9d779a677cb7cdef717eb93e96c",
+        "reportedBytes": 19664488,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_4d47affde4a27f50be6c"
       },
       {
         "id": "cn-new-54",
@@ -17672,7 +17990,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 102,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=b0d10d30-4837-452d-9221-599f230d237e&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=b0d10d30-4837-452d-9221-599f230d237e&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|道德与法治|5|下册|统编版",
+        "revision": "current",
+        "reportedSha256": "24d360be334a6fecd69c14d8d9aa30707a845f8b693303bbb8338980644c0f5f",
+        "reportedBytes": 13465500,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_0e50b2c3cab704574a20"
       },
       {
         "id": "cn-new-55",
@@ -17683,7 +18007,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "2022 课标修订版",
         "pages": 71,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=c6ce4c92-b125-48cb-9b5b-4d336f28f242&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=c6ce4c92-b125-48cb-9b5b-4d336f28f242&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|道德与法治|6|上册|统编版",
+        "revision": "revised",
+        "reportedSha256": "356397835306323ddcaa2155235bd192b50076ac96f220c21a3dfef8d22be3fb",
+        "reportedBytes": 11471455,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_4b8e96b92c39d6040f80"
       },
       {
         "id": "cn-new-56",
@@ -17694,7 +18024,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 89,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=4c7f4f5d-ff5a-47db-98be-92d38009172a&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=4c7f4f5d-ff5a-47db-98be-92d38009172a&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|道德与法治|6|下册|统编版",
+        "revision": "current",
+        "reportedSha256": "61145c9170fb1299206d89f896fdbc8451b371579bad1d5dd707dceea037fc5d",
+        "reportedBytes": 14456286,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_1717f6091df4cebdd9ec"
       },
       {
         "id": "cn-new-57",
@@ -17705,7 +18041,13 @@ const V2300_TEXTBOOKS={
         "edition": "教科版",
         "status": "2022 课标修订版",
         "pages": 56,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=5082db8c-82e3-4253-be5a-36a4cc7473a6&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=5082db8c-82e3-4253-be5a-36a4cc7473a6&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|科学|1|上册|教科版",
+        "revision": "revised",
+        "reportedSha256": "95ed91f4875a03ddd81ebebcb14823e254d4c629bc3fd91d0981a3f904d728b8",
+        "reportedBytes": 230626211,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_39bf03d33b98808ec109"
       },
       {
         "id": "cn-new-58",
@@ -17716,7 +18058,13 @@ const V2300_TEXTBOOKS={
         "edition": "教科版",
         "status": "2022 课标修订版",
         "pages": 58,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=6747ab99-ffe6-4414-a4ba-e8de1e9a6b5f&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=6747ab99-ffe6-4414-a4ba-e8de1e9a6b5f&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|科学|1|下册|教科版",
+        "revision": "revised",
+        "reportedSha256": "77ae1ddd14faa7f81b0781390f6f937ecf51484afb39b5d02e4cf64d6fe91624",
+        "reportedBytes": 59427978,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_39fb4fecf2598e480a00"
       },
       {
         "id": "cn-new-59",
@@ -17727,7 +18075,13 @@ const V2300_TEXTBOOKS={
         "edition": "教科版",
         "status": "2022 课标修订版",
         "pages": 58,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=a27e1141-eb30-4030-a1df-0051cc737afc&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=a27e1141-eb30-4030-a1df-0051cc737afc&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|科学|2|上册|教科版",
+        "revision": "revised",
+        "reportedSha256": "d13c61524a0f42d91df5b948e2d3bfe6054753a983e40709aecaf5b8fda90a68",
+        "reportedBytes": 235686551,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_235f10f3b881f14da2dd"
       },
       {
         "id": "cn-new-60",
@@ -17738,7 +18092,13 @@ const V2300_TEXTBOOKS={
         "edition": "教科版",
         "status": "2022 课标修订版",
         "pages": 58,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=d1e7490c-c9e3-42cc-8235-858af14b4a20&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=d1e7490c-c9e3-42cc-8235-858af14b4a20&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|科学|2|下册|教科版",
+        "revision": "revised",
+        "reportedSha256": "6d9bfef9406e6e2dc90b7994ad7dd0c388377c2c321c3096b7130e96f489ce6f",
+        "reportedBytes": 19149179,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_49615055e95c20adfa72"
       },
       {
         "id": "cn-new-61",
@@ -17749,7 +18109,13 @@ const V2300_TEXTBOOKS={
         "edition": "教科版",
         "status": "2022 课标修订版",
         "pages": 94,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=c8959f5d-8cb6-4624-aebc-df78b612b332&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=c8959f5d-8cb6-4624-aebc-df78b612b332&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|科学|3|上册|教科版",
+        "revision": "revised",
+        "reportedSha256": "56405ad0a7e777d3f2c7817f3dddd7f94702a49ed8c51143cb6ba4d61f10dcba",
+        "reportedBytes": 137923001,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_b38444051a56cb65e2a2"
       },
       {
         "id": "cn-new-62",
@@ -17760,7 +18126,13 @@ const V2300_TEXTBOOKS={
         "edition": "教科版",
         "status": "2022 课标修订版",
         "pages": 94,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=67a740b6-4ebe-4965-82cf-6d0e1772d14b&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=67a740b6-4ebe-4965-82cf-6d0e1772d14b&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|科学|3|下册|教科版",
+        "revision": "revised",
+        "reportedSha256": "66a5fb4d5b42d10b1b7e346b4f1585a413233b0e520f24fb6549c979b799765f",
+        "reportedBytes": 111494246,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_8f339370bc6f93bec508"
       },
       {
         "id": "cn-new-63",
@@ -17771,7 +18143,13 @@ const V2300_TEXTBOOKS={
         "edition": "教科版",
         "status": "2022 课标修订版",
         "pages": 94,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=de850b37-08a3-40d5-8aa7-7791f08179e0&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=de850b37-08a3-40d5-8aa7-7791f08179e0&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|科学|4|上册|教科版",
+        "revision": "revised",
+        "reportedSha256": "9df363ed2d58bb2c254ef9faf937877b85d0ed38d8e64543acefd572c680408b",
+        "reportedBytes": 242262069,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_0757779aa18e19943225"
       },
       {
         "id": "cn-new-64",
@@ -17782,7 +18160,13 @@ const V2300_TEXTBOOKS={
         "edition": "教科版",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 65,
-        "official": ""
+        "official": "",
+        "editionKey": "小学|科学|4|下册|教科版",
+        "revision": "current",
+        "reportedSha256": "354d284e1f44dd92f22a9e166faeefe490658500e93b1aaa117dfed6b9e9ad6b",
+        "reportedBytes": 25188708,
+        "sourceLabel": "TapXWorld/ChinaTextbook（平台尚无新版时沿用）",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_fdd69e27f13a56c2ba4c"
       },
       {
         "id": "cn-new-65",
@@ -17793,7 +18177,13 @@ const V2300_TEXTBOOKS={
         "edition": "教科版",
         "status": "2022 课标修订版",
         "pages": 138,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=4f4b95e8-022c-4685-a126-cc3bded02620&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=4f4b95e8-022c-4685-a126-cc3bded02620&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|科学|5|上册|教科版",
+        "revision": "revised",
+        "reportedSha256": "edab76556400bea8fbb29031982c5d19d68d22e8e854e8bc2abe90df5cba25c7",
+        "reportedBytes": 373620578,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_771c90ecf7861f3b0ba4"
       },
       {
         "id": "cn-new-66",
@@ -17804,7 +18194,13 @@ const V2300_TEXTBOOKS={
         "edition": "教科版",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 81,
-        "official": ""
+        "official": "",
+        "editionKey": "小学|科学|5|下册|教科版",
+        "revision": "current",
+        "reportedSha256": "9b0e94e0d0093d7f7c5509f7e7ba5bdc5015abdafb8cbe6edec5401f94b93a3e",
+        "reportedBytes": 32832159,
+        "sourceLabel": "TapXWorld/ChinaTextbook（平台尚无新版时沿用）",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_7c85e6846ee2baf665b7"
       },
       {
         "id": "cn-new-67",
@@ -17815,7 +18211,13 @@ const V2300_TEXTBOOKS={
         "edition": "教科版",
         "status": "2022 课标修订版",
         "pages": 138,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=89bce7a4-35e0-48a0-a29a-f9b97f14354d&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=89bce7a4-35e0-48a0-a29a-f9b97f14354d&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|科学|6|上册|教科版",
+        "revision": "revised",
+        "reportedSha256": "54dbc159cc64c0667d999e1f81a3cb8b288bbb80ae86b0261541060cfbd15cd1",
+        "reportedBytes": 194309413,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_a04b8a546cf314368898"
       },
       {
         "id": "cn-new-68",
@@ -17826,7 +18228,13 @@ const V2300_TEXTBOOKS={
         "edition": "教科版",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 81,
-        "official": ""
+        "official": "",
+        "editionKey": "小学|科学|6|下册|教科版",
+        "revision": "current",
+        "reportedSha256": "ce6ba26dec826d3d4cb60de17f0daebac755f22f0d3cf423356e6fb821fcfb85",
+        "reportedBytes": 34857128,
+        "sourceLabel": "TapXWorld/ChinaTextbook（平台尚无新版时沿用）",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_5d8c5902b781b5de5f03"
       },
       {
         "id": "cn-new-69",
@@ -17837,7 +18245,13 @@ const V2300_TEXTBOOKS={
         "edition": "苏教版",
         "status": "2022 课标修订版",
         "pages": 70,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=a32d0ba5-c2de-49df-9173-5e7cf2b572a3&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=a32d0ba5-c2de-49df-9173-5e7cf2b572a3&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|科学|1|上册|苏教版",
+        "revision": "revised",
+        "reportedSha256": "a5014f0badf69c0324daa4d1842d0406695048fe059b4ce1e6959865256a4bbc",
+        "reportedBytes": 23731823,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-70",
@@ -17848,7 +18262,13 @@ const V2300_TEXTBOOKS={
         "edition": "苏教版",
         "status": "2022 课标修订版",
         "pages": 70,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=27bef766-de39-4edb-baf5-7026de1dd465&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=27bef766-de39-4edb-baf5-7026de1dd465&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|科学|1|下册|苏教版",
+        "revision": "revised",
+        "reportedSha256": "d5c7277fef35ad421986a8798a84673b039c9d87b0eef6cd514768ac778d8adf",
+        "reportedBytes": 22132005,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-71",
@@ -17859,7 +18279,13 @@ const V2300_TEXTBOOKS={
         "edition": "苏教版",
         "status": "2022 课标修订版",
         "pages": 70,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=b2411d42-9897-4020-92f3-22584a50a93c&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=b2411d42-9897-4020-92f3-22584a50a93c&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|科学|2|上册|苏教版",
+        "revision": "revised",
+        "reportedSha256": "b0f3aa8f1bcff985a7fba9255597ad277bf0093d4e4d0c22647f7e6c4c2255ac",
+        "reportedBytes": 15632337,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-72",
@@ -17870,7 +18296,13 @@ const V2300_TEXTBOOKS={
         "edition": "苏教版",
         "status": "2022 课标修订版",
         "pages": 74,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=f2817de7-3e26-4e0b-b331-d6f4eff9147c&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=f2817de7-3e26-4e0b-b331-d6f4eff9147c&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|科学|2|下册|苏教版",
+        "revision": "revised",
+        "reportedSha256": "c81f747c0b71491cb6311dac63ad7d20aeb82cc5d7b12cdd15c04a8386e989cf",
+        "reportedBytes": 24317856,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-73",
@@ -17881,7 +18313,13 @@ const V2300_TEXTBOOKS={
         "edition": "苏教版",
         "status": "2022 课标修订版",
         "pages": 98,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=f5a2270a-307e-4411-a038-9fc150cdcf30&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=f5a2270a-307e-4411-a038-9fc150cdcf30&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|科学|3|上册|苏教版",
+        "revision": "revised",
+        "reportedSha256": "e95ef20fdefa49574d47aea0583dc84fac7acc5954dfe1e14e9b0cf663759381",
+        "reportedBytes": 38318819,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-74",
@@ -17892,7 +18330,13 @@ const V2300_TEXTBOOKS={
         "edition": "苏教版",
         "status": "2022 课标修订版",
         "pages": 102,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=bdd320fc-eb04-4ad7-8f8e-8c3cca3f8600&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=bdd320fc-eb04-4ad7-8f8e-8c3cca3f8600&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|科学|3|下册|苏教版",
+        "revision": "revised",
+        "reportedSha256": "2f2440a593fae6e18ab1dca772622f9aa9c0a859f38dd3f210c3b290881b1bf3",
+        "reportedBytes": 35918429,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-75",
@@ -17903,7 +18347,13 @@ const V2300_TEXTBOOKS={
         "edition": "苏教版",
         "status": "2022 课标修订版",
         "pages": 98,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=a6abc204-e747-498a-bd3e-d1bac687d306&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=a6abc204-e747-498a-bd3e-d1bac687d306&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|科学|4|上册|苏教版",
+        "revision": "revised",
+        "reportedSha256": "563d05eeca94e5767fb49956fea3fbc3782d9e4c00557644bf8c917f16bd5f92",
+        "reportedBytes": 41163311,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-76",
@@ -17914,7 +18364,13 @@ const V2300_TEXTBOOKS={
         "edition": "苏教版",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 67,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=61115b9c-5c7d-4523-84ff-dc22cfeb2ff6&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=61115b9c-5c7d-4523-84ff-dc22cfeb2ff6&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|科学|4|下册|苏教版",
+        "revision": "current",
+        "reportedSha256": "2ff1366cdf5cd01e66b4e95ce8de9f669dc75632b60a855179f5b6c882b492d7",
+        "reportedBytes": 27755517,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-77",
@@ -17925,7 +18381,13 @@ const V2300_TEXTBOOKS={
         "edition": "苏教版",
         "status": "2022 课标修订版",
         "pages": 102,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=fcff4585-d630-465c-a54b-b83687b4e0d5&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=fcff4585-d630-465c-a54b-b83687b4e0d5&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|科学|5|上册|苏教版",
+        "revision": "revised",
+        "reportedSha256": "123d37cd5d3da533a592d8ac89baf31a3a4775cc3201077a642fb11d19cc807f",
+        "reportedBytes": 32021125,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-78",
@@ -17936,7 +18398,13 @@ const V2300_TEXTBOOKS={
         "edition": "苏教版",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 71,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=f2114b1a-d7da-48ed-87b7-1c74d4203c28&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=f2114b1a-d7da-48ed-87b7-1c74d4203c28&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|科学|5|下册|苏教版",
+        "revision": "current",
+        "reportedSha256": "ad90627b54f3369b7253ef2730aed9f2f949d5aeb4fc575eb2eeceaa1f52a6e3",
+        "reportedBytes": 29257989,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-79",
@@ -17947,7 +18415,13 @@ const V2300_TEXTBOOKS={
         "edition": "苏教版",
         "status": "2022 课标修订版",
         "pages": 108,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=15190cd6-ae5a-448c-8a96-02eebc2ad083&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=15190cd6-ae5a-448c-8a96-02eebc2ad083&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|科学|6|上册|苏教版",
+        "revision": "revised",
+        "reportedSha256": "68cc055e42c3afed8f1ee8f0676422f74e970224b242dce192f1436c3e329371",
+        "reportedBytes": 39241499,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-80",
@@ -17958,7 +18432,13 @@ const V2300_TEXTBOOKS={
         "edition": "苏教版",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 71,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=be3f69cd-4c82-4021-bf38-de8844e27159&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=be3f69cd-4c82-4021-bf38-de8844e27159&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|科学|6|下册|苏教版",
+        "revision": "current",
+        "reportedSha256": "ed38f3ed06ea538e76e2bb2d57afc9bd74fea359c4d92d996be1779a6d303aca",
+        "reportedBytes": 32704108,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-81",
@@ -17969,7 +18449,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版（2022课标学生用书）",
         "status": "2022 课标修订版",
         "pages": 51,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=thematic_course&contentId=e3f6f6e0-7784-f55a-5148-caf5f284f575&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=thematic_course&contentId=e3f6f6e0-7784-f55a-5148-caf5f284f575&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|体育与健康|1|全一册|人教版（2022课标学生用书）",
+        "revision": "revised",
+        "reportedSha256": "1e1cefc4eaed8d950359b58bb46100aa6225c369c7fcd71de3fdd9955533c828",
+        "reportedBytes": 20946915,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_729e6607eab953ee2165"
       },
       {
         "id": "cn-new-82",
@@ -17980,7 +18466,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版（2022课标学生用书）",
         "status": "2022 课标修订版",
         "pages": 51,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=thematic_course&contentId=a45e840b-a012-3a01-713a-c89fa34ec041&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=thematic_course&contentId=a45e840b-a012-3a01-713a-c89fa34ec041&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|体育与健康|2|全一册|人教版（2022课标学生用书）",
+        "revision": "revised",
+        "reportedSha256": "1d97a1906419588c5c053702f633a13141abc5eaa70a12e67c2efc4bae4a7a10",
+        "reportedBytes": 9554980,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_c6389a9109e39310cf86"
       },
       {
         "id": "cn-new-83",
@@ -17991,7 +18483,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版（2022课标学生用书）",
         "status": "2022 课标修订版",
         "pages": 51,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=thematic_course&contentId=88300dd7-a514-692b-0b4f-6c95c4949eb0&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=thematic_course&contentId=88300dd7-a514-692b-0b4f-6c95c4949eb0&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|体育与健康|3|全一册|人教版（2022课标学生用书）",
+        "revision": "revised",
+        "reportedSha256": "a1818e44f716d331a7d00b6fe9f0c6bc4b42ff35eb131217aa932f6a9b48ab26",
+        "reportedBytes": 8221680,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_032926ad81d86eb77eb2"
       },
       {
         "id": "cn-new-84",
@@ -18002,7 +18500,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版（2022课标学生用书）",
         "status": "2022 课标修订版",
         "pages": 51,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=thematic_course&contentId=e2fb1cf3-80e1-b1fc-e433-5ac5786acf5b&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=thematic_course&contentId=e2fb1cf3-80e1-b1fc-e433-5ac5786acf5b&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|体育与健康|4|全一册|人教版（2022课标学生用书）",
+        "revision": "revised",
+        "reportedSha256": "2de9623e9ed72d125e16c678c19cdc5868722d6e9fcc8c82be4bb12e0e1bc524",
+        "reportedBytes": 7983514,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_a55f3aca2c3963472bc9"
       },
       {
         "id": "cn-new-85",
@@ -18013,7 +18517,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版（2022课标学生用书）",
         "status": "2022 课标修订版",
         "pages": 71,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=thematic_course&contentId=db454455-5304-f652-2b3e-ab859c1b425a&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=thematic_course&contentId=db454455-5304-f652-2b3e-ab859c1b425a&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|体育与健康|5|全一册|人教版（2022课标学生用书）",
+        "revision": "revised",
+        "reportedSha256": "254ea2cb901840be64c91d5178579ece07b8eb0f884065e360d8bdccb59b74c7",
+        "reportedBytes": 8901330,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_f29b2a400362deb01c18"
       },
       {
         "id": "cn-new-86",
@@ -18024,7 +18534,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版（2022课标学生用书）",
         "status": "2022 课标修订版",
         "pages": 63,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=thematic_course&contentId=2de21a35-02c2-58ae-8f4c-7f2d2c0898d8&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=thematic_course&contentId=2de21a35-02c2-58ae-8f4c-7f2d2c0898d8&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|体育与健康|6|全一册|人教版（2022课标学生用书）",
+        "revision": "revised",
+        "reportedSha256": "9b06d1046374634602e37c45bc76829444321e524645d5395d2210b4bc46d13d",
+        "reportedBytes": 7142395,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_8bab438fd4937fe33573"
       },
       {
         "id": "cn-new-87",
@@ -18035,7 +18551,13 @@ const V2300_TEXTBOOKS={
         "edition": "人音版（简谱，赵季平、杜永寿）",
         "status": "2022 课标修订版",
         "pages": 76,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=61b6fb7c-c602-2e07-4412-8cedb9e9ae77&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=61b6fb7c-c602-2e07-4412-8cedb9e9ae77&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|音乐|1|上册|人音版（简谱，赵季平、杜永寿）",
+        "revision": "revised",
+        "reportedSha256": "5da445d30a27620ac5d1e39eca55e5e6f26dd9f2291aafcf7570872f3a4c5f0c",
+        "reportedBytes": 43107847,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_9388d4c7d11c755fa6d1"
       },
       {
         "id": "cn-new-88",
@@ -18046,7 +18568,13 @@ const V2300_TEXTBOOKS={
         "edition": "人音版（简谱，赵季平、杜永寿）",
         "status": "2022 课标修订版",
         "pages": 76,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=abefe580-658a-483e-9219-815897c3f9a2&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=abefe580-658a-483e-9219-815897c3f9a2&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|音乐|1|下册|人音版（简谱，赵季平、杜永寿）",
+        "revision": "revised",
+        "reportedSha256": "86fed6314962ff0a887581ef3a7efbbe9243d51b45a1b2da808ee22e166c0606",
+        "reportedBytes": 35296559,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_ad1a73f100e4c37bdf97"
       },
       {
         "id": "cn-new-89",
@@ -18057,7 +18585,13 @@ const V2300_TEXTBOOKS={
         "edition": "人音版（简谱，赵季平、杜永寿）",
         "status": "2022 课标修订版",
         "pages": 76,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=9a7d2477-e509-8962-7e13-30b4ff1320a8&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=9a7d2477-e509-8962-7e13-30b4ff1320a8&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|音乐|2|上册|人音版（简谱，赵季平、杜永寿）",
+        "revision": "revised",
+        "reportedSha256": "4534a309ec11a1d557bc42e31bcc3b3c869eefb9d34e3851eda6593570e30b5c",
+        "reportedBytes": 38947159,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_08ce261085ef1c1fe6ef"
       },
       {
         "id": "cn-new-90",
@@ -18068,7 +18602,13 @@ const V2300_TEXTBOOKS={
         "edition": "人音版（简谱，赵季平、杜永寿）",
         "status": "2022 课标修订版",
         "pages": 72,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=e6cba88c-a7c1-e47a-e8bf-9fc7097aefab&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=e6cba88c-a7c1-e47a-e8bf-9fc7097aefab&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|音乐|2|下册|人音版（简谱，赵季平、杜永寿）",
+        "revision": "revised",
+        "reportedSha256": "fe90a27863bc8e6b9e3d666cc591cbe06a02b29a339382af1e082bdf9d0227d3",
+        "reportedBytes": 41175888,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_bd2b80ffa90783d7b872"
       },
       {
         "id": "cn-new-91",
@@ -18079,7 +18619,13 @@ const V2300_TEXTBOOKS={
         "edition": "人音版（简谱，赵季平、杜永寿）",
         "status": "2022 课标修订版",
         "pages": 72,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=a5256c3b-3244-db39-0fd3-aaed6de8b4d1&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=a5256c3b-3244-db39-0fd3-aaed6de8b4d1&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|音乐|3|上册|人音版（简谱，赵季平、杜永寿）",
+        "revision": "revised",
+        "reportedSha256": "da13125330dfebe126f5c47c0904bed19b08f4e8bd3d63c4ed63a2a16dabcd90",
+        "reportedBytes": 34069903,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_b0ba55d2d28575d0ba65"
       },
       {
         "id": "cn-new-92",
@@ -18090,7 +18636,13 @@ const V2300_TEXTBOOKS={
         "edition": "人音版（简谱，赵季平、杜永寿）",
         "status": "2022 课标修订版",
         "pages": 68,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=b6aa8ec7-53a8-7472-ac90-c20812e6102c&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=b6aa8ec7-53a8-7472-ac90-c20812e6102c&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|音乐|3|下册|人音版（简谱，赵季平、杜永寿）",
+        "revision": "revised",
+        "reportedSha256": "b80d34be0eeb226a9c942b2f778c0071d6ea33052188f36cd6e297d2367d8df1",
+        "reportedBytes": 23759828,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_b99acd98774d0dc454da"
       },
       {
         "id": "cn-new-93",
@@ -18101,7 +18653,13 @@ const V2300_TEXTBOOKS={
         "edition": "人音版（简谱，吴斌）",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 82,
-        "official": ""
+        "official": "",
+        "editionKey": "小学|音乐|4|上册|人音版（简谱，吴斌）",
+        "revision": "current",
+        "reportedSha256": "1b77b58df4d1ae5ad0fcf8048e5595175f2243ae9e644b528f9ae5122c2850a6",
+        "reportedBytes": 28798792,
+        "sourceLabel": "TapXWorld/ChinaTextbook（平台尚无新版时沿用）",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_7f08a79245a04bd51982"
       },
       {
         "id": "cn-new-94",
@@ -18112,7 +18670,13 @@ const V2300_TEXTBOOKS={
         "edition": "人音版（简谱，吴斌）",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 82,
-        "official": ""
+        "official": "",
+        "editionKey": "小学|音乐|4|下册|人音版（简谱，吴斌）",
+        "revision": "current",
+        "reportedSha256": "8992a4968a5660c81ba787c73f173291912e32be3bb76d563eaed85dba283181",
+        "reportedBytes": 31278045,
+        "sourceLabel": "TapXWorld/ChinaTextbook（平台尚无新版时沿用）",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_edc22a9a708956d31cdc"
       },
       {
         "id": "cn-new-95",
@@ -18123,7 +18687,13 @@ const V2300_TEXTBOOKS={
         "edition": "人音版（简谱，吴斌）",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 82,
-        "official": ""
+        "official": "",
+        "editionKey": "小学|音乐|5|上册|人音版（简谱，吴斌）",
+        "revision": "current",
+        "reportedSha256": "ebc70dff6c23b25a9d1c800bf102909021c25f85e9a4d946b618337f7577ebe2",
+        "reportedBytes": 24434881,
+        "sourceLabel": "TapXWorld/ChinaTextbook（平台尚无新版时沿用）",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_6e0cec28ca9346d8d02b"
       },
       {
         "id": "cn-new-96",
@@ -18134,7 +18704,13 @@ const V2300_TEXTBOOKS={
         "edition": "人音版（简谱，吴斌）",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 82,
-        "official": ""
+        "official": "",
+        "editionKey": "小学|音乐|5|下册|人音版（简谱，吴斌）",
+        "revision": "current",
+        "reportedSha256": "709bed78cedc895aa668cfe8db63657329857691480b6e43347f9d416c66fbee",
+        "reportedBytes": 29518268,
+        "sourceLabel": "TapXWorld/ChinaTextbook（平台尚无新版时沿用）",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_e9b82a8986eea7ee1402"
       },
       {
         "id": "cn-new-97",
@@ -18145,7 +18721,13 @@ const V2300_TEXTBOOKS={
         "edition": "人音版（简谱，赵季平、杜永寿）",
         "status": "2022 课标修订版",
         "pages": 84,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=4ecb39a7-3f49-a7ae-8975-fcee7aa92031&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=4ecb39a7-3f49-a7ae-8975-fcee7aa92031&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|音乐|6|上册|人音版（简谱，赵季平、杜永寿）",
+        "revision": "revised",
+        "reportedSha256": "228a322f826b590029814253483f8f651e036c43ddf536982eb7a785962d31c5",
+        "reportedBytes": 51805165,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_fe115d2e431c2607bf7d"
       },
       {
         "id": "cn-new-98",
@@ -18156,7 +18738,13 @@ const V2300_TEXTBOOKS={
         "edition": "人音版（简谱，吴斌）",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 82,
-        "official": ""
+        "official": "",
+        "editionKey": "小学|音乐|6|下册|人音版（简谱，吴斌）",
+        "revision": "current",
+        "reportedSha256": "143066c1dfe81688a389abe7b252c7904a546a38947cd159d9adbb7679bd5efd",
+        "reportedBytes": 26382943,
+        "sourceLabel": "TapXWorld/ChinaTextbook（平台尚无新版时沿用）",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_4b42884b46b80ae41661"
       },
       {
         "id": "cn-new-99",
@@ -18167,7 +18755,13 @@ const V2300_TEXTBOOKS={
         "edition": "人美版（杨力）",
         "status": "2022 课标修订版",
         "pages": 64,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=19b7e078-44f9-4bd8-b9f9-9dc21c09762f&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=19b7e078-44f9-4bd8-b9f9-9dc21c09762f&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|美术|1|上册|人美版（杨力）",
+        "revision": "revised",
+        "reportedSha256": "e7930de9dd034196d0db1ebcee12c2b5552800fe4114dd42bf9577c36daf0e32",
+        "reportedBytes": 34199498,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_2622f7b8f7ae819655aa"
       },
       {
         "id": "cn-new-100",
@@ -18178,7 +18772,13 @@ const V2300_TEXTBOOKS={
         "edition": "人美版（杨力）",
         "status": "2022 课标修订版",
         "pages": 64,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=3ba5e647-7c82-4d42-ab59-35270d1d81ac&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=3ba5e647-7c82-4d42-ab59-35270d1d81ac&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|美术|1|下册|人美版（杨力）",
+        "revision": "revised",
+        "reportedSha256": "9c0066fb27cb870b49a5bff97de56b2f6ae6347353ba042bd43e17dfb96f01a7",
+        "reportedBytes": 171344853,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_ee63cc92bbb214cfb505"
       },
       {
         "id": "cn-new-101",
@@ -18189,7 +18789,13 @@ const V2300_TEXTBOOKS={
         "edition": "人美版（杨力）",
         "status": "2022 课标修订版",
         "pages": 64,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=2d2ec868-3f73-4070-9b3c-f86e8054b5bf&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=2d2ec868-3f73-4070-9b3c-f86e8054b5bf&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|美术|2|上册|人美版（杨力）",
+        "revision": "revised",
+        "reportedSha256": "535f4fc463f66f6ea89f5f995f2fb6ac043d931bc338fdc844f5b43dba5c58b4",
+        "reportedBytes": 54475734,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_f2d970d7f6b6a7a553a8"
       },
       {
         "id": "cn-new-102",
@@ -18200,7 +18806,13 @@ const V2300_TEXTBOOKS={
         "edition": "人美版（杨力）",
         "status": "2022 课标修订版",
         "pages": 64,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=770329fd-fbb7-49fd-84c8-f75dbaf4982a&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=770329fd-fbb7-49fd-84c8-f75dbaf4982a&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|美术|2|下册|人美版（杨力）",
+        "revision": "revised",
+        "reportedSha256": "00eb89be75371d59ad31af5c6a8fc7045848ff2e81af2c07af4c5149b181031f",
+        "reportedBytes": 54426063,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_5119efddbaf1d245bdbd"
       },
       {
         "id": "cn-new-103",
@@ -18211,7 +18823,13 @@ const V2300_TEXTBOOKS={
         "edition": "人美版（杨力）",
         "status": "2022 课标修订版",
         "pages": 64,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=c8dbf0a6-171e-46b0-befa-436e1044aa24&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=c8dbf0a6-171e-46b0-befa-436e1044aa24&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|美术|3|上册|人美版（杨力）",
+        "revision": "revised",
+        "reportedSha256": "b2dbc2cf87a78be64d02adf3f978368eb47f0f6240e6225b8069213151d2829f",
+        "reportedBytes": 84554618,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_44c60d22c78f509e054c"
       },
       {
         "id": "cn-new-104",
@@ -18222,7 +18840,13 @@ const V2300_TEXTBOOKS={
         "edition": "人美版（杨力）",
         "status": "2022 课标修订版",
         "pages": 64,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=9a147dfd-1a08-46c0-995f-693dcef6aab7&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=9a147dfd-1a08-46c0-995f-693dcef6aab7&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|美术|3|下册|人美版（杨力）",
+        "revision": "revised",
+        "reportedSha256": "76ba3f1f8e77f2e17b157b400f088404fdcf97156b1f1401ac72c0cb2e8efad1",
+        "reportedBytes": 107988765,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_f7acd88d28a877e8c1e5"
       },
       {
         "id": "cn-new-105",
@@ -18233,7 +18857,13 @@ const V2300_TEXTBOOKS={
         "edition": "人美版（杨力）",
         "status": "2022 课标修订版",
         "pages": 64,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=ce866206-45c9-45b6-baf7-92185e8ddc56&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=ce866206-45c9-45b6-baf7-92185e8ddc56&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|美术|4|上册|人美版（杨力）",
+        "revision": "revised",
+        "reportedSha256": "e509f326b3fd942891daf35213c4c315e3410d7c8846ad9b851e010854699088",
+        "reportedBytes": 24943023,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_26d72869b7188e2196d2"
       },
       {
         "id": "cn-new-106",
@@ -18244,7 +18874,13 @@ const V2300_TEXTBOOKS={
         "edition": "人美版（常锐伦、欧京海）",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 50,
-        "official": ""
+        "official": "",
+        "editionKey": "小学|美术|4|下册|人美版（常锐伦、欧京海）",
+        "revision": "current",
+        "reportedSha256": "504ec8a0bc52f8dcd92dd9816bf58f4c4638ad64a7f4d99876f52aa2c051e2b9",
+        "reportedBytes": 8509436,
+        "sourceLabel": "TapXWorld/ChinaTextbook（平台尚无新版时沿用）",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_9056a7a14a02606cf0cf"
       },
       {
         "id": "cn-new-107",
@@ -18255,7 +18891,13 @@ const V2300_TEXTBOOKS={
         "edition": "人美版（杨力）",
         "status": "2022 课标修订版",
         "pages": 64,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=55e61e2b-eb99-43de-a780-4bed03abb85b&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=55e61e2b-eb99-43de-a780-4bed03abb85b&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|美术|5|上册|人美版（杨力）",
+        "revision": "revised",
+        "reportedSha256": "6b0b02bba5a633531144b999fcd38be5e76e651c3b7eb7861b35c07ce799d70c",
+        "reportedBytes": 58972992,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_47474bd0c3009d7bfcf6"
       },
       {
         "id": "cn-new-108",
@@ -18266,7 +18908,13 @@ const V2300_TEXTBOOKS={
         "edition": "人美版（常锐伦、欧京海）",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 50,
-        "official": ""
+        "official": "",
+        "editionKey": "小学|美术|5|下册|人美版（常锐伦、欧京海）",
+        "revision": "current",
+        "reportedSha256": "728a6bc13e6288d9b2e21b2594e55962f7f96f780c2733873f582739b6f642ad",
+        "reportedBytes": 7928361,
+        "sourceLabel": "TapXWorld/ChinaTextbook（平台尚无新版时沿用）",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_913a5e82b0b4337baa77"
       },
       {
         "id": "cn-new-109",
@@ -18277,7 +18925,13 @@ const V2300_TEXTBOOKS={
         "edition": "人美版（杨力）",
         "status": "2022 课标修订版",
         "pages": 63,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=ab4a12b0-7d27-4f4e-832a-e6ac3d062c4e&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=ab4a12b0-7d27-4f4e-832a-e6ac3d062c4e&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "小学|美术|6|上册|人美版（杨力）",
+        "revision": "revised",
+        "reportedSha256": "b8818dd6bb78453f83681777e4cead85665c7c88abf0d38a8713a46d26ccd3e9",
+        "reportedBytes": 41429048,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_00452e62b0a9dead1e66"
       },
       {
         "id": "cn-new-110",
@@ -18288,7 +18942,13 @@ const V2300_TEXTBOOKS={
         "edition": "人美版（常锐伦、欧京海）",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 50,
-        "official": ""
+        "official": "",
+        "editionKey": "小学|美术|6|下册|人美版（常锐伦、欧京海）",
+        "revision": "current",
+        "reportedSha256": "3a555a22d173a097a32812294fbe1bbf166e0d212c0163b0c9ec759014d7f08b",
+        "reportedBytes": 8747277,
+        "sourceLabel": "TapXWorld/ChinaTextbook（平台尚无新版时沿用）",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_873c7b8d8f5dfcaf3081"
       },
       {
         "id": "cn-new-111",
@@ -18299,7 +18959,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "2022 课标修订版",
         "pages": 166,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=8b9c7052-add4-4744-ab04-69d6c180d5d9&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=8b9c7052-add4-4744-ab04-69d6c180d5d9&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|语文|7|上册|统编版",
+        "revision": "revised",
+        "reportedSha256": "83735d49f4559baf7ff55a38ffbfb2e5d99d428adf0683a0e119524dae1deeea",
+        "reportedBytes": 23739516,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_eb285566d0326b76eb6b"
       },
       {
         "id": "cn-new-112",
@@ -18310,7 +18976,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "2022 课标修订版",
         "pages": 186,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=6b3ec445-9f7b-430c-a246-fc1903ca38b2&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=6b3ec445-9f7b-430c-a246-fc1903ca38b2&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|语文|7|下册|统编版",
+        "revision": "revised",
+        "reportedSha256": "302ffb9346de6f76c7eca1a8a00ea67795aa5ab8f6811e8cf3033ee2c24ac1bd",
+        "reportedBytes": 25666851,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_99938fbe3c9ca232c6d6"
       },
       {
         "id": "cn-new-113",
@@ -18321,7 +18993,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "2022 课标修订版",
         "pages": 174,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=4f64356a-8df7-4579-9400-e32c9a7f6718&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=4f64356a-8df7-4579-9400-e32c9a7f6718&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|语文|8|上册|统编版",
+        "revision": "revised",
+        "reportedSha256": "818068db3c20fa339232fef21d2f6db3fc999f52aa5a09424d106e730e6c1e5d",
+        "reportedBytes": 25342263,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_9670ad85cc6115505caf"
       },
       {
         "id": "cn-new-114",
@@ -18332,7 +19010,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "2022 课标修订版",
         "pages": 167,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=8f907d12-14b5-44ba-b042-0ffbc46e085b&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=8f907d12-14b5-44ba-b042-0ffbc46e085b&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|语文|8|下册|统编版",
+        "revision": "revised",
+        "reportedSha256": "b03a898b410bd3a2b54489b12d746186ce06a2657b3da2167f03cbfb1018c2ca",
+        "reportedBytes": 24031760,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_0e9836d1d9ca6a6760c0"
       },
       {
         "id": "cn-new-115",
@@ -18343,7 +19027,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "2022 课标修订版",
         "pages": 170,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=a8b13ab7-7eef-4dc7-a3c7-8009ba65ce11&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=a8b13ab7-7eef-4dc7-a3c7-8009ba65ce11&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|语文|9|上册|统编版",
+        "revision": "revised",
+        "reportedSha256": "2771da91d6373811a7f7307fa122b258f18e4a759b937e68e1e295da9cbde09f",
+        "reportedBytes": 16905079,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_5f396a0577c0d6a9df8a"
       },
       {
         "id": "cn-new-116",
@@ -18354,7 +19044,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 158,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=a45516ee-78ed-46f0-b88b-671174f2a2fe&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=a45516ee-78ed-46f0-b88b-671174f2a2fe&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|语文|9|下册|统编版",
+        "revision": "current",
+        "reportedSha256": "22ca8f2e5c82e98f5960f4598412c47eefe16d0dc0f1a743fff4a4911e33c5e6",
+        "reportedBytes": 19716405,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_6101d4786e6f31ffcbd1"
       },
       {
         "id": "cn-new-117",
@@ -18365,7 +19061,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 202,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=540ac93d-67fc-4353-9e49-1ef20d02b5a4&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=540ac93d-67fc-4353-9e49-1ef20d02b5a4&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|数学|7|上册|人教版",
+        "revision": "revised",
+        "reportedSha256": "6f2a471b07f44a4985756affed9c3c58da7232d205317b1f643b1a865e4e7249",
+        "reportedBytes": 19315640,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_006d5ed61c055eb63857"
       },
       {
         "id": "cn-new-118",
@@ -18376,7 +19078,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 202,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=81d65033-4cb1-4cf0-ae27-8c367c537c30&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=81d65033-4cb1-4cf0-ae27-8c367c537c30&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|数学|7|下册|人教版",
+        "revision": "revised",
+        "reportedSha256": "4a0c09828b1e37c2a915b0b5282efb80cd98bdc1aa87f19be68cd14b022881fb",
+        "reportedBytes": 28191405,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_4c0f56ba23b5b61f54c0"
       },
       {
         "id": "cn-new-119",
@@ -18387,7 +19095,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 182,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=81264e9e-22bc-4289-8389-13b40433b5ba&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=81264e9e-22bc-4289-8389-13b40433b5ba&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|数学|8|上册|人教版",
+        "revision": "revised",
+        "reportedSha256": "4712c71af5fd36987ce57d7cde99c744e12763a9afd839dacbaa8d3f58f08672",
+        "reportedBytes": 16124406,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_a8de7020a4602b4d0f3f"
       },
       {
         "id": "cn-new-120",
@@ -18398,7 +19112,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 206,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=e91a6f80-2a9a-4452-a47e-b9ec164156ff&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=e91a6f80-2a9a-4452-a47e-b9ec164156ff&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|数学|8|下册|人教版",
+        "revision": "revised",
+        "reportedSha256": "0a82b2e6e1f0b3dbccdfb3d6afb8b943d9dc5ad04eaa59fc6e787c26d5946adf",
+        "reportedBytes": 18713833,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_f8159854e52a9dd85942"
       },
       {
         "id": "cn-new-121",
@@ -18409,7 +19129,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 186,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=937a48c1-de81-4cc6-91b2-617cd859de4b&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=937a48c1-de81-4cc6-91b2-617cd859de4b&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|数学|9|上册|人教版",
+        "revision": "revised",
+        "reportedSha256": "24590da23b42a287683e1f1f1f24a93bf9a381264b2914368806aa7b18b6203c",
+        "reportedBytes": 17284611,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_026e3aaeacf415f2782d"
       },
       {
         "id": "cn-new-122",
@@ -18420,7 +19146,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 120,
-        "official": ""
+        "official": "",
+        "editionKey": "初中|数学|9|下册|人教版",
+        "revision": "current",
+        "reportedSha256": "f591b70d999712d11ce03f43853005395a97daae7b62312904202f09ac2b1df8",
+        "reportedBytes": 9688920,
+        "sourceLabel": "TapXWorld/ChinaTextbook（平台尚无新版时沿用）",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_1e968d721145a524c670"
       },
       {
         "id": "cn-new-123",
@@ -18431,7 +19163,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 138,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=33f98190-ed21-f303-9657-d29d792f27a9&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=33f98190-ed21-f303-9657-d29d792f27a9&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|英语|7|上册|人教版",
+        "revision": "revised",
+        "reportedSha256": "e416106aff7f95db4903ade2826a662d7dae871caac5df43425c0d408356b09a",
+        "reportedBytes": 17947229,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_600fc96aca5a7c702986"
       },
       {
         "id": "cn-new-124",
@@ -18442,7 +19180,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 130,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=5f12c902-f141-4ae2-9dcb-e2c504a7783b&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=5f12c902-f141-4ae2-9dcb-e2c504a7783b&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|英语|7|下册|人教版",
+        "revision": "revised",
+        "reportedSha256": "bb87af5fe00ceb8ddd6d9b292701cad9327ebeffe96b49971731765b93d11f84",
+        "reportedBytes": 18789465,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_fcc8f13544f60ac83228"
       },
       {
         "id": "cn-new-125",
@@ -18453,7 +19197,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 150,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=5700edda-c4c1-11ea-29c4-8fe2c1ca7beb&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=5700edda-c4c1-11ea-29c4-8fe2c1ca7beb&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|英语|8|上册|人教版",
+        "revision": "revised",
+        "reportedSha256": "1641a9b604f33018f20568717a894504384b74558ac70f1121d883312c08e2d2",
+        "reportedBytes": 27090165,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_46a4e4df6fd1edee4185"
       },
       {
         "id": "cn-new-126",
@@ -18464,7 +19214,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 154,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=467816b8-e76c-43fc-afc7-91638f97dba8&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=467816b8-e76c-43fc-afc7-91638f97dba8&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|英语|8|下册|人教版",
+        "revision": "revised",
+        "reportedSha256": "dcffa797953407f732c9b25416798e5608c3b163116566e6d70089a406b0d973",
+        "reportedBytes": 18531088,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_1684bcee616768e03a75"
       },
       {
         "id": "cn-new-127",
@@ -18475,7 +19231,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 142,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=7055a895-2dbd-8b3d-4988-6c357fe5dae1&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=7055a895-2dbd-8b3d-4988-6c357fe5dae1&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|英语|9|上册|人教版",
+        "revision": "revised",
+        "reportedSha256": "25538732ec8a26780cfad5984fea5bccd7c755aa3a78686e8b10c1f8e2863de0",
+        "reportedBytes": 22859697,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_e0fadc639066b4710fce"
       },
       {
         "id": "cn-new-128",
@@ -18486,7 +19248,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "2022 课标修订版",
         "pages": 114,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=11446212-4b7b-4094-afe3-bd5b4f2b3f0c&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=11446212-4b7b-4094-afe3-bd5b4f2b3f0c&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|道德与法治|7|上册|统编版",
+        "revision": "revised",
+        "reportedSha256": "1f7ee8b5cabb35a8dd963783396c03f5139af693c64e2643869a2081eabd6327",
+        "reportedBytes": 12355668,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_258a293644bf7f6dc23f"
       },
       {
         "id": "cn-new-129",
@@ -18497,7 +19265,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "2022 课标修订版",
         "pages": 114,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=4e1a2a9e-1e62-451f-a52e-ef99cb4e8bf2&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=4e1a2a9e-1e62-451f-a52e-ef99cb4e8bf2&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|道德与法治|7|下册|统编版",
+        "revision": "revised",
+        "reportedSha256": "811a1b6d1ec07f53aa6513612937708a7d31c70677bf49f976a6b5e48152fd0e",
+        "reportedBytes": 10980529,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_ad8f66e172211eab925e"
       },
       {
         "id": "cn-new-130",
@@ -18508,7 +19282,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "2022 课标修订版",
         "pages": 122,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=5a29b928-d6da-4131-a69e-4c54941f7651&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=5a29b928-d6da-4131-a69e-4c54941f7651&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|道德与法治|8|上册|统编版",
+        "revision": "revised",
+        "reportedSha256": "38435962975ff97714ed299fe753f95972feb0b60398b26da82f58cae011cbf2",
+        "reportedBytes": 16138781,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_a179ac6ae22f126e6f2d"
       },
       {
         "id": "cn-new-131",
@@ -18519,7 +19299,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "2022 课标修订版",
         "pages": 127,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=f1db2a19-2513-4626-8e6c-275cf549bdf2&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=f1db2a19-2513-4626-8e6c-275cf549bdf2&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|道德与法治|8|下册|统编版",
+        "revision": "revised",
+        "reportedSha256": "a5119d0def19b26a642c76637a7f896c52313461983feb3d0e491c9062ae0efa",
+        "reportedBytes": 11533220,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_b5d06c0cc6e45c5b276f"
       },
       {
         "id": "cn-new-132",
@@ -18530,7 +19316,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "2022 课标修订版",
         "pages": 118,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=03d41525-a373-4286-92c3-3f2d7cbe3b79&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=03d41525-a373-4286-92c3-3f2d7cbe3b79&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|道德与法治|9|上册|统编版",
+        "revision": "revised",
+        "reportedSha256": "c7fc5351e9e13b2385b92624e7a12703f93b35e50fac85535a599a1840fe3801",
+        "reportedBytes": 12795217,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_1c2f1b2eb35ee43d98b9"
       },
       {
         "id": "cn-new-133",
@@ -18541,7 +19333,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 98,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=845ceea7-36c6-4db8-b032-998193173585&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=845ceea7-36c6-4db8-b032-998193173585&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|道德与法治|9|下册|统编版",
+        "revision": "current",
+        "reportedSha256": "32ca7ee1e252cb0b80135235f67a8914beeaa14b7406e096740c8078793208b8",
+        "reportedBytes": 11990165,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_9fe340349c3c4669ebc3"
       },
       {
         "id": "cn-new-134",
@@ -18552,7 +19350,13 @@ const V2300_TEXTBOOKS={
         "edition": "浙教版",
         "status": "2022 课标修订版",
         "pages": 214,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=80cb1569-1416-41d9-99b7-4be3adc6a1b9&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=80cb1569-1416-41d9-99b7-4be3adc6a1b9&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|科学|7|上册|浙教版",
+        "revision": "revised",
+        "reportedSha256": "f2bc5dda85f8800157cad2bc7e74cfddf104f6a6c09328caf0bc5d70d082c183",
+        "reportedBytes": 111921915,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-135",
@@ -18563,7 +19367,13 @@ const V2300_TEXTBOOKS={
         "edition": "浙教版",
         "status": "2022 课标修订版",
         "pages": 207,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=b96b7c9c-62ef-450e-8366-1a62f8a0d1ad&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=b96b7c9c-62ef-450e-8366-1a62f8a0d1ad&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|科学|7|下册|浙教版",
+        "revision": "revised",
+        "reportedSha256": "0051b16c8a5907cf21908a0264fcbb6a76005d554e3d2ce1970c807598ec42cb",
+        "reportedBytes": 29650800,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-136",
@@ -18574,7 +19384,13 @@ const V2300_TEXTBOOKS={
         "edition": "浙教版",
         "status": "2022 课标修订版",
         "pages": 221,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=20964819-8af6-4b8e-9442-3403ded4c277&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=20964819-8af6-4b8e-9442-3403ded4c277&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|科学|8|上册|浙教版",
+        "revision": "revised",
+        "reportedSha256": "d82e449cd0d3c2c79e43cfb48b51672480567ec2b33aa2272fb5de118aaf03a9",
+        "reportedBytes": 16178428,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-137",
@@ -18585,7 +19401,13 @@ const V2300_TEXTBOOKS={
         "edition": "浙教版",
         "status": "2022 课标修订版",
         "pages": 219,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=3ab11e4b-e3eb-400f-997d-a21acfd15d40&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=3ab11e4b-e3eb-400f-997d-a21acfd15d40&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|科学|8|下册|浙教版",
+        "revision": "revised",
+        "reportedSha256": "85285bc4bb62aa4a800137d9cbeeb88a4fe3f24582ed3d0d6aa7baa8c0da25f1",
+        "reportedBytes": 16179401,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-138",
@@ -18596,7 +19418,13 @@ const V2300_TEXTBOOKS={
         "edition": "浙教版",
         "status": "2022 课标修订版",
         "pages": 209,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=938d733b-8948-4e76-9712-9b5ad873e11a&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=938d733b-8948-4e76-9712-9b5ad873e11a&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|科学|9|上册|浙教版",
+        "revision": "revised",
+        "reportedSha256": "26361584debb1ba18f8dce5fe7c77c681494fa660bc9726affbecbd49b2a6005",
+        "reportedBytes": 56553268,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-139",
@@ -18607,7 +19435,13 @@ const V2300_TEXTBOOKS={
         "edition": "浙教版",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 158,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=5fe17634-e26d-4371-8623-1be94f492350&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=5fe17634-e26d-4371-8623-1be94f492350&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|科学|9|下册|浙教版",
+        "revision": "current",
+        "reportedSha256": "94647839e22e48f885425ae2d377e8f8abd2cf1753c26fee908c439aea68e8d7",
+        "reportedBytes": 137967753,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-140",
@@ -18618,7 +19452,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "2022 课标修订版",
         "pages": 134,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=8fc851b4-28df-4eaa-8e55-08d63dc1fe38&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=8fc851b4-28df-4eaa-8e55-08d63dc1fe38&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|历史|7|上册|统编版",
+        "revision": "revised",
+        "reportedSha256": "72413be9091e13dce2e4e1e8aecb1933bbda548efa64ef5453d4d2f26f3eb8f3",
+        "reportedBytes": 24502621,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_425e807c22d73fd8d96b"
       },
       {
         "id": "cn-new-141",
@@ -18629,7 +19469,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "2022 课标修订版",
         "pages": 142,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=d5b610a4-f7ff-4212-9749-6bebac05ee0f&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=d5b610a4-f7ff-4212-9749-6bebac05ee0f&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|历史|7|下册|统编版",
+        "revision": "revised",
+        "reportedSha256": "cb41f952e9fdd6796b3a122c4a41ce17d38b2d0a09689fa7d6870bdd7a44fb01",
+        "reportedBytes": 26767032,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_92e2b029d14f60ea4496"
       },
       {
         "id": "cn-new-142",
@@ -18640,7 +19486,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "2022 课标修订版",
         "pages": 150,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=c1becbb7-300c-4ded-9310-f4444788b998&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=c1becbb7-300c-4ded-9310-f4444788b998&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|历史|8|上册|统编版",
+        "revision": "revised",
+        "reportedSha256": "c39754670f25f722fcecb887003248953cfdd32745b87df4e236b944683fbcaf",
+        "reportedBytes": 25754521,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_2860489fc83ddeb6cec5"
       },
       {
         "id": "cn-new-143",
@@ -18651,7 +19503,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "2022 课标修订版",
         "pages": 158,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=c91cf483-b7ca-4ab5-a9c8-7e64a90158ac&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=c91cf483-b7ca-4ab5-a9c8-7e64a90158ac&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|历史|8|下册|统编版",
+        "revision": "revised",
+        "reportedSha256": "25291c68632939976a0554c6f5739af8ae814ba4e1c5454186f7066c435247a5",
+        "reportedBytes": 21176924,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_b66d9cd988b5b0bf54cf"
       },
       {
         "id": "cn-new-144",
@@ -18662,7 +19520,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "2022 课标修订版",
         "pages": 138,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=61a4f9ac-8bc0-437b-bbc2-f2f86d0ae65c&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=61a4f9ac-8bc0-437b-bbc2-f2f86d0ae65c&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|历史|9|上册|统编版",
+        "revision": "revised",
+        "reportedSha256": "f5a7ae82b539b8168b64c79bf68b1444dcb004c3317f73e665e5155bd503f82b",
+        "reportedBytes": 29930557,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_7e63f930aaf0037f4469"
       },
       {
         "id": "cn-new-145",
@@ -18673,7 +19537,13 @@ const V2300_TEXTBOOKS={
         "edition": "统编版",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 119,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=b21d337a-5bd5-4753-a515-013eb789656c&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=b21d337a-5bd5-4753-a515-013eb789656c&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|历史|9|下册|统编版",
+        "revision": "current",
+        "reportedSha256": "219983d4dc29f3b040a3e5d5d1154f43b0bfbb7b8eab1fe378fba7c101b66078",
+        "reportedBytes": 18044217,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_c4c8b194000a948fd0ea"
       },
       {
         "id": "cn-new-146",
@@ -18684,7 +19554,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 129,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=4d045a6b-46f3-42de-9c91-89bc443cbeff&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=4d045a6b-46f3-42de-9c91-89bc443cbeff&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|地理|7|上册|人教版",
+        "revision": "revised",
+        "reportedSha256": "dd405cb3279d4aba4325e31acfffa2f5a371320ef569781fcab871efa3c9e130",
+        "reportedBytes": 20778461,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_92369ed68f9321363e22"
       },
       {
         "id": "cn-new-147",
@@ -18695,7 +19571,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 126,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=8bc3c0a8-5f4b-4d80-8427-e5d35a8669ac&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=8bc3c0a8-5f4b-4d80-8427-e5d35a8669ac&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|地理|7|下册|人教版",
+        "revision": "revised",
+        "reportedSha256": "9ba9dae8ff96f8fe78f57415c8b04ca5aed5395dd7b80c7f18b171ee98570102",
+        "reportedBytes": 52510706,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_fc41327ff0651b269c88"
       },
       {
         "id": "cn-new-148",
@@ -18706,7 +19588,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 133,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=4e916d49-8495-4606-9a97-672ba6489eb8&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=4e916d49-8495-4606-9a97-672ba6489eb8&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|地理|8|上册|人教版",
+        "revision": "revised",
+        "reportedSha256": "34eda9a8cdf27d5e7ed9db403ba474bc7695bee185b7635f80fa52ce7b484e0d",
+        "reportedBytes": 79042897,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_a7fe299869b84f655a87"
       },
       {
         "id": "cn-new-149",
@@ -18717,7 +19605,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 118,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=f02521c3-69db-4125-ab18-16e2232863ea&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=f02521c3-69db-4125-ab18-16e2232863ea&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|地理|8|下册|人教版",
+        "revision": "revised",
+        "reportedSha256": "f3f361137dc004456bfeb27ae4c00e921957185039cdf3dd29e8ea2eced3720e",
+        "reportedBytes": 70688400,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_b4de49a3e2e59c9c76bf"
       },
       {
         "id": "cn-new-150",
@@ -18728,7 +19622,13 @@ const V2300_TEXTBOOKS={
         "edition": "配套人教版",
         "status": "现行版（配套图册，平台不提供）",
         "pages": 48,
-        "official": ""
+        "official": "",
+        "editionKey": "初中|地理图册|7|上册|配套人教版",
+        "revision": "atlas",
+        "reportedSha256": "095098064f576321cc2d708f9e7a5377dd7b935eea543d7bef11dc3520f58542",
+        "reportedBytes": 13212482,
+        "sourceLabel": "TapXWorld/ChinaTextbook（平台尚无新版时沿用）",
+        "kebiao": null
       },
       {
         "id": "cn-new-151",
@@ -18739,7 +19639,13 @@ const V2300_TEXTBOOKS={
         "edition": "配套人教版",
         "status": "现行版（配套图册，平台不提供）",
         "pages": 56,
-        "official": ""
+        "official": "",
+        "editionKey": "初中|地理图册|7|下册|配套人教版",
+        "revision": "atlas",
+        "reportedSha256": "8713de6bb66d88ed7bf47529b64d3e6f3a9b68aaea1c3c3201c566ac90bb137a",
+        "reportedBytes": 15703302,
+        "sourceLabel": "TapXWorld/ChinaTextbook（平台尚无新版时沿用）",
+        "kebiao": null
       },
       {
         "id": "cn-new-152",
@@ -18750,7 +19656,13 @@ const V2300_TEXTBOOKS={
         "edition": "配套人教版",
         "status": "现行版（配套图册，平台不提供）",
         "pages": 50,
-        "official": ""
+        "official": "",
+        "editionKey": "初中|地理图册|8|上册|配套人教版",
+        "revision": "atlas",
+        "reportedSha256": "fefd5cca36c1444d032ffb3a2df63e7b8ba4075e0665b934000bf36652c339cb",
+        "reportedBytes": 13697637,
+        "sourceLabel": "TapXWorld/ChinaTextbook（平台尚无新版时沿用）",
+        "kebiao": null
       },
       {
         "id": "cn-new-153",
@@ -18761,7 +19673,13 @@ const V2300_TEXTBOOKS={
         "edition": "配套人教版",
         "status": "现行版（配套图册，平台不提供）",
         "pages": 50,
-        "official": ""
+        "official": "",
+        "editionKey": "初中|地理图册|8|下册|配套人教版",
+        "revision": "atlas",
+        "reportedSha256": "db9f807ab807fb1f23ada68ec648ea5105ebfbc79628b54da00132ad23aa172d",
+        "reportedBytes": 14155085,
+        "sourceLabel": "TapXWorld/ChinaTextbook（平台尚无新版时沿用）",
+        "kebiao": null
       },
       {
         "id": "cn-new-154",
@@ -18772,7 +19690,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 170,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=e5618f17-c06e-4c4c-944e-0ee8ced25391&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=e5618f17-c06e-4c4c-944e-0ee8ced25391&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|物理|8|上册|人教版",
+        "revision": "revised",
+        "reportedSha256": "1f6f8405e480209a157479615436ce6ff14d68d0cf2c7fc6f74ff754ed123819",
+        "reportedBytes": 19970967,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_f0de8cbbeb88661f44d6"
       },
       {
         "id": "cn-new-155",
@@ -18783,7 +19707,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 131,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=aec6de38-33d2-417a-bbdb-e39154a046a9&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=aec6de38-33d2-417a-bbdb-e39154a046a9&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|物理|8|下册|人教版",
+        "revision": "revised",
+        "reportedSha256": "293ff1f0ccb29e5033a0968c8fc3dcd3115017d426e79350787a4eed424143af",
+        "reportedBytes": 13733800,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_d5ca89ccc00d3103a7f8"
       },
       {
         "id": "cn-new-156",
@@ -18794,7 +19724,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 218,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=ed5f6a59-0cc5-47e9-adc3-0033711700ea&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=ed5f6a59-0cc5-47e9-adc3-0033711700ea&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|物理|9|全一册|人教版",
+        "revision": "revised",
+        "reportedSha256": "2ac4673d7a58f7c41876581413bcd95cff9e95d72bb62f1b75d8dfee48d488a6",
+        "reportedBytes": 26794457,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_c14ed4b05364a2e90445"
       },
       {
         "id": "cn-new-157",
@@ -18805,7 +19741,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 199,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=8c419b19-b3a9-4dbf-a8b4-546b7d337528&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=8c419b19-b3a9-4dbf-a8b4-546b7d337528&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|化学|9|上册|人教版",
+        "revision": "revised",
+        "reportedSha256": "59a9f4aeac5599f9e2db43e31028a450ee69c0be6436cf02102d34e572ab6209",
+        "reportedBytes": 22372171,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_ba25683b949d491afb3c"
       },
       {
         "id": "cn-new-158",
@@ -18816,7 +19758,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 127,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=1998204c-f017-4f49-9000-0ba0b93d2a4d&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=1998204c-f017-4f49-9000-0ba0b93d2a4d&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|化学|9|下册|人教版",
+        "revision": "revised",
+        "reportedSha256": "d6d86ca7b3578d337ec9d1a893c8bf395cbbdb1817d7253a246ae2c2e77f7df5",
+        "reportedBytes": 13874922,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_2b4eaf7fd74d5608c966"
       },
       {
         "id": "cn-new-159",
@@ -18827,7 +19775,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 146,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=405270eb-9f00-4bba-b0f6-da863340625f&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=405270eb-9f00-4bba-b0f6-da863340625f&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|生物学|7|上册|人教版",
+        "revision": "revised",
+        "reportedSha256": "3ebfe602eea30c89553c4ecb19d9654f4f794ad40cd8f0450d79bf424ef00c81",
+        "reportedBytes": 24752133,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_913b2b9b81e81dabcf0a"
       },
       {
         "id": "cn-new-160",
@@ -18838,7 +19792,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 143,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=75de4cf4-9cd3-4e70-8844-cb40ad7c318e&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=75de4cf4-9cd3-4e70-8844-cb40ad7c318e&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|生物学|7|下册|人教版",
+        "revision": "revised",
+        "reportedSha256": "95b1f99ce80148dd502382d53a00d226f1ae7642ddfadfb9bb10b0ac744421fe",
+        "reportedBytes": 29414454,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_21164b69894834d04f84"
       },
       {
         "id": "cn-new-161",
@@ -18849,7 +19809,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 130,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=5a29010d-b2f0-4bf0-9e05-e311168cd929&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=5a29010d-b2f0-4bf0-9e05-e311168cd929&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|生物学|8|上册|人教版",
+        "revision": "revised",
+        "reportedSha256": "07ce23e5bfcead742420b6acc3685fd3a4fead77fb7522ff3f389b57469a3e41",
+        "reportedBytes": 28093055,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_0f6edf1eb52b44920973"
       },
       {
         "id": "cn-new-162",
@@ -18860,7 +19826,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 106,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=f4e7eb1c-2a75-4bc5-8fb9-404a108e1b84&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=f4e7eb1c-2a75-4bc5-8fb9-404a108e1b84&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|生物学|8|下册|人教版",
+        "revision": "revised",
+        "reportedSha256": "b28d2274552d3a8a1b182bae1a6f6891914c93d9b8d3af2f67d0eaf43867d938",
+        "reportedBytes": 23769900,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_c8cec7bb4ee4d9a29577"
       },
       {
         "id": "cn-new-163",
@@ -18871,7 +19843,13 @@ const V2300_TEXTBOOKS={
         "edition": "苏教版",
         "status": "2022 课标修订版",
         "pages": 154,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=d3af85b8-5cf2-41d7-a6ad-3a622f04cb67&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=d3af85b8-5cf2-41d7-a6ad-3a622f04cb67&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|生物学|7|上册|苏教版",
+        "revision": "revised",
+        "reportedSha256": "2b85011b984dda1d349f920a0d51b74b4b51ef016775329f6b9bec19db5a3f0d",
+        "reportedBytes": 114824412,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-164",
@@ -18882,7 +19860,13 @@ const V2300_TEXTBOOKS={
         "edition": "苏教版",
         "status": "2022 课标修订版",
         "pages": 150,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=f0c9a086-931f-48d2-9f8f-a3b0e1c81e77&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=f0c9a086-931f-48d2-9f8f-a3b0e1c81e77&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|生物学|7|下册|苏教版",
+        "revision": "revised",
+        "reportedSha256": "c4569d212def94ae4cecbfc555d556877399d518a6f78c4a6f36a9b53989b4a0",
+        "reportedBytes": 21338868,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-165",
@@ -18893,7 +19877,13 @@ const V2300_TEXTBOOKS={
         "edition": "苏教版",
         "status": "2022 课标修订版",
         "pages": 142,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=3bf1f5ed-152e-4f5e-9ca9-e08562b94f21&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=3bf1f5ed-152e-4f5e-9ca9-e08562b94f21&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|生物学|8|上册|苏教版",
+        "revision": "revised",
+        "reportedSha256": "d80ae4faa4b5905105afbbc56323bab8bf16ac7f0bf61a31d78920a98589125f",
+        "reportedBytes": 75504622,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-166",
@@ -18904,7 +19894,13 @@ const V2300_TEXTBOOKS={
         "edition": "苏教版",
         "status": "2022 课标修订版",
         "pages": 154,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=b6278637-eb86-47c0-a715-0fa19962aa86&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=b6278637-eb86-47c0-a715-0fa19962aa86&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|生物学|8|下册|苏教版",
+        "revision": "revised",
+        "reportedSha256": "2eb1cee5cc4bba69625e3ccaf600d7205148ec0004a0a5f54f9610bdc9088535",
+        "reportedBytes": 18392608,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": null
       },
       {
         "id": "cn-new-167",
@@ -18915,7 +19911,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 67,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=thematic_course&contentId=46ff9ee1-db07-14e7-a18c-32fc6518edc4&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=thematic_course&contentId=46ff9ee1-db07-14e7-a18c-32fc6518edc4&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|体育与健康|7|全一册|人教版",
+        "revision": "revised",
+        "reportedSha256": "cde6da9542abc7444e13688bbe8169efd1beb9631049be67c989743a1555f2c6",
+        "reportedBytes": 13568155,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_bebb65c5f3a6a181b33b"
       },
       {
         "id": "cn-new-168",
@@ -18926,7 +19928,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 67,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=thematic_course&contentId=27906d91-881c-cd4f-29a1-a0a66a00c63c&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=thematic_course&contentId=27906d91-881c-cd4f-29a1-a0a66a00c63c&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|体育与健康|8|全一册|人教版",
+        "revision": "revised",
+        "reportedSha256": "46e15ee95f140bea27775f1b11557f04eca3f0d7f1bbe164ccf43b29c7495ce2",
+        "reportedBytes": 9021097,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_4033475eef6d59cd7a75"
       },
       {
         "id": "cn-new-169",
@@ -18937,7 +19945,13 @@ const V2300_TEXTBOOKS={
         "edition": "人教版",
         "status": "2022 课标修订版",
         "pages": 51,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=thematic_course&contentId=4583f2b5-175d-9499-2a6b-837a3febfb0b&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=thematic_course&contentId=4583f2b5-175d-9499-2a6b-837a3febfb0b&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|体育与健康|9|全一册|人教版",
+        "revision": "revised",
+        "reportedSha256": "c56b04d1d6c03f0a73de9ab582e1334edba32085bc3c66480a3cc5b896f082bd",
+        "reportedBytes": 6413581,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_edad04fc8816a4ef583f"
       },
       {
         "id": "cn-new-170",
@@ -18948,7 +19962,13 @@ const V2300_TEXTBOOKS={
         "edition": "人音版（简谱，赵季平、杜永寿）",
         "status": "2022 课标修订版",
         "pages": 80,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=d5ebe37e-ea12-3a79-7d0f-569a1ff29fc7&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=d5ebe37e-ea12-3a79-7d0f-569a1ff29fc7&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|音乐|7|上册|人音版（简谱，赵季平、杜永寿）",
+        "revision": "revised",
+        "reportedSha256": "87e8411787c3174212bc98762da5b5f00449f1c9bf03233ac0293a07cc0d4196",
+        "reportedBytes": 19778588,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_a89e5efa283f5034b420"
       },
       {
         "id": "cn-new-171",
@@ -18959,7 +19979,13 @@ const V2300_TEXTBOOKS={
         "edition": "人音版（简谱，赵季平、杜永寿）",
         "status": "2022 课标修订版",
         "pages": 80,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=f6582166-fd20-4a25-a27e-6b68dbd6d28c&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=f6582166-fd20-4a25-a27e-6b68dbd6d28c&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|音乐|7|下册|人音版（简谱，赵季平、杜永寿）",
+        "revision": "revised",
+        "reportedSha256": "5deff474314b3a5e75f076c58010b7703fa0e6ddcec8af6a68fc0b3d0b474199",
+        "reportedBytes": 32676007,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_010c1e047f00dd19a403"
       },
       {
         "id": "cn-new-172",
@@ -18970,7 +19996,13 @@ const V2300_TEXTBOOKS={
         "edition": "人音版（简谱，赵季平、杜永寿）",
         "status": "2022 课标修订版",
         "pages": 72,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=a12b508f-3e9a-a318-56af-3924250f0b8e&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=a12b508f-3e9a-a318-56af-3924250f0b8e&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|音乐|8|上册|人音版（简谱，赵季平、杜永寿）",
+        "revision": "revised",
+        "reportedSha256": "a8c5d46f8a63196ac3195cd009026d7a26557301772b3bfd07c9e2e7354f5aa6",
+        "reportedBytes": 54736390,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_03a3ee5b0a046f990193"
       },
       {
         "id": "cn-new-173",
@@ -18981,7 +20013,13 @@ const V2300_TEXTBOOKS={
         "edition": "人音版（简谱，赵季平、杜永寿）",
         "status": "2022 课标修订版",
         "pages": 80,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=59a94e0e-3844-2183-d74d-ca2e9f757d21&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=59a94e0e-3844-2183-d74d-ca2e9f757d21&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|音乐|8|下册|人音版（简谱，赵季平、杜永寿）",
+        "revision": "revised",
+        "reportedSha256": "fb36ba8e9cbff5b5d9235a5c658a166e16a10fae3627aeceade8903675d821b4",
+        "reportedBytes": 28759472,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_c2c429ae25127d8a61ca"
       },
       {
         "id": "cn-new-174",
@@ -18992,7 +20030,13 @@ const V2300_TEXTBOOKS={
         "edition": "人音版（简谱，赵季平、杜永寿）",
         "status": "2022 课标修订版",
         "pages": 84,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=a84b1281-bc4d-7e8f-c3f5-2435eb464471&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=a84b1281-bc4d-7e8f-c3f5-2435eb464471&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|音乐|9|上册|人音版（简谱，赵季平、杜永寿）",
+        "revision": "revised",
+        "reportedSha256": "076ebd9f9e139f3915f4a56262d50ee80af61744becfa16613fc28c37a60ce47",
+        "reportedBytes": 55629454,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_a7ca146a2d967d30165f"
       },
       {
         "id": "cn-new-175",
@@ -19003,7 +20047,13 @@ const V2300_TEXTBOOKS={
         "edition": "人音版（简谱，吴斌）",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 82,
-        "official": ""
+        "official": "",
+        "editionKey": "初中|音乐|9|下册|人音版（简谱，吴斌）",
+        "revision": "current",
+        "reportedSha256": "56b962354d032aa74c5f69e6cf8922aabf243dcc53177d296d5b79f2f43efb0b",
+        "reportedBytes": 22907692,
+        "sourceLabel": "TapXWorld/ChinaTextbook（平台尚无新版时沿用）",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_3b89d00b60db4e36ca94"
       },
       {
         "id": "cn-new-176",
@@ -19014,7 +20064,13 @@ const V2300_TEXTBOOKS={
         "edition": "人美版（李滢）",
         "status": "2022 课标修订版",
         "pages": 64,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=0d5db976-d3cf-cda7-305c-6738e9ba298e&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=0d5db976-d3cf-cda7-305c-6738e9ba298e&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|美术|7|上册|人美版（李滢）",
+        "revision": "revised",
+        "reportedSha256": "7d7926a5a24e3e30e1ba642b3984b76ba22796e3f4f8eaa3087860c629152e9e",
+        "reportedBytes": 80380996,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_4e29c3897ac01b25a084"
       },
       {
         "id": "cn-new-177",
@@ -19025,7 +20081,13 @@ const V2300_TEXTBOOKS={
         "edition": "人美版（李滢）",
         "status": "2022 课标修订版",
         "pages": 64,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=92b0d867-b619-4dea-ad09-7948cd193d7b&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=92b0d867-b619-4dea-ad09-7948cd193d7b&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|美术|7|下册|人美版（李滢）",
+        "revision": "revised",
+        "reportedSha256": "f764498feefa034e0f3f6852687b5986c72b4599caab561d512bcdb0910ed857",
+        "reportedBytes": 76721021,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_2efa5fc22fa7520b01b7"
       },
       {
         "id": "cn-new-178",
@@ -19036,7 +20098,13 @@ const V2300_TEXTBOOKS={
         "edition": "人美版（李滢）",
         "status": "2022 课标修订版",
         "pages": 64,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=55acb0cc-529f-2135-4257-c9af600b93d7&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=55acb0cc-529f-2135-4257-c9af600b93d7&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|美术|8|上册|人美版（李滢）",
+        "revision": "revised",
+        "reportedSha256": "8ed8f8cc8bc7d3a5d1c31d22c4d034a49d3bb7f4fa755f0262096c4e068ea8b1",
+        "reportedBytes": 94947835,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_5176fbbfb48b6f094ec5"
       },
       {
         "id": "cn-new-179",
@@ -19047,7 +20115,13 @@ const V2300_TEXTBOOKS={
         "edition": "人美版（李滢）",
         "status": "2022 课标修订版",
         "pages": 64,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=577a3d9d-feaf-7a58-1075-ee471b83c8d2&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=577a3d9d-feaf-7a58-1075-ee471b83c8d2&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|美术|8|下册|人美版（李滢）",
+        "revision": "revised",
+        "reportedSha256": "c5e0efe7352de67ba1b4aba68bffc91b007f9bd6b81b298d760f5150a3134339",
+        "reportedBytes": 111882334,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_8af324795e3ff5e3ad56"
       },
       {
         "id": "cn-new-180",
@@ -19058,7 +20132,13 @@ const V2300_TEXTBOOKS={
         "edition": "人美版（李滢）",
         "status": "2022 课标修订版",
         "pages": 64,
-        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=04d6b883-b765-4250-e90c-8b6d87c65531&catalogType=tchMaterial&subCatalog=dzjc"
+        "official": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=04d6b883-b765-4250-e90c-8b6d87c65531&catalogType=tchMaterial&subCatalog=dzjc",
+        "editionKey": "初中|美术|9|上册|人美版（李滢）",
+        "revision": "revised",
+        "reportedSha256": "53092201a78489bcc85482d9cfc1457e685c0cef7f49c17327d51fc0c10f9ffa",
+        "reportedBytes": 61858884,
+        "sourceLabel": "国家中小学智慧教育平台",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_787571113b5e3afdcb08"
       },
       {
         "id": "cn-new-181",
@@ -19069,9 +20149,28 @@ const V2300_TEXTBOOKS={
         "edition": "人美版（常锐伦、欧京海）",
         "status": "现行版（平台尚未发布修订版）",
         "pages": 50,
-        "official": ""
+        "official": "",
+        "editionKey": "初中|美术|9|下册|人美版（常锐伦、欧京海）",
+        "revision": "current",
+        "reportedSha256": "c8bcfc28675dd5e2183343d12da65212ed534b792f44233fdd3aec860181ab49",
+        "reportedBytes": 8867484,
+        "sourceLabel": "TapXWorld/ChinaTextbook（平台尚无新版时沿用）",
+        "kebiao": "https://www.kebiao.org/textbooks/ed_f38852db089654f91a93"
       }
-    ]
+    ],
+    "versionPolicy": {
+      "snapshot": "2026-12-13",
+      "sourceBlob": "7c0da47e386a3f2bfd01fa6b0a4a45446227ec26",
+      "identity": "stage|subject|grade|volume|edition",
+      "checksum": "upstream-reported SHA-256, not locally verified",
+      "changes": "compare identical editionKey across snapshots; never overwrite a different edition",
+      "counts": {
+        "revised": 142,
+        "current": 35,
+        "atlas": 4
+      },
+      "thirdPartyDetails": 143
+    }
   },
   "oer": {
     "name": "LibreMath",
