@@ -1,17 +1,12 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
-## v1.23.0 — Chinese Textbook Library (development)
+## v1.23.0 — Chinese Textbook Library & Interior Design Refresh
 
-- Add 946 individually indexed national platform detail-page candidates from an attributed third-party June 2026 catalog snapshot. Ordinary official page navigation only; no file access, mirroring, embedding, or verified availability claims. Filter by stage, subject, edition, grade, volume and title.
-
-- Add locally saved official textbook page bookmarks with strict HTTPS domain/path validation and removal of extraneous query parameters; add regional platform and historical notice links. Document the official publisher licensing/integration route and an unsent authorization inquiry. No authorized in-site publisher volumes added.
-
-- Add a per-volume reading desk with official sources, manual page/status notes, recent books and local record deletion; no external tracking or PDF persistence. Add one BNU digital textbook product entrance and two separately labeled historical notices, not additional verified reader URLs.
-
-- Expand the 2024 national curriculum index to 257 ordinary student textbook series across 19 subject categories (including atlases and three additional arts subjects). Preserve page references, grade ranges, notation variants and annual-volume rules; support cross-stage series. Exclude large-print, teacher editions and foreign language series spanning senior high. Not evidence of 2026 availability or additional reader links.
-
-- Add 327 sourced school-adoption records (161 in the 6+3 system and 166 in the 5+4 system), 23 publisher subject entrances and 20 publisher-listed individual reader links. Filter by school system, stage, grade, volume, subject, publisher/edition and individual-link availability. Reader accessibility and edition match remain unverified; no textbook mirrors.
-- Add an in-site local PDF.js reader (5.4.624), page navigation, fit/zoom and page text extraction with no document upload or storage. Includes synthetic two-page browser regression; not an authorization to embed publisher resources.
+- Introduce the Chinese textbook library: 327 school adoption records, 257 national curriculum series (2024 catalog), 181 edition-level bibliographic records, 1,054 national-platform candidate detail links, 143 Kebiao detail links, 23 subject entrances and 20 publisher-listed individual links. Stable edition keys, snapshot comparison and link-audit tools; external accessibility and edition matches remain unverified.
+- Personal shelf, search and favorites integration; manual reading notes and locally saved official links. PDF.js local reader with single/double-page layout, outline, text search (first 500 pages, no OCR), zoom and fullscreen. Five licensed open PDF readers, version-specific local progress and resume; no unlicensed official textbook mirrors.
+- Integrate LibreMath structured OER (1,003 entries in CI #280), four original open math lessons and six external open-course/reader entrances. Sources and limitations identified; not a complete mirror of official textbooks.
+- Refresh tool workspaces, language-learning cards, regional and life guides, service comparison, personal dashboard and classical-literature reading surfaces. Preserve seven themes, existing routing and business logic. 
+- CI #280 passed all functional and Chromium tests and 578 route/theme/locale screenshot checks with zero reported route/overflow/JS observations. This is automated coverage, not exhaustive visual or accessibility certification. Final release preparation synchronizes version history and includes deletion of new reading records in privacy controls.
 
 ## v1.22.0 — Classical Literature Learning System
 
