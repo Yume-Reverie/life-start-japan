@@ -379,10 +379,10 @@ try:
                 # Exercise a same-origin hosted PDF and a failed mirror independently of network.
                 import hashlib
                 mirror_bytes=local_pdf_fixture()
-                shared={'license':'CC BY 3.0','licenseUrl':'https://creativecommons.org/licenses/by/3.0/','level':1,'pages':2,'author':'Test author','illustrator':'Test illustrator','translator':'Test translator','attribution':'Fixture'}
+                mirror_metadata={'license':'CC BY 3.0','licenseUrl':'https://creativecommons.org/licenses/by/3.0/','level':1,'pages':2,'author':'Test author','illustrator':'Test illustrator','translator':'Test translator','attribution':'Fixture'}
                 manifest={'schema':1,'entries':[
-                    dict(shared,id='sbc-0087',title='Mirror fixture',source='https://storybookscanada.ca/stories/zh/0087/',available=True,bytes=len(mirror_bytes),sha256=hashlib.sha256(mirror_bytes).hexdigest()),
-                    dict(shared,id='sbc-0327',title='Unavailable fixture',source='https://storybookscanada.ca/stories/zh/0327/',available=False)]}
+                    dict(mirror_metadata,id='sbc-0087',title='Mirror fixture',source='https://storybookscanada.ca/stories/zh/0087/',available=True,bytes=len(mirror_bytes),sha256=hashlib.sha256(mirror_bytes).hexdigest()),
+                    dict(mirror_metadata,id='sbc-0327',title='Unavailable fixture',source='https://storybookscanada.ca/stories/zh/0327/',available=False)]}
                 page.route('**/assets/oer/pdf-mirrors/index.json',lambda route:route.fulfill(json=manifest))
                 page.route('**/assets/oer/pdf-mirrors/sbc-0087.pdf',lambda route:route.fulfill(status=200,content_type='application/pdf',body=mirror_bytes))
                 page.locator('#v2300-mirror-load').click()
