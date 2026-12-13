@@ -35,6 +35,16 @@ const V2300_TEXTBOOKS={
       "name": "教育部 · 中小学教材选用管理办法",
       "url": "https://www.moe.gov.cn/srcsite/A26/moe_714/202303/t20230320_1437577.html",
       "date": "2023-03-20"
+    },
+    "pepVolumes": {
+      "name": "人民教育出版社 · 义务教育教材电子版（单册链接来源）",
+      "url": "https://www.pep.com.cn/szkjxzy/dzjc/ywjy/",
+      "date": "2026-12-14"
+    },
+    "lihu": {
+      "name": "招远市丽湖学校 · 2026年秋季教材教辅选用目录",
+      "url": "https://www.yantai.gov.cn/col/col68560/art/2026/art_ab8341c31fb54799a7c8a87b585ab593.html",
+      "date": "2026-09-01"
     }
   },
   "subjects": {
@@ -158,7 +168,12 @@ const V2300_TEXTBOOKS={
     "shandong": "山东教育出版社",
     "map": "中国地图出版社",
     "people": "人民出版社",
-    "sdtech": "山东科学技术出版社"
+    "sdtech": "山东科学技术出版社",
+    "lujiao": "鲁教版（公示版别）",
+    "luke": "鲁科版（公示版别）",
+    "hujiao": "沪教版（公示版别）",
+    "sdillustrated": "山东画报（公示版别）",
+    "mapEdition": "地图版（公示版别）"
   },
   "entries": [
     {
@@ -311,7 +326,14 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "道德与法治 一年级上册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63",
+      "reader": {
+        "url": "https://book.pep.com.cn/1284001101241/",
+        "source": "pepVolumes",
+        "status": "publisher-listed",
+        "edition": "官网所列电子版；与2026学校选用版本的一致性未核实"
+      }
     },
     {
       "id": "1-upper-chinese-pep",
@@ -323,7 +345,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "语文 一年级上册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "1-upper-math-pep",
@@ -335,7 +358,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "数学 一年级上册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "1-upper-science-qingdao",
@@ -347,7 +371,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "科学 一年级上册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "1-upper-music-music",
@@ -359,7 +384,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "音乐 一年级上册",
       "extra": "简谱",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "1-upper-art-art",
@@ -371,7 +397,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "美术 一年级上册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "1-lower-ethics-pep",
@@ -383,7 +410,14 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "道德与法治 一年级下册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63",
+      "reader": {
+        "url": "https://book.pep.com.cn/1284001102161/",
+        "source": "pepVolumes",
+        "status": "publisher-listed",
+        "edition": "官网所列电子版；与2026学校选用版本的一致性未核实"
+      }
     },
     {
       "id": "1-lower-chinese-pep",
@@ -395,7 +429,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "语文 一年级下册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "1-lower-math-pep",
@@ -407,7 +442,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "数学 一年级下册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "1-lower-science-qingdao",
@@ -419,7 +455,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "科学 一年级下册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "1-lower-music-music",
@@ -431,7 +468,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "音乐 一年级下册",
       "extra": "简谱",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "1-lower-art-art",
@@ -443,7 +481,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "美术 一年级下册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "1-full-pe-pep",
@@ -455,7 +494,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "体育与健康 一年级全一册",
       "extra": "配数字演示资源",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "2-upper-ethics-pep",
@@ -467,7 +507,14 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "道德与法治 二年级上册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63",
+      "reader": {
+        "url": "https://book.pep.com.cn/1284001201171/",
+        "source": "pepVolumes",
+        "status": "publisher-listed",
+        "edition": "官网所列电子版；与2026学校选用版本的一致性未核实"
+      }
     },
     {
       "id": "2-upper-chinese-pep",
@@ -479,7 +526,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "语文 二年级上册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "2-upper-math-pep",
@@ -491,7 +539,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "数学 二年级上册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "2-upper-science-qingdao",
@@ -503,7 +552,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "科学 二年级上册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "2-upper-music-music",
@@ -515,7 +565,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "音乐 二年级上册",
       "extra": "简谱",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "2-upper-art-art",
@@ -527,7 +578,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "美术 二年级上册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "2-lower-ethics-pep",
@@ -539,7 +591,14 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "道德与法治 二年级下册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63",
+      "reader": {
+        "url": "https://book.pep.com.cn/1284001202171/",
+        "source": "pepVolumes",
+        "status": "publisher-listed",
+        "edition": "官网所列电子版；与2026学校选用版本的一致性未核实"
+      }
     },
     {
       "id": "2-lower-chinese-pep",
@@ -551,7 +610,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "语文 二年级下册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "2-lower-math-pep",
@@ -563,7 +623,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "数学 二年级下册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "2-lower-science-qingdao",
@@ -575,7 +636,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "科学 二年级下册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "2-lower-music-music",
@@ -587,7 +649,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "音乐 二年级下册",
       "extra": "简谱",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "2-lower-art-art",
@@ -599,7 +662,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "美术 二年级下册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "2-full-pe-pep",
@@ -611,7 +675,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "体育与健康 二年级全一册",
       "extra": "配数字演示资源",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "3-upper-ethics-pep",
@@ -623,7 +688,14 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "道德与法治 三年级上册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63",
+      "reader": {
+        "url": "https://book.pep.com.cn/1284001301181/",
+        "source": "pepVolumes",
+        "status": "publisher-listed",
+        "edition": "官网所列电子版；与2026学校选用版本的一致性未核实"
+      }
     },
     {
       "id": "3-upper-chinese-pep",
@@ -635,7 +707,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "语文 三年级上册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "3-upper-math-pep",
@@ -647,7 +720,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "数学 三年级上册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "3-upper-science-qingdao",
@@ -659,7 +733,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "科学 三年级上册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "3-upper-music-music",
@@ -671,7 +746,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "音乐 三年级上册",
       "extra": "简谱",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "3-upper-art-art",
@@ -683,7 +759,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "美术 三年级上册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "3-upper-english-pep",
@@ -695,7 +772,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "英语 三年级上册",
       "extra": "PEP · 三年级起点",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "3-lower-ethics-pep",
@@ -707,7 +785,14 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "道德与法治 三年级下册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63",
+      "reader": {
+        "url": "https://book.pep.com.cn/1284001302181/",
+        "source": "pepVolumes",
+        "status": "publisher-listed",
+        "edition": "官网所列电子版；与2026学校选用版本的一致性未核实"
+      }
     },
     {
       "id": "3-lower-chinese-pep",
@@ -719,7 +804,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "语文 三年级下册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "3-lower-math-pep",
@@ -731,7 +817,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "数学 三年级下册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "3-lower-science-qingdao",
@@ -743,7 +830,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "科学 三年级下册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "3-lower-music-music",
@@ -755,7 +843,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "音乐 三年级下册",
       "extra": "简谱",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "3-lower-art-art",
@@ -767,7 +856,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "美术 三年级下册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "3-lower-english-pep",
@@ -779,7 +869,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "英语 三年级下册",
       "extra": "PEP · 三年级起点",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "3-full-pe-pep",
@@ -791,7 +882,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "体育与健康 三年级全一册",
       "extra": "配数字演示资源",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "3-upper-calligraphy-jiangsu",
@@ -803,7 +895,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "书法 三年级上册",
       "extra": "实验",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "4-upper-ethics-pep",
@@ -815,7 +908,14 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "道德与法治 四年级上册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63",
+      "reader": {
+        "url": "https://book.pep.com.cn/1284001401191/",
+        "source": "pepVolumes",
+        "status": "publisher-listed",
+        "edition": "官网所列电子版；与2026学校选用版本的一致性未核实"
+      }
     },
     {
       "id": "4-upper-chinese-pep",
@@ -827,7 +927,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "语文 四年级上册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "4-upper-math-pep",
@@ -839,7 +940,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "数学 四年级上册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "4-upper-science-qingdao",
@@ -851,7 +953,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "科学 四年级上册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "4-upper-music-music",
@@ -863,7 +966,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "音乐 四年级上册",
       "extra": "简谱",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "4-upper-art-art",
@@ -875,7 +979,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "美术 四年级上册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "4-upper-english-pep",
@@ -887,7 +992,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "英语 四年级上册",
       "extra": "PEP · 三年级起点",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "4-lower-ethics-pep",
@@ -899,7 +1005,14 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "道德与法治 四年级下册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63",
+      "reader": {
+        "url": "https://book.pep.com.cn/1284001402191/",
+        "source": "pepVolumes",
+        "status": "publisher-listed",
+        "edition": "官网所列电子版；与2026学校选用版本的一致性未核实"
+      }
     },
     {
       "id": "4-lower-chinese-pep",
@@ -911,7 +1024,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "语文 四年级下册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "4-lower-math-pep",
@@ -923,7 +1037,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "数学 四年级下册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "4-lower-science-qingdao",
@@ -935,7 +1050,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "科学 四年级下册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "4-lower-music-music",
@@ -947,7 +1063,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "音乐 四年级下册",
       "extra": "简谱",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "4-lower-art-art",
@@ -959,7 +1076,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "美术 四年级下册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "4-lower-english-pep",
@@ -971,7 +1089,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "英语 四年级下册",
       "extra": "PEP · 三年级起点",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "4-full-pe-pep",
@@ -983,7 +1102,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "体育与健康 四年级全一册",
       "extra": "配数字演示资源",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "4-upper-calligraphy-jiangsu",
@@ -995,7 +1115,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "书法 四年级上册",
       "extra": "实验",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "5-upper-ethics-pep",
@@ -1007,7 +1128,14 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "道德与法治 五年级上册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63",
+      "reader": {
+        "url": "https://book.pep.com.cn/1284001501191/",
+        "source": "pepVolumes",
+        "status": "publisher-listed",
+        "edition": "官网所列电子版；与2026学校选用版本的一致性未核实"
+      }
     },
     {
       "id": "5-upper-chinese-pep",
@@ -1019,7 +1147,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "语文 五年级上册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "5-upper-math-pep",
@@ -1031,7 +1160,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "数学 五年级上册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "5-upper-science-qingdao",
@@ -1043,7 +1173,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "科学 五年级上册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "5-upper-music-music",
@@ -1055,7 +1186,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "音乐 五年级上册",
       "extra": "简谱",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "5-upper-art-art",
@@ -1067,7 +1199,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "美术 五年级上册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "5-upper-english-pep",
@@ -1079,7 +1212,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "英语 五年级上册",
       "extra": "PEP · 三年级起点",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "5-lower-ethics-pep",
@@ -1091,7 +1225,14 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "道德与法治 五年级下册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63",
+      "reader": {
+        "url": "https://book.pep.com.cn/1284001502191/",
+        "source": "pepVolumes",
+        "status": "publisher-listed",
+        "edition": "官网所列电子版；与2026学校选用版本的一致性未核实"
+      }
     },
     {
       "id": "5-lower-chinese-pep",
@@ -1103,7 +1244,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "语文 五年级下册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "5-lower-math-pep",
@@ -1115,7 +1257,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "数学 五年级下册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "5-lower-science-qingdao",
@@ -1127,7 +1270,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "科学 五年级下册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "5-lower-music-music",
@@ -1139,7 +1283,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "音乐 五年级下册",
       "extra": "简谱",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "5-lower-art-art",
@@ -1151,7 +1296,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "美术 五年级下册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "5-lower-english-pep",
@@ -1163,7 +1309,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "英语 五年级下册",
       "extra": "PEP · 三年级起点",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "5-full-pe-pep",
@@ -1175,7 +1322,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "体育与健康 五年级全一册",
       "extra": "配数字演示资源",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "5-upper-calligraphy-jiangsu",
@@ -1187,7 +1335,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "书法 五年级上册",
       "extra": "实验",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "6-upper-ethics-pep",
@@ -1199,7 +1348,14 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "道德与法治 六年级上册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63",
+      "reader": {
+        "url": "https://book.pep.com.cn/1284001601191/",
+        "source": "pepVolumes",
+        "status": "publisher-listed",
+        "edition": "官网所列电子版；与2026学校选用版本的一致性未核实"
+      }
     },
     {
       "id": "6-upper-chinese-pep",
@@ -1211,7 +1367,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "语文 六年级上册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "6-upper-math-pep",
@@ -1223,7 +1380,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "数学 六年级上册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "6-upper-science-qingdao",
@@ -1235,7 +1393,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "科学 六年级上册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "6-upper-music-music",
@@ -1247,7 +1406,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "音乐 六年级上册",
       "extra": "简谱",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "6-upper-art-art",
@@ -1259,7 +1419,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "美术 六年级上册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "6-upper-english-pep",
@@ -1271,7 +1432,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "英语 六年级上册",
       "extra": "PEP · 三年级起点",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "6-lower-ethics-pep",
@@ -1283,7 +1445,14 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "道德与法治 六年级下册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63",
+      "reader": {
+        "url": "https://book.pep.com.cn/1284001602191/",
+        "source": "pepVolumes",
+        "status": "publisher-listed",
+        "edition": "官网所列电子版；与2026学校选用版本的一致性未核实"
+      }
     },
     {
       "id": "6-lower-chinese-pep",
@@ -1295,7 +1464,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "语文 六年级下册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "6-lower-math-pep",
@@ -1307,7 +1477,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "数学 六年级下册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "6-lower-science-qingdao",
@@ -1319,7 +1490,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "科学 六年级下册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "6-lower-music-music",
@@ -1331,7 +1503,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "音乐 六年级下册",
       "extra": "简谱",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "6-lower-art-art",
@@ -1343,7 +1516,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "美术 六年级下册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "6-lower-english-pep",
@@ -1355,7 +1529,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "英语 六年级下册",
       "extra": "PEP · 三年级起点",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "6-full-pe-pep",
@@ -1367,7 +1542,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "体育与健康 六年级全一册",
       "extra": "配数字演示资源",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "6-upper-calligraphy-jiangsu",
@@ -1379,7 +1555,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "书法 六年级上册",
       "extra": "实验",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "5-lower-calligraphy-jiangsu",
@@ -1391,7 +1568,8 @@ const V2300_TEXTBOOKS={
       "source": "primarySpring",
       "title": "书法 五年级下册",
       "extra": "实验",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "3-full-special-pep-low",
@@ -1403,7 +1581,14 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "习近平新时代中国特色社会主义思想学生读本 · 小学低年级",
       "extra": "专题低年级",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63",
+      "reader": {
+        "url": "https://book.pep.com.cn/1291001103221/",
+        "source": "pepVolumes",
+        "status": "publisher-listed",
+        "edition": "官网所列电子版；与2026学校选用版本的一致性未核实"
+      }
     },
     {
       "id": "5-full-special-pep-high",
@@ -1415,7 +1600,14 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "习近平新时代中国特色社会主义思想学生读本 · 小学高年级",
       "extra": "专题高年级",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63",
+      "reader": {
+        "url": "https://book.pep.com.cn/1291001403221/",
+        "source": "pepVolumes",
+        "status": "publisher-listed",
+        "edition": "官网所列电子版；与2026学校选用版本的一致性未核实"
+      }
     },
     {
       "id": "5-full-special-people-ethnic",
@@ -1427,7 +1619,8 @@ const V2300_TEXTBOOKS={
       "source": "primaryAutumn",
       "title": "中华民族大家庭",
       "extra": "民族团结",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "7-upper-ethics-pep",
@@ -1439,7 +1632,14 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "道德与法治 七年级上册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63",
+      "reader": {
+        "url": "https://book.pep.com.cn/1384001101241/",
+        "source": "pepVolumes",
+        "status": "publisher-listed",
+        "edition": "官网所列电子版；与2026学校选用版本的一致性未核实"
+      }
     },
     {
       "id": "7-upper-chinese-pep",
@@ -1451,7 +1651,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "语文 七年级上册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "7-upper-math-bnu",
@@ -1463,7 +1664,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "数学 七年级上册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "7-upper-history-pep",
@@ -1475,7 +1677,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "历史 七年级上册",
       "extra": "统编 · 中国历史",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "7-upper-music-music",
@@ -1487,7 +1690,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "音乐 七年级上册",
       "extra": "简谱",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "7-upper-art-hunan",
@@ -1499,7 +1703,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "美术 七年级上册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "7-upper-english-pep",
@@ -1511,7 +1716,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "英语 七年级上册",
       "extra": "配听力材料",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "7-upper-biology-jinan",
@@ -1523,7 +1729,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "生物学 七年级上册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "7-upper-geography-pep",
@@ -1535,7 +1742,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "地理 七年级上册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "7-upper-atlas-map",
@@ -1547,7 +1755,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "地理图册 七年级上册",
       "extra": "配人教版",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "7-lower-ethics-pep",
@@ -1559,7 +1768,14 @@ const V2300_TEXTBOOKS={
       "source": "middleSpring",
       "title": "道德与法治 七年级下册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63",
+      "reader": {
+        "url": "https://book.pep.com.cn/1384001102161/",
+        "source": "pepVolumes",
+        "status": "publisher-listed",
+        "edition": "官网所列电子版；与2026学校选用版本的一致性未核实"
+      }
     },
     {
       "id": "7-lower-chinese-pep",
@@ -1571,7 +1787,8 @@ const V2300_TEXTBOOKS={
       "source": "middleSpring",
       "title": "语文 七年级下册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "7-lower-math-bnu",
@@ -1583,7 +1800,8 @@ const V2300_TEXTBOOKS={
       "source": "middleSpring",
       "title": "数学 七年级下册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "7-lower-history-pep",
@@ -1595,7 +1813,8 @@ const V2300_TEXTBOOKS={
       "source": "middleSpring",
       "title": "历史 七年级下册",
       "extra": "统编 · 中国历史",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "7-lower-music-music",
@@ -1607,7 +1826,8 @@ const V2300_TEXTBOOKS={
       "source": "middleSpring",
       "title": "音乐 七年级下册",
       "extra": "简谱",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "7-lower-art-hunan",
@@ -1619,7 +1839,8 @@ const V2300_TEXTBOOKS={
       "source": "middleSpring",
       "title": "美术 七年级下册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "7-lower-english-pep",
@@ -1631,7 +1852,8 @@ const V2300_TEXTBOOKS={
       "source": "middleSpring",
       "title": "英语 七年级下册",
       "extra": "配听力材料",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "7-lower-biology-jinan",
@@ -1643,7 +1865,8 @@ const V2300_TEXTBOOKS={
       "source": "middleSpring",
       "title": "生物学 七年级下册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "7-lower-geography-pep",
@@ -1655,7 +1878,8 @@ const V2300_TEXTBOOKS={
       "source": "middleSpring",
       "title": "地理 七年级下册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "7-lower-atlas-map",
@@ -1667,7 +1891,8 @@ const V2300_TEXTBOOKS={
       "source": "middleSpring",
       "title": "地理图册 七年级下册",
       "extra": "配人教版",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "8-upper-ethics-pep",
@@ -1679,7 +1904,14 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "道德与法治 八年级上册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63",
+      "reader": {
+        "url": "https://book.pep.com.cn/1384001201171/",
+        "source": "pepVolumes",
+        "status": "publisher-listed",
+        "edition": "官网所列电子版；与2026学校选用版本的一致性未核实"
+      }
     },
     {
       "id": "8-upper-chinese-pep",
@@ -1691,7 +1923,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "语文 八年级上册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "8-upper-math-bnu",
@@ -1703,7 +1936,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "数学 八年级上册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "8-upper-history-pep",
@@ -1715,7 +1949,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "历史 八年级上册",
       "extra": "统编 · 中国历史",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "8-upper-music-music",
@@ -1727,7 +1962,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "音乐 八年级上册",
       "extra": "简谱",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "8-upper-art-hunan",
@@ -1739,7 +1975,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "美术 八年级上册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "8-upper-english-pep",
@@ -1751,7 +1988,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "英语 八年级上册",
       "extra": "配听力材料",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "8-upper-biology-jinan",
@@ -1763,7 +2001,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "生物学 八年级上册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "8-upper-geography-pep",
@@ -1775,7 +2014,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "地理 八年级上册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "8-upper-atlas-map",
@@ -1787,7 +2027,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "地理图册 八年级上册",
       "extra": "配人教版",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "8-lower-ethics-pep",
@@ -1799,7 +2040,14 @@ const V2300_TEXTBOOKS={
       "source": "middleSpring",
       "title": "道德与法治 八年级下册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63",
+      "reader": {
+        "url": "https://book.pep.com.cn/1384001202181/",
+        "source": "pepVolumes",
+        "status": "publisher-listed",
+        "edition": "官网所列电子版；与2026学校选用版本的一致性未核实"
+      }
     },
     {
       "id": "8-lower-chinese-pep",
@@ -1811,7 +2059,8 @@ const V2300_TEXTBOOKS={
       "source": "middleSpring",
       "title": "语文 八年级下册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "8-lower-math-bnu",
@@ -1823,7 +2072,8 @@ const V2300_TEXTBOOKS={
       "source": "middleSpring",
       "title": "数学 八年级下册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "8-lower-history-pep",
@@ -1835,7 +2085,8 @@ const V2300_TEXTBOOKS={
       "source": "middleSpring",
       "title": "历史 八年级下册",
       "extra": "统编 · 中国历史",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "8-lower-music-music",
@@ -1847,7 +2098,8 @@ const V2300_TEXTBOOKS={
       "source": "middleSpring",
       "title": "音乐 八年级下册",
       "extra": "简谱",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "8-lower-art-hunan",
@@ -1859,7 +2111,8 @@ const V2300_TEXTBOOKS={
       "source": "middleSpring",
       "title": "美术 八年级下册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "8-lower-english-pep",
@@ -1871,7 +2124,8 @@ const V2300_TEXTBOOKS={
       "source": "middleSpring",
       "title": "英语 八年级下册",
       "extra": "配听力材料",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "8-lower-biology-jinan",
@@ -1883,7 +2137,8 @@ const V2300_TEXTBOOKS={
       "source": "middleSpring",
       "title": "生物学 八年级下册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "8-lower-geography-pep",
@@ -1895,7 +2150,8 @@ const V2300_TEXTBOOKS={
       "source": "middleSpring",
       "title": "地理 八年级下册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "8-lower-atlas-map",
@@ -1907,7 +2163,8 @@ const V2300_TEXTBOOKS={
       "source": "middleSpring",
       "title": "地理图册 八年级下册",
       "extra": "配人教版",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "9-upper-ethics-pep",
@@ -1919,7 +2176,14 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "道德与法治 九年级上册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63",
+      "reader": {
+        "url": "https://book.pep.com.cn/1384001301212/",
+        "source": "pepVolumes",
+        "status": "publisher-listed",
+        "edition": "官网所列电子版；与2026学校选用版本的一致性未核实"
+      }
     },
     {
       "id": "9-upper-chinese-pep",
@@ -1931,7 +2195,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "语文 九年级上册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "9-upper-math-bnu",
@@ -1943,7 +2208,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "数学 九年级上册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "9-upper-history-pep",
@@ -1955,7 +2221,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "历史 九年级上册",
       "extra": "统编 · 世界历史",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "9-upper-music-music",
@@ -1967,7 +2234,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "音乐 九年级上册",
       "extra": "线谱",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "9-upper-art-hunan",
@@ -1979,7 +2247,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "美术 九年级上册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "9-upper-english-pep",
@@ -1991,7 +2260,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "英语 九年级上册",
       "extra": "配听力材料",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "9-upper-chemistry-shandong",
@@ -2003,7 +2273,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "化学 九年级上册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "9-lower-ethics-pep",
@@ -2015,7 +2286,14 @@ const V2300_TEXTBOOKS={
       "source": "middleSpring",
       "title": "道德与法治 九年级下册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63",
+      "reader": {
+        "url": "https://book.pep.com.cn/1384001302181/",
+        "source": "pepVolumes",
+        "status": "publisher-listed",
+        "edition": "官网所列电子版；与2026学校选用版本的一致性未核实"
+      }
     },
     {
       "id": "9-lower-chinese-pep",
@@ -2027,7 +2305,8 @@ const V2300_TEXTBOOKS={
       "source": "middleSpring",
       "title": "语文 九年级下册",
       "extra": "统编",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "9-lower-math-bnu",
@@ -2039,7 +2318,8 @@ const V2300_TEXTBOOKS={
       "source": "middleSpring",
       "title": "数学 九年级下册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "9-lower-history-pep",
@@ -2051,7 +2331,8 @@ const V2300_TEXTBOOKS={
       "source": "middleSpring",
       "title": "历史 九年级下册",
       "extra": "统编 · 世界历史",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "9-lower-music-music",
@@ -2063,7 +2344,8 @@ const V2300_TEXTBOOKS={
       "source": "middleSpring",
       "title": "音乐 九年级下册",
       "extra": "简谱",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "9-lower-art-hunan",
@@ -2075,7 +2357,8 @@ const V2300_TEXTBOOKS={
       "source": "middleSpring",
       "title": "美术 九年级下册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "9-lower-chemistry-shandong",
@@ -2087,7 +2370,8 @@ const V2300_TEXTBOOKS={
       "source": "middleSpring",
       "title": "化学 九年级下册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "7-full-pe-hebei",
@@ -2099,7 +2383,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "体育与健康 七年级全一册",
       "extra": "配数字演示资源",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "7-full-labor-sdtech",
@@ -2111,7 +2396,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "劳动实践指导手册 · 七年级",
       "extra": "六三制",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "8-full-pe-hebei",
@@ -2123,7 +2409,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "体育与健康 八年级全一册",
       "extra": "配数字演示资源",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "8-full-labor-sdtech",
@@ -2135,7 +2422,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "劳动实践指导手册 · 八年级",
       "extra": "六三制",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "8-full-physics-shanghai",
@@ -2147,7 +2435,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "物理 八年级全一册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "9-full-pe-hebei",
@@ -2159,7 +2448,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "体育与健康 九年级全一册",
       "extra": "配数字演示资源",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "9-full-labor-sdtech",
@@ -2171,7 +2461,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "劳动实践指导手册 · 九年级",
       "extra": "六三制",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "9-full-physics-shanghai",
@@ -2183,7 +2474,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "物理 九年级全一册",
       "extra": "",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "7-full-local-shandong",
@@ -2195,7 +2487,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "山东省义务教育地方课程 · 七年级",
       "extra": "六三制",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "8-full-local-shandong",
@@ -2207,7 +2500,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "山东省义务教育地方课程 · 八年级",
       "extra": "六三制",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "7-full-special-people-ethnic",
@@ -2219,7 +2513,8 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "中华民族大团结",
       "extra": "民族团结",
-      "year": 2026
+      "year": 2026,
+      "scheme": "63"
     },
     {
       "id": "8-full-special-people",
@@ -2231,6 +2526,1268 @@ const V2300_TEXTBOOKS={
       "source": "middleAutumn",
       "title": "习近平新时代中国特色社会主义思想学生读本 · 初中",
       "extra": "",
+      "year": 2026,
+      "scheme": "63"
+    },
+    {
+      "id": "54-1-upper-ethics-pep",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 1,
+      "term": "upper",
+      "subject": "ethics",
+      "publisher": "pep",
+      "source": "lihu",
+      "title": "道德与法治 一年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-1-upper-chinese-pep",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 1,
+      "term": "upper",
+      "subject": "chinese",
+      "publisher": "pep",
+      "source": "lihu",
+      "title": "语文 一年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-1-upper-math-qingdao",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 1,
+      "term": "upper",
+      "subject": "math",
+      "publisher": "qingdao",
+      "source": "lihu",
+      "title": "数学 一年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-1-upper-music-lujiao",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 1,
+      "term": "upper",
+      "subject": "music",
+      "publisher": "lujiao",
+      "source": "lihu",
+      "title": "音乐 一年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-1-upper-art-lujiao",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 1,
+      "term": "upper",
+      "subject": "art",
+      "publisher": "lujiao",
+      "source": "lihu",
+      "title": "美术 一年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-1-upper-science-qingdao",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 1,
+      "term": "upper",
+      "subject": "science",
+      "publisher": "qingdao",
+      "source": "lihu",
+      "title": "科学 一年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-1-full-pe-hujiao",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 1,
+      "term": "full",
+      "subject": "pe",
+      "publisher": "hujiao",
+      "source": "lihu",
+      "title": "体育与健康 一年级全一册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-1-full-labor-sdillustrated",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 1,
+      "term": "full",
+      "subject": "labor",
+      "publisher": "sdillustrated",
+      "source": "lihu",
+      "title": "劳动实践指导手册 · 一年级",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-2-upper-ethics-pep",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 2,
+      "term": "upper",
+      "subject": "ethics",
+      "publisher": "pep",
+      "source": "lihu",
+      "title": "道德与法治 二年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-2-upper-chinese-pep",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 2,
+      "term": "upper",
+      "subject": "chinese",
+      "publisher": "pep",
+      "source": "lihu",
+      "title": "语文 二年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-2-upper-math-qingdao",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 2,
+      "term": "upper",
+      "subject": "math",
+      "publisher": "qingdao",
+      "source": "lihu",
+      "title": "数学 二年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-2-upper-music-lujiao",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 2,
+      "term": "upper",
+      "subject": "music",
+      "publisher": "lujiao",
+      "source": "lihu",
+      "title": "音乐 二年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-2-upper-art-lujiao",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 2,
+      "term": "upper",
+      "subject": "art",
+      "publisher": "lujiao",
+      "source": "lihu",
+      "title": "美术 二年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-2-upper-science-qingdao",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 2,
+      "term": "upper",
+      "subject": "science",
+      "publisher": "qingdao",
+      "source": "lihu",
+      "title": "科学 二年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-2-full-pe-hujiao",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 2,
+      "term": "full",
+      "subject": "pe",
+      "publisher": "hujiao",
+      "source": "lihu",
+      "title": "体育与健康 二年级全一册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-2-full-labor-sdillustrated",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 2,
+      "term": "full",
+      "subject": "labor",
+      "publisher": "sdillustrated",
+      "source": "lihu",
+      "title": "劳动实践指导手册 · 二年级",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-3-upper-ethics-pep",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 3,
+      "term": "upper",
+      "subject": "ethics",
+      "publisher": "pep",
+      "source": "lihu",
+      "title": "道德与法治 三年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-3-upper-chinese-pep",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 3,
+      "term": "upper",
+      "subject": "chinese",
+      "publisher": "pep",
+      "source": "lihu",
+      "title": "语文 三年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-3-upper-math-qingdao",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 3,
+      "term": "upper",
+      "subject": "math",
+      "publisher": "qingdao",
+      "source": "lihu",
+      "title": "数学 三年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-3-upper-music-lujiao",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 3,
+      "term": "upper",
+      "subject": "music",
+      "publisher": "lujiao",
+      "source": "lihu",
+      "title": "音乐 三年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-3-upper-art-lujiao",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 3,
+      "term": "upper",
+      "subject": "art",
+      "publisher": "lujiao",
+      "source": "lihu",
+      "title": "美术 三年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-3-upper-science-qingdao",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 3,
+      "term": "upper",
+      "subject": "science",
+      "publisher": "qingdao",
+      "source": "lihu",
+      "title": "科学 三年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-3-upper-english-luke",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 3,
+      "term": "upper",
+      "subject": "english",
+      "publisher": "luke",
+      "source": "lihu",
+      "title": "英语 三年级上册",
+      "extra": "五四学制 · 三年级起点",
+      "year": 2026
+    },
+    {
+      "id": "54-3-upper-calligraphy-qingdao",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 3,
+      "term": "upper",
+      "subject": "calligraphy",
+      "publisher": "qingdao",
+      "source": "lihu",
+      "title": "书法 三年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-3-full-pe-hujiao",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 3,
+      "term": "full",
+      "subject": "pe",
+      "publisher": "hujiao",
+      "source": "lihu",
+      "title": "体育与健康 三年级全一册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-3-full-labor-sdillustrated",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 3,
+      "term": "full",
+      "subject": "labor",
+      "publisher": "sdillustrated",
+      "source": "lihu",
+      "title": "劳动实践指导手册 · 三年级",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-4-upper-ethics-pep",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 4,
+      "term": "upper",
+      "subject": "ethics",
+      "publisher": "pep",
+      "source": "lihu",
+      "title": "道德与法治 四年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-4-upper-chinese-pep",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 4,
+      "term": "upper",
+      "subject": "chinese",
+      "publisher": "pep",
+      "source": "lihu",
+      "title": "语文 四年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-4-upper-math-qingdao",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 4,
+      "term": "upper",
+      "subject": "math",
+      "publisher": "qingdao",
+      "source": "lihu",
+      "title": "数学 四年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-4-upper-music-lujiao",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 4,
+      "term": "upper",
+      "subject": "music",
+      "publisher": "lujiao",
+      "source": "lihu",
+      "title": "音乐 四年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-4-upper-art-lujiao",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 4,
+      "term": "upper",
+      "subject": "art",
+      "publisher": "lujiao",
+      "source": "lihu",
+      "title": "美术 四年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-4-upper-science-qingdao",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 4,
+      "term": "upper",
+      "subject": "science",
+      "publisher": "qingdao",
+      "source": "lihu",
+      "title": "科学 四年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-4-upper-english-luke",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 4,
+      "term": "upper",
+      "subject": "english",
+      "publisher": "luke",
+      "source": "lihu",
+      "title": "英语 四年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-4-upper-calligraphy-qingdao",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 4,
+      "term": "upper",
+      "subject": "calligraphy",
+      "publisher": "qingdao",
+      "source": "lihu",
+      "title": "书法 四年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-4-full-pe-hujiao",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 4,
+      "term": "full",
+      "subject": "pe",
+      "publisher": "hujiao",
+      "source": "lihu",
+      "title": "体育与健康 四年级全一册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-4-full-labor-sdillustrated",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 4,
+      "term": "full",
+      "subject": "labor",
+      "publisher": "sdillustrated",
+      "source": "lihu",
+      "title": "劳动实践指导手册 · 四年级",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-5-upper-ethics-pep",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 5,
+      "term": "upper",
+      "subject": "ethics",
+      "publisher": "pep",
+      "source": "lihu",
+      "title": "道德与法治 五年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-5-upper-chinese-pep",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 5,
+      "term": "upper",
+      "subject": "chinese",
+      "publisher": "pep",
+      "source": "lihu",
+      "title": "语文 五年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-5-upper-math-qingdao",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 5,
+      "term": "upper",
+      "subject": "math",
+      "publisher": "qingdao",
+      "source": "lihu",
+      "title": "数学 五年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-5-upper-music-lujiao",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 5,
+      "term": "upper",
+      "subject": "music",
+      "publisher": "lujiao",
+      "source": "lihu",
+      "title": "音乐 五年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-5-upper-art-lujiao",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 5,
+      "term": "upper",
+      "subject": "art",
+      "publisher": "lujiao",
+      "source": "lihu",
+      "title": "美术 五年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-5-upper-science-qingdao",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 5,
+      "term": "upper",
+      "subject": "science",
+      "publisher": "qingdao",
+      "source": "lihu",
+      "title": "科学 五年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-5-upper-english-luke",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 5,
+      "term": "upper",
+      "subject": "english",
+      "publisher": "luke",
+      "source": "lihu",
+      "title": "英语 五年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-5-upper-calligraphy-qingdao",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 5,
+      "term": "upper",
+      "subject": "calligraphy",
+      "publisher": "qingdao",
+      "source": "lihu",
+      "title": "书法 五年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-5-full-pe-hujiao",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 5,
+      "term": "full",
+      "subject": "pe",
+      "publisher": "hujiao",
+      "source": "lihu",
+      "title": "体育与健康 五年级全一册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-5-full-labor-sdillustrated",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 5,
+      "term": "full",
+      "subject": "labor",
+      "publisher": "sdillustrated",
+      "source": "lihu",
+      "title": "劳动实践指导手册 · 五年级",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-3-full-special-pep-low",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 3,
+      "term": "full",
+      "subject": "special",
+      "publisher": "pep",
+      "source": "lihu",
+      "title": "习近平新时代中国特色社会主义思想学生读本 · 小学低年级",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-5-full-special-pep-high",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 5,
+      "term": "full",
+      "subject": "special",
+      "publisher": "pep",
+      "source": "lihu",
+      "title": "习近平新时代中国特色社会主义思想学生读本 · 小学高年级",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-5-full-special-people-ethnic",
+      "scheme": "54",
+      "stage": "primary",
+      "grade": 5,
+      "term": "full",
+      "subject": "special",
+      "publisher": "people",
+      "source": "lihu",
+      "title": "中华民族大家庭",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-6-upper-ethics-pep",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 6,
+      "term": "upper",
+      "subject": "ethics",
+      "publisher": "pep",
+      "source": "lihu",
+      "title": "道德与法治 六年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-6-upper-chinese-pep",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 6,
+      "term": "upper",
+      "subject": "chinese",
+      "publisher": "pep",
+      "source": "lihu",
+      "title": "语文 六年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-6-upper-math-lujiao",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 6,
+      "term": "upper",
+      "subject": "math",
+      "publisher": "lujiao",
+      "source": "lihu",
+      "title": "数学 六年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-6-upper-music-lujiao",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 6,
+      "term": "upper",
+      "subject": "music",
+      "publisher": "lujiao",
+      "source": "lihu",
+      "title": "音乐 六年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-6-upper-art-lujiao",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 6,
+      "term": "upper",
+      "subject": "art",
+      "publisher": "lujiao",
+      "source": "lihu",
+      "title": "美术 六年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-6-upper-english-lujiao",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 6,
+      "term": "upper",
+      "subject": "english",
+      "publisher": "lujiao",
+      "source": "lihu",
+      "title": "英语 六年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-6-full-pe-hujiao",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 6,
+      "term": "full",
+      "subject": "pe",
+      "publisher": "hujiao",
+      "source": "lihu",
+      "title": "体育与健康 六年级全一册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-6-full-labor-qingdao",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 6,
+      "term": "full",
+      "subject": "labor",
+      "publisher": "qingdao",
+      "source": "lihu",
+      "title": "劳动实践指导手册 · 六年级",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-6-upper-biology-luke",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 6,
+      "term": "upper",
+      "subject": "biology",
+      "publisher": "luke",
+      "source": "lihu",
+      "title": "生物学 六年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-6-upper-history-pep",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 6,
+      "term": "upper",
+      "subject": "history",
+      "publisher": "pep",
+      "source": "lihu",
+      "title": "中国历史 第一册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-6-upper-geography-lujiao",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 6,
+      "term": "upper",
+      "subject": "geography",
+      "publisher": "lujiao",
+      "source": "lihu",
+      "title": "地理 六年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-6-upper-atlas-mapEdition",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 6,
+      "term": "upper",
+      "subject": "atlas",
+      "publisher": "mapEdition",
+      "source": "lihu",
+      "title": "地理图册 六年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-7-upper-ethics-pep",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 7,
+      "term": "upper",
+      "subject": "ethics",
+      "publisher": "pep",
+      "source": "lihu",
+      "title": "道德与法治 七年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-7-upper-chinese-pep",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 7,
+      "term": "upper",
+      "subject": "chinese",
+      "publisher": "pep",
+      "source": "lihu",
+      "title": "语文 七年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-7-upper-math-lujiao",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 7,
+      "term": "upper",
+      "subject": "math",
+      "publisher": "lujiao",
+      "source": "lihu",
+      "title": "数学 七年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-7-upper-music-lujiao",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 7,
+      "term": "upper",
+      "subject": "music",
+      "publisher": "lujiao",
+      "source": "lihu",
+      "title": "音乐 七年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-7-upper-art-lujiao",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 7,
+      "term": "upper",
+      "subject": "art",
+      "publisher": "lujiao",
+      "source": "lihu",
+      "title": "美术 七年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-7-upper-english-lujiao",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 7,
+      "term": "upper",
+      "subject": "english",
+      "publisher": "lujiao",
+      "source": "lihu",
+      "title": "英语 七年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-7-full-pe-hujiao",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 7,
+      "term": "full",
+      "subject": "pe",
+      "publisher": "hujiao",
+      "source": "lihu",
+      "title": "体育与健康 七年级全一册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-7-full-labor-qingdao",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 7,
+      "term": "full",
+      "subject": "labor",
+      "publisher": "qingdao",
+      "source": "lihu",
+      "title": "劳动实践指导手册 · 七年级",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-7-upper-biology-luke",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 7,
+      "term": "upper",
+      "subject": "biology",
+      "publisher": "luke",
+      "source": "lihu",
+      "title": "生物学 七年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-7-upper-history-pep",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 7,
+      "term": "upper",
+      "subject": "history",
+      "publisher": "pep",
+      "source": "lihu",
+      "title": "中国历史 第三册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-7-upper-geography-lujiao",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 7,
+      "term": "upper",
+      "subject": "geography",
+      "publisher": "lujiao",
+      "source": "lihu",
+      "title": "地理 七年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-7-upper-atlas-mapEdition",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 7,
+      "term": "upper",
+      "subject": "atlas",
+      "publisher": "mapEdition",
+      "source": "lihu",
+      "title": "地理图册 七年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-8-upper-ethics-pep",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 8,
+      "term": "upper",
+      "subject": "ethics",
+      "publisher": "pep",
+      "source": "lihu",
+      "title": "道德与法治 八年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-8-upper-chinese-pep",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 8,
+      "term": "upper",
+      "subject": "chinese",
+      "publisher": "pep",
+      "source": "lihu",
+      "title": "语文 八年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-8-upper-math-lujiao",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 8,
+      "term": "upper",
+      "subject": "math",
+      "publisher": "lujiao",
+      "source": "lihu",
+      "title": "数学 八年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-8-upper-music-lujiao",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 8,
+      "term": "upper",
+      "subject": "music",
+      "publisher": "lujiao",
+      "source": "lihu",
+      "title": "音乐 八年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-8-upper-art-lujiao",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 8,
+      "term": "upper",
+      "subject": "art",
+      "publisher": "lujiao",
+      "source": "lihu",
+      "title": "美术 八年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-8-upper-english-lujiao",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 8,
+      "term": "upper",
+      "subject": "english",
+      "publisher": "lujiao",
+      "source": "lihu",
+      "title": "英语 八年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-8-full-pe-hujiao",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 8,
+      "term": "full",
+      "subject": "pe",
+      "publisher": "hujiao",
+      "source": "lihu",
+      "title": "体育与健康 八年级全一册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-8-full-labor-qingdao",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 8,
+      "term": "full",
+      "subject": "labor",
+      "publisher": "qingdao",
+      "source": "lihu",
+      "title": "劳动实践指导手册 · 八年级",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-8-upper-biology-luke",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 8,
+      "term": "upper",
+      "subject": "biology",
+      "publisher": "luke",
+      "source": "lihu",
+      "title": "生物学 八年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-8-upper-history-pep",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 8,
+      "term": "upper",
+      "subject": "history",
+      "publisher": "pep",
+      "source": "lihu",
+      "title": "世界历史 第一册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-8-upper-physics-luke",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 8,
+      "term": "upper",
+      "subject": "physics",
+      "publisher": "luke",
+      "source": "lihu",
+      "title": "物理 八年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-8-full-chemistry-lujiao",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 8,
+      "term": "full",
+      "subject": "chemistry",
+      "publisher": "lujiao",
+      "source": "lihu",
+      "title": "化学 八年级全一册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-9-upper-ethics-pep",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 9,
+      "term": "upper",
+      "subject": "ethics",
+      "publisher": "pep",
+      "source": "lihu",
+      "title": "道德与法治 九年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-9-upper-chinese-pep",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 9,
+      "term": "upper",
+      "subject": "chinese",
+      "publisher": "pep",
+      "source": "lihu",
+      "title": "语文 九年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-9-upper-math-lujiao",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 9,
+      "term": "upper",
+      "subject": "math",
+      "publisher": "lujiao",
+      "source": "lihu",
+      "title": "数学 九年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-9-upper-music-lujiao",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 9,
+      "term": "upper",
+      "subject": "music",
+      "publisher": "lujiao",
+      "source": "lihu",
+      "title": "音乐 九年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-9-upper-art-lujiao",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 9,
+      "term": "upper",
+      "subject": "art",
+      "publisher": "lujiao",
+      "source": "lihu",
+      "title": "美术 九年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-9-full-english-lujiao",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 9,
+      "term": "full",
+      "subject": "english",
+      "publisher": "lujiao",
+      "source": "lihu",
+      "title": "英语 九年级全一册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-9-full-pe-hujiao",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 9,
+      "term": "full",
+      "subject": "pe",
+      "publisher": "hujiao",
+      "source": "lihu",
+      "title": "体育与健康 九年级全一册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-9-full-labor-qingdao",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 9,
+      "term": "full",
+      "subject": "labor",
+      "publisher": "qingdao",
+      "source": "lihu",
+      "title": "劳动实践指导手册 · 九年级",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-9-upper-physics-luke",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 9,
+      "term": "upper",
+      "subject": "physics",
+      "publisher": "luke",
+      "source": "lihu",
+      "title": "物理 九年级上册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-9-full-chemistry-lujiao",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 9,
+      "term": "full",
+      "subject": "chemistry",
+      "publisher": "lujiao",
+      "source": "lihu",
+      "title": "化学 九年级全一册",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-7-full-special-people-ethnic",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 7,
+      "term": "full",
+      "subject": "special",
+      "publisher": "people",
+      "source": "lihu",
+      "title": "中华民族大团结",
+      "extra": "五四学制",
+      "year": 2026
+    },
+    {
+      "id": "54-8-full-special-people-reader",
+      "scheme": "54",
+      "stage": "middle",
+      "grade": 8,
+      "term": "full",
+      "subject": "special",
+      "publisher": "people",
+      "source": "lihu",
+      "title": "习近平新时代中国特色社会主义思想学生读本 · 初中",
+      "extra": "五四学制",
       "year": 2026
     }
   ]
