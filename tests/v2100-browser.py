@@ -265,6 +265,21 @@ try:
                 page.locator('#v2300-embedded-reader button').click()
                 assert page.locator('#v2300-embedded-reader').is_hidden()
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+
+            if width==390:
+                assert page.locator('.v2300-open-lesson-button').count()==4
+                page.locator('.v2300-open-lesson-button[data-lesson-id="number-line"]').click()
+                lesson=page.locator('#v2300-open-lesson')
+                assert lesson.is_visible() and lesson.get_attribute('data-lesson-id')=='number-line'
+                page.locator('#v2300-number-slider').fill('-4')
+                assert lesson.locator('.v2300-number-axis .selected').inner_text()=='-4'
+                assert lesson.locator('a[href^="https://basic.smartedu.cn/"]').count()>0
+                page.locator('.v2300-open-lesson-button[data-lesson-id="practice"]').click()
+                assert lesson.locator('.v2300-open-quiz section').count()==3
+                lesson.locator('.v2300-open-quiz section').first.get_by_role('button',name='−3 米',exact=True).click()
+                assert '回答正确' in lesson.locator('.v2300-open-quiz section').first.inner_text()
+                assert lesson.locator('a[href$="/LICENSE"]').count()==1
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
             platform=page.locator('#v2300-platform-index')
             assert platform.locator('.v2300-platform-card').count()==12
             platform.locator('#v2300-platform-stage').select_option('小学（五•四学制）')
