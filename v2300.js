@@ -273,6 +273,110 @@ function v2300OpenBookLessons(container,open){
  container.append(list,article);
 }
 
+/* Source-level OER entrances: never imply equivalent curriculum or complete mirror. */
+const V2300_OPEN_COURSES=[
+  {
+    "id": "libremath-primary",
+    "subject": "math",
+    "stage": "primary",
+    "title": "小学数学学习地图",
+    "author": "LibreMath",
+    "url": "https://libremath.cn/guide/xiaoxue/",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": [
+      "一至六年级知识体系与学习路线。",
+      "小学校1～6年の学習マップ。",
+      "Primary grades 1–6 learning map."
+    ]
+  },
+  {
+    "id": "libremath-middle",
+    "subject": "math",
+    "stage": "middle",
+    "title": "初中数学学习地图",
+    "author": "LibreMath",
+    "url": "https://libremath.cn/guide/chuzhong/",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": [
+      "七至九年级概念、方法及衔接。",
+      "中学校の概念・方法・学年間の接続。",
+      "Grades 7–9 concepts, methods and progression."
+    ]
+  },
+  {
+    "id": "wikibooks-science",
+    "subject": "science",
+    "stage": "middle",
+    "title": "初中科学",
+    "author": "中文维基教科书 contributors",
+    "url": "https://zh.wikibooks.org/wiki/初中科学",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "note": [
+      "协作编写的综合科学读本，目录与内容持续修订，完成度不一。",
+      "共同編集の科学読本。章ごとに完成度が異なります。",
+      "Collaborative science reader; chapter completeness varies."
+    ]
+  },
+  {
+    "id": "wikibooks-physics",
+    "subject": "physics",
+    "stage": "middle",
+    "title": "初中物理",
+    "author": "中文维基教科书 contributors",
+    "url": "https://zh.wikibooks.org/wiki/初中物理",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "note": [
+      "声、光、力学、热学、电学等章节；协作编写中。",
+      "音・光・力学・熱・電気など。編集中。",
+      "Sound, light, mechanics, heat and electricity; collaborative work in progress."
+    ]
+  },
+  {
+    "id": "wikibooks-chemistry",
+    "subject": "chemistry",
+    "stage": "middle",
+    "title": "初中化学",
+    "author": "中文维基教科书 contributors",
+    "url": "https://zh.wikibooks.org/wiki/初中化学",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "note": [
+      "协作化学读本，来源使用2011版课标；非现行官方教材。",
+      "共同編集の化学読本。2011年課程基準に基づく。",
+      "Collaborative chemistry reader based on the 2011 curriculum; not a current official textbook."
+    ]
+  },
+  {
+    "id": "hoksi-math",
+    "subject": "math",
+    "stage": "upper",
+    "title": "香港中學文憑試 數學（必修部分）",
+    "author": "Hoksi Education",
+    "url": "https://books.hoksi-edu.com/zh-hk/dse-math-compulsory/",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "note": [
+      "香港高中参考书，2026.1.0；按原书前言许可，仅链接，不复制。",
+      "香港の高校参考書。2026.1.0。原書の許諾に従う。",
+      "Hong Kong senior-secondary reference, version 2026.1.0; external link only."
+    ]
+  }
+];
+function v2300OpenCourses(root){
+ const L=v2300L,section=el('section','v15-panel lsj-open-courses'),filters=el('div','v2300-platform-filters'),subject=el('select'),stage=el('select'),cards=el('div','v2300-platform-results'),status=el('p','muted');
+ section.id='v2300-open-courses';subject.id='v2300-course-subject';stage.id='v2300-course-stage';subject.setAttribute('aria-label',L('学科','教科','Subject'));stage.setAttribute('aria-label',L('学段','学段','Stage'));
+ const opts=(sel,rows)=>{for(const [v,t] of rows){const o=el('option','',t);o.value=v;sel.append(o);}};
+ opts(subject,[['all',L('全部学科','全教科','All subjects')],['math',L('数学','数学','Math')],['science',L('综合科学','総合科学','Science')],['physics',L('物理','物理','Physics')],['chemistry',L('化学','化学','Chemistry')]]);
+ opts(stage,[['all',L('全部学段','全学段','All stages')],['primary',L('小学','小学校','Primary')],['middle',L('初中','中学校','Junior secondary')],['upper',L('高中补充','高校補足','Senior secondary supplement')]]);
+ filters.append(subject,stage);section.append(el('h2','',L('系统学习资源 · 开放读本与课程','体系的な公開教材・学習資料','Open books & systematic study resources')),el('p','muted',L('以下为开放来源的课程目录或协作读本入口，非中国官方教材；课程体系、完整度、单页许可及第三方素材需分别核对。本站仅提供链接。','公開資料の入口です。公式教科書ではなく、完成度・個別許諾等は原典で確認してください。','External open learning routes and collaborative books, not official Chinese textbooks. Check curriculum, completeness, page licenses and third-party components at source.')),filters,status,cards);
+ function draw(){const rows=V2300_OPEN_COURSES.filter(x=>(subject.value==='all'||x.subject===subject.value)&&(stage.value==='all'||x.stage===stage.value));status.textContent=rows.length+' / '+V2300_OPEN_COURSES.length;cards.replaceChildren(...rows.map(x=>{const c=el('article','v15-panel lsj-open-course-card');c.append(el('span','lsj-revision-badge',x.license),el('h3','',x.title),el('p','muted',x.author),el('p','',L(...x.note)),v2300External(x.url,L('打开课程原站','原典を開く','Open source')),v2300External(x.licenseUrl,x.license));return c;}));if(!rows.length)cards.append(el('p','muted',L('没有匹配资源。','該当なし。','No matching resource.')));}
+ subject.onchange=stage.onchange=draw;root.append(section);draw();
+}
+
 function v2300Oer(root,open){
  const L=v2300L,D=V2300_TEXTBOOKS.oer,section=el('section','v15-panel v2300-oer'),status=el('p','muted'),bar=el('div','v2300-platform-filters'),q=el('input'),grade=el('select'),type=el('select'),cards=el('div','v2300-platform-results'),detail=el('article','v15-panel v2300-oer-detail'),nav=el('div','v2300-pages'),load=el('button','secondary',L('载入开放数学资源','公開数学資料を読み込む','Load open math resources'));
  section.id='v2300-oer';detail.id='v2300-oer-detail';detail.hidden=true;status.setAttribute('role','status');load.id='v2300-oer-load';load.type='button';q.type='search';q.id='v2300-oer-query';q.placeholder=L('搜索概念、章节、易错点…','概念・章を検索','Search concepts or chapters');q.setAttribute('aria-label',q.placeholder);grade.id='v2300-oer-grade';grade.setAttribute('aria-label',L('年级','学年','Grade'));type.id='v2300-oer-type';type.setAttribute('aria-label',L('内容类型','内容区分','Content type'));
@@ -333,7 +437,7 @@ function v2300Library(root){
  const portals=el('section','v2300-portals');for(const [key,z,j,e,descZ,descJ,descE] of [['national','国家中小学智慧教育平台','国家中小学校智慧教育プラットフォーム','National Smart Education Platform','多出版社、多学段；在官方目录选择具体册次。','複数出版社・学段。公式目録で巻を選択。','Multiple publishers; select a volume on the official site.'],['pep','人民教育出版社','人民教育出版社','People’s Education Press','官方电子教材分类；实际阅读条件以原站为准。','公式電子教科書の分類。閲覧条件は提供元に従います。','Official textbook categories; access depends on the provider.']]){
  const card=el('article','v15-panel v2300-portal');card.append(el('h2','',L(z,j,e)),el('p','muted',L(descZ,descJ,descE)),v2300External(D.sources[key].url,L('打开官方平台','公式サイトを開く','Open official platform')));portals.append(card);}root.append(portals);
  const quick=el('details','v2300-notice');quick.append(el('summary','',L('人教社官方电子教材分科入口（23项）','人教社の教科別公式入口（23件）','PEP subject entrances (23)')));
- for(const stage of ['primary','middle']){const group=el('div','v2300-entrances');group.append(el('h3','',v2300Stage(stage)));for(const item of D.entries.filter(x=>x.stage===stage))group.append(v2300External(item.url,v2300Subject(item.subject)));quick.append(group);}root.append(quick);const openEmbedded=v2300EmbeddedReader(root);v2300Oer(root,openEmbedded);v2300CommunityBooks(root,openEmbedded);v2300PlatformIndex(root,openEmbedded);v2300PublisherEntrances(root);v2300NationalSeries(root);const openDesk=v2300ReadingDesk(root,openEmbedded);const personalShelf=v2300Shelf(root,openDesk);const openPdf=v2300LocalReader(root);v2300MirrorShelf(root,openPdf);v2300RefreshShelf(root);
+ for(const stage of ['primary','middle']){const group=el('div','v2300-entrances');group.append(el('h3','',v2300Stage(stage)));for(const item of D.entries.filter(x=>x.stage===stage))group.append(v2300External(item.url,v2300Subject(item.subject)));quick.append(group);}root.append(quick);const openEmbedded=v2300EmbeddedReader(root);v2300Oer(root,openEmbedded);v2300OpenCourses(root);v2300CommunityBooks(root,openEmbedded);v2300PlatformIndex(root,openEmbedded);v2300PublisherEntrances(root);v2300NationalSeries(root);const openDesk=v2300ReadingDesk(root,openEmbedded);const personalShelf=v2300Shelf(root,openDesk);const openPdf=v2300LocalReader(root);v2300MirrorShelf(root,openPdf);v2300RefreshShelf(root);
  const controls=el('section','v2300-controls'),q=el('input'),results=el('div','v2300-results'),status=el('p','muted v2300-count'),pages=el('div','v2300-pages');q.type='search';q.placeholder=L('搜索语文、七年级、人教版、北师大…','教科・学年・出版社を検索…','Search subject, grade or publisher…');q.setAttribute('aria-label',q.placeholder);q.value=v2300Filters.query;q.id='v2300-query';controls.append(q);
  const fields={};function select(key,label,items){const s=el('select');s.id='v2300-'+key;s.setAttribute('aria-label',label);for(const [value,title] of [['all',label+' · '+L('全部','すべて','All')],...items]){const o=el('option','',title);o.value=value;s.append(o);}s.value=v2300Filters[key];fields[key]=s;controls.append(s);return s;}
  select('scheme',L('学制','学制','School system'),['63','54'].map(k=>[k,v2300Scheme(k)]));
@@ -359,7 +463,7 @@ function v2300Library(root){
  root.v2300DrawAdoption=draw;draw();
  if(v2300Focus){const id=v2300Focus;v2300Focus='';const b=results.querySelector('[data-book-id="'+id+'"]');if(b)requestAnimationFrame(()=>{const book=D.rows.find(x=>x.id===id);if(book)openDesk(book);});}
  const related=el('section','v2300-related');related.append(el('h2','',L('配套学习工具','関連学習ツール','Related study tools')),v15A('classical-poetry',v2100L('poetry')),v15A('tools-han',L('汉字古今中外','漢字音比較','Han readings')),v15A('extra-tools-kana',L('假名・文章注音','かな・ふりがな','Kana & furigana')));root.append(related);
- const jump=el('nav','lsj-library-jumps');jump.setAttribute('aria-label',L('教材图书馆导航','教科書館ナビ','Library navigation'));for(const [node,label] of [[catalogHead,L('学校选用目录','採用目録','Adoption catalog')],[personalShelf,L('我的书架','マイ書架','My shelf')],[$('v2300-community-catalog'),L('单册与版本','個別教材・版','Volumes & editions')],[$('v2300-platform-index'),L('国家平台索引','国家平台索引','National index')],[$('v2300-mirror-shelf'),L('开放PDF','公開PDF','Open PDFs')],[$('v2300-local-reader'),L('PDF阅读器','PDFビューアー','PDF reader')]]){if(!node)continue;const b=el('button','secondary',label);b.type='button';b.onclick=()=>{if(node.tagName==='DETAILS')node.open=true;ls163Reveal(node);};jump.append(b);}head.after(jump);pages.after(personalShelf);if(v2300ShelfFocus){v2300ShelfFocus=false;requestAnimationFrame(()=>{if(personalShelf.isConnected)ls163Reveal(personalShelf);});}
+ const jump=el('nav','lsj-library-jumps');jump.setAttribute('aria-label',L('教材图书馆导航','教科書館ナビ','Library navigation'));for(const [node,label] of [[catalogHead,L('学校选用目录','採用目録','Adoption catalog')],[personalShelf,L('我的书架','マイ書架','My shelf')],[$('v2300-community-catalog'),L('单册与版本','個別教材・版','Volumes & editions')],[$('v2300-platform-index'),L('国家平台索引','国家平台索引','National index')],[$('v2300-open-courses'),L('开放课程','公開教材','Open courses')],[$('v2300-mirror-shelf'),L('开放PDF','公開PDF','Open PDFs')],[$('v2300-local-reader'),L('PDF阅读器','PDFビューアー','PDF reader')]]){if(!node)continue;const b=el('button','secondary',label);b.type='button';b.onclick=()=>{if(node.tagName==='DETAILS')node.open=true;ls163Reveal(node);};jump.append(b);}head.after(jump);pages.after(personalShelf);if(v2300ShelfFocus){v2300ShelfFocus=false;requestAnimationFrame(()=>{if(personalShelf.isConnected)ls163Reveal(personalShelf);});}
 }
 const v2300RenderOld=v15Render;v15Render=function(){v2300DisposePdf();v2300DisposePdf=()=>{};v2300RenderOld();if(page==='textbook-library'){const root=$('v15-page'),nav=root.querySelector('.v1700-subnav');root.replaceChildren();if(nav)root.append(nav);v2300Library(root);}};
 const v2300IndexOld=portalIndex;portalIndex=function(){return [...v2300IndexOld().map(r=>r.id==='textbook-library'?{...r,hay:r.hay+' 中国教科书 电子课本 小学 初中 教材在线阅读 中国教科書 教科書図書館 textbook library'}:r),...V2300_TEXTBOOKS.rows.map(b=>({key:'textbook:'+b.id,id:'textbook-library',kind:'tool',z:b.title,j:b.title,zdesc:V2300_TEXTBOOKS.publishers[b.publisher]+' · '+v2300Scheme(b.scheme),jdesc:V2300_TEXTBOOKS.publishers[b.publisher]+' · '+v2300Scheme(b.scheme),hay:v2300BookHay(b)})),...V2300_TEXTBOOKS.communityCatalog.records.map(b=>({key:v2300VolumeKey(b),id:'textbook-library',kind:'tool',z:v2300VolumeTitle(b),j:v2300VolumeTitle(b),zdesc:b.edition+' · '+b.status,jdesc:b.edition+' · '+b.status,hay:[b.subject,b.grade,v2300Grade(b.grade),b.volume,b.edition,b.status,'教材 教科書 textbook'].join(' ')}))];};
