@@ -42,3 +42,12 @@
 .v2300-pdf-viewport canvas{display:block;margin-inline:auto;max-width:none;background:white}
 .v2300-pdf-text pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;max-height:16rem;overflow:auto}
 .v2300-local-reader [hidden]{display:none!important}
+
+/* National edition index, independent from the individual volume catalog. */
+.v2300-series-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.v2300-series-controls input[type=search]{grid-column:1/-1}
+.v2300-series-controls input,.v2300-series-controls select{width:100%;min-width:0;min-height:44px;box-sizing:border-box}
+.v2300-series-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.v2300-series-card{display:flex;flex-direction:column;gap:8px;min-width:0;overflow-wrap:anywhere}
+.v2300-series-card h3,.v2300-series-card p{margin:0}
+@media(max-width:800px){.v2300-series-list{grid-template-columns:1fr}.v2300-series-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
