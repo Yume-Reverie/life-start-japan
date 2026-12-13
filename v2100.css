@@ -81,3 +81,46 @@ body[data-page=home] #ds-quick-slot .ds-quick-tile{min-height:76px!important;min
 #v15-page .v2103-prose{max-width:76ch!important;margin-inline:auto;text-align:start!important}
 #v15-page .v2103-prose .v2100-line{display:block!important;max-width:none!important;text-align:start!important;text-indent:2em;font-size:clamp(1.08rem,1.8vw,1.3rem)!important;line-height:2!important;margin:0 0 1em!important;overflow-wrap:anywhere}
 #v15-page .v2103-prose .v2100-char{display:inline!important;padding:0!important;font:inherit!important;vertical-align:baseline!important}
+
+/* v1.21.3: compact catalog, aligned reader, responsive navigation. */
+#v15-page .v2100-summary{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;margin:10px 0!important}
+#v15-page .v2100-stat{display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important;padding:8px 10px!important;min-height:0!important}
+#v15-page .v2100-stat strong{font-size:1.25rem!important}
+#v15-page .v2100-stat .muted{margin:0!important;font-size:.78rem!important;line-height:1.25!important}
+#v15-page .v213-library-controls{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(100px,.8fr);gap:7px!important;align-items:stretch!important;margin:8px 0 14px!important}
+#v15-page .v213-library-controls>*{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;box-sizing:border-box!important;min-height:44px!important;padding:6px 9px!important;font-size:.9rem!important}
+#v15-page .v213-library-controls .v213-search{grid-column:1/-1}
+#v15-page .v2100-detail,#v15-page .v2100-catalog,#v15-page .v2100-poem-choice{scroll-margin-top:clamp(112px,19vh,190px)!important;scroll-margin-bottom:88px}
+#v15-page .v213-back{width:auto!important;min-height:44px!important;margin:0 0 8px!important;display:none}
+#v15-page .v2100-poem-choice{min-height:0!important;gap:3px!important;padding:9px 10px!important;justify-content:center!important}
+#v15-page .v2100-poem-choice small{line-height:1.35!important;font-size:.76rem!important;margin:0!important}
+#v15-page .v213-parallel{display:grid;gap:8px;margin:12px 0}
+#v15-page .v213-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.3fr);gap:0;border:1px solid var(--ds-line);border-radius:var(--ds-radius);background:var(--ds-surface);overflow:hidden;break-inside:avoid}
+#v15-page .v213-pair>.v2100-reading{padding:10px 12px!important;border:0!important;border-radius:0!important;background:transparent!important;min-width:0}
+#v15-page .v213-pair>.v213-pair-cell{border-inline-start:1px solid var(--ds-line)!important}
+#v15-page .v213-pair>.v213-pair-cell[data-reading-kind=zh]{grid-column:3;border-top:1px dashed var(--ds-line)!important}
+#v15-page .v213-pair-original,#v15-page .v213-pair-cell[data-reading-kind=kun]{grid-row:span 2}
+#v15-page .v213-pair h3{font-size:.73rem!important;line-height:1.3!important;color:var(--ds-muted,var(--ds-text));opacity:.8;margin:0 0 6px!important}
+#v15-page .v213-pair .v2100-line{font-size:1.05rem!important;line-height:1.8!important;margin:0!important}
+#v15-page .v213-pair-original .v2100-line{font-family:var(--ds-heading);font-size:1.2rem!important}
+#v15-page .v213-pair-original .v2100-char{display:inline!important;min-height:0!important;min-width:0!important;width:auto!important;height:auto!important;padding:0 .04em!important;margin:0!important;border:0!important;box-shadow:none!important;font:inherit!important;color:inherit!important;background:transparent!important}
+#v15-page .v213-pinyin p{font-size:.8rem!important;opacity:.85;line-height:1.5!important}
+@media(max-width:1000px){#v15-page .v213-library-controls{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+ #v15-page .v2100-stat{flex-direction:column!important;align-items:start!important;padding:6px 8px!important;gap:3px!important}
+ #v15-page .v2100-stat strong{font-size:1.1rem!important}
+ #v15-page .v2100-stat .muted{font-size:.68rem!important}
+ #v15-page .v213-library-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #v15-page .v213-back{display:inline-flex!important;align-items:center}
+ #v15-page .v213-pair{grid-template-columns:minmax(0,1fr)}
+ #v15-page .v213-pair>.v2100-reading{grid-column:1!important;grid-row:auto!important;border:0!important;padding:8px 12px!important}
+ #v15-page .v213-pair>.v213-pair-cell{border-top:1px dashed var(--ds-line)!important;border-inline-start:0!important}
+ #v15-page .v2100-poem-choice strong{font-size:.98rem!important}
+}
+@media print{#v15-page .v213-back{display:none!important}#v15-page .v213-pair{break-inside:avoid!important;color:black!important;background:white!important}}
+
+#v15-page .v213-head{margin-bottom:8px!important;padding-bottom:0!important}
+#v15-page .v213-library-note{margin:4px 0!important;padding:0!important;max-width:100%!important;font-size:.8rem!important}
+#v15-page .v213-library-note summary{cursor:pointer;color:var(--ds-muted,var(--ds-text));width:fit-content}
+#v15-page .v213-library-note p{max-width:100%!important;margin:6px 0!important;font-size:.83rem!important;line-height:1.6!important}
+@media(min-width:761px){#v15-page .v213-parallel-prose .v213-pair{grid-template-columns:repeat(2,minmax(0,1fr))}#v15-page .v213-parallel-prose .v213-pair>.v2100-reading{grid-row:auto!important;grid-column:auto!important}#v15-page .v213-parallel-prose .v213-pair>.v2100-reading:nth-child(n+3){border-top:1px dashed var(--ds-line)!important}#v15-page .v213-parallel-prose .v213-pair>.v2100-reading:nth-child(3){border-inline-start:0!important}}
