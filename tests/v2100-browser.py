@@ -14,12 +14,14 @@ def local_pdf_fixture():
         payload=f'BT /F1 24 Tf 40 200 Td ({text}) Tj ET'.encode('ascii')
         return b'<< /Length '+str(len(payload)).encode()+b' >>\nstream\n'+payload+b'\nendstream'
     objects=[
-        b'<< /Type /Catalog /Pages 2 0 R >>',
+        b'<< /Type /Catalog /Pages 2 0 R /Outlines 8 0 R >>',
         b'<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >>',
         b'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 300] /Resources << /Font << /F1 5 0 R >> >> /Contents 6 0 R >>',
         b'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 300] /Resources << /Font << /F1 5 0 R >> >> /Contents 7 0 R >>',
         b'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
-        stream('Local reader page one'),stream('Local reader page two')]
+        stream('Local reader page one'),stream('Local reader page two'),
+        b'<< /Type /Outlines /First 9 0 R /Last 9 0 R /Count 1 >>',
+        b'<< /Title (Second chapter) /Parent 8 0 R /Dest [4 0 R /Fit] >>']
     pdf=b'%PDF-1.4\n';offsets=[0]
     for i,obj in enumerate(objects,1):
         offsets.append(len(pdf))
@@ -361,6 +363,22 @@ try:
                     raise
                 assert page.locator('#v2300-pdf-total').inner_text()=='/ 2'
                 assert page.locator('#v2300-pdf-prev').is_disabled()
+                page.locator('#v2300-pdf-extras summary').click()
+                page.locator('#v2300-pdf-outline button',has_text='Second chapter').wait_for()
+                page.locator('#v2300-pdf-search').fill('page two')
+                page.locator('#v2300-pdf-search-go').click()
+                page.wait_for_function("document.querySelector('#v2300-pdf-search-status').textContent.includes('1 个匹配页')")
+                assert page.locator('#v2300-pdf-search-results button').count()==1
+                page.locator('#v2300-pdf-search-results button').click()
+                page.wait_for_function("document.querySelector('#v2300-pdf-status').textContent.includes('第 2 页')")
+                page.locator('#v2300-pdf-prev').click()
+                page.wait_for_function("document.querySelector('#v2300-pdf-status').textContent.includes('第 1 页')")
+                page.locator('#v2300-pdf-outline button',has_text='Second chapter').click()
+                page.wait_for_function("document.querySelector('#v2300-pdf-status').textContent.includes('第 2 页')")
+                page.locator('#v2300-pdf-prev').click()
+                page.wait_for_function("document.querySelector('#v2300-pdf-status').textContent.includes('第 1 页')")
+                page.locator('#v2300-pdf-extras summary').click()
+                assert page.evaluate("localStorage.getItem('lsj-open-pdf-progress-v1')===null")
                 assert page.locator('#v2300-pdf-page').input_value()=='1'
                 page.locator('#v2300-pdf-next').click()
                 page.wait_for_function("document.querySelector('#v2300-pdf-status').textContent.includes('第 2 页')")
@@ -410,6 +428,17 @@ try:
                 page.wait_for_function("document.querySelector('#v2300-pdf-status').textContent.includes('第 2 页')")
                 page.locator('#v2300-pdf-close').click()
                 assert page.locator('#v2300-pdf-viewport').is_hidden()
+                page.locator('.v2300-mirror-read').click()
+                page.wait_for_function("document.querySelector('#v2300-pdf-status').textContent.includes('第 2 页')",timeout=60000)
+                assert page.locator('#v2300-pdf-page').input_value()=='2'
+                page.locator('#v2300-pdf-extras summary').click()
+                page.locator('#v2300-pdf-forget').click()
+                assert page.evaluate("Object.keys(JSON.parse(localStorage.getItem('lsj-open-pdf-progress-v1'))).length===0")
+                page.locator('#v2300-pdf-close').click()
+                assert page.locator('#v2300-pdf-viewport').is_hidden()
+                page.locator('.v2300-mirror-read').click()
+                page.wait_for_function("document.querySelector('#v2300-pdf-status').textContent.includes('第 1 页')",timeout=60000)
+                page.locator('#v2300-pdf-close').click()
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
             assert page.locator('#portal-nav a[href="#language-learning"]').get_attribute('aria-current')=='page'
             page.locator('#v2300-reader-only').check()
