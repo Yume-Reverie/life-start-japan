@@ -20,6 +20,12 @@ def go(page,route):
 def audit(page,route,width,errors,tag='washi-zh-CN'):
     errors.clear()
     go(page,route)
+    # Check the selected deep-link panel only after navigation has completed.
+    if route.startswith('extra-tools-'):
+        panel=page.locator('#ls13-tool-'+route.removeprefix('extra-tools-'))
+        panel.wait_for(state='visible',timeout=5000)
+    expected_theme=tag.removeprefix('theme-').removesuffix('-zh-CN')
+    assert page.evaluate('document.documentElement.dataset.theme')==expected_theme,(route,tag)
     result=page.evaluate("""()=>{const visible=n=>!!n.getClientRects().length&&getComputedStyle(n).visibility!=='hidden';const main=document.querySelector('main');const active=[...main.querySelectorAll('[data-pages]')].filter(visible);const over=[...main.querySelectorAll('input,select,textarea,button,table,article,section')].filter(n=>visible(n)&&n.getBoundingClientRect().right>innerWidth+3).slice(0,10).map(n=>({tag:n.tagName,id:n.id,classes:String(n.className).slice(0,100)}));return {resolved:document.body.dataset.page,activePanels:active.length,scrollWidth:document.documentElement.scrollWidth,viewport:innerWidth,overflow:over,headings:[...main.querySelectorAll('h1,h2')].filter(visible).slice(0,4).map(n=>n.textContent.slice(0,120))};}""")
     expected='extra-tools' if route.startswith('extra-tools-') else 'tools' if route.startswith('tools-') and route!='tools' else 'apps' if route.startswith('apps-') else 'knowledge' if route.startswith('knowledge-') else route
     name=re.sub(r'[^a-zA-Z0-9_-]','_',route)
@@ -66,7 +72,7 @@ try:
             for theme in ('editorial','washi','liquid','frost','aurora','modern','seiran'):
                 page.locator('#ds-theme-select').select_option(theme)
                 page.wait_for_function('(theme)=>document.documentElement.dataset.theme===theme',arg=theme)
-                page.locator('#ls13-tool-era').wait_for()
+                # audit() navigates to the era tool before waiting for its panel.
                 audit(page,'extra-tools-era',width,errors,'theme-'+theme+'-zh-CN')
             context.close()
         browser.close()
