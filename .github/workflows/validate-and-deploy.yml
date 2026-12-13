@@ -64,6 +64,8 @@ jobs:
         run: |
           python3 -m pip install Janome==0.5.0
           python3 scripts/build-v17-data.py
+          python3 scripts/build-oer.py
+          python3 tests/v2300-oer.py
           python3 scripts/build-language-pages.py --site-url "$SITE_URL"
           python3 tests/v112-metadata.py
           node scripts/build-discovery.cjs . "$SITE_URL"
