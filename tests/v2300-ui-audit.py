@@ -40,6 +40,8 @@ try:
             page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
             page.goto(base+'?lang=zh-CN#home')
             page.locator('#portal-nav').wait_for()
+            page.locator('#ds-theme-select').select_option('washi')
+            page.wait_for_function("document.documentElement.dataset.theme==='washi'")
             routes=page.evaluate("""()=>[...new Set([...PAGES.map(x=>x[0]),...V15_ROUTES.map(x=>x[0]),...CAREER_ROUTES,...PROJECT_PAGES.map(x=>x[0]),'search','housing-guide','family-school','extra-tools',...Array.from({length:5},(_,i)=>'support-'+i),...V141_TOOLS.map(x=>'extra-tools-'+x[0]),...V161_PRIMARY.map(x=>'tools-'+x[0]),...LS13_GROUPS.map(x=>'apps-'+x[0]),...V15_GUIDES.map(x=>'knowledge-'+x[1]).filter(x=>/^knowledge-[a-z]+$/.test(x))])]""")
             for route in routes:
                 audit(page,route,width,errors)
@@ -62,10 +64,10 @@ try:
             assert page.locator('#lsj-furigana').is_hidden()
             # Sample the redesigned page under all seven supported themes.
             for theme in ('editorial','washi','liquid','frost','aurora','modern','seiran'):
-                page.evaluate('(theme)=>localStorage.setItem("lifestart-theme-v1",theme)',theme)
-                page.goto(base+'?lang=zh-CN#extra-tools-era')
+                page.locator('#ds-theme-select').select_option(theme)
+                page.wait_for_function('(theme)=>document.documentElement.dataset.theme===theme',arg=theme)
                 page.locator('#ls13-tool-era').wait_for()
-                audit(page,'extra-tools-era',width,errors,theme+'-zh-CN')
+                audit(page,'extra-tools-era',width,errors,'theme-'+theme+'-zh-CN')
             context.close()
         browser.close()
 finally:
