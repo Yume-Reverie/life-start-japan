@@ -95,3 +95,9 @@ const diff=compare(previous,next);assert.equal(diff.changed.length,1);assert(dif
 assert.equal(diff.added.length,1);assert.equal(diff.removed.length,1);assert.equal(diff.unchanged,179);
 assert.throws(()=>compare(previous,{...next,books:[...next.books,next.books[0]]}),/Duplicate/);
 console.log('Snapshot diff: revision changes, new editions and removed editions remain separate.');
+
+const {inventory,classify,probe}=require('../scripts/audit-textbook-links.cjs');
+const links=inventory();assert.equal(links.filter(x=>x.type==='official').length,1054);assert.equal(links.filter(x=>x.type==='kebiao').length,143);assert.equal(links.filter(x=>x.type==='publisher').length,20);
+assert.equal(new Set(links.map(x=>x.url)).size,1217);assert(links.every(x=>x.http==='unchecked'&&x.structure==='valid'));
+assert.equal(classify(200),'http-ok-not-readability-verified');assert.equal(classify(302),'redirect-unfollowed');assert.equal(classify(403),'restricted-or-blocked');assert.equal(classify(404),'http-not-found');assert.equal(classify(405),'head-not-supported');assert.equal(classify(429),'rate-limited');
+(async()=>{const a=await probe(links[0],async(url,opts)=>{assert.equal(opts.method,'HEAD');assert.equal(opts.redirect,'manual');return {status:200};});assert.equal(a.http,'http-ok-not-readability-verified');assert.equal((await probe(links[0],async()=>{throw Error('offline');})).http,'network-unconfirmed');console.log('1217 distinct direct URLs, structural and mocked HTTP classifications passed');})().catch(e=>{console.error(e);process.exitCode=1;});
