@@ -114,6 +114,29 @@ try:
             go(page,'service-compare')
             assert page.locator('.lsj-service-tabs button[aria-pressed=true]').count()==1
             assert page.locator('.lsj-service-workspace .v2020-service-card').count()>0
+            # v1.23.1: verify density and the reading dialog with actual content.
+            go(page,'my-life')
+            assert page.locator('.v15-metrics .v15-metric').count()==6
+            assert page.locator('#v15-expiry .v2310-expiry-summary').is_visible()
+            assert max(page.locator('.v15-metrics .v15-metric').evaluate_all('(nodes)=>nodes.map(n=>n.getBoundingClientRect().height)'))<=120
+            page.screenshot(path=str(out/f'personal-compact-{width}.png'),animations='disabled')
+            go(page,'smart-life')
+            assert page.locator('.v2310-budget-stat').count()==4
+            assert page.locator('.v2310-kit-checklist input[type=checkbox]').count()>0
+            assert page.locator('.v2310-kit-panel a[href="https://www.bichiku.metro.tokyo.lg.jp/tool/"]').count()==1
+            page.screenshot(path=str(out/f'budget-preparedness-{width}.png'),animations='disabled')
+            go(page,'classical-poetry')
+            assert page.locator('.v213-library-note').evaluate('(n)=>parseFloat(getComputedStyle(n).paddingLeft)>=10')
+            go(page,'textbook-library')
+            book=page.locator('.v2300-book[data-book-id="1-upper-ethics-pep"]')
+            assert book.locator('.v2310-national').is_visible()
+            assert book.locator('.v2310-kebiao').is_visible()
+            book.locator('.v2300-detail-open').click()
+            dialog=page.locator('#v2300-book-detail')
+            assert dialog.evaluate('(n)=>n.matches(":modal") && n.scrollWidth<=n.clientWidth+2')
+            page.screenshot(path=str(out/f'textbook-detail-{width}.png'),animations='disabled')
+            page.keyboard.press('Escape')
+            assert dialog.is_hidden()
             # Check all seven themes across the representative final-pass interiors.
             for theme in ('editorial','washi','liquid','frost','aurora','modern','seiran'):
                 page.locator('#ds-theme-select').select_option(theme)
@@ -130,6 +153,14 @@ try:
                 assert not errors,(locale,errors)
                 for route in representative:
                     audit(page,route,width,errors,'locale-'+locale,locale=locale)
+                    if locale=='ja' and route=='textbook-library':
+                        title=page.locator('.v2310-library-title')
+                        assert title.inner_text().replace('\n','')=='中国教科書オンラインライブラリー'
+                        assert title.locator('.v2310-title-phrase').count()==3
+                        assert title.evaluate("""n=>[...n.querySelectorAll('span')].every(s=>{const r=document.createRange();r.selectNodeContents(s);return r.getClientRects().length===1&&s.getBoundingClientRect().width<=n.clientWidth+1})""")
+                        if width>=1200:
+                            assert title.evaluate("""n=>new Set([...n.querySelectorAll('span')].map(s=>Math.round(s.getBoundingClientRect().top))).size===1""")
+                        page.screenshot(path=str(out/f'ja-library-title-{width}.png'),animations='disabled')
             completed=[r for r in report if r['width']==width]
             assert len(completed)==len(routes)+14*len(representative),(width,len(completed),len(routes))
             print(f'Interior audit: completed {width}px viewport ({len(completed)} screens)',flush=True)

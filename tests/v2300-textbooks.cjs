@@ -101,3 +101,21 @@ const links=inventory();assert.equal(links.filter(x=>x.type==='official').length
 assert.equal(new Set(links.map(x=>x.url)).size,1217);assert(links.every(x=>x.http==='unchecked'&&x.structure==='valid'));
 assert.equal(classify(200),'http-ok-not-readability-verified');assert.equal(classify(302),'redirect-unfollowed');assert.equal(classify(403),'restricted-or-blocked');assert.equal(classify(404),'http-not-found');assert.equal(classify(405),'head-not-supported');assert.equal(classify(429),'rate-limited');
 (async()=>{const a=await probe(links[0],async(url,opts)=>{assert.equal(opts.method,'HEAD');assert.equal(opts.redirect,'manual');return {status:200};});assert.equal(a.http,'http-ok-not-readability-verified');assert.equal((await probe(links[0],async()=>{throw Error('offline');})).http,'network-unconfirmed');console.log('1217 distinct direct URLs, structural and mocked HTTP classifications passed');})().catch(e=>{console.error(e);process.exitCode=1;});
+
+/* v1.23.1: test the exact production link resolver independently of browser/network. */
+const js2310=fs.readFileSync('v2300.js','utf8');
+const matchStart=js2310.indexOf('function v2310ReadingCandidates'),matchEnd=js2310.indexOf('const v2300CommunityMatch',matchStart);
+const platformStart=js2310.indexOf('function v2300PlatformURL'),platformEnd=js2310.indexOf('function v2300PlatformIndex',platformStart);
+assert(matchStart>=0&&matchEnd>matchStart&&platformStart>=0&&platformEnd>platformStart);
+vm.runInContext(js2310.slice(platformStart,platformEnd)+js2310.slice(matchStart,matchEnd),c);
+const matched=vm.runInContext('V2300_TEXTBOOKS.rows.map(b=>({id:b.id,scheme:b.scheme,reader:!!b.reader,hits:v2310ReadingCandidates(b)}))',c);
+assert.equal(matched.filter(x=>x.hits.length).length,211);
+assert.equal(matched.filter(x=>x.hits.length===1).length,198);
+assert.equal(matched.filter(x=>x.hits.length>1).length,13);
+assert.equal(matched.filter(x=>x.hits.some(h=>h.kebiao)).length,106);
+assert.equal(matched.filter(x=>x.scheme==='54'&&x.hits.length).length,96);
+assert.equal(matched.filter(x=>x.reader||x.hits.length).length,213);
+const firstMatch=matched.find(x=>x.id==='1-upper-ethics-pep').hits;
+assert.equal(firstMatch.length,1);assert(firstMatch[0].official.includes('bdc00134-465d-454b-a541-dcd0cec4d86e'));assert.equal(firstMatch[0].kebiao,'https://www.kebiao.org/textbooks/ed_f7992bf9ce09b3760ce8');
+for(const row of matched){for(const h of row.hits){assert(h.official||h.kebiao);assert(h.source==='community'||h.source==='index');if(row.scheme==='54')assert.equal(h.source,'index');if(h.official)assert.equal(new URL(h.official).origin,'https://basic.smartedu.cn');if(h.kebiao)assert.equal(new URL(h.kebiao).origin,'https://www.kebiao.org');}}
+console.log('v1.23.1: 211 adoption records with catalog candidates (198 single, 13 multiple); 213 including publisher-only fallbacks; 96 five-four matches; no live access assertion.');
