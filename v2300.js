@@ -563,4 +563,16 @@ function lsj2300Workspace(){
  for(const root of roots){const nav=root.querySelector(':scope > .v161-tool-nav');if(!nav||root.hidden)continue;const fold=nav.querySelector(':scope > details');if(fold&&matchMedia('(min-width:1080px)').matches)fold.open=true;}
  const extra=$('extra-tools-page');if(page==='extra-tools'&&extra){for(const panel of extra.querySelectorAll('.ls13-tool:not([hidden])')){if(panel.querySelector(':scope > .lsj-tool-heading'))continue;const h=panel.querySelector(':scope > h3'),back=panel.querySelector(':scope > .ls163-directory-back');if(!h)continue;const bar=el('div','lsj-tool-heading'),title=el('div','lsj-tool-title'),icon=el('span','lsj-tool-icon',({kana:'あ',era:'暦',calendar:'日',postal:'〒',forms:'漢',renewal:'時'})[panel.id.slice('ls13-tool-'.length)]||'＋');icon.setAttribute('aria-hidden','true');title.append(icon,h);bar.append(title);if(back)bar.append(back);panel.prepend(bar);}}
 }
-const lsj2300Chrome=renderReleaseChrome;renderReleaseChrome=function(){lsj2300Chrome();lsj2300Workspace();if(page==='my-life')v2300PersonalSummary($('v15-page'));};
+function v2320PersonalWorkspace(root){
+ if(!root||page!=='my-life')return;
+ const route=v2320PersonalRoute(),overview=route==='my-life',ids=({'my-life-tasks':['v1700-tasks'],'my-life-expiry':['v15-expiry'],'my-life-hours':['v15-hours'],'my-life-settings':['v2320-pinned','v220-backup']})[route]||[];
+ root.dataset.personalWorkspace=route;root.querySelector(':scope > .v111-section-nav')?.remove();
+ if(overview)v2300PersonalSummary(root);
+ const privateIds=['v1700-tasks','v15-expiry','v15-hours','v2320-pinned','v220-backup'];
+ for(const n of root.children){const always=n.matches('.v1700-subnav,.v15-hero,#v15-storage');const show=always||(overview?!privateIds.includes(n.id):ids.includes(n.id));if(!show){n.dataset.v2320Hidden='1';n.hidden=true;}else if(n.dataset.v2320Hidden){delete n.dataset.v2320Hidden;n.hidden=false;}}
+ const h=root.querySelector('.v15-hero h1'),tab=V2320_PERSONAL_TABS.find(x=>x[0]===route);
+ if(h&&tab&&!overview)h.textContent=v1700L(tab[1]);
+ if(activeLocale()==='zh-Hant')translateTraditionalDOM(root);
+}
+const v2320RenderOld=v15Render;v15Render=function(){v2320RenderOld();if(page==='my-life')v2320PersonalWorkspace($('v15-page'));};
+const lsj2300Chrome=renderReleaseChrome;renderReleaseChrome=function(){lsj2300Chrome();lsj2300Workspace();if(page==='my-life')v2320PersonalWorkspace($('v15-page'));};
