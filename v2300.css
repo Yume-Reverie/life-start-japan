@@ -478,3 +478,52 @@ body[data-page=textbook-library] #v15-page .v2310-pdf-upload input[type=file]{fl
  body[data-page=textbook-library] #v15-page .v2310-pdf-upload input[type=file]{flex-basis:100%;width:100%!important}
  body[data-page=textbook-library] #v15-page .v2310-progress-card .v2300-progress-form{grid-template-columns:minmax(0,1fr)}
 }
+
+/* v1.23.2: independent personal workspaces, sharing existing local records. */
+body[data-page=my-life] #v15-page > [hidden]{display:none!important}
+body:is([data-page=my-life],[data-page=smart-life],[data-page=favorites]) .v1700-subnav{flex-wrap:wrap;gap:6px;overflow:visible}
+body:is([data-page=my-life],[data-page=smart-life],[data-page=favorites]) .v1700-subnav .v1700-tab{min-width:0;max-width:100%;min-height:44px;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box}
+body[data-page=my-life] #v15-page[data-personal-workspace]:not([data-personal-workspace=my-life])>.v15-panel{max-width:none;margin:10px 0}
+body[data-page=my-life] #v15-page :is(#v1700-tasks,#v15-hours) form.v15-inline{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end;gap:10px}
+body[data-page=my-life] #v15-page :is(#v1700-tasks,#v15-hours) form.v15-inline>*{min-width:0;max-width:100%}
+body[data-page=my-life] #v15-page :is(#v1700-tasks,#v15-hours) form.v15-inline button{min-height:44px}
+@media(max-width:600px){body[data-page=my-life] #v15-page :is(#v1700-tasks,#v15-hours) form.v15-inline{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}body[data-page=my-life] #v15-page :is(#v1700-tasks,#v15-hours) form.v15-inline>button{grid-column:1/-1}body:is([data-page=my-life],[data-page=smart-life],[data-page=favorites]) .v1700-subnav .v1700-tab{padding:8px 10px;font-size:.85rem}}
+
+/* Original metadata covers, not copied artwork. */
+#v15-page .v2320-cover{--cover-color:var(--ds-accent);background:linear-gradient(160deg,color-mix(in srgb,var(--cover-color) 17%,var(--ds-surface)),var(--ds-surface))!important;border:1px solid var(--ds-line)!important;border-inline-start:4px solid var(--cover-color)!important;color:var(--ds-text)!important;box-sizing:border-box;gap:5px;flex:0 0 64px;min-height:92px!important;justify-content:space-between;overflow-wrap:anywhere}
+#v15-page .v2320-cover[data-subject=math]{--cover-color:#437e95}#v15-page .v2320-cover[data-subject=english]{--cover-color:#7668a9}#v15-page .v2320-cover[data-subject=art]{--cover-color:#b17b3f}#v15-page .v2320-cover[data-subject=music]{--cover-color:#9272a0}#v15-page .v2320-cover:is([data-subject=science],[data-subject=biology],[data-subject=chemistry],[data-subject=physics]){--cover-color:#638d63}#v15-page .v2320-cover[data-subject=geography]{--cover-color:#508f88}
+#v15-page .v2320-cover span{font-variant-numeric:tabular-nums;font-size:1.23rem!important}#v15-page .v2320-cover small{font-size:.67rem;line-height:1.3}#v15-page .v2320-publisher-catalog>select{margin:8px 0;max-width:360px}#v15-page .v2320-publisher-card a{white-space:normal;overflow-wrap:anywhere}
+
+/* v1.23.3 — action-oriented, responsive personal dashboard and shared disclosure controls. */
+#v15-page .v2330-overview{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px;min-width:0;margin:10px 0}
+#v15-page .v2330-overview>.v15-panel{margin:0!important;padding:clamp(12px,1.5vw,18px)!important;min-width:0}
+#v15-page .v2330-overview h2,#v15-page .v2330-learning h2{font-size:1.14rem;margin:0 0 8px}
+#v15-page .v2330-overview p,#v15-page .v2330-learning p{line-height:1.65;margin:6px 0}
+#v15-page .v2330-agenda-stats,#v15-page .v2330-learning-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+#v15-page .v2330-agenda-stats>div,#v15-page .v2330-learning-stat{display:grid;align-content:center;gap:4px;padding:8px 10px;background:var(--ds-soft);border:1px solid var(--ds-line);border-radius:var(--ds-radius);min-width:0;overflow-wrap:anywhere}
+#v15-page .v2330-agenda-stats strong,#v15-page .v2330-learning-stat strong{font-size:1.25rem;line-height:1.3;font-variant-numeric:tabular-nums;color:var(--ds-accent)}
+#v15-page .v2330-agenda-stats span,#v15-page .v2330-learning-stat span{font-size:.78rem}
+#v15-page .v2330-agenda-list{display:grid;gap:5px;min-width:0;margin:8px 0}
+#v15-page .v2330-agenda-row{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;min-height:44px;color:var(--ds-text);text-decoration:none;border:1px solid var(--ds-line);border-radius:var(--ds-radius);overflow-wrap:anywhere}
+#v15-page .v2330-agenda-row time{font-size:.8rem;font-variant-numeric:tabular-nums}
+#v15-page .v2330-agenda-row:hover,#v15-page .v2330-quick-link:hover{background:var(--ds-soft);border-color:var(--ds-accent)}
+#v15-page .v2330-quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0}
+#v15-page .v2330-quick-grid>*{box-sizing:border-box;min-width:0;max-width:100%;width:100%;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+#v15-page .v2330-quick-link{display:flex;align-items:center;gap:8px;border:1px solid var(--ds-line);border-radius:var(--ds-radius);background:var(--ds-surface);color:var(--ds-text);padding:9px;text-decoration:none;line-height:1.45}
+#v15-page .v2330-quick-link svg{flex:0 0 18px;width:18px;height:18px;color:var(--ds-accent)}
+#v15-page .v2330-recent-learning{text-align:start;min-height:44px}
+.v2330-disclosure-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;min-width:0}
+.v2330-disclosure-tools button{min-height:44px;padding:7px 12px;max-width:100%;white-space:normal}
+.v2330-disclosure-tools .muted{font-size:.8rem;overflow-wrap:anywhere}
+main details.v111-fold>summary,main details.v2300-notice>summary,main details.v2310-card-sources>summary,main details.v2310-source-details>summary{box-sizing:border-box;min-height:44px;padding-block:10px;cursor:pointer;line-height:1.5}
+main details.v111-fold>summary:focus-visible,main details.v2300-notice>summary:focus-visible{outline:2px solid var(--ds-accent);outline-offset:2px}
+@media(max-width:800px){#v15-page .v2330-overview{grid-template-columns:minmax(0,1fr)}#v15-page .v2330-agenda-row{grid-template-columns:86px minmax(0,1fr);gap:4px 8px}#v15-page .v2330-agenda-row small{grid-column:2}}
+@media(max-width:360px){#v15-page .v2330-agenda-stats>div,#v15-page .v2330-learning-stat{padding:7px}#v15-page .v2330-quick-link{font-size:.84rem;padding:7px}}
+
+#v15-page .v2330-list-controls{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:10px 0}
+#v15-page .v2330-list-controls button{min-height:44px;width:auto!important;margin:0!important}
+#v15-page .v2330-list-controls button[aria-pressed=true]{background:var(--ds-action)!important;color:var(--ds-on-action)!important;border-color:var(--ds-action)!important}
+#v15-page :is(.v2330-task-list,.v2330-hours-history){display:grid;gap:6px;min-width:0}
+#v15-page .v2330-task-list [hidden],#v15-page .v2330-list-controls [hidden],#v15-page #v1700-tasks>[hidden]{display:none!important}
+#v15-page :is(.v2330-task-list,.v2330-hours-history) .v15-row{margin:0;min-width:0;overflow-wrap:anywhere}
+#v15-page .v2330-task-list .v15-task{min-width:0;overflow-wrap:anywhere}

@@ -103,7 +103,43 @@ try:
             page.evaluate("""()=>{v15State.tasks.push({id:'test-unified',title:'Unified task',date:'',done:false});v15State.smart.income=200000;v15State.smart.variable=30000;v15State.smart.costs=[{name:'Rent',amount:60000,day:1}];v15Save();}""")
             page.reload();page.locator('.v15-metrics').wait_for()
             assert '110,000' in page.locator('.v15-metrics').inner_text()
-            assert 'Unified task' in page.locator('#v15-page').inner_text()
+            assert page.locator('#v1700-tasks').count()==0
+            assert page.locator('#v15-expiry').count()==0 and page.locator('#v15-hours').count()==0
+            assert page.locator('#v2330-overview .v2330-quick-link').count()==6
+            snapshot=page.evaluate("""()=>{const p={tasks:[{title:'due',date:'2026-12-14',done:false},{title:'past',date:'2026-12-01',done:false},{title:'finished',date:'2026-12-15',done:true},{title:'undated',date:'',done:false},{title:'future',date:'2027-03-01',done:false}],expiry:'2026-12-20',smart:{costs:[{name:'Rent',amount:60000,day:31}]}};const before=JSON.stringify(p),s=v2330Snapshot(p,'2026-12-14');return {count:s.items.length,overdue:s.overdue,undated:s.undated,dates:s.items.map(x=>x.date),unchanged:before===JSON.stringify(p)};}""")
+            assert snapshot=={'count':4,'overdue':1,'undated':1,'dates':['2026-12-01','2026-12-14','2026-12-20','2026-12-31'],'unchanged':True},snapshot
+            page.locator('.v1700-subnav a[href="#my-life-tasks"]').click()
+            page.locator('#v1700-tasks').wait_for()
+            assert 'Unified task' in page.locator('#v1700-tasks').inner_text()
+            assert page.locator('#v15-expiry').is_hidden() and page.locator('#v15-hours').is_hidden()
+            assert page.locator('.v1700-subnav a[aria-current=page]').get_attribute('href')=='#my-life-tasks'
+            page.reload()
+            page.locator('#v1700-tasks').wait_for()
+            assert 'Unified task' in page.locator('#v1700-tasks').inner_text()
+            page.locator('[data-task-filter=done]').click()
+            assert page.locator('.v2330-task-list .v15-row:visible').count()==0
+            page.locator('[data-task-filter=active]').click()
+            assert page.locator('.v2330-task-list .v15-row:visible').count()==1
+            page.locator('.v1700-subnav a[href="#my-life-learning"]').click()
+            page.locator('#v2330-learning').wait_for()
+            assert page.locator('#v2330-learning .v2330-learning-stat').count()==3
+            assert page.locator('#v1700-tasks').count()==0
+            assert page.locator('.v1700-subnav a[aria-current=page]').get_attribute('href')=='#my-life-learning'
+            page.reload();page.locator('#v2330-learning').wait_for()
+            # Verify progressive work history against actual saved records, not a mock DOM.
+            page.evaluate("""()=>{const today=v15Today();v15State.hours=Array.from({length:65},(_,i)=>({date:v15Shift(today,-i),minutes:60}));v15Save();}""")
+            page.locator('.v1700-subnav a[href="#my-life-hours"]').click()
+            history=page.locator('.v2330-hours-history')
+            history.wait_for()
+            assert history.locator('.v15-row').count()==30
+            more=page.locator('#v15-hours .v2330-list-controls button')
+            more.click()
+            assert history.locator('.v15-row').count()==60
+            more.click()
+            assert history.locator('.v15-row').count()==65 and more.is_hidden()
+            assert page.evaluate('v15State.hours.length')==65
+            assert page.locator('#v1700-tasks').count()==0 and page.locator('#v15-expiry').count()==0
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),width
             page.locator('.v1700-subnav a[href="#smart-life"]').click()
             page.locator('.v17-number').wait_for();assert '110,000' in page.locator('.v17-number').inner_text()
             assert page.locator('.v18-schedule').is_visible()

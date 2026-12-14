@@ -9,12 +9,16 @@ url=f'http://127.0.0.1:{server.server_port}/'
 def exercise(ctx,url):
     page=ctx.new_page(); errs=[]; page.on('pageerror',lambda e:errs.append(str(e)))
     def go(route,lang='zh-CN'):
-        page.goto(url+'?lang='+lang+'#'+route,wait_until='load');page.wait_for_function('(route)=>document.body.dataset.page===route',arg=route)
+        page.goto(url+'?lang='+lang+'#'+route,wait_until='load')
+        expected='my-life' if route in ('my-life-tasks','my-life-expiry','my-life-hours','my-life-settings') else route
+        page.wait_for_function('(route)=>document.body.dataset.page===route',arg=expected)
+        if expected!=route:
+            page.wait_for_function('(route)=>document.querySelector("#v15-page").dataset.personalWorkspace===route && location.hash==="#"+route',arg=route)
     go('life-events'); assert page.locator('.v17-event').count()==9
     page.locator('[data-event=moving]').click();page.locator('#v15-page input[type=date]').fill('2027-02-01');page.locator('#v15-page select').select_option('cross');assert '跨自治体' in page.locator('.v17-plan-list').inner_text();assert '同一自治体' not in page.locator('.v17-plan-list').inner_text()
     page.get_by_role('button',name='将选中事项加入我的生活').click();n=page.evaluate('v15State.tasks.length');assert n==5,n
     page.get_by_role('button',name='将选中事项加入我的生活').click();assert page.evaluate('v15State.tasks.length')==n
-    go('my-life');assert '跨自治体' in page.locator('#v15-page').inner_text()
+    go('my-life-tasks');assert '跨自治体' in page.locator('#v1700-tasks').inner_text();assert page.locator('#v1700-tasks').is_visible();assert page.locator('#v15-expiry').is_hidden() and page.locator('#v15-hours').is_hidden()
     go('local-life');page.locator('#v15-page > .v15-inline select').select_option('東京都');page.locator('#v15-page input[list]').fill('練馬区');page.get_by_role('button',name='保存地区').click();assert page.locator('#v15-page > section.v15-panel:not(.v18-panel) a[href="https://www.city.nerima.tokyo.jp/"]').count()==1
     go('smart-life');page.locator('#v15-page input[type=number]').nth(0).fill('180000');page.locator('#v15-page input[type=number]').nth(1).fill('30000');page.get_by_role('button',name='保存预算').click();page.locator('#v15-page form input[type=text]').fill('房租');page.locator('#v15-page form input[type=number]').nth(0).fill('65000');page.get_by_role('button',name='添加固定费用').click();assert '85,000' in page.locator('.v17-number').inner_text();page.locator('#v15-page input[type=checkbox]').first.check();page.reload(wait_until='load');assert '85,000' in page.locator('.v17-number').inner_text();assert page.locator('#v15-page input[type=checkbox]').first.is_checked()
     assert page.evaluate('v15Normalize(JSON.parse(JSON.stringify(v15State))).smart.costs[0].amount')==65000

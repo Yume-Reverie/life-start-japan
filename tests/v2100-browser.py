@@ -168,8 +168,9 @@ try:
                     assert page.locator(f'.v213-pair [data-reading-kind="{layer}"]').count()==rows,(work_id,layer)
                 assert page.locator('.v213-pair [data-reading-kind="ja"] ruby').count()>0,work_id
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(work_id,width)
-            page.goto(base+'?lang=ja#my-life')
+            page.goto(base+'?lang=ja#my-life-expiry')
             assert page.locator('#v15-expiry .v220-action-link').inner_text()=='更新ガイド →'
+            page.goto(base+'?lang=ja#my-life-settings')
             assert page.locator('#v220-backup .v220-actions button').count()==3
             assert page.locator('#v220-backup .v220-actions button').nth(1).inner_text()=='JSON読込'
             assert page.locator('#v220-backup input[type=file]').is_hidden()
@@ -181,7 +182,11 @@ try:
             for theme in ('editorial','washi','liquid','frost','aurora','modern','seiran'):
                 page.locator('#ds-theme-select').select_option(theme)
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(theme,width)
+                page.locator('.v1700-subnav a[href="#my-life-expiry"]').click()
+                page.locator('#v15-expiry').wait_for()
                 assert all(h>=44 for h in page.locator('#v15-expiry .v220-actions>*').evaluate_all('(ns)=>ns.map(n=>n.getBoundingClientRect().height)'))
+                page.locator('.v1700-subnav a[href="#my-life-settings"]').click()
+                page.locator('#v220-backup').wait_for()
                 assert all(h>=44 for h in page.locator('#v220-backup .v220-actions>*').evaluate_all('(ns)=>ns.map(n=>n.getBoundingClientRect().height)'))
             page.goto(base+'?lang=ja#extra-tools-calendar')
             year=page.locator('#ls13-calendar-year');year.select_option('2027')
@@ -513,7 +518,7 @@ try:
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
             assert page.locator('#portal-nav a[href="#language-learning"]').get_attribute('aria-current')=='page'
             page.locator('#v2300-reader-only').check()
-            assert page.locator('.v2300-count').inner_text().startswith('213 / 327')
+            assert page.locator('.v2300-count').inner_text().startswith('256 / 327')
             first=page.locator('.v2300-book[data-book-id="1-upper-ethics-pep"]')
             assert first.locator('.v2310-national').get_attribute('href').startswith('https://basic.smartedu.cn/tchMaterial/detail?')
             assert first.locator('.v2310-kebiao').get_attribute('href')=='https://www.kebiao.org/textbooks/ed_f7992bf9ce09b3760ce8'
@@ -604,9 +609,11 @@ try:
             assert page.locator('#ds-quick-slot a[href="#tools-han"]').count()==1
             assert page.locator('#ds-quick-slot a[href="#extra-tools-renewal"]').count()==0
             page.goto(base+'?lang=zh-CN#releases')
-            assert '211' in page.locator('.release-entry').first.inner_text()
-            assert '1054' in page.locator('.release-entry').nth(1).inner_text()
-            assert '143' in page.locator('.release-entry').nth(1).inner_text()
+            assert '学习管理' in page.locator('.release-entry').first.inner_text()
+            assert '254' in page.locator('.release-entry').nth(1).inner_text()
+            assert '211' in page.locator('.release-entry').nth(2).inner_text()
+            assert '1054' in page.locator('.release-entry').nth(3).inner_text()
+            assert '143' in page.locator('.release-entry').nth(3).inner_text()
             page.goto(base+'?lang=zh-CN#privacy-policy')
             keys=['lsj-textbook-progress-v1','lsj-textbook-official-links-v1','lsj-open-pdf-progress-v1']
             page.evaluate("(keys)=>keys.forEach(k=>localStorage.setItem(k,'{}'))",keys)

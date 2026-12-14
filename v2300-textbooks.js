@@ -127,6 +127,16 @@ const V2300_TEXTBOOKS={
       "name": "教育部2020年电子版链接通告（CERNET转载）",
       "url": "https://www.cernet.edu.cn/info/zt/fk/202002/t20200214_1711689.shtml",
       "date": "2020-02-14"
+    },
+    "sjsCatalog": {
+      "name": "山东教育出版社 · 电子教材目录",
+      "url": "https://www.sjs.com.cn/Teach/TeachBook/List.aspx",
+      "date": "2026-12-14"
+    },
+    "sjsCatalog2": {
+      "name": "山东教育出版社 · 电子教材目录（第2页）",
+      "url": "https://www.sjs.com.cn/Teach/TeachBook/List.aspx?cId=&nj=&p=2&xk=",
+      "date": "2026-12-14"
     }
   },
   "subjects": {
@@ -20304,5 +20314,343 @@ const V2300_TEXTBOOKS={
         }
       ]
     }
-  }
+  },
+  "publisherVolumes": [
+    {
+      "id": "sjs-423",
+      "publisher": "山东教育出版社",
+      "scheme": "54",
+      "subject": "art",
+      "grade": 5,
+      "term": "upper",
+      "title": "（五四）美术 五年级上册",
+      "url": "https://www.sjs.com.cn/BookStore/BookStoreDetail.aspx?bId=423",
+      "source": "sjsCatalog",
+      "detailObserved": true
+    },
+    {
+      "id": "sjs-421",
+      "publisher": "山东教育出版社",
+      "scheme": "54",
+      "subject": "art",
+      "grade": 4,
+      "term": "upper",
+      "title": "（五四）美术 四年级上册",
+      "url": "https://www.sjs.com.cn/BookStore/BookStoreDetail.aspx?bId=421",
+      "source": "sjsCatalog",
+      "detailObserved": false
+    },
+    {
+      "id": "sjs-419",
+      "publisher": "山东教育出版社",
+      "scheme": "54",
+      "subject": "art",
+      "grade": 3,
+      "term": "upper",
+      "title": "（五四）美术 三年级上册",
+      "url": "https://www.sjs.com.cn/BookStore/BookStoreDetail.aspx?bId=419",
+      "source": "sjsCatalog",
+      "detailObserved": false
+    },
+    {
+      "id": "sjs-417",
+      "publisher": "山东教育出版社",
+      "scheme": "54",
+      "subject": "art",
+      "grade": 2,
+      "term": "upper",
+      "title": "（五四）美术 二年级上册",
+      "url": "https://www.sjs.com.cn/BookStore/BookStoreDetail.aspx?bId=417",
+      "source": "sjsCatalog",
+      "detailObserved": false
+    },
+    {
+      "id": "sjs-408",
+      "publisher": "山东教育出版社",
+      "scheme": "54",
+      "subject": "music",
+      "grade": 5,
+      "term": "upper",
+      "title": "（五四）音乐 五年级上册",
+      "url": "https://www.sjs.com.cn/BookStore/BookStoreDetail.aspx?bId=408",
+      "source": "sjsCatalog",
+      "detailObserved": false
+    },
+    {
+      "id": "sjs-406",
+      "publisher": "山东教育出版社",
+      "scheme": "54",
+      "subject": "music",
+      "grade": 4,
+      "term": "upper",
+      "title": "（五四）音乐 四年级上册",
+      "url": "https://www.sjs.com.cn/BookStore/BookStoreDetail.aspx?bId=406",
+      "source": "sjsCatalog",
+      "detailObserved": true
+    },
+    {
+      "id": "sjs-402",
+      "publisher": "山东教育出版社",
+      "scheme": "54",
+      "subject": "music",
+      "grade": 2,
+      "term": "upper",
+      "title": "（五四）音乐 二年级上册",
+      "url": "https://www.sjs.com.cn/BookStore/BookStoreDetail.aspx?bId=402",
+      "source": "sjsCatalog",
+      "detailObserved": true
+    },
+    {
+      "id": "sjs-620",
+      "publisher": "山东教育出版社",
+      "scheme": "54",
+      "subject": "music",
+      "grade": 1,
+      "term": "upper",
+      "title": "（五四）音乐 一年级上册",
+      "url": "https://www.sjs.com.cn/BookStore/BookStoreDetail.aspx?bId=620",
+      "source": "sjsCatalog",
+      "detailObserved": false
+    },
+    {
+      "id": "sjs-430",
+      "publisher": "山东教育出版社",
+      "scheme": "54",
+      "subject": "art",
+      "grade": 9,
+      "term": "upper",
+      "title": "（五四）美术 九年级上册",
+      "url": "https://www.sjs.com.cn/BookStore/BookStoreDetail.aspx?bId=430",
+      "source": "sjsCatalog",
+      "detailObserved": false
+    },
+    {
+      "id": "sjs-428",
+      "publisher": "山东教育出版社",
+      "scheme": "54",
+      "subject": "art",
+      "grade": 8,
+      "term": "upper",
+      "title": "（五四）美术 八年级上册",
+      "url": "https://www.sjs.com.cn/BookStore/BookStoreDetail.aspx?bId=428",
+      "source": "sjsCatalog",
+      "detailObserved": true
+    },
+    {
+      "id": "sjs-426",
+      "publisher": "山东教育出版社",
+      "scheme": "54",
+      "subject": "art",
+      "grade": 7,
+      "term": "upper",
+      "title": "（五四）美术 七年级上册",
+      "url": "https://www.sjs.com.cn/BookStore/BookStoreDetail.aspx?bId=426",
+      "source": "sjsCatalog",
+      "detailObserved": true
+    },
+    {
+      "id": "sjs-619",
+      "publisher": "山东教育出版社",
+      "scheme": "54",
+      "subject": "art",
+      "grade": 6,
+      "term": "upper",
+      "title": "（五四）美术 六年级上册",
+      "url": "https://www.sjs.com.cn/BookStore/BookStoreDetail.aspx?bId=619",
+      "source": "sjsCatalog",
+      "detailObserved": false
+    },
+    {
+      "id": "sjs-414",
+      "publisher": "山东教育出版社",
+      "scheme": "54",
+      "subject": "music",
+      "grade": 9,
+      "term": "upper",
+      "title": "（五四）音乐 九年级上册",
+      "url": "https://www.sjs.com.cn/BookStore/BookStoreDetail.aspx?bId=414",
+      "source": "sjsCatalog",
+      "detailObserved": true
+    },
+    {
+      "id": "sjs-410",
+      "publisher": "山东教育出版社",
+      "scheme": "54",
+      "subject": "music",
+      "grade": 7,
+      "term": "upper",
+      "title": "（五四）音乐 七年级上册",
+      "url": "https://www.sjs.com.cn/BookStore/BookStoreDetail.aspx?bId=410",
+      "source": "sjsCatalog",
+      "detailObserved": true
+    },
+    {
+      "id": "sjs-621",
+      "publisher": "山东教育出版社",
+      "scheme": "54",
+      "subject": "music",
+      "grade": 6,
+      "term": "upper",
+      "title": "（五四）音乐 六年级上册",
+      "url": "https://www.sjs.com.cn/BookStore/BookStoreDetail.aspx?bId=621",
+      "source": "sjsCatalog",
+      "detailObserved": false
+    },
+    {
+      "id": "sjs-1463",
+      "publisher": "山东教育出版社",
+      "scheme": "54",
+      "subject": "english",
+      "grade": 9,
+      "term": "unspecified",
+      "title": "（五四）英语 九年级",
+      "url": "https://www.sjs.com.cn/BookStore/BookStoreDetail.aspx?bId=1463",
+      "source": "sjsCatalog",
+      "detailObserved": true
+    },
+    {
+      "id": "sjs-365",
+      "publisher": "山东教育出版社",
+      "scheme": "54",
+      "subject": "english",
+      "grade": 8,
+      "term": "upper",
+      "title": "（五四）英语 八年级上册",
+      "url": "https://www.sjs.com.cn/BookStore/BookStoreDetail.aspx?bId=365",
+      "source": "sjsCatalog",
+      "detailObserved": true
+    },
+    {
+      "id": "sjs-363",
+      "publisher": "山东教育出版社",
+      "scheme": "54",
+      "subject": "english",
+      "grade": 7,
+      "term": "upper",
+      "title": "（五四）英语 七年级上册",
+      "url": "https://www.sjs.com.cn/BookStore/BookStoreDetail.aspx?bId=363",
+      "source": "sjsCatalog",
+      "detailObserved": true
+    },
+    {
+      "id": "sjs-315",
+      "publisher": "山东教育出版社",
+      "scheme": "54",
+      "subject": "english",
+      "grade": 6,
+      "term": "upper",
+      "title": "（五四）英语 六年级上册",
+      "url": "https://www.sjs.com.cn/BookStore/BookStoreDetail.aspx?bId=315",
+      "source": "sjsCatalog",
+      "detailObserved": true
+    },
+    {
+      "id": "sjs-339",
+      "publisher": "山东教育出版社",
+      "scheme": "54",
+      "subject": "math",
+      "grade": 9,
+      "term": "upper",
+      "title": "（五四）数学 九年级上册",
+      "url": "https://www.sjs.com.cn/BookStore/BookStoreDetail.aspx?bId=339",
+      "source": "sjsCatalog2",
+      "detailObserved": true
+    },
+    {
+      "id": "sjs-303",
+      "publisher": "山东教育出版社",
+      "scheme": "54",
+      "subject": "math",
+      "grade": 8,
+      "term": "upper",
+      "title": "（五四）数学 八年级上册",
+      "url": "https://www.sjs.com.cn/BookStore/BookStoreDetail.aspx?bId=303",
+      "source": "sjsCatalog2",
+      "detailObserved": true
+    },
+    {
+      "id": "sjs-294",
+      "publisher": "山东教育出版社",
+      "scheme": "54",
+      "subject": "math",
+      "grade": 7,
+      "term": "upper",
+      "title": "（五四）数学 七年级上册",
+      "url": "https://www.sjs.com.cn/BookStore/BookStoreDetail.aspx?bId=294",
+      "source": "sjsCatalog2",
+      "detailObserved": true
+    },
+    {
+      "id": "sjs-626",
+      "publisher": "山东教育出版社",
+      "scheme": "54",
+      "subject": "math",
+      "grade": 6,
+      "term": "upper",
+      "title": "（五四）数学 六年级上册",
+      "url": "https://www.sjs.com.cn/BookStore/BookStoreDetail.aspx?bId=626",
+      "source": "sjsCatalog2",
+      "detailObserved": true
+    },
+    {
+      "id": "sjs-1461",
+      "publisher": "山东教育出版社",
+      "scheme": "63",
+      "subject": "chemistry",
+      "grade": 9,
+      "term": "upper",
+      "title": "（六三）化学 九年级上册",
+      "url": "https://www.sjs.com.cn/BookStore/BookStoreDetail.aspx?bId=1461",
+      "source": "sjsCatalog2",
+      "detailObserved": false
+    },
+    {
+      "id": "sjs-624",
+      "publisher": "山东教育出版社",
+      "scheme": "54",
+      "subject": "chemistry",
+      "grade": 9,
+      "term": "full",
+      "title": "（五四）化学 九年级全一册",
+      "url": "https://www.sjs.com.cn/BookStore/BookStoreDetail.aspx?bId=624",
+      "source": "sjsCatalog2",
+      "detailObserved": true
+    },
+    {
+      "id": "sjs-623",
+      "publisher": "山东教育出版社",
+      "scheme": "54",
+      "subject": "chemistry",
+      "grade": 8,
+      "term": "full",
+      "title": "（五四）化学 八年级全一册",
+      "url": "https://www.sjs.com.cn/BookStore/BookStoreDetail.aspx?bId=623",
+      "source": "sjsCatalog2",
+      "detailObserved": true
+    },
+    {
+      "id": "sjs-368",
+      "publisher": "山东教育出版社",
+      "scheme": "54",
+      "subject": "geography",
+      "grade": 7,
+      "term": "upper",
+      "title": "（五四）地理 七年级上册",
+      "url": "https://www.sjs.com.cn/BookStore/BookStoreDetail.aspx?bId=368",
+      "source": "sjsCatalog2",
+      "detailObserved": true
+    },
+    {
+      "id": "sjs-622",
+      "publisher": "山东教育出版社",
+      "scheme": "54",
+      "subject": "geography",
+      "grade": 6,
+      "term": "upper",
+      "title": "（五四）地理 六年级上册",
+      "url": "https://www.sjs.com.cn/BookStore/BookStoreDetail.aspx?bId=622",
+      "source": "sjsCatalog2",
+      "detailObserved": false
+    }
+  ]
 };
