@@ -519,3 +519,11 @@ main details.v111-fold>summary,main details.v2300-notice>summary,main details.v2
 main details.v111-fold>summary:focus-visible,main details.v2300-notice>summary:focus-visible{outline:2px solid var(--ds-accent);outline-offset:2px}
 @media(max-width:800px){#v15-page .v2330-overview{grid-template-columns:minmax(0,1fr)}#v15-page .v2330-agenda-row{grid-template-columns:86px minmax(0,1fr);gap:4px 8px}#v15-page .v2330-agenda-row small{grid-column:2}}
 @media(max-width:360px){#v15-page .v2330-agenda-stats>div,#v15-page .v2330-learning-stat{padding:7px}#v15-page .v2330-quick-link{font-size:.84rem;padding:7px}}
+
+#v15-page .v2330-list-controls{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:10px 0}
+#v15-page .v2330-list-controls button{min-height:44px;width:auto!important;margin:0!important}
+#v15-page .v2330-list-controls button[aria-pressed=true]{background:var(--ds-action)!important;color:var(--ds-on-action)!important;border-color:var(--ds-action)!important}
+#v15-page :is(.v2330-task-list,.v2330-hours-history){display:grid;gap:6px;min-width:0}
+#v15-page .v2330-task-list [hidden],#v15-page .v2330-list-controls [hidden],#v15-page #v1700-tasks>[hidden]{display:none!important}
+#v15-page :is(.v2330-task-list,.v2330-hours-history) .v15-row{margin:0;min-width:0;overflow-wrap:anywhere}
+#v15-page .v2330-task-list .v15-task{min-width:0;overflow-wrap:anywhere}
