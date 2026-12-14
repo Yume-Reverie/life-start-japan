@@ -2,6 +2,7 @@
 
 ## v1.24.0 — Smart Personal Life Center
 
+- Extend the redesign to topic pages, static reading pages and language entry points. Add on-demand resource previews, illustrated headers and responsive section navigation.
 - Consolidate duplicate home links, improve action labels and introduce a responsive Fuji illustration for the Washi theme.
 - Add a configurable overview, a shared monthly and weekly agenda, and opt-in reminders visible while browsing.
 - Connect residence preparation, work logs, editable income estimates, categorized entries, spending trends, preparedness checks and reading goals.

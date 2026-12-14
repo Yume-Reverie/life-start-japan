@@ -125,6 +125,37 @@ def exercise(page,width):
     assert ev('v15State.tasks.length===1 && v15State.center.ledger.length===0 && Object.keys(v2300ReadProgress()).length===1')
     assert not errors,errors
     print('v1.24: workspace interactions, migration and restore passed',width,flush=True)
+    # Home previews and the reading index must work from the keyboard.
+    page.goto(url.replace('#my-life','#home'))
+    preview=q('.front-toggle').first
+    preview.focus()
+    page.keyboard.press('Enter')
+    assert preview.get_attribute('aria-expanded')=='true'
+    assert q('.v141-resource-preview:visible a').count()==4
+    page.keyboard.press('Space')
+    assert q('.v141-resource-preview:visible').count()==0
+    q('.front-other summary').click()
+    assert q('.v141-small-category:visible').count()==15
+    q('.v141-category-title[href="#apps-bank"]').click()
+    page.wait_for_function("location.hash==='#apps-bank'")
+    assert q('.ls13-res-grid .ls13-card').count()>0
+    page.goto(url.replace('#my-life','#knowledge-arrival'))
+    toggle=q('#v15-page .chapter-switch')
+    jumps=q('#v15-page .v111-jump')
+    if width==390:
+        assert toggle.get_attribute('aria-expanded')=='false'
+        toggle.focus()
+        page.keyboard.press('Enter')
+        assert jumps.first.is_visible()
+    else:
+        assert not toggle.is_visible()
+        assert q('#v15-page .v111-section-nav').evaluate('n=>getComputedStyle(n).position')=='sticky'
+    jumps.nth(2).click()
+    page.wait_for_function("()=>document.querySelectorAll('#v15-page .v111-jump')[2].sectionTarget.getBoundingClientRect().top<innerHeight*.6")
+    if width==390: assert toggle.get_attribute('aria-expanded')=='false'
+    else: page.wait_for_function("()=>document.querySelectorAll('#v15-page .v111-jump[aria-current=location]').length===1")
+    assert not errors,errors
+    print('Home directory and section navigation passed',width,flush=True)
 try:
     with sync_playwright() as pw:
         exe=os.environ.get('CHROMIUM_EXECUTABLE')

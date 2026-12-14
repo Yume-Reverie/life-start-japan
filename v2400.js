@@ -417,9 +417,30 @@ const LifeCenter=(()=>{
     const a=link('my-life-calendar',T('reminder')+' · '+n);a.id='lc-reminder';a.onclick=()=>{mode='month';selected=events(d,v15Shift(d,S().lead)).find(e=>!e.done)?.date||d;filter='all';if(location.hash==='#my-life-calendar')v15Render();};
     $('main')?.prepend(a);
   }
+  // Keep the current section visible to keyboard and screen reader users.
+  let sections=[],frame=0;
+  function updateSections(){
+    frame=0;
+    const active=sections.filter(b=>b.isConnected&&b.sectionTarget?.getClientRects().length);
+    const top=innerHeight*.28;
+    const current=active.filter(b=>b.sectionTarget.getBoundingClientRect().top<=top).pop()||active[0];
+    for(const b of active){
+      if(b===current)b.setAttribute('aria-current','location');
+      else b.removeAttribute('aria-current');
+    }
+  }
+  function onRead(){
+    if(sections.length&&!frame)frame=requestAnimationFrame(updateSections);
+  }
+  globalThis.addEventListener?.('scroll',onRead,{passive:true});
+  globalThis.addEventListener?.('resize',onRead,{passive:true});
   function chrome(){
+    const reading=$('reading-label');
+    if(reading)reading.dataset.short=L('注音','読み','Ruby','독음','Âm đọc','အသံ');
+    sections=Array.from(document.querySelectorAll('main .v111-jump')).filter(b=>b.sectionTarget);
+    onRead();
     reminder();
-    for(const wrap of document.querySelectorAll('.v2020-table,.work-scroll')){
+    for(const wrap of document.querySelectorAll('.v2020-table,.work-scroll,.v1900-surname-table')){
       wrap.tabIndex=0;wrap.setAttribute('role','region');
       wrap.setAttribute('aria-label',L('表格，可左右滚动','表を横にスクロール','Scrollable table'));
     }

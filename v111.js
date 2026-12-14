@@ -10,7 +10,22 @@ const v111ToolNavOld=v161ToolNav;v161ToolNav=function(){const nav=v111ToolNavOld
  for(const id of ['life-events','local-life','life-rights','smart-life'])nav.querySelector(`a[href="#${id}"]`)?.remove();
  const sections=[...nav.children];const raw=location.hash.slice(1);v111Fold(sections,V111_LABEL.tools(),raw==='tools'||raw==='extra-tools','v111-tool-fold');return nav;};
 const v111ResourceOld=ls13Directory;ls13Directory=function(){v111ResourceOld();if(page!=='apps')return;const grid=document.querySelector('#ls13-directory .ls13-category-grid');if(grid&&!grid.closest('.v111-fold'))v111Fold([grid],V111_LABEL.categories(),ls13Cat==='all','v111-category-fold');};
-function v111Jumps(root,items,anchor){const rows=items.filter(x=>x[0]&&x[1]);if(rows.length<2||!anchor)return;const nav=el('nav','v111-section-nav');nav.setAttribute('aria-label',V111_LABEL.sections());nav.append(el('span','v111-nav-label',V111_LABEL.sections()));const grid=el('div','v111-section-links');for(const [node,label] of rows){const b=el('button','v111-jump',label);b.type='button';b.onclick=()=>ls163Reveal(node);grid.append(b);}nav.append(grid);anchor.before(nav);}
+function v111Jumps(root,items,anchor){const rows=items.filter(x=>x[0]&&x[1]);if(rows.length<2||!anchor)return;const nav=el('nav','v111-section-nav');nav.setAttribute('aria-label',V111_LABEL.sections());nav.append(el('span','v111-nav-label',V111_LABEL.sections()));const grid=el('div','v111-section-links');for(const [node,label] of rows){const b=el('button','v111-jump',label);b.type='button';b.sectionTarget=node;b.onclick=()=>ls163Reveal(node);grid.append(b);}nav.append(grid);anchor.before(nav);
+ const sectionCount=Array.from(root.children).slice(Array.from(root.children).indexOf(nav)+1).length;
+ nav.style.setProperty('--section-count',String(Math.max(1,sectionCount)));
+ const label=nav.querySelector('.v111-nav-label');
+ const button=el('button','chapter-switch',label.textContent);
+ button.type='button';
+ const expand=open=>{
+  button.setAttribute('aria-expanded',String(open));
+  nav.classList.toggle('chapter-open',open);
+ };
+ expand(false);
+ button.onclick=()=>expand(!nav.classList.contains('chapter-open'));
+ nav.insertBefore(button,grid);
+ grid.addEventListener('click',e=>{
+  if(e.target.closest('.v111-jump')&&button.offsetWidth)expand(false);
+ },true);}
 function v111Sections(root){return [...root.querySelectorAll(':scope > section.v15-panel')];}
 function v111Name(node){return node?.querySelector(':scope > h2')?.textContent?.trim()||'';}
 /* Bulk controls only operate on the named disclosure group, never on forms or dialogs. */

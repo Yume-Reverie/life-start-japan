@@ -14,7 +14,46 @@ const v141OldSearch=renderSearch;renderSearch=function(){v141OldSearch();if(d2To
 function v141DirectTool(id,label){const a=el('a','v141-tool-link',label||ls13T(id));a.href='#extra-tools-'+id;return a;}
 function v141ToolsBar(){const s=el('section','v141-tools-bar');const h=el('div','ls13-hub-title');h.append(el('h2','',ls13Label('生活小工具','生活便利ツール','Everyday tools')),ls13RouteLink('extra-tools',ls13Label('全部工具','すべてのツール','All tools')+' →'));const g=el('div','v141-tool-links');for(const [id] of V141_TOOLS)g.append(v141DirectTool(id));g.append(ls13ToolLink('han',ls13Label('汉字古今中外','漢字音比較','Han readings')),ls13ToolLink('name',ls13Label('中文姓名读音','中国語氏名の読み方','Name readings')),ls13ToolLink('work',ls13Label('兼职工时','バイト時間','Work hours')),ls13RouteLink('support-1',ls13T('emergency')));s.append(h,g);return s;}
 const V141_CORE=['visa','work','housing','study','bank','medical','transport','shopping','ai','online-tools','academic','language'];
-function v141DirectoryOverview(){const hub=el('section','ls13-home-hub v141-hub');const head=el('div','ls13-hub-title');head.append(el('h2','',ls13T('title')),ls13RouteLink('apps',ls13T('all')+' →'));const rows=ls13Rows(),g=el('div','v141-core-grid');for(const id of V141_CORE){const matches=rows.filter(r=>r.cat===id),card=el('article','v141-core-card'),title=el('a','v141-category-title',ls13GroupName(id));title.href='#apps-'+id;title.onclick=e=>{e.preventDefault();ls13SetCat(id);};card.append(title);const links=el('div','v141-resource-preview');for(const r of matches.slice(0,4)){const a=link(r.url,r.name,'v141-preview-link');a.title=ls13Desc(r);links.append(a);}const all=el('a','v141-category-more',ls13Label('查看全部','すべて見る','View all')+' · '+matches.length+' →');all.href='#apps-'+id;all.onclick=title.onclick;card.append(links,all);g.append(card);}const other=el('h3','v141-other-title',ls13Label('其他分类','その他の分類','Other categories')),tiles=el('div','v141-other-grid');for(const group of LS13_GROUPS.filter(g=>!V141_CORE.includes(g[0]))){const a=el('button','v141-small-category',ls13GroupName(group[0]));a.type='button';a.append(el('small','',String(rows.filter(r=>r.cat===group[0]).length)));a.onclick=()=>ls13SetCat(group[0]);tiles.append(a);}hub.append(head,g,other,tiles);return hub;}
+// A category is a direct destination. Its adjacent button previews four sites in place.
+function v141DirectoryOverview(){
+ const hub=el('section','ls13-home-hub v141-hub');
+ const head=el('div','ls13-hub-title');
+ head.append(el('h2','',ls13T('title')),ls13RouteLink('apps',ls13T('all')+' →'));
+ const rows=ls13Rows(),grid=el('div','v141-core-grid');
+ const previewLabel=v172L(['预览网站','サイトをプレビュー','Preview sites','사이트 미리보기','Xem trước trang web','ဝဘ်ဆိုက်များ ကြည့်ရန်']);
+ const moreLabel=v172L(['其他分类','その他の分類','Other categories','기타 분류','Danh mục khác','အခြားအမျိုးအစားများ']);
+ const counts=new Map();
+ for(const row of rows)counts.set(row.cat,(counts.get(row.cat)||0)+1);
+ for(const id of V141_CORE){
+  const card=el('article','v141-core-card'),name=ls13GroupName(id);
+  const title=el('a','v141-category-title',name);
+  title.href='#apps-'+id;
+  title.append(el('small','',String(counts.get(id)||0)));
+  const toggle=el('button','front-toggle');
+  toggle.type='button';toggle.setAttribute('aria-label',previewLabel+' · '+name);
+  const links=el('div','v141-resource-preview');
+  links.id='front-links-'+id;links.hidden=true;
+  toggle.setAttribute('aria-controls',links.id);toggle.setAttribute('aria-expanded','false');
+  toggle.onclick=()=>{
+   links.hidden=!links.hidden;
+   toggle.setAttribute('aria-expanded',String(!links.hidden));
+  };
+  for(const row of rows.filter(r=>r.cat===id).slice(0,4)){
+   const a=link(row.url,row.name,'v141-preview-link');
+   a.title=ls13Desc(row);links.append(a);
+  }
+  card.append(title,toggle,links);grid.append(card);
+ }
+ const more=el('details','front-other'),tiles=el('div','v141-other-grid');
+ const groups=LS13_GROUPS.filter(g=>!V141_CORE.includes(g[0]));
+ for(const [id] of groups){
+  const a=el('a','v141-small-category',ls13GroupName(id));
+  a.href='#apps-'+id;
+  a.append(el('small','',String(counts.get(id)||0)));tiles.append(a);
+ }
+ more.append(el('summary','v141-other-title',moreLabel+' · '+groups.length),tiles);
+ hub.append(head,grid,more);return hub;
+}
 ls13Hub=v141DirectoryOverview;
 const v141OldTabs=ls13ToolTab;ls13ToolTab=function(){v141OldTabs();const tabs=$('tools-tabs');if(!tabs||tabs.hidden)return;let bar=$('v141-direct-tools');if(bar)bar.remove();bar=el('div','v141-tool-links');bar.id='v141-direct-tools';for(const [id] of V141_TOOLS)bar.append(v141DirectTool(id));bar.append(ls13RouteLink('support-1',ls13T('emergency')));tabs.after(bar);};
 const v141OldDirectory=ls13Directory;ls13Directory=function(){v141OldDirectory();const root=$('ls13-directory');if(!root||page!=='apps')return;root.classList.add('v141-directory');};
