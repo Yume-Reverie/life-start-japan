@@ -174,10 +174,12 @@ function v2310ReadingCandidates(b,D=V2300_TEXTBOOKS){
  if(hits.length)return hits;
  // Use only explicitly mapped publisher/subject aliases in the older index.
  // Do not infer music notation, special topics, map editions or editor variants.
- const editions={pep:b.subject==='english'?(b.extra.includes('PEP')?['人教版（PEP）（主编：吴欣）']:[]):['人教版','统编版'],bnu:['北师大版'],qingdao:['青岛版'],jinan:['济南版'],shanghai:['沪科技版'],hebei:['冀教版'],hunan:['湘美版'],lujiao:['鲁教版'],luke:['鲁科版'],hujiao:['沪教版']}[b.publisher]||[];
- if(['music','art','atlas','special','local','labor','calligraphy'].includes(b.subject)||!editions.length)return [];
+ const editions={pep:b.subject==='english'?(b.extra.includes('PEP')?['人教版（PEP）（主编：吴欣）']:[]):['人教版','统编版'],bnu:['北师大版'],qingdao:['青岛版'],jinan:['济南版'],shanghai:['沪科技版'],hebei:['冀教版'],hunan:['湘美版'],shandong:['鲁教版'],lujiao:['鲁教版'],luke:['鲁科版'],hujiao:['沪教版']}[b.publisher]||[];
+ if(['atlas','special','local','labor'].includes(b.subject)||!editions.length)return [];
+ if(b.subject==='art'&&!['hunan','lujiao'].includes(b.publisher)||b.subject==='music'&&b.publisher!=='lujiao'||b.subject==='calligraphy'&&b.publisher!=='qingdao')return [];
+ const indexSubject=({art:'艺术·美术',music:'艺术·音乐',calligraphy:'语文·书法练习指导'})[b.subject]||subject;
  const indexStage=stage+(b.scheme==='54'?'（五•四学制）':''),grade=['','一','二','三','四','五','六','七','八','九'][b.grade]+'年级';
- const rows=D.platformIndex.records.filter(a=>a[0]===indexStage&&a[1]===subject&&editions.includes(a[2])&&a[3]===grade&&a[4]===term);
+ const rows=D.platformIndex.records.filter(a=>a[0]===indexStage&&a[1]===indexSubject&&editions.includes(a[2])&&a[3]===grade&&a[4]===term&&!/学生活动手册|教师用书|练习册/.test(a[6])&&(b.subject!=='music'||(!b.extra.includes('简谱')||a[6].includes('简谱'))&&(!b.extra.includes('线谱')||a[6].includes('线谱'))));
  return [...new Map(rows.map(a=>[a[5],{edition:a[2],official:v2300PlatformURL(a[5]),kebiao:'',source:'index',status:'',title:a[6]}])).values()];
 }
 const v2300CommunityMatch=b=>v2310ReadingCandidates(b).filter(x=>x.official);
