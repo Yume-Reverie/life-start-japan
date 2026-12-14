@@ -38,14 +38,17 @@ try:
             for theme in ['editorial','washi','liquid','frost','aurora','modern','seiran']:
                 sel.select_option(theme)
                 assert page.locator('html').get_attribute('data-theme')==theme
-                new=theme in ('modern','seiran')
                 headings=page.locator('#v1400-home .v1701-journey-head h2, #v1400-home .v1701-info-head h2')
                 assert headings.count()==3
                 if width==1440:
                     ys=[h.bounding_box()['y'] for h in headings.all()]
                     assert max(ys)-min(ys)<8,(theme,ys)
                 assert all(a.bounding_box()['height']>=44 for a in page.locator('.v1701-info-link').all())
-                assert page.locator('.v2000-cta').is_visible()==new
+                assert page.locator('.v2000-cta').is_visible()
+                assert page.locator('a[href="#my-life"]:visible').count()==1
+                assert page.locator('a[href="#tools-han"]:visible').count()==1
+                assert page.locator('.hero a[href="#life-check"]:visible').count()==1
+                assert page.locator('.hero a[href="#my-life-calendar"]:visible').count()==1
                 assert page.locator('#home-links>.v1900-related').count()==0
                 assert page.locator('#ds-quick-slot .ds-quick-tile').count()==12
                 assert page.locator('#ds-quick-slot .ds-quick-tile').first.get_attribute('href')=='#service-compare'
@@ -54,7 +57,7 @@ try:
                 assert not page.locator('#site-search').is_visible()
                 assert page.locator('#v1401-global-search').is_visible()
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(theme,width)
-                if new:
+                if theme in ('modern','seiran'):
                     assert page.locator('.v1701-info-link').count()==8
                     if width==390:assert all(a.bounding_box()['height']>=44 for a in page.locator('.v1701-info-link').all())
                     page.screenshot(path=str(shots/f'{width}-{theme}-v2000-home.png'),animations='disabled')

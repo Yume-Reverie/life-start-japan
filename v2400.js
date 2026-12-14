@@ -438,18 +438,7 @@ const LifeCenter=(()=>{
       });
       top.classList.add('lc-top');footer.append(top);
     }
-    if(page!=='home')return;
-    const path=document.querySelector('.v1700-journey-main');
-    if(path&&document.documentElement.dataset.theme==='washi'&&!path.querySelector('.lc-path')){
-      const route=el('div','lc-path');route.setAttribute('aria-hidden','true');
-      for(let i=0;i<7;i++)route.append(el(i%2?'span':'i',''));
-      path.append(route);
-    }
-    const hero=document.querySelector('.hero>div:first-child');if(!hero)return;
-    hero.querySelector('.lc-home-actions')?.remove();
-    const actions=row(link('my-life',v1700L('personal')),link('my-life-calendar',T('calendar')));
-    actions.classList.add('lc-home-actions');actions.firstChild.prepend(d2Icon('home'));actions.lastChild.prepend(d2Icon('planner'));
-    hero.append(actions);
+
   }
   return {workspace,chrome,reminder,editTask,label:T,confirmDelete,readingBackup,readingRestore};
 })();

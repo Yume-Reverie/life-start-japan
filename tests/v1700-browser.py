@@ -73,7 +73,7 @@ try:
                 hub.locator(f'a[href="#{route}"]').click()
                 page.locator(f'body[data-page="{route}"]').wait_for(state='attached')
             # Verify shortcuts lead to the real existing destinations.
-            for key,route,target in [('todo','my-life','#v1700-tasks'),('expiry','my-life','#v15-expiry'),('hours','my-life','#v15-hours'),('budget','smart-life','.v17-number'),('lookup','tools','#tools-content'),('pay','money-tools','#v15-page'),('dates','date-tools','#v15-page'),('deadline','tools','#tools-content')]:
+            for key,route,target in [('todo','my-life','#v1700-tasks'),('expiry','my-life','#v15-expiry'),('hours','my-life','#v15-hours'),('budget','smart-life','.v17-number'),('living','tools','#tools-content'),('pay','money-tools','#v15-page'),('dates','date-tools','#v15-page'),('deadline','tools','#tools-content')]:
                 go('home')
                 a=page.locator(f'.v1701-info-link[data-info="{key}"]')
                 assert a.is_visible()
@@ -83,7 +83,9 @@ try:
                     box=a.bounding_box()
                     actual=a.evaluate("(n)=>({minHeight:getComputedStyle(n).minHeight,transform:getComputedStyle(n).transform,theme:document.documentElement.dataset.theme,viewport:innerWidth})")
                     assert box['height']>=44,(key,box,actual)
+                if key=='living':assert a.get_attribute('href')=='#tools-budget'
                 a.click()
+                if key=='living':page.wait_for_function("toolState.tab==='budget'")
                 page.locator(f'body[data-page="{route}"]').wait_for(state='attached')
                 page.locator(target).wait_for()
             go('home')
@@ -96,7 +98,11 @@ try:
             dialog.locator('.v1700-question').filter(has_text='房东').click()
             page.locator('.v172-problem-card').first.wait_for()
             for route in ['life-journey','life-start','life-check','planner','life-events','guide','knowledge','local-life','life-rights','my-life','smart-life','favorites','language-learning','words','phrases']:
-                go(route);page.locator('.v1700-subnav').wait_for()
+                go(route)
+                if route in ('life-journey','language-learning'):
+                    page.locator('nav.v1700-hub[aria-label]').wait_for()
+                    assert page.locator('.v1700-subnav').count()==0
+                else:page.locator('.v1700-subnav').wait_for()
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(width,route)
                 if route in ['life-journey','my-life','smart-life']:page.screenshot(path=str(shots/f'{width}-{route}.png'),animations='disabled')
             go('my-life')

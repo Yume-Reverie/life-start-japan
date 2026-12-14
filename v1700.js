@@ -79,35 +79,43 @@ const V1701_LABELS={
  expiry:['在留期限','在留期限','Residence expiry','체류 기한','Thời hạn lưu trú','နေထိုင်ခွင့် သက်တမ်း'],
  hours:['工时记录','勤務時間の記録','Work-hour log','근무시간 기록','Ghi giờ làm','အလုပ်ချိန် မှတ်တမ်း'],
  budget:['预算与防灾','予算・防災','Budget & safety','예산과 방재','Ngân sách và an toàn','ဘတ်ဂျက်နှင့် ဘေးကင်းရေး'],
- lookup:['汉字与文字查询','漢字・文字の検索','Kanji & text lookup','한자·문자 검색','Tra cứu chữ Hán','စာလုံး ရှာဖွေမှု'],
+ daily:['日常管理','日々の管理','Daily planning','일상 관리','Kế hoạch cá nhân','နေ့စဉ် အစီအစဉ်'],
+ calc:['实用计算','計算ツール','Calculators','계산 도구','Công cụ tính','တွက်ချက်ရန်'],
+ living:['生活费试算','生活費の試算','Living costs','생활비 계산','Chi phí sống','နေထိုင်စရိတ်'],
  pay:['工资计算','給与計算','Wage calculator','급여 계산','Tính lương','လုပ်ခ တွက်ချက်မှု'],
- dates:['日期与年号','日付・年号','Dates & eras','날짜·연호','Ngày và niên hiệu','ရက်စွဲနှင့် ခေတ်အမည်'],
+ dates:['日期间隔计算','日数計算','Days between dates','날짜 간격 계산','Tính số ngày','ရက်အကွာအဝေး'],
  deadline:['手续期限计算','手続き期限の計算','Deadline calculator','절차 기한 계산','Tính thời hạn thủ tục','သတ်မှတ်ရက် တွက်ချက်မှု']
 };
 function v1701L(k){return v172L(V1701_LABELS[k]);}
-function v1701FocusLink(a,id){a.href='#'+v2320PersonalTarget(id);a.onclick=null;return a;}
 function v1701InfoCard(kind){
- const personal=kind==='personal',route=personal?'my-life':'tools',card=el('article','v1700-card v1700-'+kind+' v1701-info');
- const head=el('a','v1701-info-head');head.href='#'+route;head.append(d2Icon(personal?'home':'tools'),el('h2','',v1700L(personal?'personal':'tools')),el('span','v1700-arrow','→'));card.append(head);
+ const personal=kind==='personal',card=el('article','v1700-card v1700-'+kind+' v1701-info');
+ const head=el('div','v1701-info-head');
+ head.append(el('h2','',v1701L(personal?'daily':'calc')));card.append(head);
  const list=el('div','v1701-info-links');
- const items=personal?[['my-life','todo','planner','v1700-tasks'],['my-life','expiry','admin','v15-expiry'],['my-life','hours','work','v15-hours'],['smart-life','budget','help',null]]:[['tool:han','lookup','words',null],['money-tools','pay','tools',null],['date-tools','dates','planner',null],['tool:deadline','deadline','admin',null]];
- for(const [dest,key,ico,target] of items){
-  const a=dest.startsWith('tool:')?v15Tool(dest.slice(5),v1701L(key)):v15A(dest,v1701L(key));
-  a.className='v1701-info-link';a.dataset.info=key;
-  if(target)v1701FocusLink(a,target);
-  a.replaceChildren(d2Icon(ico),el('span','',v1701L(key)));list.append(a);
+ const items=personal?
+  [['my-life-tasks','todo','planner'],['my-life-expiry','expiry','admin'],['my-life-hours','hours','work'],['smart-life','budget','help']]:
+  [['tools-budget','living','home'],['money-tools','pay','tools'],['date-tools','dates','planner'],['tools-deadline','deadline','admin']];
+ for(const [dest,key,ico] of items){
+  const a=v15A(dest,'');a.className='v1701-info-link';a.dataset.info=key;
+  a.append(d2Icon(ico),el('span','',v1701L(key)));list.append(a);
  }
  card.append(list);return card;
 }
 function v1700Home(){const root=$('v1400-home'),hero=document.querySelector('.hero>div:first-child');if(!root||!hero)return;hero.querySelector('.v1400-brandline')?.remove();const brand=root.querySelector('.v1400-brandline');if(brand)$('hero-description').after(brand);$('privacy').textContent=v1401L('privacy');
  const f=$('site-search-form');document.querySelector('.portal-utilities').append(f);f.hidden=true;f.classList.remove('v18-search-form');root.replaceChildren();$('hero-search-slot').replaceChildren();$('d2-major-slot').replaceChildren();
  const grid=el('div','v1700-core'),j=el('article','v1700-journey'),main=el('a','v1700-journey-main');main.href='#life-journey';const heading=el('div','v1701-journey-head');heading.append(d2Icon('planner'),el('h2','',v1700L('title')),el('span','v1700-arrow','→'));main.append(heading,el('span','v1700-kicker','LIFE JOURNEY'),el('p','',v1700L('desc')));j.append(main);
+ const paths=el('div','lc-guides');
+ for(const [route,key] of [['life-start','stages'],['planner','roadmap'],['life-events','events']]){
+  const a=v15A(route,v1700L(key));paths.append(a);
+ }
+ j.append(paths);
  grid.append(j,v1701InfoCard('personal'),v1701InfoCard('tools'));root.append(grid);
  document.querySelectorAll('#home-links .v15-hub,#home-links .v17-home,#home-links .v172-problems,#home-links .v18-unified').forEach(n=>n.remove());if(activeLocale()==='zh-Hant'){translateTraditionalDOM(hero);translateTraditionalDOM(root);}}
 v1401Home=v1700Home;
 function v1700Hub(root,lang){
  const h=el('div','v1700-head');h.append(el('span','v1700-kicker',lang?'LANGUAGE':'LIFE JOURNEY'),el('h1','',v1700L(lang?'language':'title')));if(!lang)h.append(el('p','muted',v1700L('desc')));root.append(h);
- const grid=el('div','v1700-hub '+(lang?'v1701-language-hub':'v1701-journey-hub'));
+ const grid=el('nav','v1700-hub '+(lang?'v1701-language-hub':'v1701-journey-hub'));
+ grid.setAttribute('aria-label',v1700L(lang?'language':'journey'));
  if(!lang)grid.append(v1700Card('life-check','check',null,'planner','v1700-highlight'));
  for(const [r,k,i] of (lang?V1700_LANG:V1700_J).filter(x=>!['life-journey','life-check','language-learning'].includes(x[0])))grid.append(v1700Card(r,k,null,i));
  if(lang){const a=v15Tool('han',v15ItemLabel('tool:han'));a.className='v1700-card';const c=el('div','v1700-copy');c.append(el('h2','',v15ItemLabel('tool:han')));a.replaceChildren(d2Icon('words'),c,el('span','v1700-arrow','→'));const b=v15A('surname-rankings',v1900L('surname-rankings'));b.className='v1700-card';const d=el('div','v1700-copy');d.append(el('h2','',v1900L('surname-rankings')));b.replaceChildren(d2Icon('admin'),d,el('span','v1700-arrow','→'));grid.append(a,b);}root.append(grid);
@@ -115,7 +123,7 @@ function v1700Hub(root,lang){
 function v1700Personal(root){const m=root.querySelector('.v15-metrics');if(page==='my-life'&&m){const s=v15State.smart,bal=s.income==null||s.variable==null?'—':'¥'+(s.income-s.variable-s.costs.reduce((a,c)=>a+c.amount,0)).toLocaleString('ja-JP');for(const [k,v,r] of [['pending',String(v15State.tasks.filter(t=>!t.done).length),'my-life'],['budget',bal,'smart-life']]){const a=el('a','v15-metric');a.href='#'+r;a.append(el('span','muted',v1700L(k)),el('strong','',v));if(r==='my-life')a.href='#my-life-tasks';m.append(a);}const box=root.querySelector('.v1400-dashboard');if(box)box.replaceChildren(el('h2','',v1700L('journey')),v15A('life-journey',v1700L('overview')),v15A('life-check',v1700L('check')),v15A('planner',v1700L('roadmap')),v15A('smart-life',v1700L('management')));}else if(page==='smart-life'){const h=root.querySelector('h1');if(h)h.textContent=v1700L('personalTitle')+' · '+v1700L('management');}}
 const v1700RenderOld=v15Render;
 v15Render=function(){v1700RenderOld();const root=$('v15-page');if(!root)return;if(['life-journey','language-learning'].includes(page)){root.replaceChildren();v1700Hub(root,page==='language-learning');}else if(['my-life','smart-life'].includes(page))v1700Personal(root);v1700CenterNav();};
-function v1700CenterNav(){document.querySelectorAll('.v1700-subnav').forEach(n=>n.remove());const g=v1700Group();let root;if(page==='planner')root=$('planner');else if(page==='guide')root=$('career-entry-slot');else if(page==='words')root=$('life-tools');else if(page==='phrases')root=$('phrase-page');else if(page==='favorites')root=$('saved-page');else if(page==='housing-guide')root=$('housing-page');else if(page.startsWith('career-'))root=$('career-page');else if(page==='family-school')root=$('family-school-page');else if(page.startsWith('support-'))root=$('support-page');else if([...V1700_J,...V1700_P,...V1700_LANG].some(x=>x[0]===page))root=$('v15-page');if(!root)return;const items=g==='life-journey'?V1700_J:g==='my-life'?V2320_PERSONAL_TABS:V1700_LANG;const nav=el('nav','v1700-subnav');nav.setAttribute('aria-label',v1700L(g==='life-journey'?'journey':g==='my-life'?'personal':'language'));for(const [r,k,i] of items)nav.append(v1700NavLink(r,k,i,'v1700-tab',r===(g==='my-life'?v2320PersonalRoute():page)));root.prepend(nav);
+function v1700CenterNav(){document.querySelectorAll('.v1700-subnav').forEach(n=>n.remove());if(page==='life-journey'||page==='language-learning')return;const g=v1700Group();let root;if(page==='planner')root=$('planner');else if(page==='guide')root=$('career-entry-slot');else if(page==='words')root=$('life-tools');else if(page==='phrases')root=$('phrase-page');else if(page==='favorites')root=$('saved-page');else if(page==='housing-guide')root=$('housing-page');else if(page.startsWith('career-'))root=$('career-page');else if(page==='family-school')root=$('family-school-page');else if(page.startsWith('support-'))root=$('support-page');else if([...V1700_J,...V1700_P,...V1700_LANG].some(x=>x[0]===page))root=$('v15-page');if(!root)return;const items=g==='life-journey'?V1700_J:g==='my-life'?V2320_PERSONAL_TABS:V1700_LANG;const nav=el('nav','v1700-subnav');nav.setAttribute('aria-label',v1700L(g==='life-journey'?'journey':g==='my-life'?'personal':'language'));for(const [r,k,i] of items)nav.append(v1700NavLink(r,k,i,'v1700-tab',r===(g==='my-life'?v2320PersonalRoute():page)));root.prepend(nav);
  if(g==='my-life')requestAnimationFrame(()=>{
    const current=nav.querySelector('[aria-current]');
    if(current&&nav.scrollWidth>nav.clientWidth)nav.scrollLeft+=current.getBoundingClientRect().left-nav.getBoundingClientRect().left-5;
