@@ -573,15 +573,45 @@ function lsj2300Workspace(){
  for(const root of roots){const nav=root.querySelector(':scope > .v161-tool-nav');if(!nav||root.hidden)continue;const fold=nav.querySelector(':scope > details');if(fold&&matchMedia('(min-width:1080px)').matches)fold.open=true;}
  const extra=$('extra-tools-page');if(page==='extra-tools'&&extra){for(const panel of extra.querySelectorAll('.ls13-tool:not([hidden])')){if(panel.querySelector(':scope > .lsj-tool-heading'))continue;const h=panel.querySelector(':scope > h3'),back=panel.querySelector(':scope > .ls163-directory-back');if(!h)continue;const bar=el('div','lsj-tool-heading'),title=el('div','lsj-tool-title'),icon=el('span','lsj-tool-icon',({kana:'あ',era:'暦',calendar:'日',postal:'〒',forms:'漢',renewal:'時'})[panel.id.slice('ls13-tool-'.length)]||'＋');icon.setAttribute('aria-hidden','true');title.append(icon,h);bar.append(title);if(back)bar.append(back);panel.prepend(bar);}}
 }
+/* Read-only projections over the existing personal store. No second source of truth. */
+function v2330Snapshot(personal,today){
+ const end=v15Shift(today,30),items=[];
+ for(const t of personal.tasks)if(!t.done&&t.date&&t.date<=end)items.push({kind:'task',date:t.date,title:t.title,route:'my-life-tasks'});
+ if(personal.expiry&&personal.expiry<=end)items.push({kind:'expiry',date:personal.expiry,title:'',route:'my-life-expiry'});
+ for(const c of personal.smart.costs){if(!c.day)continue;let date=v17NextPayment(today,c.day);for(let i=0;i<3&&date&&date<=end;i++){items.push({kind:'payment',date,title:c.name,amount:c.amount,route:'smart-life'});date=v17NextPayment(v15Shift(date,1),c.day);}}
+ items.sort((a,b)=>a.date.localeCompare(b.date)||a.kind.localeCompare(b.kind));
+ return {today,end,items,overdue:items.filter(x=>x.date<today).length,undated:personal.tasks.filter(t=>!t.done&&!t.date).length};
+}
+function v2330Link(route,label,cls='v15-link'){const a=el('a',cls,label);a.href='#'+route;return a;}
+function v2330Overview(root){
+ const L=v111T,snap=v2330Snapshot(v15State,v15Today()),box=el('section','v2330-overview'),agenda=el('section','v15-panel v2330-agenda'),quick=el('section','v15-panel v2330-quick'),rows=el('div','v2330-agenda-list');
+ box.id='v2330-overview';agenda.append(el('h2','',L('近期事项','直近の予定','Upcoming items','다가오는 일정','Việc sắp tới','မကြာမီ လုပ်စရာများ')),el('p','muted',L('未来30天及已逾期记录 · 日本日期 · 付款仅为计划','今後30日・期限超過分・日本の日付。支払いは予定のみ。','Next 30 days and overdue items · Japan dates · payments are planned')));
+ const stats=el('div','v2330-agenda-stats');for(const [label,n] of [[L('有日期事项','日付あり','Dated items'),snap.items.length],[L('已逾期','期限超過','Overdue'),snap.overdue],[L('无日期待办','日付なし','Undated tasks'),snap.undated]]){const c=el('div');c.append(el('strong','',String(n)),el('span','muted',label));stats.append(c);}agenda.append(stats,rows);
+ for(const x of snap.items.slice(0,5)){const row=v2330Link(x.route,'','v2330-agenda-row');row.dataset.kind=x.kind;const title=x.kind==='expiry'?L('在留期限','在留期限','Residence expiry'):x.title,tag=x.kind==='payment'?L('计划付款','支払予定','Planned payment'):x.kind==='expiry'?L('在留','在留','Residence'):L('待办','予定','Task');row.append(el('time','',x.date),el('span','v2330-agenda-title',title),el('small','muted',tag+(x.date<snap.today?' · '+L('已逾期','期限超過','Overdue'):'')+(x.amount!==undefined?' · ¥'+x.amount.toLocaleString('ja-JP'):'')));rows.append(row);}
+ if(!snap.items.length)rows.append(el('p','muted',L('暂无近期日期记录。可先添加待办或登记在留期限。','直近の予定はありません。予定や在留期限を登録できます。','No upcoming dates. Add a task or record your residence expiry.')));
+ if(snap.items.length>5)rows.append(el('p','muted',L('显示最近5条；请进入各工作区查看完整记录。','5件表示。各管理画面で全件を確認できます。','Showing 5; open the workspaces for all records.')));
+ agenda.append(v2330Link('my-life-tasks',L('管理待办 →','予定を管理 →','Manage tasks →')));
+ quick.append(el('h2','',L('快捷操作','クイック操作','Quick actions','빠른 작업','Thao tác nhanh','အမြန် လုပ်ဆောင်ချက်များ')));const actions=el('div','v2330-quick-grid');
+ for(const [route,icon,label] of [['my-life-tasks','planner',L('添加待办','予定を追加','Add task')],['my-life-hours','work',L('登记工时','勤務を記録','Log hours')],['my-life-expiry','admin',L('管理在留期限','在留期限を管理','Manage expiry')],['smart-life','tools',L('预算与防灾','予算・防災','Budget & preparedness')],['my-life-learning','words',L('继续学习','学習を続ける','Continue learning')],['my-life-settings','tools',L('备份数据','バックアップ','Backup data')]]){const link=v2330Link(route,'','v2330-quick-link');link.append(d2Icon(icon),el('span','',label));actions.append(link);}quick.append(actions);
+ box.append(agenda,quick);root.querySelector('.v15-metrics')?.after(box);
+}
+function v2330Learning(root){
+ const L=v111T,box=el('section','v15-panel v2330-learning'),stats=el('div','v2330-learning-stats'),{adoption,volumes,recent}=v2300ShelfRows(),pdf=Object.keys(v2300PdfProgress()).length;
+ box.id='v2330-learning';box.append(el('h2','',L('我的学习资源','マイ学習リソース','My learning resources','내 학습 자료','Tài nguyên học tập','သင်ယူမှု ရင်းမြစ်များ')),el('p','muted',L('汇总当前设备的收藏与阅读记录；学习日程、目标和复习计划将在后续版本深化。','端末内の保存・閲覧記録の概要。学習計画・目標は今後拡充します。','Local saved resources and reading records; study plans and goals are for a later release.')));
+ for(const [label,n] of [[L('收藏教材','保存した教科書','Saved textbooks'),adoption.length+volumes.length],[L('手动阅读记录','手動閲覧記録','Manual reading records'),recent.length],[L('开放PDF记录','公開PDF記録','Open PDF records'),pdf]]){const c=el('div','v2330-learning-stat');c.append(el('span','muted',label),el('strong','',String(n)));stats.append(c);}box.append(stats);
+ const shelf=el('button','primary',L('打开教材书架','教科書書架を開く','Open textbook shelf'));shelf.type='button';shelf.onclick=v2300OpenShelf;const links=el('div','v2330-quick-grid');links.append(shelf);for(const [route,label] of [['textbook-library',L('中国教科书图书馆','中国教科書ライブラリー','Textbook library')],['classical-poetry',L('中日古诗文','漢詩・漢文','Classical literature')],['words',L('生活辞典','生活用語辞典','Life dictionary')],['phrases',L('情景日语','場面別日本語','Situational Japanese')],['tools-han',L('汉字古今中外','漢字の読み','Han character readings')]])links.append(v2330Link(route,label,'v2330-quick-link'));box.append(links);
+ const list=el('div','v2330-agenda-list');for(const x of recent.slice(0,3)){const a=el('button','secondary v2330-recent-learning',x.b.title+' · '+L('第'+x.p.page+'页','ページ '+x.p.page,'Page '+x.p.page));a.type='button';a.onclick=()=>showEntry({key:'textbook:'+x.b.id});list.append(a);}if(recent.length)box.append(el('h3','',L('最近手动阅读','最近の閲覧記録','Recent manual reading')),list);root.append(box);
+}
 function v2320PersonalWorkspace(root){
  if(!root||page!=='my-life')return;
- const route=v2320PersonalRoute(),overview=route==='my-life',ids=({'my-life-tasks':['v1700-tasks'],'my-life-expiry':['v15-expiry'],'my-life-hours':['v15-hours'],'my-life-settings':['v2320-pinned','v220-backup']})[route]||[];
+ const route=v2320PersonalRoute(),module=v2330Module(route),overview=module.kind==='overview',ids=module.kind==='settings'?['v2320-pinned','v220-backup']:module.panel?[module.panel]:[];
  root.dataset.personalWorkspace=route;root.querySelector(':scope > .v111-section-nav')?.remove();
- if(overview)v2300PersonalSummary(root);
- const privateIds=['v1700-tasks','v15-expiry','v15-hours','v2320-pinned','v220-backup'];
+ root.querySelector('#v2330-overview')?.remove();root.querySelector('#v2330-learning')?.remove();
+ if(overview){v2300PersonalSummary(root);v2330Overview(root);}
+ if(module.kind==='learning')v2330Learning(root);
+ const privateIds=V2330_MODULES.map(m=>m.panel).filter(Boolean).concat('v2320-pinned');
  for(const n of root.children){const always=n.matches('.v1700-subnav,.v15-hero,#v15-storage');const show=always||(overview?!privateIds.includes(n.id):ids.includes(n.id));if(!show){n.dataset.v2320Hidden='1';n.hidden=true;}else if(n.dataset.v2320Hidden){delete n.dataset.v2320Hidden;n.hidden=false;}}
- const h=root.querySelector('.v15-hero h1'),tab=V2320_PERSONAL_TABS.find(x=>x[0]===route);
- if(h&&tab&&!overview)h.textContent=v1700L(tab[1]);
+ const h=root.querySelector('.v15-hero h1');if(h&&!overview)h.textContent=v1700L(module.label);
  if(activeLocale()==='zh-Hant')translateTraditionalDOM(root);
 }
 const v2320RenderOld=v15Render;v15Render=function(){v2320RenderOld();if(page==='my-life')v2320PersonalWorkspace($('v15-page'));};
