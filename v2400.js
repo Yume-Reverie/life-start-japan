@@ -371,7 +371,7 @@ const LifeCenter=(()=>{
   }
   function goalDialog(g){
     if(!g&&S().goals.length>=100)return notice(T('limit'));
-    const options=[['',L('手动记录','手動記録','Manual')],...V2300_TEXTBOOKS.rows.map(b=>[b.id,b.title])];
+    const options=[['',L('手动记录','手動記録','Manual')],...v25Books().rows.map(b=>[b.id,b.title])];
     const book=choice(L('关联教材（同步已读页码）','教科書の読書ページと連動','Link textbook page progress'),options,g?.book||'');
     const name=field(T('name'),'text',g?.name||'',{maxLength:80,required:true});
     book.input.onchange=()=>{if(book.input.value&&!name.input.value)name.input.value=book.input.selectedOptions[0].text.slice(0,80);};

@@ -89,7 +89,7 @@ def exercise(page,width):
     q('#life-safety .lc-block select').select_option('30')
     q('#life-safety .lc-block button').click()
     assert ev('v15Diff(v15Today(),v15State.smart.review)')==30
-    ev("""()=>{localStorage.setItem(HAN_NOTEBOOK_KEY,JSON.stringify(['語']));v2300WriteProgress(V2300_TEXTBOOKS.rows[0].id,{page:5,status:'reading',updated:Date.now()});}""")
+    ev("""()=>{localStorage.setItem(HAN_NOTEBOOK_KEY,JSON.stringify(['語']));v2300WriteProgress(v25Books().rows[0].id,{page:5,status:'reading',updated:Date.now()});}""")
     go('learning')
     q('#v2330-learning .lc-block button.primary').first.click()
     q('.lc-dialog select').select_option(index=1)

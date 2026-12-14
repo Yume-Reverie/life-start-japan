@@ -358,7 +358,7 @@ body main .v1400-dashboard.lc-row{margin:18px 0 0;padding-top:12px;gap:8px;borde
  :root[data-theme=washi] body[data-page=home] #main .hero #hero-description{font-size:.86rem!important;margin-top:6px!important}
  :root[data-theme=washi] body[data-page=home] #main .hero:before{display:none!important}
  :root[data-theme=washi] body[data-page=home] #main .hero:after{
-  content:""!important;display:block!important;position:relative!important;inset:auto!important;width:100%!important;height:clamp(130px,39vw,225px)!important;opacity:1!important;
+  content:""!important;display:block!important;position:relative!important;inset:auto!important;width:100%!important;height:clamp(106px,31vw,185px)!important;opacity:1!important;
   background:linear-gradient(180deg,var(--paper),transparent 26%),url("assets/fuji-express.svg") center/cover!important;transform:none!important;pointer-events:none
  }
 }

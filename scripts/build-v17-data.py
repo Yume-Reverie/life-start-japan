@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate municipality suggestions from installed Japan Post shards, and contextual Japanese ruby from site-authored JS strings. No visitor data."""
 import pathlib,json,re,collections,argparse
-P=argparse.ArgumentParser();P.add_argument('--root',default='.');P.add_argument('--without-tokenizer',action='store_true');a=P.parse_args();root=pathlib.Path(a.root)
+P=argparse.ArgumentParser();P.add_argument('--root',default='.');P.add_argument('--without-tokenizer',action='store_true');P.add_argument('--keep-vendor',action='store_true',help='Reuse the existing tokenizer and PDF reader when rebuilding locally');a=P.parse_args();root=pathlib.Path(a.root)
 municipal=collections.defaultdict(set)
 for p in (root/'assets/postal').glob('[0-9][0-9][0-9].json'):
     for addresses in json.loads(p.read_text(encoding='utf8')).values():
@@ -18,7 +18,7 @@ if not a.without_tokenizer:
     literal=re.compile(r"'(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\"")
     texts=set()
     for f in root.glob('*.js'):
-        if f.name in ('v17-generated.js','sw.js','hant.js'):continue
+        if f.name in ('v17-generated.js','v2500-readings.js','v2500-verses.js','v2500-catalog.js','sw.js','hant.js'):continue
         for match in literal.finditer(f.read_text(encoding='utf8')):
             s=match.group()[1:-1]
             if 1<=len(s)<=320 and kanji.search(s) and (kana.search(s) or re.fullmatch(r'[\u3400-\u9fff々・、。・　 0-9（）()／/]+',s)) and not re.search(r'[<>\\\[\]{}]|https?://',s):texts.add(s)
@@ -41,12 +41,17 @@ if not a.without_tokenizer:
         if spans and pos==len(s):phrases[s]=spans
 # Conflicting token readings excluded from context-free fallback.
 output={'LSJ_MUNICIPALITIES':{k:sorted(v) for k,v in sorted(municipal.items())},'LSJ_READING_TERMS':{k:next(iter(v)) for k,v in sorted(terms.items()) if len(v)==1},'LSJ_READING_PHRASES':phrases}
+# Keep common readings on hand. Contextual spans are only used with furigana enabled.
+import hashlib
+payload='globalThis.LSJ_READING_PHRASES='+json.dumps(output.pop('LSJ_READING_PHRASES'),ensure_ascii=False,separators=(',',':'))+';\n'
+(root/'v2500-readings.js').write_bytes(payload.encode('utf8'))
+output['LSJ_READING_REV']=hashlib.sha256(payload.encode('utf8')).hexdigest()[:16]
 (root/'v17-generated.js').write_text('/* Generated from installed Japan Post data and site text using Janome (Apache-2.0, MeCab-IPADIC). */\n'+''.join('globalThis.'+k+'='+json.dumps(v,ensure_ascii=False,separators=(',',':'))+';\n' for k,v in output.items()),encoding='utf8')
 print('Municipality suggestions:',sum(map(len,municipal.values())),'Japanese terms:',len(output['LSJ_READING_TERMS']),'contextual strings:',len(phrases))
 
 # Pinned browser Japanese tokenizer, generated at build time, never downloaded on
 # behalf of a user's input. npm pack verifies registry package integrity.
-if not a.without_tokenizer:
+if not a.without_tokenizer and not a.keep_vendor:
     import subprocess, tempfile, tarfile, shutil
     vendor=root/'assets/furigana'
     vendor.mkdir(parents=True,exist_ok=True)
@@ -65,7 +70,7 @@ if not a.without_tokenizer:
     print('Local Kuromoji 0.1.2 browser tokenizer and dictionaries prepared.')
 
 # On-demand PDF.js reader. Build assets are public library code, never textbook files.
-if not a.without_tokenizer:
+if not a.without_tokenizer and not a.keep_vendor:
     vendor=root/'assets/pdf-reader'
     vendor.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:

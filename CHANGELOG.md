@@ -1,5 +1,11 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.25.0 — Smart search and on-demand data
+
+- Add multilingual synonyms, content filters, related destinations and literature text search across public collections. Personal records stay out of search.
+- Load full poetry and textbook data when opening each reader. Fetch the contextual Japanese reading table only when furigana is enabled. Keep a generated title index for search, bookmarks and reading history. Cache versioned modules after first use.
+- Align overview controls, reduce the mobile Washi illustration and use consistent typography for all three home section links.
+
 ## v1.24.1 — Streamlined navigation and interaction
 
 - Remove redundant home destinations. Emphasize the expandable category directory and compress the shared footer.

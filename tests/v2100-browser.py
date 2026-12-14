@@ -628,7 +628,8 @@ try:
             assert page.locator('#ds-quick-slot a[href="#extra-tools-renewal"]').count()==0
             page.goto(base+'?lang=zh-CN#releases')
             entries=page.locator('.release-entry')
-            assert '智能个人生活中心' in entries.first.inner_text()
+            assert '全站检索' in entries.first.inner_text()
+            assert '智能个人生活中心' in entries.filter(has_text='1.24.1').first.inner_text()
             page.locator('.archive-controls button').click()
             # Locate historic releases by version; preserve coverage after adding new ones.
             for version, expected in [('1.23.3','学习管理'),('1.23.2','254'),('1.23.1','211'),('1.23.0','1054'),('1.23.0','143')]:

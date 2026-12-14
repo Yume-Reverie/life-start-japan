@@ -13,7 +13,7 @@ assert.equal(D.rows.filter(b=>b.source==='lihuSpring').length,69);
 const readers=D.rows.filter(b=>b.reader);assert.equal(readers.length,20);assert.equal(new Set(readers.map(b=>b.reader.url)).size,20);for(const b of readers){assert.equal(b.scheme,'63');assert.equal(b.reader.status,'publisher-listed');assert.equal(b.reader.source,'pepVolumes');assert(/^https:\/\/book\.pep\.com\.cn\/[0-9]+\/$/.test(b.reader.url));assert(b.reader.edition);}
 for(const e of D.entries){const u=new URL(e.url);assert.equal(u.origin,'https://jc.pep.com.cn');assert.equal(u.searchParams.get('filed'),e.stage==='primary'?'小学':'初中');assert.equal(u.searchParams.get('subject'),D.subjects[e.subject][0]);}
 for(const s of Object.values(D.sources)){assert.equal(new URL(s.url).protocol,'https:');assert(/^\d{4}-\d{2}-\d{2}$/.test(s.date));}
-const html=fs.readFileSync('index.html','utf8');assert(html.includes('textbook-library'));assert(html.includes('v2300-textbooks.js'));assert(html.indexOf('v2300-textbooks.js')<html.indexOf('v2300.js'));
+const html=fs.readFileSync('index.html','utf8');assert(html.includes('textbook-library'));assert(!html.includes('src="v2300-textbooks.js"'));assert(html.includes('v2500-catalog.js'));assert(fs.readFileSync('v2500.js','utf8').includes('v2300-textbooks.js'));
 console.log('v1.23.0: 327 documented catalog records, 23 publisher subject entrances, 20 publisher-listed individual links; structural validation, not live reader verification.');
 
 assert.equal(D.series.length,257);

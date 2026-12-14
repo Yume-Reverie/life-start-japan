@@ -21,6 +21,9 @@ def go(page,route):
 def audit(page,route,width,errors,tag='washi-zh-CN',theme='washi',locale='zh-CN'):
     errors.clear()
     go(page,route)
+    if route in ('textbook-library','classical-poetry'):
+        page.locator('#v15-page[aria-busy=true]').wait_for(state='hidden',timeout=10000)
+        page.locator('.v2300-desk' if route=='textbook-library' else '.v2100-result-count').first.wait_for(state='attached')
     # Check the selected deep-link panel only after navigation has completed.
     if route.startswith('extra-tools-'):
         panel=page.locator('#ls13-tool-'+route.removeprefix('extra-tools-'))

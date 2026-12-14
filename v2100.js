@@ -61,7 +61,7 @@ const V2100_LABELS={
  note:['中国2022义教课标：小学75首、初中40首诗词曲及20组文言文；高中2025修订课标40首诗词曲及32组文言文。组合篇目可拆分阅读。名家拓展另计，日本仅标注有明确教材或副教材出处的篇目。通行原文及本站参考训读和原创译文尚未全部专业校勘。','中国の2022年義務教育課程・2025年高校課程の推薦作品と発展作品。複数作品を含む項目は分割して表示。本文・参考訓読・独自訳は全件校訂済みではありません。','Chinese curriculum selections (2022 compulsory education and 2025 high school), supplementary classics and documented Japanese textbook selections. Grouped selections may have separate records. Reference readings and original translations are not fully collated.','중국 2022·2025 교육과정 및 심화 작품. 본문과 독자 번역은 전체 교정 전입니다.','Tác phẩm chương trình Trung Quốc 2022 và 2025 cùng tác phẩm mở rộng. Văn bản và bản dịch tham khảo chưa được hiệu đính toàn bộ.','တရုတ် ၂၀၂၂ နှင့် ၂၀၂၅ သင်ရိုး၊ ထပ်ဆင့်စာပေ။ ကိုးကားဖတ်ပုံနှင့် ဘာသာပြန်များကို အားလုံး မစစ်ဆေးရသေးပါ။']
 };
 const v2100L=k=>v172L(V2100_LABELS[k]);
-const V2100_WORKS=[...V2100_POEMS,...V2100_LITERATURE];
+let V2100_WORKS=typeof V2100_POEMS==="undefined"?[]:[...V2100_POEMS,...V2100_LITERATURE];
 V1700_TX.resources=V2100_LABELS.apps;
 V1700_TX.poetry=V2100_LABELS.poetry;
 V15_ROUTES.push(['classical-poetry',...V2100_LABELS.poetry.slice(0,3)]);
@@ -801,7 +801,7 @@ function v2100Poetry(root){
  q.oninput=()=>{v2100Query=q.value;change();};filter.onchange=()=>{v2100Filter=filter.value;change();};era.onchange=()=>{v2100Era=era.value;change();};author.onchange=()=>{v2100Author=author.value;change();};kind.onchange=()=>{v2100Kind=kind.value;change();};random.onclick=()=>{const rows=hits(),others=rows.filter(p=>p.id!==v2100Selected);const choices=others.length?others:rows;if(choices.length){v2100Selected=choices[Math.floor(Math.random()*choices.length)].id;v2100Recite=false;draw();jump(detail);}};draw();
 }
 const v2100Render=v15Render;v15Render=function(){v2100Render();if(page==='classical-poetry'){const root=$('v15-page');const nav=root.querySelector('.v1700-subnav');root.replaceChildren();if(nav)root.append(nav);v2100Poetry(root);}};
-const v2100Index=portalIndex;portalIndex=function(){return [...v2100Index().map(r=>r.id==='classical-poetry'?{...r,hay:r.hay+' 古诗词 古诗文 古文 文言文 唐诗 宋词 漢詩 漢文 訓読 poetry prose literature kundoku'}:r),...V2100_WORKS.map(p=>({key:'poem:'+p.id,id:'classical-poetry',kind:'tool',z:p.z,j:p.j,zdesc:p.author,jdesc:p.authorJ,hay:[p.z,p.t,p.j,p.reading,p.author,p.authorJ,p.authorReading,p.period,p.genre,...p.original,...p.traditional,...p.kun.map(v2100Plain),...p.pinyin].join(' ')}))];};
+const v2100Index=portalIndex;portalIndex=function(){return [...v2100Index().map(r=>r.id==='classical-poetry'?{...r,hay:r.hay+' 古诗词 古诗文 古文 文言文 唐诗 宋词 漢詩 漢文 訓読 poetry prose literature kundoku'}:r),...v25PoetryRows()];};
 const v2100Show=showEntry;showEntry=function(r){if(r.key.startsWith('poem:')){v2100Selected=r.key.slice(5);v2100Filter='all';v2100Query='';v2100Status='all';v2100Era='all';v2100Author='all';v2100Kind='all';v2100Recite=false;navigate('classical-poetry');return;}return v2100Show(r);};
 function v2100Home(){
  const links=$('home-links'),categories=links.querySelector('.d2-quick-grid');if(categories){for(const a of [...categories.children].slice(4))a.remove();for(const [route,icon,label] of [['language-learning','words',v1700L('language')],['knowledge','apps',v172L(['生活知识','生活ガイド','Life guides','생활 정보','Kiến thức đời sống','နေထိုင်မှု လမ်းညွှန်'])]]){const a=v15A(route,'');a.className='d2-quick-link '+icon;a.append(d2Icon(icon),el('span','',label));categories.append(a);}}

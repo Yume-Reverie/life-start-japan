@@ -1,0 +1,67 @@
+/* Explicit tracks stop generic form input widths from displacing the order controls. */
+#main #v15-page .lc-dialog .lc-sort .lc-row{
+ display:grid!important;grid-template-columns:minmax(0,1fr) 44px 44px;align-items:center;
+ gap:8px;padding:6px 0;min-width:0;margin:0}
+#main #v15-page .lc-dialog label.lc-check{
+ display:grid!important;grid-template-columns:20px minmax(0,1fr);align-items:center;gap:10px;
+ min-height:44px;min-width:0;max-width:100%;margin:0;text-align:start;line-height:1.5}
+#main #v15-page .lc-dialog .lc-check input[type=checkbox]{
+ box-sizing:border-box;inline-size:20px!important;width:20px!important;max-width:20px!important;
+ min-width:20px!important;height:20px!important;min-height:20px!important;margin:0!important;padding:0!important}
+#main #v15-page .lc-dialog .lc-check span{min-width:0;overflow-wrap:anywhere}
+#main #v15-page .lc-dialog .lc-sort button.secondary{
+ display:grid;place-items:center;box-sizing:border-box;width:44px!important;height:44px!important;padding:0!important;margin:0;
+ font-size:1.05rem;line-height:1}
+#main #v15-page .lc-dialog .lc-sort{min-width:0}
+#main #v15-page .lc-dialog .lc-sort .lc-row:last-child{border-bottom:0}
+#main #v15-page .lc-dialog .lc-form{gap:8px}
+#main #v15-page .lc-dialog .lc-form h2{margin:0 0 4px}
+@media(max-width:480px){
+ #main #v15-page .lc-dialog{padding:16px;max-height:90dvh}
+ #main #v15-page .lc-dialog .lc-sort .lc-row{gap:6px}
+}
+body[data-page=home] #main #ds-quick-slot .ds-section-title a,
+body[data-page=home] #main #home-links .v141-hub .ls13-hub-title a.ls13-pill,
+body[data-page=home] #main #home-links .d2-section-head a.d2-all{
+ display:inline-flex!important;align-items:center;justify-content:flex-end;box-sizing:border-box;
+ font:600 .9rem/1.45 var(--ds-font)!important;letter-spacing:normal!important;min-height:44px;
+ background:none!important;color:var(--ds-accent)!important;text-align:end;padding:4px 0 4px 8px!important;
+ margin:0!important;box-shadow:none!important;border:0!important;text-decoration:none!important}
+#main #search-page{min-width:0}
+#main #search-page>h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;margin:0}
+#main #search-page .v172-problems{margin:12px 0;padding:0;background:none;border:0;box-shadow:none}
+#main #search-page .v172-problems[hidden]{display:none!important}
+#main #search-page .v172-problems>h2{font-size:.9rem;margin:0 0 6px}
+#main #search-page .v172-problem-card{display:flex;flex-flow:row wrap;align-items:center;gap:6px 12px;padding:12px}
+#main #search-page .v172-problem-card :is(h3,p){flex:1 1 100%;margin:0;line-height:1.5}
+#main #search-page .v172-problem-card :is(button,a){width:auto;min-height:44px;margin:0;font-size:.85rem;padding:6px 10px}
+#main #search-page :is(.v25-tabs,.v25-status,.v25-related){
+ display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0;margin:12px 0}
+#main #search-page .v141-search-refine{max-width:850px;display:flex;gap:8px}
+#main #search-page .v141-search-refine input{
+ flex:1;min-width:0;max-width:100%;min-height:48px;font-size:1rem;border:1px solid var(--ds-line);
+ border-radius:var(--ds-radius);padding:8px 14px;background:var(--ds-surface);color:var(--ds-text)}
+#main #search-page .v141-search-refine button{width:auto;max-width:45%;min-height:48px}
+#main #search-page .v25-related{
+ padding:12px 16px;background:var(--paper-mix);border-radius:var(--ds-radius);gap:4px 12px}
+#main #search-page :is(.v25-tabs,.v25-related) button{
+ width:auto;min-width:0;overflow-wrap:anywhere;padding:8px 12px!important;min-height:44px;font:550 .9rem/1.45 var(--ds-font);
+ background:var(--ds-surface)!important;border:1px solid var(--ds-line)!important;box-shadow:none;color:var(--ds-text)!important}
+#main #search-page .v25-tabs button[aria-pressed=true]{
+ border-color:var(--ink-mix)!important;color:var(--ink-mix)!important;box-shadow:inset 0 -3px var(--ink-mix);font-weight:700}
+#main #search-page .v25-related button{
+ color:var(--ink-mix)!important;border:none!important;background:none!important;text-decoration:underline;text-underline-offset:.25em;padding-inline:0!important}
+#main #search-page .v25-status{font-size:.9rem;font-variant-numeric:tabular-nums}
+#main #search-page .v25-more{margin:16px auto;display:block;min-height:44px}
+#main #search-page .result-card{overflow-wrap:anywhere;min-width:0}
+#main #search-page :is(.v25-related,.v25-more)[hidden]{display:none!important}
+#main #search-page :is(button,input,a):focus-visible{outline:3px solid var(--ink-mix)!important;outline-offset:2px}
+@media(hover:hover){
+ #main #search-page .v25-tabs button:hover{border-color:var(--ink-mix)!important}
+ body[data-page=home] #main :is(.ds-section-title,.ls13-hub-title,.d2-section-head)>a:hover{text-decoration:underline!important;text-underline-offset:.25em}
+}
+@media(max-width:600px){
+ #main #search-page .v25-related{padding:8px 12px}
+ #main #search-page .v25-tabs{gap:6px}
+ #main #search-page .v25-tabs button{padding:6px 10px!important}
+}
