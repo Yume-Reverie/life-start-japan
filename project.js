@@ -1,9 +1,10 @@
 'use strict';
 // Project information is separate from the study guides. Optional aggregate web analytics is configured only at publication.
 const PROJECT_PAGES=[['about','关于项目','プロジェクトについて'],['schools','学校及教育机构','学校関係者の方へ'],['privacy-policy','隐私说明','プライバシーについて'],['disclaimer','使用说明与免责声明','利用上の注意'],['feedback','意见反馈','ご意見・情報提供'],['releases','版本记录','更新履歴'],['install-app','安装应用与离线','アプリ・オフライン'],['site-health','网站状态','サイト・データ状況']];
-const LSJ_VERSION='1.24.0';
+const LSJ_VERSION='1.24.1';
 const RELEASES=[
-[LSJ_VERSION,'智能个人生活中心：可定制总览、月周日程、准备清单、工时与收支、物资复查、学习计划、工具与新版备份。','スマート生活センターに、カスタマイズ可能な概要、月・週の予定、準備リスト、勤務と家計、備蓄点検、学習計画、ツール、新しいバックアップを追加。'],
+[LSJ_VERSION,'智能个人生活中心支持按需在首页显示待办数量和常用工具。精简分类与页脚，教材馆分区浏览，词典可筛选收藏，版本记录可检索。','マイ生活の予定数とツールを任意でホームに表示。分類・フッターと教材館を整理し、辞書のお気に入り絞り込みと更新履歴検索を追加。'],
+['1.24.0','智能个人生活中心：可定制总览、月周日程、准备清单、工时与收支、物资复查、学习计划、工具与新版备份。','スマート生活センターに、カスタマイズ可能な概要、月・週の予定、準備リスト、勤務と家計、備蓄点検、学習計画、ツール、新しいバックアップを追加。'],
 ['1.23.3','个人中心增加近期事项、快捷操作及学习管理，独立模块按需渲染；待办状态筛选、工时历史逐步展开、制度指南、情景日语及教材馆统一折叠操作。为智能个人生活中心奠定基础。','マイ生活に直近の予定・クイック操作・学習管理を追加し、管理画面を必要時に描画。予定の絞り込み、勤務履歴の追加表示、制度案内・場面別日本語・教材館の開閉操作を改善。'],
 ['1.23.2','我的生活分为七个独立标签；教材单册候选匹配254条选用记录，新增山东教育出版社28条单册书目与示意封面，按来源检查链接。外站完整阅读及版本仍待核验。','マイ生活を7つのタブに分割。採用例254件に個別教材候補を対応付け、山東教育出版社28件の書誌・表紙イメージを追加。出典別リンク確認に対応。全文閲覧・版は未確認。'],
 ['1.23.1','优化个人中心、预算防灾、在留期限及日语标题排版；211条学校选用记录匹配到单册候选，优先国家平台与课标网，出版社保留为备选。教材详情改用弹窗，新增四条开放学习入口。外部可读性仍待核对。','生活管理・予算と防災・在留期限・日本語見出しを改善。採用例211件の個別教材候補を優先し、人教社は予備リンクに変更。詳細ダイアログと公開学習資料4件を追加。閲覧可否は未確認。'],
@@ -108,7 +109,52 @@ function projectParagraphs(text){
  const out=[];let group='',count=0;const limit=/[。！？။]/u.test(raw)?125:240;
  for(const chunk of chunks){if(!chunk.trim())continue;if(group&&(count>=2||group.length+chunk.length>limit)){out.push(group.trim());group='';count=0;}group+=chunk;count++;}if(group.trim())out.push(group.trim());return out.map(x=>el('p','project-paragraph',x));
 }
+function renderReleaseArchive(root){
+ const L=v111T,search=el('input'),bar=el('div','archive-controls'),count=el('span','muted');
+ search.type='search';search.placeholder=L('搜索版本号或关键词','バージョン・キーワードを検索','Search versions or keywords','버전 검색','Tìm phiên bản','ဗားရှင်းရှာရန်');
+ search.setAttribute('aria-label',search.placeholder);count.setAttribute('role','status');
+ const toggle=el('button','secondary'),groups=new Map();toggle.type='button';
+ bar.append(search,toggle,count);root.append(bar);
+ function sync(){
+  const open=[...groups.values()].every(d=>d.open);toggle.setAttribute('aria-expanded',String(open));
+  toggle.textContent=open?L('收起历史','履歴を閉じる','Collapse history','기록 접기','Thu gọn','ခေါက်ရန်'):L('展开全部','すべて表示','Expand all','모두 펼치기','Mở tất cả','အားလုံးပြရန်');
+ }
+ const entries=RELEASES.map(([v,z,j,year=2026],i)=>{
+  const item=el('section','release-entry');item.append(el('h2','','v'+v),el('p','',loc(z,j)));
+  if(i<3)root.append(item);
+  else{
+   if(!groups.has(year)){
+    const d=el('details','archive-year');d.append(el('summary'));d.ontoggle=sync;groups.set(year,d);root.append(d);
+   }
+   groups.get(year).append(item);
+  }
+  return item;
+ });
+ function filter(){
+  const q=search.value.trim().toLowerCase();
+  let hits=0;
+  for(const item of entries){item.hidden=!item.textContent.toLowerCase().includes(q);if(!item.hidden)hits++;}
+  for(const [year,d] of groups){
+   const n=d.querySelectorAll('.release-entry:not([hidden])').length;
+   d.firstChild.textContent=year+' · '+L('历史版本','以前のバージョン','Previous releases')+' ('+n+')';d.hidden=!n;d.open=!!q&&!!n;
+  }
+  count.textContent=hits?hits+' / '+entries.length:L('没有匹配版本','該当する履歴なし','No matching versions');
+  toggle.hidden=!!q;sync();
+ }
+ toggle.onclick=()=>{const expand=toggle.getAttribute('aria-expanded')!=='true';for(const d of groups.values())d.open=expand;sync();};
+ search.oninput=filter;filter();
+}
 function renderProject(){
+ const toggle=$('footer-toggle');
+ toggle.textContent=v172L(['项目与资源','サイト情報・資料','Project & resources','프로젝트 및 자료','Dự án và tài liệu','ပရောဂျက်နှင့် ရင်းမြစ်များ']);
+ toggle.onclick=()=>toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'));
+ const surname=$('seo-surnames-link');
+ if(surname){
+  const lang=activeLocale(),code=['zh','zh-Hant'].includes(lang)?'zh-CN':lang==='ja'?'ja':'en';
+  surname.href='discover/'+code+'/data/surnames.html';
+  surname.hreflang=code;
+  surname.textContent=v172L(['中日姓氏排行','日中名字ランキング','Surname rankings','중일 성씨 순위 (EN)','Xếp hạng họ Trung – Nhật (EN)','မျိုးရိုးအမည် အဆင့် (EN)']);
+ }
  const discovery=$('seo-discover-link');if(discovery){const locale=activeLocale(),code=locale==='zh'?'zh-CN':locale;discovery.href='discover/'+(['ja','zh-CN','zh-Hant','en','ko','vi','my'].includes(code)?code:'ja')+'/index.html';discovery.textContent=v172L(['生活指南与数据（阅读版）','生活ガイド・データ（読み物）','Life guides & data','생활 가이드와 데이터','Hướng dẫn và dữ liệu đời sống','လူနေမှု လမ်းညွှန်နှင့် ဒေတာ']);}
  const nav=$('project-nav');nav.setAttribute('aria-label',loc('项目信息','プロジェクト情報'));nav.replaceChildren(...PROJECT_PAGES.map(([id,z,j])=>{const a=el('a','',loc(z,j));a.href='#'+id;if(page===id)a.setAttribute('aria-current','page');return a;}));
  const info=PROJECT_PAGES.find(x=>x[0]===page);if(!info)return;
@@ -116,7 +162,7 @@ function renderProject(){
  const copy=PROJECT_COPY[page];if(B42_PROJECT[activeLocale()]?.[page]){const v=B42_PROJECT[activeLocale()][page];heading.append(el('p','project-intro',v.intro));for(const [title,text] of v.sections){const sec=el('section','project-section');sec.append(el('h2','',title),...projectParagraphs(text));content.append(sec);}}else if(copy&&extraIndex()>=0&&POLICY_ROWS[page]){content.append(el('p','',POLICY_ROWS[page][0][extraIndex()]));}else if(copy){heading.append(el('p','project-intro',loc(...copy.intro)));for(const [z,j,cz,cj] of copy.sections){const s=el('section','project-section');s.append(el('h2','',loc(z,j)),...projectParagraphs(loc(cz,cj)));content.append(s);}}
  if(page==='about'){const section=el('section','project-section');section.append(el('h2','',loc('体验网站功能','主な機能')));const links=el('div','project-inline-links');for(const [id,z,j] of PAGES.filter(x=>['planner','guide','phrases','tools'].includes(x[0]))){const a=el('a','',loc(z,j)+' →');a.href='#'+id;links.append(a);}section.append(links);content.append(section);}
  if(page==='schools'){const section=el('section','project-section');section.append(el('h2','',v172L(['可直接使用的功能','主な機能へのリンク','Explore relevant features','주요 기능 바로가기','Các chức năng liên quan','သက်ဆိုင်သော လုပ်ဆောင်ချက်များ'])));const links=el('div','project-inline-links');for(const [id,labels] of [["planner",["个性化路线图","個別ロードマップ","Personal roadmap","개인별 로드맵","Lộ trình cá nhân","ကိုယ်ပိုင်အစီအစဉ်"]],["guide",["生活指南","生活ガイド","Life guides","생활 가이드","Hướng dẫn đời sống","လူနေမှုလမ်းညွှန်"]],["life-events",["生活场景中心","生活場面ガイド","Life events","생활 상황","Tình huống đời sống","လူနေမှုအခြေအနေများ"]],["local-life",["地区生活中心","地域生活センター","Local life","지역 생활","Dịch vụ địa phương","ဒေသဝန်ဆောင်မှု"]],["life-rights",["制度与生活权益","制度・生活の権利","Life and rights","제도와 권리","Chế độ và quyền lợi","စနစ်နှင့် အခွင့်အရေး"]],["tools",["生活实用工具","生活便利ツール","Practical tools","생활 도구","Công cụ đời sống","လူနေမှုကိရိယာများ"]],["apps",["实用资源","リソース","Resources","자료","Tài nguyên","ရင်းမြစ်များ"]],["my-life",["我的日本生活","マイ生活管理","My life","내 생활","Cuộc sống của tôi","ကျွန်ုပ်၏ လူနေမှု"]],["install-app",["安装与离线","アプリ・オフライン","Install & offline","설치 및 오프라인","Cài đặt và ngoại tuyến","တပ်ဆင်ခြင်းနှင့် အော့ဖ်လိုင်း"]],["feedback",["意见反馈","ご意見・情報提供","Feedback","의견 보내기","Góp ý","အကြံပြုချက်"]]]){const a=el('a','',v172L(labels)+' →');a.href='#'+id;links.append(a);}section.append(links);content.append(section);}
- if(page==='privacy-policy'){const a=el('a','guide-link',loc('GitHub 隐私声明 ↗','GitHub プライバシー声明 ↗'));a.href='https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement';a.target='_blank';a.rel='noopener noreferrer';const cf=el('a','guide-link','Cloudflare Privacy Policy ↗');cf.href='https://www.cloudflare.com/privacypolicy/';cf.target='_blank';cf.rel='noopener noreferrer';content.append(a,cf);const b=el('button','secondary',loc('删除本站本地数据','本サイトの保存データを削除'));b.type='button';const status=el('p','muted');status.setAttribute('role','status');b.onclick=()=>{if(!confirm(loc('确定删除进度、收藏、计划和偏好设置？此操作不可撤销。','進捗・お気に入り・計画・設定を削除しますか？元に戻せません。')))return;try{localStorage.removeItem(KEY);localStorage.removeItem(HAN_NOTEBOOK_KEY);localStorage.removeItem(V15_KEY);localStorage.removeItem('lsj-access-v172');for(const key of ['lsj-textbook-progress-v1','lsj-textbook-official-links-v1','lsj-open-pdf-progress-v1'])localStorage.removeItem(key);location.reload();}catch{status.textContent=loc('无法直接清除，请在浏览器设置中删除本站的数据。','削除できませんでした。ブラウザーの設定から本サイトのデータを削除してください。');}};content.append(el('p','muted',v14Text('生字本仅在本机保存你主动收藏的汉字（最多500字），不会保存查询的姓名。删除本地数据也会清空生字本。','漢字帳には保存を選んだ漢字のみ（最大500字）を端末内に保存し、検索した氏名は保存しません。ローカルデータの削除で漢字帳も消えます。','The character notebook stores only characters you explicitly save (up to 500) on this device, not queried names. Clearing local data also clears the notebook.')),b,status);}
+ if(page==='privacy-policy'){const a=el('a','guide-link',loc('GitHub 隐私声明 ↗','GitHub プライバシー声明 ↗'));a.href='https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement';a.target='_blank';a.rel='noopener noreferrer';const cf=el('a','guide-link','Cloudflare Privacy Policy ↗');cf.href='https://www.cloudflare.com/privacypolicy/';cf.target='_blank';cf.rel='noopener noreferrer';content.append(a,cf);const b=el('button','secondary',loc('删除本站本地数据','本サイトの保存データを削除'));b.type='button';const status=el('p','muted');status.setAttribute('role','status');b.onclick=()=>{if(!confirm(loc('确定删除进度、收藏、计划和偏好设置？此操作不可撤销。','進捗・お気に入り・計画・設定を削除しますか？元に戻せません。')))return;try{sessionStorage.removeItem('lsj-library-selects');}catch{}try{localStorage.removeItem(KEY);localStorage.removeItem(HAN_NOTEBOOK_KEY);localStorage.removeItem(V15_KEY);localStorage.removeItem('lsj-access-v172');for(const key of ['lsj-textbook-progress-v1','lsj-textbook-official-links-v1','lsj-open-pdf-progress-v1'])localStorage.removeItem(key);location.reload();}catch{status.textContent=loc('无法直接清除，请在浏览器设置中删除本站的数据。','削除できませんでした。ブラウザーの設定から本サイトのデータを削除してください。');}};content.append(el('p','muted',v14Text('生字本仅在本机保存你主动收藏的汉字（最多500字），不会保存查询的姓名。删除本地数据也会清空生字本。','漢字帳には保存を選んだ漢字のみ（最大500字）を端末内に保存し、検索した氏名は保存しません。ローカルデータの削除で漢字帳も消えます。','The character notebook stores only characters you explicitly save (up to 500) on this device, not queried names. Clearing local data also clears the notebook.')),b,status);}
  if(page==='feedback'){heading.append(el('p','project-intro',loc('欢迎提供内容错误、翻译问题、使用体验或功能建议。','内容・翻訳の誤り、使いにくい点、機能の提案などをお寄せいただくための準備ページです。')));const s=el('section','project-section');s.append(el('h2','',loc('反馈模板','意見提供用テンプレート')),el('p','',loc('以下模板可以复制或下载。本站不会发送或保存你的反馈；线上 GitHub Pages 项目可通过下方公开 Issues 入口自行提交（需仓库启用 Issues 并登录）。请勿填写姓名、证件号码或其他个人信息。','以下のテンプレートをコピー・保存できます。本サイトから送信・保存は行いません。GitHub Pages では下の公開 Issues から投稿できます（リポジトリでの有効化・ログインが必要）。氏名・証明書番号などの個人情報は記載しないでください。')));const template=el('textarea','feedback-template');template.id='feedback-template';template.rows=8;template.setAttribute('aria-label',loc('反馈模板','意見提供用テンプレート'));template.value=loc('版本：v1.0 Beta 3.1\n问题类别（内容／翻译／功能／设计）：\n涉及页面或项目：\n问题描述：\n建议修改：\n官方参考链接（如有）：','バージョン：v1.0 Beta 3.1\n種類（内容／翻訳／機能／デザイン）：\n該当ページ・項目：\n気づいた点：\n改善案：\n公式参考URL（あれば）：');template.value=B42_FEEDBACK_TEMPLATE[activeLocale()]||template.value.replace(/Beta 3\.1/g,'Beta 4.2 Preview');template.value=template.value.replace(/Beta 4\.2 Preview|Beta 3\.1|v1\.0 RC1/g,'v'+LSJ_VERSION);if(activeLocale()==='zh-Hant')template.value=traditional(template.value);const copyBtn=el('button','secondary',loc('复制模板','テンプレートをコピー'));copyBtn.type='button';const result=el('p','muted');result.setAttribute('role','status');copyBtn.onclick=async()=>{try{await navigator.clipboard.writeText(template.value);result.textContent=loc('已复制。','コピーしました。');}catch{template.focus();template.select();result.textContent=loc('已选中文本，请按 Ctrl+C 或使用系统复制。','テキストを選択しました。Ctrl+Cなどでコピーしてください。');}};const dl=el('button','secondary',loc('下载文本','テキストを保存'));dl.type='button';dl.onclick=()=>{const url=URL.createObjectURL(new Blob([template.value],{type:'text/plain;charset=utf-8'}));const a=el('a');a.href=url;a.download='lifestart-feedback.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};const controls=el('div','project-inline-links');controls.append(copyBtn,dl);s.append(template,controls,result);const url=betaIssuesUrl(location.hostname,location.pathname,location.protocol);if(url){const a=el('a','guide-link',loc('打开公开 GitHub Issues ↗','公開 GitHub Issues を開く ↗'));a.href=url;a.target='_blank';a.rel='noopener noreferrer';s.append(el('p','muted',loc('注意：公开反馈可被他人查看。不要发布任何个人信息或私人文件。','注意：投稿は第三者も閲覧できます。個人情報や私的な資料は投稿しないでください。')),a);}else{s.append(el('p','muted',loc('当前为本地或非标准部署地址，线上反馈入口暂不显示。','ローカルまたは非標準の公開先のため、オンライン受付リンクは表示されません。')));}content.append(s);}
- if(page==='releases'){heading.append(el('p','project-intro',loc('从初版任务清单到日本生活综合平台的开发记录。','初期チェックリストから生活支援ポータルへの開発記録。')));for(const [v,z,j] of RELEASES){const item=el('section','release-entry');item.append(el('h2','','v'+v),el('p','',loc(z,j)));content.append(item);}}
+ if(page==='releases'){heading.append(el('p','project-intro',loc('从初版任务清单到日本生活综合平台的开发记录。','初期チェックリストから生活支援ポータルへの開発記録。')));renderReleaseArchive(content);}
 }

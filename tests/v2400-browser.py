@@ -134,11 +134,32 @@ def exercise(page,width):
     assert q('.v141-resource-preview:visible a').count()==4
     page.keyboard.press('Space')
     assert q('.v141-resource-preview:visible').count()==0
-    q('.front-other summary').click()
+    more=q('.front-other summary')
+    assert more.locator('.category-count').inner_text()=='15'
+    more.press('Enter')
     assert q('.v141-small-category:visible').count()==15
+    more.press('Space')
+    assert not q('.v141-small-category:visible').count()
+    foot=q('.project-footer')
+    assert foot.inner_text().count('v'+ev('LSJ_VERSION'))==1
+    assert foot.bounding_box()['height'] < (260 if width==390 else 230)
+    menu=q('#footer-toggle')
+    links=q('#footer-links')
+    assert menu.is_visible()==(width==390)
+    if width==390:
+        assert not links.is_visible()
+        menu.press('Enter')
+    assert links.is_visible() and links.locator('#project-nav a:visible').count()==8
+    if q('#seo-surnames-link').count():
+        assert q('#seo-surnames-link').get_attribute('href')=='discover/zh-CN/data/surnames.html'
+    if width==390:
+        menu.press('Space')
+        assert not links.is_visible()
+    foot.locator('.lc-top').click()
+    page.wait_for_function("scrollY < 2")
     q('.v141-category-title[href="#apps-bank"]').click()
     page.wait_for_function("location.hash==='#apps-bank'")
-    assert q('.ls13-res-grid .ls13-card').count()>0
+    q('.ls13-res-grid .ls13-card').first.wait_for()
     page.goto(url.replace('#my-life','#knowledge-arrival'))
     toggle=q('#v15-page .chapter-switch')
     jumps=q('#v15-page .v111-jump')
@@ -156,6 +177,48 @@ def exercise(page,width):
     else: page.wait_for_function("()=>document.querySelectorAll('#v15-page .v111-jump[aria-current=location]').length===1")
     assert not errors,errors
     print('Home directory and section navigation passed',width,flush=True)
+    def visit(route):
+        page.goto(url.replace('#my-life','#'+route))
+        page.wait_for_function('h=>document.body.dataset.page===h',arg=route)
+    visit('apps')
+    assert q('.ls13-res-grid .ls13-card').count()==12
+    q('.ls13-directory-body>button').click()
+    assert q('.ls13-res-grid .ls13-card').count()==24
+    q('.directory-shortcuts [data-group=housing]').click()
+    assert page.url.endswith('#apps-housing')
+    visit('words')
+    q('.word-search').fill('シキキン')
+    assert '敷金' in q('.word-card h4').first.inner_text()
+    q('.word-card .bookmark-btn').first.click()
+    q('.word-options button').first.click()
+    assert q('.word-card').count()==1
+    q('.word-card .word-original summary').first.press('Enter')
+    assert q('.word-card .word-original p').is_visible()
+    q('.word-card .bookmark-btn').first.click()
+    assert q('.word-card').count()==0
+    q('.word-options button').last.click()
+    assert q('.word-card').count()==12
+    ev("""()=>{v15State.center.homeSummary=false;v15State.center.layout=['agenda','pins'];
+      v15State.pins=['tax-tools','knowledge-arrival','life-rights'];
+      v15State.tasks=[{id:'t1',title:'PrivateExample',date:v15Today(),done:false}];v15Save()}""")
+    visit('home')
+    for h in ['support-4','apps','my-life-tools','knowledge','tools-han']:
+        assert q(f'main a[href="#{h}"]:visible').count()==1,h
+    assert not q('#personal-glance,.personal-count').count()
+    visit('my-life')
+    q('.v15-hero button').click()
+    q('.lc-dialog input[type=checkbox]').last.check()
+    submit()
+    assert ev('v15State.center.homeSummary')
+    q('.v2330-agenda .lc-item[data-kind=task] button').first.click()
+    assert ev('v15State.tasks[0].done')
+    q('.v2330-agenda [role=status] button').click()
+    assert not ev('v15State.tasks[0].done')
+    visit('home')
+    assert q('.personal-count').inner_text()=='1' and 'PrivateExample' not in q('main').inner_text()
+    assert q('#personal-glance a').count()==3
+    assert not errors,errors
+    print('v1.24.1 homepage privacy, agenda, dictionary and resource navigation passed',width,flush=True)
 try:
     with sync_playwright() as pw:
         exe=os.environ.get('CHROMIUM_EXECUTABLE')

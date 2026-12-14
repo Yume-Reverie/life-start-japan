@@ -1,5 +1,5 @@
 /* LifeStart Japan: app shell cached atomically, optional datasets cached separately. */
-const VERSION='1.24.0';
+const VERSION='1.24.1';
 const BUILD='22a9bd0cb0e65181';
 const ROOT=new URL(self.registration.scope), PREFIX='lsj:'+ROOT.pathname+':', SHELL=PREFIX+'shell-'+VERSION+'-'+BUILD, DATA=PREFIX+'data';
 const url=p=>new URL(p,ROOT).href;

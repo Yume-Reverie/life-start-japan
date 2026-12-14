@@ -35,7 +35,7 @@ function v161PaintTools(){
   const root=$('v15-page');root.querySelector('.v161-tool-nav')?.remove();const heading=root.querySelector('h1');heading?.after(v161ToolNav());
  }
 }
-function v161DisasterLink(){const a=el('a','v161-disaster-link',v161Text('防灾指南','防災ガイド','Disaster preparedness'));a.href='#guide';a.addEventListener('click',e=>{e.preventDefault();d2OpenTask('disaster');});return a;}
+function v161DisasterLink(){const a=el('a','v161-disaster-link',v161Text('防灾准备清单','防災準備チェック','Preparedness checklist'));a.href='#guide';a.addEventListener('click',e=>{e.preventDefault();d2OpenTask('disaster');});return a;}
 function v161Related(targets){const box=el('section','v161-related');box.append(el('h3','',v161Text('相关生活支援','関連する生活サポート','Related support')));const g=el('div','v161-related-links');for(const [id,label] of targets){const a=id==='disaster'?v161DisasterLink():ls13RouteLink(id==='weather'?'apps':id,label);if(id==='weather')a.onclick=e=>{e.preventDefault();ls13SetCat('weather');};g.append(a);}box.append(g);return box;}
 const v161Support=renderSupport;renderSupport=function(){v161Support();if(['support-0','support-1','support-2'].includes(page))$('support-page').append(v161Related([['disaster'],['support-1',supportT(3)],['support-0',supportT(2)],['support-2',supportT(4)]].filter(([id])=>id!==page)));};
 function v161Connect(){

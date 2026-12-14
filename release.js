@@ -26,7 +26,9 @@ for(const [i,code] of ['zh','ja'].entries()){
 // About design principles are maintained in PROJECT_COPY and B42_PROJECT.
 function renderReleaseChrome(){
  renderStorageNotice();
- const c=releaseCopy();document.querySelector('.footer-brand > span').textContent='LifeStart Japan · v'+LSJ_VERSION;document.querySelector('.release-notice > strong').textContent='v'+LSJ_VERSION;$('release-message').textContent=c[0];$('release-more').textContent=c[1];$('footer-note').textContent=c[2];
+ const c=releaseCopy();
+ $('release-message').textContent=c[0];
+ $('footer-note').textContent='v'+LSJ_VERSION;
  const status=document.querySelector('.project-status');if(status)status.textContent=c[2];
  if(activeLocale()==='zh-Hant'&&['about','disclaimer'].includes(page)){
   const rows=document.querySelectorAll('.project-section p');if(rows.length)rows[rows.length-1].textContent=c[page==='about'?3:page==='schools'?4:5];

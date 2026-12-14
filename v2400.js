@@ -105,7 +105,17 @@ const LifeCenter=(()=>{
     if(!interactive)line.append(small(e.date.slice(5).replace('-','/')));
     line.append(a);
     if(!e.done&&e.date<today())line.append(el('span','lc-overdue',T('late')));
-    if(interactive&&e.source)line.append(btn(e.done?T('undo'):T('complete'),()=>{e.source.done=!e.source.done;save();}));
+    if(e.source){
+      const done=btn(e.done?T('undo'):T('complete'),()=>{
+        e.source.done=!e.source.done;save();
+        if(!interactive){
+          const undo=btn(T('undo'),()=>{e.source.done=false;save();});
+          const msg=row(small(e.title+' · '+T('complete')),undo);
+          msg.setAttribute('role','status');document.querySelector('.v2330-agenda')?.append(msg);undo.focus({preventScroll:true});
+        }
+      });
+      done.setAttribute('aria-label',done.textContent+' '+e.title);line.append(done);
+    }
     return line;
   }
   function calendar(box){
@@ -156,7 +166,7 @@ const LifeCenter=(()=>{
   }
   function customize(){
     const current=S(),options=[...current.layout,...D.groups.filter(k=>!current.layout.includes(k))];
-    const list=el('div','lc-sort'),chosen=new Set(current.layout);let compact=current.compact;
+    const list=el('div','lc-sort'),chosen=new Set(current.layout);let compact=current.compact,homeSummary=current.homeSummary;
     function draw(){
       list.replaceChildren();
       options.forEach((k,i)=>{
@@ -169,8 +179,34 @@ const LifeCenter=(()=>{
     }
     draw();
     dialog(T('layout'),[],()=>{if(!chosen.size){list.querySelector('input').focus();list.querySelector('input').setCustomValidity(L('至少保留一个模块','1つ以上選択','Choose at least one module'));list.querySelector('input').reportValidity();return false;}
-      current.layout=options.filter(k=>chosen.has(k));current.compact=compact;},
-      [small(L('至少保留一个模块。','1つ以上選択してください。','Keep at least one module.')),list,check(T('compact'),compact,v=>compact=v)]);
+      current.layout=options.filter(k=>chosen.has(k));current.compact=compact;current.homeSummary=homeSummary;},
+      [small(L('至少保留一个模块。','1つ以上選択してください。','Keep at least one module.')),list,check(T('compact'),compact,v=>compact=v),
+       check(L('首页显示待办数量和常用工具','ホームに予定数とツールを表示','Show counts and tools on the homepage','홈에 일정 수와 도구 표시','Hiện số việc và công cụ ở trang chủ','ပင်မတွင် အလုပ်အရေအတွက်နှင့် ကိရိယာများပြရန်'),homeSummary,v=>homeSummary=v)]);
+  }
+  function recentTools(){
+    return v15State.recent.filter(k=>v15KnownKey(k)&&!v15State.pins.includes(k)&&!k.startsWith('my-life'));
+  }
+  function homeSummary(){
+    $('personal-glance')?.remove();
+    if(page!=='home'||!S().homeSummary)return;
+    const d=today(),tasks=v15State.tasks.filter(t=>!t.done&&t.date&&t.date<=d);
+    const box=el('section','');box.id='personal-glance';
+    const dueLabel=L('今天及逾期待办','本日・期限超過','Tasks due','오늘 및 기한 초과','Việc đến hạn','ယနေ့နှင့် ရက်လွန်')+' · '+tasks.length;
+    const hero=document.querySelector('#v1400-home .v1700-core');
+    if(!hero)return;
+    const target=hero.querySelector('a[href="#my-life-tasks"]');
+    if(target){const badge=el('span','personal-count',String(tasks.length));badge.title=dueLabel;badge.setAttribute('aria-label',dueLabel);target.append(badge);}
+    const seen=new Set([...document.querySelectorAll('main a[href]')].map(a=>a.hash));
+    const entries=[];
+    for(const key of [...v15State.pins,...recentTools()]){
+      if(!v15KnownKey(key))continue;
+      const a=v15ItemLink(key);
+      if(!a.hash||seen.has(a.hash))continue;
+      seen.add(a.hash);entries.push(a);if(entries.length===3)break;
+    }
+    if(!entries.length)return;
+    box.append(el('strong','',L('常用工具','よく使うツール','Frequent tools')), ...entries);
+    hero.after(box);
   }
   function overview(root){
     const c=S(),h=root.querySelector('.v15-hero'),d=today();
@@ -189,6 +225,8 @@ const LifeCenter=(()=>{
     agenda.append(row(btn(T('newTask'),()=>{selected=today();editTask();},'primary'),link('my-life-tasks',T('task')+' · '+v15State.tasks.filter(t=>!t.date&&!t.done).length+L(' 未定日期',' 日付未定',' undated'))));
     const pins=section(T('pins'));pins.classList.add('v15-panel');
     pins.append(row(...v15State.pins.filter(v15KnownKey).map(v15ItemLink),link('my-life-tools',v1700L('tools24'))));
+    const recent=recentTools().slice(0,4);
+    if(recent.length)pins.append(el('h3','',L('最近使用','最近使った項目','Recently used','최근 사용','Gần đây','မကြာသေးမီ')),row(...recent.map(v15ItemLink)));
     const modules={metrics:root.querySelector('.v15-metrics'),agenda,shortcuts,library:$('lsj-personal-library-summary'),pins};
     const nodes=c.layout.map(k=>modules[k]);for(const n of Object.values(modules))n.remove();
     box.replaceChildren(...nodes);
@@ -435,6 +473,8 @@ const LifeCenter=(()=>{
   globalThis.addEventListener?.('scroll',onRead,{passive:true});
   globalThis.addEventListener?.('resize',onRead,{passive:true});
   function chrome(){
+    document.querySelectorAll('.personal-count').forEach(n=>n.remove());
+    homeSummary();
     const reading=$('reading-label');
     if(reading)reading.dataset.short=L('注音','読み','Ruby','독음','Âm đọc','အသံ');
     sections=Array.from(document.querySelectorAll('main .v111-jump')).filter(b=>b.sectionTarget);
@@ -457,7 +497,7 @@ const LifeCenter=(()=>{
       const top=btn('↑ '+L('返回顶部','ページの先頭','Back to top','맨 위로','Về đầu trang','အပေါ်သို့'),()=>{
         $('main').focus({preventScroll:true});window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
       });
-      top.classList.add('lc-top');footer.append(top);
+      top.classList.add('lc-top');footer.querySelector('.release-notice').after(top);
     }
 
   }

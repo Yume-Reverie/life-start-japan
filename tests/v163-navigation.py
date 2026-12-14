@@ -24,7 +24,12 @@ def exercise(page):
     page.locator('#tools-content .ls163-directory-back').click();visible_target('#life-tools .v161-tool-nav')
     page.goto(url+'?lang=zh-CN#extra-tools-postal',wait_until='load');visible_target('#ls13-tool-postal')
     page.goto(url+'?lang=zh-CN#money-tools',wait_until='load');visible_target('#ls163-v15-content')
-    page.goto(url+'?lang=zh-CN#releases',wait_until='load');page.wait_for_selector('#project-page .release-entry');assert '1.6.3' in page.locator('#project-page').inner_text()
+    page.goto(url+'?lang=zh-CN#releases',wait_until='load');page.wait_for_selector('#project-page .release-entry');assert page.locator('.release-entry:visible').count()==3
+    page.locator('.archive-controls input').fill('1.6.3')
+    assert '1.6.3' in page.locator('#project-page').inner_text()
+    page.locator('.archive-controls input').fill('')
+    page.locator('.archive-controls button').click()
+    assert page.locator('.release-entry:visible').count()==page.evaluate('RELEASES.length')
     assert page.locator('#ls162-share .ls163-footer-action').count()==2
 with sync_playwright() as p:
     exe=os.environ.get('CHROMIUM_EXECUTABLE')

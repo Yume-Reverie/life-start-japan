@@ -5,7 +5,7 @@ const LifeData = (() => {
   const categories = ['food','home','travel','study','pay','other'];
   const defaults = () => ({
     ledger: [], rate: 0, goals: [], words: {}, papers: [], prepare: '', interval: 90,
-    reminders: false, lead: 1, layout: [...groups], compact: false
+    reminders: false, lead: 1, layout: [...groups], compact: false, homeSummary: false
   });
   const amount = n => Number.isInteger(n) && n>=0 && n<=1e9;
   const clean = (s,n=80) => typeof s==='string' ? s.trim().slice(0,n) : '';
@@ -16,7 +16,7 @@ const LifeData = (() => {
   function normalize(x={}) {
     const o=defaults();
     if(!x || typeof x!=='object')return o;
-    for(const k of ['compact','reminders'])o[k]=x[k]===true;
+    for(const k of ['compact','reminders','homeSummary'])o[k]=x[k]===true;
     if([0,1,3,7].includes(x.lead))o.lead=x.lead;
     if([30,60,90,180,365].includes(x.interval))o.interval=x.interval;
     if(amount(x.rate))o.rate=x.rate;

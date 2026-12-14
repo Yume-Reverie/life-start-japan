@@ -236,11 +236,18 @@ try:
             page.goto(base+'?lang=zh-CN#language-learning')
             page.locator('.v1701-language-hub a[href="#textbook-library"]').click()
             page.locator('.v2300-book').first.wait_for()
-            assert page.locator('.v2300-book').count()==18
+            assert page.locator('.v2300-book').count()==(6 if width<=760 else 12)
+            def section(key,tab=page):
+                select=tab.locator('.library-select')
+                if select.is_visible():select.select_option(key)
+                else:tab.locator(f'.lsj-library-jumps [data-section="{key}"]').click()
+                assert tab.locator(f'.lsj-library-jumps [data-section="{key}"]').get_attribute('aria-pressed')=='true'
+                assert tab.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
             assert page.locator('.v2300-count').inner_text().startswith('327 / 327')
             initial_layout=page.evaluate("({viewport:innerWidth,width:document.documentElement.scrollWidth})")
             assert initial_layout['width']<=width+2,(width,initial_layout)
 
+            section('courses')
             courses=page.locator('#v2300-open-courses')
             assert courses.locator('.lsj-open-course-card').count()==10
             courses.locator('#v2300-course-subject').select_option('physics')
@@ -251,7 +258,7 @@ try:
             courses.locator('#v2300-course-stage').select_option('all')
             courses.locator('#v2300-course-subject').select_option('all')
             community=page.locator('#v2300-community-catalog')
-            community.locator(':scope > summary').click()
+            section('volumes')
             assert community.locator('.v2300-community-card').count()==12
             community.locator('#v2300-community-subject').select_option('语文')
             community.locator('#v2300-community-grade').select_option('1')
@@ -279,6 +286,7 @@ try:
             assert page.locator('#portal-nav a[href="#language-learning"]').get_attribute('aria-current')=='page'
             assert page.locator('#mobile-dock a[href="#life-journey"]').count()==1
             assert page.locator('#mobile-dock a[href="#favorites"]').count()==1
+            section('shelf')
             shelf=page.locator('#v2300-personal-shelf')
             assert shelf.locator('.lsj-shelf-card-head [data-bookmark]').count()==1
             assert shelf.locator('.lsj-shelf-card-head [data-bookmark]').get_attribute('data-bookmark')==volume_key
@@ -310,6 +318,7 @@ try:
                 # Test the actual local OER renderer with the committed attributed seed.
                 seed=(root/'assets/oer/libremath-seed.json').read_text(encoding='utf-8')
                 page.route('**/assets/oer/libremath.json',lambda route:route.fulfill(status=200,content_type='application/json',body=seed))
+                section('courses')
                 page.locator('#v2300-oer-load').click()
                 page.locator('.v2300-oer-card').first.wait_for()
                 assert page.locator('.v2300-oer-card').count()==3
@@ -338,6 +347,7 @@ try:
                     frame_errors=[]
                     frame_page.on('pageerror',lambda e:frame_errors.append(str(e)))
                     frame_page.goto(base+'?lang=zh-CN#textbook-library')
+                    section('courses',frame_page)
                     frame_page.locator('#v2300-oer-load').click()
                     frame_page.locator('.v2300-oer-card').first.wait_for()
                     frame_page.locator('#v2300-oer-query').fill('凑十法')
@@ -371,6 +381,7 @@ try:
                 assert '回答正确' in lesson.locator('.v2300-open-quiz section').first.inner_text()
                 assert lesson.locator('a[href$="/LICENSE"]').count()==1
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+            section('index')
             platform=page.locator('#v2300-platform-index')
             assert platform.locator('.v2300-platform-card').count()==12
             platform.locator('#v2300-platform-stage').select_option('小学（五•四学制）')
@@ -415,6 +426,7 @@ try:
 
 
             if width==390:
+                section('reader')
                 pdf=page.locator('#v2300-pdf-file')
                 pdf_messages=[]
                 page.on('console',lambda msg:pdf_messages.append(msg.text) if msg.type in ('warning','error') else None)
@@ -478,6 +490,7 @@ try:
                     dict(mirror_metadata,id='sbc-0158',title='Invalid license fixture',source='https://storybookscanada.ca/stories/zh/0158/',license='CC BY-NC 3.0',available=False)]}
                 page.route('**/assets/oer/pdf-mirrors/index.json',lambda route:route.fulfill(json=manifest))
                 page.route('**/assets/oer/pdf-mirrors/sbc-0087.pdf',lambda route:route.fulfill(status=200,content_type='application/pdf',body=mirror_bytes))
+                section('pdf')
                 page.locator('#v2300-mirror-load').click()
                 page.locator('.v2300-mirror-card').first.wait_for()
                 assert page.locator('.v2300-mirror-card').count()==3
@@ -502,6 +515,7 @@ try:
                 page.locator('#v2300-pdf-close').click()
                 assert page.locator('#v2300-pdf-viewport').is_hidden()
                 assert page.locator('#v2300-shelf-pdf-history .lsj-pdf-shelf-card').count()==1
+                section('shelf')
                 assert '第2页' in page.locator('#v2300-shelf-pdf-history').inner_text()
                 page.locator('#v2300-shelf-pdf-history .lsj-pdf-shelf-card button').click()
                 page.wait_for_function("document.querySelector('#v2300-pdf-status').textContent.includes('第 2 页')",timeout=60000)
@@ -512,11 +526,14 @@ try:
                 assert page.locator('#v2300-shelf-pdf-history .lsj-pdf-shelf-card').count()==0
                 page.locator('#v2300-pdf-close').click()
                 assert page.locator('#v2300-pdf-viewport').is_hidden()
+                section('pdf')
                 page.locator('.v2300-mirror-read').click()
                 page.wait_for_function("document.querySelector('#v2300-pdf-status').textContent.includes('第 1 页')",timeout=60000)
                 page.locator('#v2300-pdf-close').click()
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
             assert page.locator('#portal-nav a[href="#language-learning"]').get_attribute('aria-current')=='page'
+            section('catalog')
+            if width<=760:page.locator('.library-filter-toggle').click()
             page.locator('#v2300-reader-only').check()
             assert page.locator('.v2300-count').inner_text().startswith('256 / 327')
             first=page.locator('.v2300-book[data-book-id="1-upper-ethics-pep"]')
@@ -576,6 +593,7 @@ try:
             page.locator('#v2300-progress-clear').click()
             assert page.locator('.v2300-recent-book').count()==0
             page.locator('#v2300-detail-close').click()
+            if width<=760:page.locator('.library-filter-toggle').click()
             page.locator('#v2300-scheme').select_option('63')
             page.locator('#v2300-grade').select_option('7')
             page.locator('#v2300-term').select_option('lower')
@@ -611,6 +629,7 @@ try:
             page.goto(base+'?lang=zh-CN#releases')
             entries=page.locator('.release-entry')
             assert '智能个人生活中心' in entries.first.inner_text()
+            page.locator('.archive-controls button').click()
             # Locate historic releases by version; preserve coverage after adding new ones.
             for version, expected in [('1.23.3','学习管理'),('1.23.2','254'),('1.23.1','211'),('1.23.0','1054'),('1.23.0','143')]:
                 assert expected in entries.filter(has_text=version).first.inner_text(),(version,expected)

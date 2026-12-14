@@ -51,7 +51,14 @@ function v141DirectoryOverview(){
   a.href='#apps-'+id;
   a.append(el('small','',String(counts.get(id)||0)));tiles.append(a);
  }
- more.append(el('summary','v141-other-title',moreLabel+' · '+groups.length),tiles);
+ const summary=el('summary','v141-other-title');
+ const action=el('span','');
+ const sync=()=>{action.textContent=more.open
+  ?v172L(['收起','閉じる','Collapse','접기','Thu gọn','ခေါက်ရန်'])
+  :v172L(['展开','開く','Expand','펼치기','Mở rộng','ချဲ့ရန်']);};
+ sync();more.addEventListener('toggle',sync);
+ summary.append(document.createTextNode(moreLabel),el('span','category-count',String(groups.length)),action);
+ more.append(summary,tiles);
  hub.append(head,grid,more);return hub;
 }
 ls13Hub=v141DirectoryOverview;

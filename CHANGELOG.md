@@ -1,5 +1,14 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.24.1 — Streamlined navigation and interaction
+
+- Remove redundant home destinations. Emphasize the expandable category directory and compress the shared footer.
+- Start with 12 resources or dictionary entries. Add category shortcuts, dictionary favorites, multi-term search, expandable definitions and incremental results.
+- Separate the textbook library into eight views while retaining the current reader and the shelf. Keep dropdown choices in the current tab and retain existing per-book progress.
+- Show the latest three releases, with searchable archive groups and a single expand action.
+- Add opt-in homepage task counts and up to three non-duplicate shortcuts. Show recent links in the personal overview and allow completion and undo from its agenda.
+- Unify keyboard focus, selected controls, spacing and reduced-motion support across the seven themes.
+
 ## v1.24.0 — Smart Personal Life Center
 
 - Extend the redesign to topic pages, static reading pages and language entry points. Add on-demand resource previews, illustrated headers and responsive section navigation.

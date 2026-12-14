@@ -110,7 +110,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: ui-review-v1.24.0
+          name: ui-review-v1.24.1
           path: |
             ui-review/**/*.png
             ui-review/interior/audit.json
