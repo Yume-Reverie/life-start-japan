@@ -1,5 +1,11 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.23.2 — Personal Workspaces & Textbook Catalog Expansion
+
+- Personal management now has seven navigation entries with independent task, residence-expiry, work-hour and tools/backup views; existing local records remain compatible.
+- Expand explicit edition aliases to 254 adoption records with volume candidates; correct exclusion of supplementary workbooks. Add 28 publisher-listed Shandong Education Press details, including 18 observed detail pages. These are not verified free full-text editions.
+- Generate original subject-coded metadata covers; extend structural audit to 1245 distinct links and allow bounded checks by source type.
+
 ## v1.23.1 — Reading Access & Interior Refinements
 
 - Prioritize national platform and Kebiao volume candidates over publisher fallback URLs (including user-reported 403). Match 211 adoption records; 13 have multiple possible editions, and two more records have publisher-only fallbacks. Distinguish school systems; metadata matching does not verify accessibility.
