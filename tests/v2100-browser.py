@@ -609,10 +609,11 @@ try:
             assert page.locator('#ds-quick-slot a[href="#tools-han"]').count()==1
             assert page.locator('#ds-quick-slot a[href="#extra-tools-renewal"]').count()==0
             page.goto(base+'?lang=zh-CN#releases')
-            assert '254' in page.locator('.release-entry').first.inner_text()
-            assert '211' in page.locator('.release-entry').nth(1).inner_text()
-            assert '1054' in page.locator('.release-entry').nth(2).inner_text()
-            assert '143' in page.locator('.release-entry').nth(2).inner_text()
+            assert '学习管理' in page.locator('.release-entry').first.inner_text()
+            assert '254' in page.locator('.release-entry').nth(1).inner_text()
+            assert '211' in page.locator('.release-entry').nth(2).inner_text()
+            assert '1054' in page.locator('.release-entry').nth(3).inner_text()
+            assert '143' in page.locator('.release-entry').nth(3).inner_text()
             page.goto(base+'?lang=zh-CN#privacy-policy')
             keys=['lsj-textbook-progress-v1','lsj-textbook-official-links-v1','lsj-open-pdf-progress-v1']
             page.evaluate("(keys)=>keys.forEach(k=>localStorage.setItem(k,'{}'))",keys)
