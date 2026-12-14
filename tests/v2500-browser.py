@@ -2,8 +2,19 @@
 import http.server, os, pathlib, threading, functools
 from playwright.sync_api import sync_playwright
 root = pathlib.Path(__file__).resolve().parents[1]
+deny_bundles = threading.Event()
+denied = []
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
+    def do_GET(self):
+        path = self.path.partition('?')[0]
+        if deny_bundles.is_set() and path in {
+            '/v2100-poems.js', '/v2300-textbooks.js', '/v2500-verses.js', '/v2500-readings.js'
+        }:
+            denied.append(path)
+            self.send_error(503, 'Dataset unavailable during offline test')
+            return
+        super().do_GET()
     def log_message(self, *args): pass
     def copyfile(self, *args):
         try: super().copyfile(*args)
@@ -117,11 +128,15 @@ def offline(browser, errors):
     cached=r"""async()=> (await Promise.all((await caches.keys()).map(async n=>(await (await caches.open(n)).keys())
         .filter(r=>/v(2100-poems|2300-textbooks|2500-verses|2500-readings)\.js/.test(r.url)).map(r=>r.url)))).flat()"""
     assert not p.evaluate(cached)
-    context.set_offline(True)
-    p.goto(base+'zh-CN#classical-poetry')
+    # Browser offline emulation may leave the worker connected to localhost.
+    # Fail the first request at the origin and verify the actual failure before retrying.
+    deny_bundles.set()
+    p.evaluate("location.hash='classical-poetry'")
     retry=p.locator('#v15-page button',has_text='重新加载')
-    retry.wait_for(timeout=9000)
-    context.set_offline(False)
+    retry.wait_for()
+    assert '/v2100-poems.js' in denied and not p.evaluate(cached), denied
+    denied.clear()
+    deny_bundles.clear()
     retry.click()
     p.locator('.v2100-detail').wait_for()
     p.evaluate("()=>Promise.all([V25Data.load('lines'),V25Data.load('lines'),V25Data.load('books')])")
@@ -131,6 +146,8 @@ def offline(browser, errors):
         p.wait_for_function("V25Data.loaded('readings')")
         assert len(p.evaluate(cached))==4
         p.locator('#reading-mode').select_option('off')
+    # Turn off the browser network and also refuse all origin bundle requests.
+    deny_bundles.set()
     context.set_offline(True)
     p.reload()
     p.locator('.v2100-detail').wait_for()
@@ -138,6 +155,7 @@ def offline(browser, errors):
     p.locator('[data-search-key="poem:quiet-night"]').wait_for()
     p.goto(base+'zh-CN#textbook-library')
     p.locator('.v2300-book').first.wait_for()
+    assert not denied, denied
     context.close()
     print('Deferred downloads, first-use retry and offline reopening passed',flush=True)
 
