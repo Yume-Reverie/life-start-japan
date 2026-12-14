@@ -2,6 +2,16 @@ name: Textbook external link audit
 on:
   workflow_dispatch:
     inputs:
+      source_type:
+        description: Link source type (offset is relative to this source)
+        type: choice
+        default: all
+        options:
+          - all
+          - official
+          - kebiao
+          - publisher
+          - publisher-catalog
       offset:
         description: Start position in the distinct-link inventory (0-based)
         type: number
@@ -26,9 +36,10 @@ jobs:
           node-version: '22'
       - name: Check structure and bounded HTTP reachability
         env:
+          SOURCE_TYPE: ${{ inputs.source_type }}
           OFFSET: ${{ inputs.offset }}
           LIMIT: ${{ inputs.limit }}
-        run: node scripts/audit-textbook-links.cjs --network --offset "$OFFSET" --limit "$LIMIT" --output ui-review/textbook-links.json
+        run: node scripts/audit-textbook-links.cjs --network --type "$SOURCE_TYPE" --offset "$OFFSET" --limit "$LIMIT" --output ui-review/textbook-links.json
       - uses: actions/upload-artifact@v6
         with:
           name: textbook-link-audit
