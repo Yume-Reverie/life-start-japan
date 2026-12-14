@@ -19,11 +19,14 @@ try:
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(base+'?lang=zh-CN#home')
         def desktop():
+            page.locator('header:not(.v2020-mobile-header) .languages > #locale-select').wait_for()
             page.locator('.languages .reading-controls #reading-mode').wait_for()
             assert page.locator('#reading-mode').count()==1
             assert page.evaluate("""()=>{const r=document.querySelector('.languages .reading-controls');return r.nextElementSibling?.id==='locale-select'}""")
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
         def mobile():
+            # Media query callbacks run on the next frame, after set_viewport_size returns.
+            page.locator('header.v2020-mobile-header > #locale-select + #v1401-global-search').wait_for()
             page.locator('header .languages > .reading-controls #reading-mode').wait_for()
             assert page.locator('header > #locale-select + #v1401-global-search').count()==1
             assert page.locator('header .languages > .reading-controls:first-child').count()==1

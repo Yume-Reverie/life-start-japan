@@ -102,6 +102,7 @@ jobs:
           python3 tests/v2000-browser.py
           python3 tests/v2020-browser.py
           python3 tests/v2100-browser.py
+          python3 tests/v2400-browser.py
       - name: Interior route screenshot audit
         if: ${{ !cancelled() && (steps.browser_smoke.outcome == 'success' || steps.browser_smoke.outcome == 'failure') }}
         run: python3 tests/v2300-ui-audit.py
@@ -109,7 +110,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: ui-review-v1.23.3
+          name: ui-review-v1.24.0
           path: |
             ui-review/**/*.png
             ui-review/interior/audit.json

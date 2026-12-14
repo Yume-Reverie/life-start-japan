@@ -1,4 +1,4 @@
-import tempfile, pathlib,json,subprocess,shutil
+import sys, tempfile, pathlib,json,subprocess,shutil
 script=pathlib.Path(__file__).resolve().parent.parent/'scripts/build-offline-catalog.py'
 with tempfile.TemporaryDirectory() as t:
  p=pathlib.Path(t);(p/'version.json').write_text('{"version":"1.6.2"}')
@@ -8,5 +8,5 @@ with tempfile.TemporaryDirectory() as t:
  write('assets/han/unihan-index.js',{'count':1,'shards':['66'],'guangyunSha256':'test'},True);write('assets/han/unihan-66.js',{'明':{}},True)
  write('assets/han-extra/index.js',{'count':1,'shards':['66'],'buildId':'test-v'},True);write('assets/han-extra/extra-66.js',{'明':{}},True)
  write('assets/han-baxter/index.js',{'count':1,'shards':['66'],'guangyunSha256':'test'},True);write('assets/han-baxter/baxter-66.js',{'明':['mjaeng']},True)
- subprocess.run(['python3',str(script),t],check=True);c=json.loads((p/'offline-catalog.json').read_text());assert [x['id'] for x in c['packs']]==['postal','han','extra','baxter'];assert c['packs'][2]['files'][0]['url'].endswith('?v=test-v');assert all(len(f['sha256'])==64 for x in c['packs'] for f in x['files']);print('four dataset manifests, shard URL versions and SHA passed')
- (p/'assets/han-extra/extra-66.js').unlink();assert subprocess.run(['python3',str(script),t],capture_output=True).returncode!=0;print('missing shard correctly rejected')
+ subprocess.run([sys.executable,str(script),t],check=True);c=json.loads((p/'offline-catalog.json').read_text());assert [x['id'] for x in c['packs']]==['postal','han','extra','baxter'];assert c['packs'][2]['files'][0]['url'].endswith('?v=test-v');assert all(len(f['sha256'])==64 for x in c['packs'] for f in x['files']);print('four dataset manifests, shard URL versions and SHA passed')
+ (p/'assets/han-extra/extra-66.js').unlink();assert subprocess.run([sys.executable,str(script),t],capture_output=True).returncode!=0;print('missing shard correctly rejected')

@@ -2,6 +2,10 @@
 // Unified navigation over existing route views and storage; no data migration.
 V15_ROUTES.push(['life-journey','生活导航','生活ナビ','Life journey'],['language-learning','语言学习','ことば・日本語','Language learning']);
 const V1700_TX={
+ calendar24:['日程','カレンダー','Calendar','일정','Lịch','ပြက္ခဒိန်'],
+ finance24:['收支','家計','Finance','가계부','Tài chính','ငွေစာရင်း'],
+ safety24:['防灾','防災','Preparedness','재난 대비','Phòng thiên tai','ဘေးအန္တရာယ်'],
+ tools24:['我的工具','マイツール','My tools','내 도구','Công cụ của tôi','ကိရိယာများ'],
  journey:['生活导航','生活ナビ','Life journey','생활 안내','Hướng dẫn cuộc sống','နေထိုင်မှု လမ်းညွှန်'],
  title:['日本生活导航','日本の生活ナビ','Your life in Japan','일본 생활 안내','Hướng dẫn sống tại Nhật','ဂျပန် နေထိုင်မှု လမ်းညွှန်'],
  desc:['从来日准备到长期生活，找到适合自己的下一步。','来日前の準備から長期の暮らしまで、自分に合う次の一歩を。','Find your next step, from arrival preparation to long-term life.','입국 준비부터 장기 생활까지 다음 단계를 찾아보세요.','Tìm bước tiếp theo từ chuẩn bị đến sinh sống lâu dài.','မရောက်မီ ပြင်ဆင်မှုမှ ရေရှည်နေထိုင်မှုအထိ လမ်းညွှန်။'],
@@ -40,14 +44,18 @@ Object.assign(V1700_TX,{
  personalTasks:['待办与重要日期','予定・重要日','Tasks & dates','할 일과 중요 날짜','Việc cần làm và ngày quan trọng','လုပ်စရာနှင့် အရေးကြီးရက်များ'],
  personalExpiry:['在留期限','在留期限','Residence expiry','체류 기한','Thời hạn lưu trú','နေထိုင်ခွင့် သက်တမ်း'],
  personalHours:['兼职工时记录','勤務時間の記録','Work-hour log','근무시간 기록','Ghi giờ làm','အလုပ်ချိန် မှတ်တမ်း'],
- personalSettings:['工具与备份','機能・バックアップ','Tools & backup','도구와 백업','Công cụ và sao lưu','ကိရိယာနှင့် အရန်သိမ်းခြင်း']
+ personalSettings:['设置与备份','設定・バックアップ','Settings & backup','설정 및 백업','Cài đặt và sao lưu','ဆက်တင်နှင့် အရန်သိမ်းခြင်း']
 });
 V1700_TX.personalLearning=['学习管理','学習管理','Learning','학습 관리','Quản lý học tập','သင်ယူမှု စီမံခြင်း'];
 const V2330_MODULES=Object.freeze([
  {route:'my-life',label:'overview',icon:'home',kind:'overview'},
+ {route:'my-life-calendar',label:'calendar24',icon:'planner',kind:'calendar',panel:'life-calendar'},
  {route:'my-life-tasks',label:'personalTasks',icon:'planner',kind:'tasks',panel:'v1700-tasks'},
  {route:'my-life-expiry',label:'personalExpiry',icon:'admin',kind:'expiry',panel:'v15-expiry'},
  {route:'my-life-hours',label:'personalHours',icon:'work',kind:'hours',panel:'v15-hours'},
+ {route:'my-life-finance',label:'finance24',icon:'tools',kind:'finance',panel:'life-finance'},
+ {route:'my-life-safety',label:'safety24',icon:'help',kind:'safety',panel:'life-safety'},
+ {route:'my-life-tools',label:'tools24',icon:'tools',kind:'toolbox',panel:'life-toolbox'},
  {route:'smart-life',label:'management',icon:'tools',kind:'budget'},
  {route:'my-life-learning',label:'personalLearning',icon:'words',kind:'learning',panel:'v2330-learning'},
  {route:'favorites',label:'favorites',icon:'favorites',kind:'favorites'},
@@ -107,7 +115,12 @@ function v1700Hub(root,lang){
 function v1700Personal(root){const m=root.querySelector('.v15-metrics');if(page==='my-life'&&m){const s=v15State.smart,bal=s.income==null||s.variable==null?'—':'¥'+(s.income-s.variable-s.costs.reduce((a,c)=>a+c.amount,0)).toLocaleString('ja-JP');for(const [k,v,r] of [['pending',String(v15State.tasks.filter(t=>!t.done).length),'my-life'],['budget',bal,'smart-life']]){const a=el('a','v15-metric');a.href='#'+r;a.append(el('span','muted',v1700L(k)),el('strong','',v));if(r==='my-life')a.href='#my-life-tasks';m.append(a);}const box=root.querySelector('.v1400-dashboard');if(box)box.replaceChildren(el('h2','',v1700L('journey')),v15A('life-journey',v1700L('overview')),v15A('life-check',v1700L('check')),v15A('planner',v1700L('roadmap')),v15A('smart-life',v1700L('management')));}else if(page==='smart-life'){const h=root.querySelector('h1');if(h)h.textContent=v1700L('personalTitle')+' · '+v1700L('management');}}
 const v1700RenderOld=v15Render;
 v15Render=function(){v1700RenderOld();const root=$('v15-page');if(!root)return;if(['life-journey','language-learning'].includes(page)){root.replaceChildren();v1700Hub(root,page==='language-learning');}else if(['my-life','smart-life'].includes(page))v1700Personal(root);v1700CenterNav();};
-function v1700CenterNav(){document.querySelectorAll('.v1700-subnav').forEach(n=>n.remove());const g=v1700Group();let root;if(page==='planner')root=$('planner');else if(page==='guide')root=$('career-entry-slot');else if(page==='words')root=$('life-tools');else if(page==='phrases')root=$('phrase-page');else if(page==='favorites')root=$('saved-page');else if(page==='housing-guide')root=$('housing-page');else if(page.startsWith('career-'))root=$('career-page');else if(page==='family-school')root=$('family-school-page');else if(page.startsWith('support-'))root=$('support-page');else if([...V1700_J,...V1700_P,...V1700_LANG].some(x=>x[0]===page))root=$('v15-page');if(!root)return;const items=g==='life-journey'?V1700_J:g==='my-life'?V2320_PERSONAL_TABS:V1700_LANG;const nav=el('nav','v1700-subnav');nav.setAttribute('aria-label',v1700L(g==='life-journey'?'journey':g==='my-life'?'personal':'language'));for(const [r,k,i] of items)nav.append(v1700NavLink(r,k,i,'v1700-tab',r===(g==='my-life'?v2320PersonalRoute():page)));root.prepend(nav);if(activeLocale()==='zh-Hant')translateTraditionalDOM(root);}
+function v1700CenterNav(){document.querySelectorAll('.v1700-subnav').forEach(n=>n.remove());const g=v1700Group();let root;if(page==='planner')root=$('planner');else if(page==='guide')root=$('career-entry-slot');else if(page==='words')root=$('life-tools');else if(page==='phrases')root=$('phrase-page');else if(page==='favorites')root=$('saved-page');else if(page==='housing-guide')root=$('housing-page');else if(page.startsWith('career-'))root=$('career-page');else if(page==='family-school')root=$('family-school-page');else if(page.startsWith('support-'))root=$('support-page');else if([...V1700_J,...V1700_P,...V1700_LANG].some(x=>x[0]===page))root=$('v15-page');if(!root)return;const items=g==='life-journey'?V1700_J:g==='my-life'?V2320_PERSONAL_TABS:V1700_LANG;const nav=el('nav','v1700-subnav');nav.setAttribute('aria-label',v1700L(g==='life-journey'?'journey':g==='my-life'?'personal':'language'));for(const [r,k,i] of items)nav.append(v1700NavLink(r,k,i,'v1700-tab',r===(g==='my-life'?v2320PersonalRoute():page)));root.prepend(nav);
+ if(g==='my-life')requestAnimationFrame(()=>{
+   const current=nav.querySelector('[aria-current]');
+   if(current&&nav.scrollWidth>nav.clientWidth)nav.scrollLeft+=current.getBoundingClientRect().left-nav.getBoundingClientRect().left-5;
+ });
+ if(activeLocale()==='zh-Hant')translateTraditionalDOM(root);}
 const v1700DialogOld=v1401Dialog;
 v1401Dialog=function(){v1700DialogOld();const d=$('v1401-search-dialog');if(!d||d.open)return;const title=$('v1401-dialog-title'),form=d.querySelector('.v1401-dialog-form'),input=$('v1401-dialog-query'),links=d.querySelector('.v1401-dialog-links');title.textContent=v1700L('needs');const area=el('section','v1700-search-explore'),cats=el('div','v1700-cats'),qs=el('div','v1700-questions'),results=el('div','v1700-suggestions');results.hidden=true;results.setAttribute('aria-live','polite');area.append(el('h3','',v1700L('categories')),cats,qs);const groups=[...V1400_NEEDS,['region','home','local-life',[]]];let sel='',timer=0;
  function submit(q){input.value=q;form.requestSubmit();}
@@ -119,4 +132,4 @@ v1401Dialog=function(){v1700DialogOld();const d=$('v1401-search-dialog');if(!d||
  input.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(suggest,120);});input.addEventListener('keydown',ev=>{if(ev.key==='ArrowDown'&&input.value.trim()){const first=results.querySelector('button');if(first){ev.preventDefault();first.focus();}}});d.v1700Refresh=suggest;const a=v15A('life-journey',v1700L('journey'));a.onclick=v1401Close;links.prepend(a);if(activeLocale()==='zh-Hant')translateTraditionalDOM(d);};
 const v1700OpenOld=v1401Open;v1401Open=function(){const d=$('v1401-search-dialog');if(d?.open)return;v1700OpenOld();if(d?.open){if(page!=='search')$('v1401-dialog-query').value='';d.v1700Refresh?.();}};
 const v1700ChromeOld=renderReleaseChrome;
-renderReleaseChrome=function(){v1700ChromeOld();const f=$('site-search-form');f.hidden=page!=='search';if(page!=='home'&&f.parentElement!==document.querySelector('.portal-utilities'))document.querySelector('.portal-utilities').append(f);v1700Nav();v1700CenterNav();};
+renderReleaseChrome=function(){v1700ChromeOld();const f=$('site-search-form');f.hidden=page!=='search';if(page!=='home'&&f.parentElement!==document.querySelector('.portal-utilities'))document.querySelector('.portal-utilities').append(f);v1700Nav();if(page!=='my-life')v1700CenterNav();};

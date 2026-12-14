@@ -1,5 +1,12 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.24.0 — Smart Personal Life Center
+
+- Add a configurable overview, a shared monthly and weekly agenda, and opt-in reminders visible while browsing.
+- Connect residence preparation, work logs, editable income estimates, categorized entries, spending trends, preparedness checks and reading goals.
+- Keep existing routes and storage keys. Accept v1 backups and include reading metadata in v2 exports.
+- Improve shared navigation, keyboard focus, motion preferences and compact layouts. Extend browser tests to exercise the new workflows.
+
 ## v1.23.3 — Interaction Refinements & Personal Workspace Foundation
 
 - Use a personal-module registry and render management forms only for the active workspace; keep existing local storage and backup formats.
