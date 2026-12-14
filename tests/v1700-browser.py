@@ -126,6 +126,20 @@ try:
             assert page.locator('#v1700-tasks').count()==0
             assert page.locator('.v1700-subnav a[aria-current=page]').get_attribute('href')=='#my-life-learning'
             page.reload();page.locator('#v2330-learning').wait_for()
+            # Verify progressive work history against actual saved records, not a mock DOM.
+            page.evaluate("""()=>{const today=v15Today();v15State.hours=Array.from({length:65},(_,i)=>({date:v15Shift(today,-i),minutes:60}));v15Save();}""")
+            page.locator('.v1700-subnav a[href="#my-life-hours"]').click()
+            history=page.locator('.v2330-hours-history')
+            history.wait_for()
+            assert history.locator('.v15-row').count()==30
+            more=page.locator('#v15-hours .v2330-list-controls button')
+            more.click()
+            assert history.locator('.v15-row').count()==60
+            more.click()
+            assert history.locator('.v15-row').count()==65 and more.is_hidden()
+            assert page.evaluate('v15State.hours.length')==65
+            assert page.locator('#v1700-tasks').count()==0 and page.locator('#v15-expiry').count()==0
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),width
             page.locator('.v1700-subnav a[href="#smart-life"]').click()
             page.locator('.v17-number').wait_for();assert '110,000' in page.locator('.v17-number').inner_text()
             assert page.locator('.v18-schedule').is_visible()
