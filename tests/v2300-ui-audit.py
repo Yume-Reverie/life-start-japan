@@ -13,8 +13,8 @@ server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,d
 threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{server.server_port}/'
 report=[]
-focus={'my-life-tasks','my-life-expiry','my-life-hours','my-life-settings','tools','tools-budget','tools-rent','tools-work','tools-deadline','tools-han','tools-name','extra-tools','extra-tools-era','extra-tools-kana','extra-tools-forms','extra-tools-postal','extra-tools-calendar','extra-tools-renewal','textbook-library','money-tools','date-tools','address-tools','document-tools','waste-tools','width-tools','my-life','smart-life','words','phrases','local-life','life-rights','life-events','service-compare','career-study','classical-poetry'}
-representative=('extra-tools-era','tools-han','tools-name','words','phrases','local-life','life-events','life-rights','service-compare','my-life','career-study','classical-poetry','textbook-library')
+focus={'my-life-learning','my-life-tasks','my-life-expiry','my-life-hours','my-life-settings','tools','tools-budget','tools-rent','tools-work','tools-deadline','tools-han','tools-name','extra-tools','extra-tools-era','extra-tools-kana','extra-tools-forms','extra-tools-postal','extra-tools-calendar','extra-tools-renewal','textbook-library','money-tools','date-tools','address-tools','document-tools','waste-tools','width-tools','my-life','smart-life','words','phrases','local-life','life-rights','life-events','service-compare','career-study','classical-poetry'}
+representative=('extra-tools-era','tools-han','tools-name','words','phrases','local-life','life-events','life-rights','service-compare','my-life','my-life-learning','career-study','classical-poetry','textbook-library')
 def go(page,route):
     page.evaluate("""async route=>{if(location.hash==='#'+route){applyRoute();return;}await new Promise(resolve=>{window.addEventListener('hashchange',resolve,{once:true});location.hash=route;});}""",route)
     page.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
@@ -53,7 +53,7 @@ try:
             print(f'Interior audit: initialized {width}px viewport',flush=True)
             page.locator('#ds-theme-select').select_option('washi')
             page.wait_for_function("document.documentElement.dataset.theme==='washi'")
-            routes=page.evaluate("""()=>[...new Set([...PAGES.map(x=>x[0]),...V15_ROUTES.map(x=>x[0]),...CAREER_ROUTES,...PROJECT_PAGES.map(x=>x[0]),'search','housing-guide','family-school','extra-tools','my-life-tasks','my-life-expiry','my-life-hours','my-life-settings',...Array.from({length:5},(_,i)=>'support-'+i),...V141_TOOLS.map(x=>'extra-tools-'+x[0]),...V161_PRIMARY.map(x=>'tools-'+x[0]),...LS13_GROUPS.map(x=>'apps-'+x[0]),...V15_GUIDES.map(x=>'knowledge-'+x[1]).filter(x=>/^knowledge-[a-z]+$/.test(x))])]""")
+            routes=page.evaluate("""()=>[...new Set([...PAGES.map(x=>x[0]),...V15_ROUTES.map(x=>x[0]),...CAREER_ROUTES,...PROJECT_PAGES.map(x=>x[0]),'search','housing-guide','family-school','extra-tools','my-life-tasks','my-life-expiry','my-life-hours','my-life-settings','my-life-learning',...Array.from({length:5},(_,i)=>'support-'+i),...V141_TOOLS.map(x=>'extra-tools-'+x[0]),...V161_PRIMARY.map(x=>'tools-'+x[0]),...LS13_GROUPS.map(x=>'apps-'+x[0]),...V15_GUIDES.map(x=>'knowledge-'+x[1]).filter(x=>/^knowledge-[a-z]+$/.test(x))])]""")
             for route in routes:
                 audit(page,route,width,errors)
             go(page,'extra-tools-era')
@@ -117,9 +117,10 @@ try:
             # v1.23.1: verify density and the reading dialog with actual content.
             go(page,'my-life')
             assert page.locator('.v15-metrics .v15-metric').count()==6
-            assert page.locator('#v15-expiry').is_hidden()
+            assert page.locator('#v15-expiry').count()==0
+            assert page.locator('#v2330-overview').is_visible()
             assert max(page.locator('.v15-metrics .v15-metric').evaluate_all('(nodes)=>nodes.map(n=>n.getBoundingClientRect().height)'))<=120
-            for route,selector in [('my-life-tasks','#v1700-tasks'),('my-life-expiry','#v15-expiry'),('my-life-hours','#v15-hours'),('my-life-settings','#v220-backup')]:
+            for route,selector in [('my-life-tasks','#v1700-tasks'),('my-life-expiry','#v15-expiry'),('my-life-hours','#v15-hours'),('my-life-settings','#v220-backup'),('my-life-learning','#v2330-learning')]:
                 go(page,route)
                 assert page.locator(selector).is_visible()
                 assert page.locator('.v15-metrics').is_hidden()
