@@ -1,6 +1,6 @@
 # LifeStart Japan｜日本生活スタートナビ
 
-**v1.23.1 · Reading Access & Interior Refinements**
+**v1.23.2 · Personal Workspaces & Textbook Catalog Expansion**
 
 **日本生活・学习・工作综合支援平台**  
 日本での暮らし・学び・仕事を支える総合生活ナビ
@@ -24,7 +24,7 @@
 
 ## 运行、发布与隐私
 
-静态 HTML/CSS/JavaScript；使用本地 HTTP 服务验证存储、剪贴板与离线行为。CI 运行 Node.js、Python 与 Chromium 回归测试，成功后才发布到 GitHub Pages。详见 [部署说明](DEPLOY.md) 与 [当前更新说明](V1.23.1-UPDATE.md)。
+静态 HTML/CSS/JavaScript；使用本地 HTTP 服务验证存储、剪贴板与离线行为。CI 运行 Node.js、Python 与 Chromium 回归测试，成功后才发布到 GitHub Pages。详见 [部署说明](DEPLOY.md) 与 [当前更新说明](V1.23.2-UPDATE.md)。
 
 无需账号；个人计划、偏好与收藏留在浏览器。可选 Cloudflare Web Analytics 仅在正式域名发布时启用页面载入统计，不发送个人计划或计算器输入作为自定义事件。外部服务和 GitHub Pages 适用各自隐私规则。详见 [隐私说明](https://lifestartjapan.com/#privacy-policy)。
 
