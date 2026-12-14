@@ -478,3 +478,13 @@ body[data-page=textbook-library] #v15-page .v2310-pdf-upload input[type=file]{fl
  body[data-page=textbook-library] #v15-page .v2310-pdf-upload input[type=file]{flex-basis:100%;width:100%!important}
  body[data-page=textbook-library] #v15-page .v2310-progress-card .v2300-progress-form{grid-template-columns:minmax(0,1fr)}
 }
+
+/* v1.23.2: independent personal workspaces, sharing existing local records. */
+body[data-page=my-life] #v15-page > [hidden]{display:none!important}
+body:is([data-page=my-life],[data-page=smart-life],[data-page=favorites]) .v1700-subnav{flex-wrap:wrap;gap:6px;overflow:visible}
+body:is([data-page=my-life],[data-page=smart-life],[data-page=favorites]) .v1700-subnav .v1700-tab{min-width:0;max-width:100%;min-height:44px;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box}
+body[data-page=my-life] #v15-page[data-personal-workspace]:not([data-personal-workspace=my-life])>.v15-panel{max-width:none;margin:10px 0}
+body[data-page=my-life] #v15-page :is(#v1700-tasks,#v15-hours) form.v15-inline{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end;gap:10px}
+body[data-page=my-life] #v15-page :is(#v1700-tasks,#v15-hours) form.v15-inline>*{min-width:0;max-width:100%}
+body[data-page=my-life] #v15-page :is(#v1700-tasks,#v15-hours) form.v15-inline button{min-height:44px}
+@media(max-width:600px){body[data-page=my-life] #v15-page :is(#v1700-tasks,#v15-hours) form.v15-inline{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}body[data-page=my-life] #v15-page :is(#v1700-tasks,#v15-hours) form.v15-inline>button{grid-column:1/-1}body:is([data-page=my-life],[data-page=smart-life],[data-page=favorites]) .v1700-subnav .v1700-tab{padding:8px 10px;font-size:.85rem}}
