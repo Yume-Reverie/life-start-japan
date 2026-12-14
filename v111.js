@@ -21,7 +21,7 @@ function v2330DisclosureTools(root,selector,anchor,group){
  const update=()=>{const nodes=list();status.textContent=nodes.filter(n=>n.open).length+' / '+nodes.length;open.disabled=!nodes.some(n=>!n.open);close.disabled=!nodes.some(n=>n.open);};
  const open=v15Btn(v111T('展开全部','すべて開く','Expand all','모두 펼치기','Mở tất cả','အားလုံး ဖွင့်ရန်'),()=>{list().forEach(n=>n.open=true);update();});
  const close=v15Btn(v111T('收起全部','すべて閉じる','Collapse all','모두 접기','Thu gọn tất cả','အားလုံး ပိတ်ရန်'),()=>{list().forEach(n=>n.open=false);update();});
- bar.append(open,close,status);anchor.before(bar);const handlers=root.v2330FoldHandlers||(root.v2330FoldHandlers=new Map());const previous=handlers.get(group);if(previous)root.removeEventListener('toggle',previous,true);const handler=e=>{if(e.target.matches?.(selector))update();};handlers.set(group,handler);root.addEventListener('toggle',handler,true);update();
+ bar.append(open,close,status);anchor.before(bar);const handlers=root.v2330FoldHandlers||(root.v2330FoldHandlers=new Map());const previous=handlers.get(group);if(previous)root.removeEventListener('toggle',previous,true);const handler=e=>{if(list().includes(e.target))update();};handlers.set(group,handler);root.addEventListener('toggle',handler,true);update();
 }
 function v111Rights(root){const body=root.querySelector('.v17-rights'),oldNav=root.querySelector(':scope > .v17-card-grid');if(!body||body.querySelector('.v111-fold'))return;
  // Each subject is one disclosure; original IDs and source links remain intact.
