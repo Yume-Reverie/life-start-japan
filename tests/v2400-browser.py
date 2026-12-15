@@ -149,7 +149,7 @@ def exercise(page,width):
     if width==390:
         assert not links.is_visible()
         menu.press('Enter')
-    assert links.is_visible() and links.locator('#project-nav a:visible').count()==8
+    assert links.is_visible() and links.locator('#project-nav a:visible').count()==9
     if q('#seo-surnames-link').count():
         assert q('#seo-surnames-link').get_attribute('href')=='discover/zh-CN/data/surnames.html'
     if width==390:

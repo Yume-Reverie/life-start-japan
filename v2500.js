@@ -171,7 +171,8 @@ const V25Search=(()=>{
    id:m.route,kind:'tool',key:'center:'+m.route,z:v1700L(m.label),j:v1700L(m.label),
    hay:(V1700_TX[m.label]||[]).join(' '),direct:true
   }));
-  const data=[...portalIndex(),...personal,...v26SearchRows()];
+  const help=['使用说明','使い方','User guide','사용 설명서','Hướng dẫn sử dụng','သုံးစွဲနည်း'];
+  const data=[...portalIndex(),...personal,...v26SearchRows(),{id:'how-to-use',key:'help:manual',kind:'knowledge',direct:true,z:v172L(help),translatedTitles:help,hay:help.join(' ')+' 操作手册 功能使用说明 使用說明 help manual'}];
   const names=I18N_LANGS.map(c=>ML[c][8].split('|'));
   index=[];byKey=new Map();
   for(const r of data){

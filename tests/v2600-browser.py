@@ -123,8 +123,16 @@ def run(p):
             go(p,'life-db-'+id)
             geometry(p,(lang,id))
             assert q('.v26-head h1').inner_text().strip()
+            if i>=4:
+                texts=p.evaluate('id=>{const r=V26DB.records.find(x=>x.id===id);const idx={ko:3,vi:4,my:5}[activeLocale()];return [r.steps[idx],...r.materials[idx]]}',id)
+                assert texts==[q('.v26-facts + h2 + p').inner_text(),*q('.v26-plan label span').all_inner_texts()],(lang,id)
         go(p,'releases')
         latest=q('.release-entry').first
+        assert latest.locator('h2').inner_text()=='v1.26.1'
+        coverage=latest.locator('.lsj-locale-list').inner_text()
+        assert ['缅甸语','緬甸語','ミャンマー語','Burmese','미얀마어','Myanmar','မြန်မာ'][i] in coverage
+        assert latest.locator('a[href="#how-to-use"]').count()==1
+        latest=q('.release-entry').nth(1)
         assert latest.locator('h2').inner_text()=='v1.26.0'
         assert latest.locator('a[href="#life-db"]').count()==1
         assert latest.locator('.v26-outlook [data-planned-version]').count()==3
@@ -134,6 +142,29 @@ def run(p):
         assert q('.release-entry:visible').count()==1 and latest.is_visible()
         q('.archive-controls input').fill('1.25.0')
         assert not latest.is_visible()
+        for route in ['schools','about']:
+            go(p,route)
+            assert q('.lsj-locale-list').inner_text()==coverage
+            geometry(p,(lang,route))
+        go(p,'how-to-use')
+        assert q('.usage-topic').count()==50
+        q('.usage-controls input').fill('PWA')
+        assert q('.usage-topic:visible').count()==1
+        q('.usage-controls button').click()
+        assert q('.usage-topic:visible').count()==50
+        q('.usage-guide details').evaluate_all('all=>all.forEach(d=>d.open=true)')
+        geometry(p,(lang,'manual'))
+        assert q('.usage-steps a:visible').count()==50
+        go(p,'disclaimer')
+        assert not q('.usage-guide,.v17-usage').count()
+        go(p,'extra-tools-calendar')
+        q('#ls13-calendar-year').select_option('2027')
+        q('#ls13-calendar-month').select_option('3')
+        assert q('.ls13-day.saturday').count()==4 and q('.ls13-day.sunday').count()==4
+        assert q('.ls13-day.sunday.holiday').count()==1
+        colors=[q('.ls13-day'+suffix).first.evaluate('n=>getComputedStyle(n).backgroundColor') for suffix in ['.saturday','.sunday','[data-date="2027-03-01"]']]
+        assert len(set(colors))==3,(lang,colors)
+        geometry(p,(lang,'calendar'))
     print('Seven themes and locales with all guides at 320px passed',flush=True)
 
 def offline(b,errors):

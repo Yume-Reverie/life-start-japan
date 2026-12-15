@@ -15,9 +15,14 @@ for(const row of records){
  groups.add(group);
  assert(office&&fee&&phrase&&route&&refs.length&&related.length,id);
  assert.equal(title.length,6,id);
- for(const field of [materials,audience,timing,steps])assert.equal(field.length,3,id);
+ for(const field of [materials,audience,timing,steps])assert.equal(field.length,6,id);
  for(const list of [title,audience,timing,steps,...materials])assert(list.every(t=>t.trim()),id);
  assert(materials.every(a=>a.length===materials[0].length&&a.length>=2),id);
+ for(const [i,script] of [[3,/\p{Script=Hangul}/u],[4,/\p{Script=Latin}/u],[5,/\p{Script=Myanmar}/u]]){
+  for(const list of [title,audience,timing,steps,materials.map(items=>items.join(' '))]){
+   assert(script.test(list[i])&&list[i]!==list[2],id+' missing localized guide text '+i);
+  }
+ }
  for(const k of related)assert(ids.has(k)&&k!==id,id+' -> '+k);
  refs.forEach(k=>used.add(k));
 }

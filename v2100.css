@@ -68,8 +68,28 @@ body[data-page=home] #ds-quick-slot .ds-quick-tile{min-height:76px!important;min
 .v2102-calendar-controls button{min-height:44px;flex:0 1 auto}
 .ls13-calendar{grid-template-columns:repeat(7,minmax(0,1fr))!important}
 .ls13-calendar .ls13-day{min-width:0;overflow-wrap:anywhere}
-.ls13-calendar .sunday,.ls13-calendar .holiday{color:var(--ds-accent)}
-.ls13-calendar .saturday{color:#49779b}
+/* Weekends stay distinct from the selected theme and from public holidays. */
+#ls13-tool-calendar{--sat:#145496;--sun:#a52b32;--sat-bg:#deedff;--sun-bg:#fce3e2;--day-today:#116653}
+[data-theme=aurora] #ls13-tool-calendar{--sat:#b0d8ff;--sun:#ffbbb9;--sat-bg:#193954;--sun-bg:#502839;--day-today:#7ae5c0}
+#ls13-tool-calendar .ls13-calendar{gap:clamp(3px,.48vw,7px)}
+#ls13-tool-calendar .ls13-week,#ls13-tool-calendar .ls13-day{text-align:center;border-radius:7px;line-height:1.45}
+#ls13-tool-calendar .ls13-week{padding:5px 0;font-size:clamp(.73rem,2.9vw,.9rem);overflow-wrap:anywhere}
+#ls13-tool-calendar .ls13-day{align-items:center;justify-content:flex-start;min-height:clamp(47px,5vw,70px);padding:6px 2px}
+#ls13-tool-calendar .ls13-day time{font-size:1rem;font-weight:560;font-variant-numeric:tabular-nums;color:inherit}
+#ls13-tool-calendar .ls13-calendar .saturday{background:var(--sat-bg);color:var(--sat)}
+#ls13-tool-calendar .ls13-calendar .sunday,#ls13-tool-calendar .ls13-calendar .holiday:not(.saturday){background:var(--sun-bg);color:var(--sun)}
+#ls13-tool-calendar .ls13-calendar :is(.saturday,.sunday,.holiday) time{font-weight:780}
+#ls13-tool-calendar .ls13-calendar .holiday{border-block-start:3px solid var(--sun)}
+#ls13-tool-calendar .ls13-calendar .holiday small{font-weight:650;color:inherit;font-size:.76rem;line-height:1.35}
+#ls13-tool-calendar .ls13-calendar [aria-current=date]{outline:2px solid var(--day-today);outline-offset:-2px}
+#ls13-tool-calendar .ls13-week-key{display:flex;gap:5px 15px;flex-wrap:wrap;margin-block:10px;font-size:.82rem}
+#ls13-tool-calendar .ls13-week-key span:not([hidden]){display:inline-flex;align-items:center;gap:5px}
+.ls13-week-key span:before{content:"";box-sizing:border-box;width:12px;height:12px;border-radius:3px}
+.ls13-week-key .saturday:before{background:var(--sat-bg);border:1px solid var(--sat)}
+.ls13-week-key .sunday:before{background:var(--sun-bg);border:1px solid var(--sun)}
+.ls13-week-key .holiday:before{border-top:3px solid var(--sun);background:var(--sun-bg)}
+.ls13-week-key .current:before{border:2px solid var(--day-today)}
+@media(forced-colors:active){.ls13-calendar :is(.sunday,.saturday){border:1px solid CanvasText}}
 .v2102-holiday-year{margin:14px 0}
 .v2102-holiday-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:10px 0}
 .v2102-holiday-row{display:flex;gap:8px;align-items:center;padding:7px;border-bottom:1px solid var(--ds-line);font-size:.88rem;min-width:0}

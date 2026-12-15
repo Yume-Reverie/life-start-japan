@@ -50,7 +50,16 @@ const LS13_UI={
  renewal:['在留期限与准备日','在留期限・準備日','Residence deadline','체류 기한','Hạn lưu trú','နေထိုင်ခွင့် သက်တမ်း'],
  emergency:['紧急联络','緊急連絡','Emergency contacts','긴급 연락','Liên hệ khẩn cấp','အရေးပေါ် ဆက်သွယ်ရန်'],
 };
-function ls13L(arr){const l=activeLocale();if(l==='zh-Hant')return traditional(arr[0]);return arr[({zh:0,ja:1,en:2,ko:3,vi:4,my:5})[l]??2]||arr[2];}
+function ls13L(arr){
+ const l=activeLocale();
+ if(l==='zh-Hant')return traditional(arr[0]);
+ const i=({zh:0,ja:1,en:2,ko:3,vi:4,my:5})[l]??2;
+ if(i>2&&(!arr[i]||arr[i]===arr[2])){
+  const local=TEXT_MAP.get(arr[0])?.[i-2];
+  if(local)return local;
+ }
+ return arr[i]||arr[2];
+}
 function ls13T(k){return ls13L(LS13_UI[k]);}
 function ls13Group(g){return LS13_GROUPS.find(x=>x[0]===g);}
 function ls13GroupName(g){return ls13L(ls13Group(g).slice(1,7));}
@@ -178,24 +187,39 @@ function ls13Tools(){if(page!=='extra-tools')return;const root=$('extra-tools-pa
  result.setAttribute('aria-live','polite');resultBox.append(el('span','lsj-result-label',ls13Label('换算结果','変換結果','Conversion result')),result,ls13Copy(()=>result.textContent));era.append(directions,resultBox,el('p','muted',ls13Label('仅支持1873年改用公历以后；按实际年号生效日期验证。','1873年の改暦以後。元号の開始日を考慮します。','Gregorian dates from 1873 only; era boundaries are checked.')));
  const cal=ls13Panel('calendar');{
  const year=el('select'),month=el('select'),calGrid=el('div','ls13-calendar'),annual=el('div','v2102-holiday-list'),bar=el('div','v2102-calendar-controls');
- const now=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'numeric'}).formatToParts(new Date()),currentYear=Number(now.find(x=>x.type==='year').value),currentMonth=Number(now.find(x=>x.type==='month').value);
+ const now=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()),currentDay=Number(now.find(x=>x.type==='day').value),currentYear=Number(now.find(x=>x.type==='year').value),currentMonth=Number(now.find(x=>x.type==='month').value);
  const years=Object.keys(LS13_HOLIDAYS).map(Number).sort((a,b)=>a-b);
  for(const y of years){const o=el('option','',String(y));o.value=String(y);year.append(o);}for(let m=1;m<=12;m++){const o=el('option','',String(m));o.value=String(m);month.append(o);}
  year.id='ls13-calendar-year';month.id='ls13-calendar-month';year.value=String(years.includes(currentYear)?currentYear:years[years.length-1]);month.value=String(currentMonth);
  const prev=el('button','secondary',ls13Label('上个月','前月','Previous month')),next=el('button','secondary',ls13Label('下个月','翌月','Next month')),today=el('button','secondary',ls13Label('本月','今月','This month'));prev.type=next.type=today.type='button';
+ const weekdays=ls13L(['日 一 二 三 四 五 六','日 月 火 水 木 金 土','Sun Mon Tue Wed Thu Fri Sat','일 월 화 수 목 금 토','CN T2 T3 T4 T5 T6 T7','နွေ လာ ဂါ ဟူး တေး ကြာ နေ']).split(' ');
+ const localDate=new Intl.DateTimeFormat(LSJLocale.html(activeLocale()),{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'UTC'});
+ const legend=el('div','ls13-week-key');
+ const todayLabel=ls13L(['今天','今日','Today','오늘','Hôm nay','ယနေ့']);
+ for(const [kind,label] of [
+  ['saturday',ls13L(['周六','土曜日','Saturday','토요일','Thứ Bảy','စနေ'])],
+  ['sunday',ls13L(['周日','日曜日','Sunday','일요일','Chủ nhật','တနင်္ဂနွေ'])],
+  ['holiday',ls13L(['祝日与法定休日','祝日・休日','Public holiday','공휴일','Ngày lễ','ရုံးပိတ်ရက်'])],
+  ['current',todayLabel]
+ ])legend.append(el('span',kind,label));
  const renderCal=()=>{calGrid.replaceChildren();annual.replaceChildren();const y=Number(year.value),m=Number(month.value);if(!LS13_HOLIDAYS[y]||m<1||m>12)return;
  const dates=Object.fromEntries(LS13_HOLIDAYS[y].map((d,i)=>[d,LS13_HOLIDAY_NAMES[i]]));for(const d of LS13_HOLIDAY_EXTRA[y])dates[d]=y===2026&&d==='09-22'?'国民の休日':'振替休日';
- for(const [i,d] of ['日','月','火','水','木','金','土'].entries()){const w=el('strong','ls13-week',d);w.classList.toggle('sunday',i===0);w.classList.toggle('saturday',i===6);calGrid.append(w);}
+ for(const [i,d] of weekdays.entries()){const w=el('strong','ls13-week',d);w.classList.toggle('sunday',i===0);w.classList.toggle('saturday',i===6);calGrid.append(w);}
  const first=new Date(Date.UTC(y,m-1,1)).getUTCDay();for(let i=0;i<first;i++)calGrid.append(el('span','ls13-day blank'));
- for(let d=1;d<=new Date(Date.UTC(y,m,0)).getUTCDate();d++){const key=String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0'),dow=(first+d-1)%7,cell=el('div','ls13-day'+(dates[key]?' holiday':'')+(dow===0?' sunday':dow===6?' saturday':''));cell.dataset.date=y+'-'+key;cell.append(el('strong','',String(d)));if(dates[key]){const name=el('small','',dates[key]);name.lang='ja';cell.append(name);}calGrid.append(cell);}
+ for(let d=1;d<=new Date(Date.UTC(y,m,0)).getUTCDate();d++){const key=String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0'),dow=(first+d-1)%7,cell=el('div','ls13-day'+(dates[key]?' holiday':'')+(dow===0?' sunday':dow===6?' saturday':''));cell.dataset.date=y+'-'+key;
+  const date=el('time','',String(d));date.dateTime=cell.dataset.date;
+  date.setAttribute('aria-label',localDate.format(new Date(Date.UTC(y,m-1,d))));
+  if(d===currentDay&&m===currentMonth&&y===currentYear)cell.setAttribute('aria-current','date');
+  cell.append(date);if(dates[key]){const name=el('small','',dates[key]);name.lang='ja';cell.append(name);}calGrid.append(cell);}
  for(const [d,name] of Object.entries(dates).sort((a,b)=>a[0].localeCompare(b[0]))){const row=el('div','v2102-holiday-row');row.dataset.date=y+'-'+d;const day=el('time','',d.replace('-','/'));day.dateTime=y+'-'+d;const n=el('span','',name);n.lang='ja';row.append(day,n);annual.append(row);}
  prev.disabled=y===years[0]&&m===1;next.disabled=y===years[years.length-1]&&m===12;today.disabled=!years.includes(currentYear);
+  legend.lastChild.hidden=y!==currentYear||m!==currentMonth;
  };
  const shift=delta=>{const d=new Date(Date.UTC(Number(year.value),Number(month.value)-1+delta,1)),y=d.getUTCFullYear();if(!years.includes(y))return;year.value=String(y);month.value=String(d.getUTCMonth()+1);renderCal();};
  prev.onclick=()=>shift(-1);next.onclick=()=>shift(1);today.onclick=()=>{if(!years.includes(currentYear))return;year.value=String(currentYear);month.value=String(currentMonth);renderCal();};year.onchange=month.onchange=renderCal;
  bar.append(ls13Field(ls13Label('年份','年','Year'),year),ls13Field(ls13Label('月份','月','Month'),month),prev,next,today);
  const all=el('details','v2102-holiday-year');all.append(el('summary','',ls13Label('查看全年祝日与法定休日','年間の祝日・休日一覧','All holidays in selected year')),annual);
- cal.append(bar,calGrid,all,link('https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html','内閣府 · 2026–2027 ↗','guide-link'),el('p','muted',ls13Label('内阁府已公布的2026–2027祝日与法定休日；2028年数据预计2027年2月公布。六曜未收录。','内閣府公表の2026～2027年の祝日・休日。2028年分は2027年2月公表予定。六曜は未収録。','Official 2026–2027 holidays. The 2028 list is scheduled for February 2027. Rokuyo is not included.')));renderCal();
+ cal.append(bar,legend,calGrid,all,link('https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html','内閣府 · 2026–2027 ↗','guide-link'),el('p','muted',ls13Label('内阁府已公布的2026–2027祝日与法定休日；2028年数据预计2027年2月公布。六曜未收录。','内閣府公表の2026～2027年の祝日・休日。2028年分は2027年2月公表予定。六曜は未収録。','Official 2026–2027 holidays. The 2028 list is scheduled for February 2027. Rokuyo is not included.')));renderCal();
  }
  const postal=ls13Panel('postal'),pi=ls13Input(),po=el('div','ls13-result');pi.maxLength=8;pi.inputMode='numeric';pi.placeholder='100-0001';const file=ls13Input('file');file.accept='.csv,text/csv';let postalData=null;file.onchange=async()=>{try{const f=file.files[0];if(!f||f.size>50*1024*1024)throw Error();postalData=new Map();for(const line of (await f.text()).split(/\r?\n/)){const c=ls13CSV(line);if(c.length>=9&&/^\d{7}$/.test(c[2])){const v=c.slice(6,9).join(' ');postalData.set(c[2],[...(postalData.get(c[2])||[]),v]);}}po.textContent=postalData.size.toLocaleString()+' postal codes';}catch{postalData=null;po.textContent=ls13Label('无法读取UTF-8 CSV','UTF-8 CSVを読めません','Cannot read UTF-8 CSV');}};const postalLookup=async()=>{const q=pi.value.normalize('NFKC').replace(/[-\s]/g,'');if(!/^\d{7}$/.test(q)){po.textContent=ls13Label('请输入7位邮编','7桁の郵便番号を入力','Enter seven digits');return;}try{let rows=postalData?.get(q);if(!postalData){const r=await fetch('assets/postal/'+q.slice(0,3)+'.json');if(!r.ok)throw Error();rows=(await r.json())[q];}po.textContent=rows?.join('\n')||ls13Label('未找到，请到日本邮便核实','見つかりません。日本郵便で確認','No result; check Japan Post');}catch{po.textContent=ls13Label('全国数据尚未安装，请导入CSV或使用官方查询。','全国データ未導入。CSVまたは公式検索を利用。','National data not installed. Import CSV or use the official lookup.');}};postal.lookupCode=code=>{pi.value=code;return postalLookup();};postal.append(ls13Field('〒',pi),ls13Button(ls13Label('查询','検索','Search'),postalLookup),po,ls13Copy(()=>po.textContent),link('https://www.post.japanpost.jp/zipcode/','日本郵便 郵便番号検索 ↗','guide-link'),link('https://www.post.japanpost.jp/service/search/zipcode/download/utf-zip.html','日本郵便 UTF-8 CSV ↗','guide-link'),ls13Field(ls13Label('可选：导入解压后的官方UTF-8 CSV（仅本地）','任意：公式UTF-8 CSVを解凍して読み込む','Optional: import extracted official UTF-8 CSV (local only)'),file));
  const forms=ls13Panel('forms'),fi=el('textarea'),fo=el('div','ls13-result');fi.rows=3;fi.placeholder='学國夢緣';forms.append(ls13Field(ls13Label('输入汉字','漢字を入力','Enter Han characters'),fi),ls13Button(ls13Label('查询字形','字形を検索','Compare forms'),async()=>{const chars=Array.from(fi.value).filter(isHan).slice(0,32);fo.textContent='…';try{await hanLoad();const entries=await Promise.all(chars.map(hanData));fo.replaceChildren();for(const d of entries){const row=el('div','ls13-form-row');for(const [label,value,lang] of [['原字',d.c,hanGlyphLang()],['简体',d.simp,'zh-CN'],['繁體',d.trad,'zh-Hant'],['日本',d.japan,'ja']]){const v=el('div');v.append(el('small','',label));const t=el('strong','',Array.isArray(value)?value.join(' / ')||'—':value);t.lang=lang;t.dataset.hanValue='true';v.append(t);row.append(v);}fo.append(row);}if(!entries.length)fo.textContent='—';}catch{fo.textContent=ls13Label('字库加载失败','データの読み込み失敗','Unable to load Han data');}}),fo,ls13ToolLink('han','漢字音比較'),el('p','muted',ls13Label('逐字候选，并非语境化全文翻译。','文字単位の候補であり、文脈に基づく変換ではありません。','Character candidates, not contextual text conversion.')));

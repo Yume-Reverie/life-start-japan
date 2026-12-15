@@ -1,5 +1,11 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.26.1 — 界面语言与祝日日历
+
+- 使用说明与免责声明分为独立页面。使用说明提供 50 个可检索的功能主题与直达链接。\n- 版本记录、关于项目、学校及教育机构列出七种界面语言，分别为简体中文、繁体中文、日语、英语、韩语、越南语、缅甸语。
+- 为全部 33 项办事指南补齐韩语、越南语、缅甸语的办理说明与清单。保留窗口日语及官方资料原名。改进常用工具、个人中心和页脚翻译。
+- 日本祝日日历突出周六、周日、祝日和今天，优化手机端翻月按钮。
+
 ## v1.26.0 — Japan Life Database
 
 - Add 33 guides covering resident registration, immigration, health insurance, pensions, taxes, certificates, work, housing and families. Link each guide to public sources, local guidance and related procedures.

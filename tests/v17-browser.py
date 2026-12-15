@@ -24,7 +24,12 @@ def exercise(ctx,url):
     assert page.evaluate('v15Normalize(JSON.parse(JSON.stringify(v15State))).smart.costs[0].amount')==65000
     go('life-rights','ja');assert page.locator('.v17-document').count()==12;page.locator('#reading-mode').select_option('hira');page.wait_for_function('document.querySelectorAll("#v15-page ruby").length>10');page.locator('#reading-mode').select_option('kata');assert page.locator('#v15-page rt').first.inner_text();page.locator('#reading-mode').select_option('off');assert page.locator('#v15-page ruby').count()==0
     go('site-health');assert page.locator('.v17-health .v17-metric').count()==4
-    go('disclaimer');assert 'PWA' in page.locator('.v17-usage').inner_text()
+    go('disclaimer');assert not page.locator('.usage-guide,.v17-usage').count()
+    assert page.locator('#project-page h1').inner_text()=='免责声明'
+    go('how-to-use');assert page.locator('.usage-topic').count()==50
+    page.locator('.usage-controls input').fill('PWA')
+    page.locator('.usage-topic:visible summary').first.click()
+    assert 'PWA' in page.locator('.usage-topic[open]').inner_text()
     go('home');assert page.locator('.v1700-journey').count()==1;assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
     assert not errs,errs;page.close()
 if __name__=='__main__':

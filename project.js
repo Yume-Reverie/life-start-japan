@@ -1,9 +1,10 @@
 'use strict';
 // Project information is separate from the study guides. Optional aggregate web analytics is configured only at publication.
-const PROJECT_PAGES=[['about','关于项目','プロジェクトについて'],['schools','学校及教育机构','学校関係者の方へ'],['privacy-policy','隐私说明','プライバシーについて'],['disclaimer','使用说明与免责声明','利用上の注意'],['feedback','意见反馈','ご意見・情報提供'],['releases','版本记录','更新履歴'],['install-app','安装应用与离线','アプリ・オフライン'],['site-health','网站状态','サイト・データ状況']];
-const LSJ_VERSION='1.26.0';
+const PROJECT_PAGES=[['about','关于项目','プロジェクトについて'],['schools','学校及教育机构','学校関係者の方へ'],['privacy-policy','隐私说明','プライバシーについて'],['how-to-use','功能使用说明','使い方'],['disclaimer','免责声明','免責事項'],['feedback','意见反馈','ご意見・情報提供'],['releases','版本记录','更新履歴'],['install-app','安装应用与离线','アプリ・オフライン'],['site-health','网站状态','サイト・データ状況']];
+const LSJ_VERSION='1.26.1';
 const RELEASES=[
-[LSJ_VERSION,'日本生活数据库新增 33 项办事指南，支持按用途选证明、核对官方来源和准备材料、添加个人日程。7 个地区可直达住民票、税务和国保页面。','日本生活データベースに33件の手続きガイドを追加。証明書選び、提出物と出典の確認、予定登録に対応。7自治体の住民票・税・国保ページへ直接移動できます。'],
+[LSJ_VERSION,'新增 50 个功能使用主题，使用说明与免责声明分开。补全日本生活数据库 33 项指南的韩语、越南语和缅甸语内容，改进常用工具、个人中心和页脚翻译。祝日日历区分周六、周日、祝日和今天。','使い方50項目と免責事項を別ページに分けました。日本生活データベースの全33件に韓国語・ベトナム語・ミャンマー語の本文を追加し、ツール・マイ生活・フッターの翻訳を改善。祝日カレンダーで土日・祝日・今日を見分けやすくしました。'],
+['1.26.0','日本生活数据库新增 33 项办事指南，支持按用途选证明、核对官方来源和准备材料、添加个人日程。7 个地区可直达住民票、税务和国保页面。','日本生活データベースに33件の手続きガイドを追加。証明書選び、提出物と出典の確認、予定登録に対応。7自治体の住民票・税・国保ページへ直接移動できます。'],
 ['1.25.0','全站检索可按内容类型筛选，支持跨语言同义词与关联推荐。诗文和教材按需加载，修正总览排序、和纸手机头图与首页链接样式。','横断検索に多言語の類義語、種別フィルター、関連項目を追加。漢詩・教材の遅延読み込み、概要の並べ替えとモバイル表示を改善。'],
 ['1.24.1','智能个人生活中心支持按需在首页显示待办数量和常用工具。精简分类与页脚，教材馆分区浏览，词典可筛选收藏，版本记录可检索。','マイ生活の予定数とツールを任意でホームに表示。分類・フッターと教材館を整理し、辞書のお気に入り絞り込みと更新履歴検索を追加。'],
 ['1.24.0','智能个人生活中心：可定制总览、月周日程、准备清单、工时与收支、物资复查、学习计划、工具与新版备份。','スマート生活センターに、カスタマイズ可能な概要、月・週の予定、準備リスト、勤務と家計、備蓄点検、学習計画、ツール、新しいバックアップを追加。'],
@@ -138,6 +139,30 @@ function append126Outlook(item,z,j){
  plan.append(list,el('small','',L('以上为初步计划，内容和顺序可能调整。','内容や順序は変更になる場合があります。','Plans and order may change.','내용과 순서는 변경될 수 있습니다.','Nội dung và thứ tự có thể thay đổi.','အစီအစဉ်နှင့် အစဉ်အတိုင်း ပြောင်းလဲနိုင်သည်။')));
  body.append(plan);item.append(body);
 }
+function languageCoverage(){
+ const panel=el('aside','lsj-languages');
+ const names=v111T('简体中文、繁体中文、日语、英语、韩语、越南语、缅甸语',
+  '簡体字中国語、繁体字中国語、日本語、英語、韓国語、ベトナム語、ミャンマー語',
+  'Simplified Chinese, Traditional Chinese, Japanese, English, Korean, Vietnamese and Burmese',
+  '중국어 간체, 중국어 번체, 일본어, 영어, 한국어, 베트남어, 미얀마어',
+  'Tiếng Trung giản thể, tiếng Trung phồn thể, tiếng Nhật, tiếng Anh, tiếng Hàn, tiếng Việt và tiếng Myanmar',
+  'တရုတ်စာအကျဉ်း၊ တရုတ်စာအပြည့်၊ ဂျပန်၊ အင်္ဂလိပ်၊ ကိုရီးယား၊ ဗီယက်နမ်နှင့် မြန်မာ');
+ const title=v111T('7 种界面语言','7つの表示言語','7 interface languages','화면 언어 7종','7 ngôn ngữ giao diện','မျက်နှာပြင် ဘာသာစကား ၇ မျိုး');
+ const list=el('p','lsj-locale-list');
+ if(['zh','zh-Hant','ja'].includes(activeLocale())){
+  const parts=names.split('、');
+  parts.forEach((name,i)=>list.append(el('span','',name+(i<parts.length-1?'、':''))));
+ }else list.textContent=names;
+ panel.append(el('strong','',title),list);
+ if(page!=='releases')panel.append(el('p','muted',v111T(
+  '可在页面顶部切换语言。33 项办事指南提供以上语言版本。窗口日语和官方资料名称保留日文，部分专题和外部资料仅提供原文或英语说明。',
+  'ページ上部で切り替えられます。33件の手続きガイドは全言語に対応。窓口での会話例や公的資料名は日本語のままです。一部の特集・外部資料は原文または英語のみです。',
+  'Use the language menu at the top. All 33 procedure guides are available in these languages. Counter phrases and official source titles stay in Japanese. Some topics and external materials are available only in the original language or English.',
+  '상단에서 언어를 바꿀 수 있습니다. 절차 안내 33건은 모두 지원됩니다. 창구 회화와 공식 자료명은 일본어로 유지하며 일부 주제와 외부 자료는 원문 또는 영어로만 제공됩니다.',
+  'Đổi ngôn ngữ ở đầu trang. Cả 33 hướng dẫn đều có đủ các ngôn ngữ trên. Mẫu câu tại quầy và tên nguồn chính thức giữ tiếng Nhật. Một số chủ đề và tài liệu ngoài chỉ có bản gốc hoặc tiếng Anh.',
+  'အပေါ်တွင် ဘာသာပြောင်းနိုင်သည်။ လမ်းညွှန် ၃၃ ခုကို ဘာသာအားလုံးဖြင့် ဖတ်နိုင်သည်။ ရုံးသုံးစကားနှင့် တရားဝင်စာအမည်များကို ဂျပန်လိုထားသည်။ အချို့အကြောင်းအရာနှင့် ပြင်ပစာများမှာ မူရင်း သို့မဟုတ် အင်္ဂလိပ်လိုသာ ရှိသည်။')));
+ return panel;
+}
 function renderReleaseArchive(root){
  const L=v111T,search=el('input'),bar=el('div','archive-controls'),count=el('span','muted');
  search.type='search';search.placeholder=L('搜索版本号或关键词','バージョン・キーワードを検索','Search versions or keywords','버전 검색','Tìm phiên bản','ဗားရှင်းရှာရန်');
@@ -150,7 +175,16 @@ function renderReleaseArchive(root){
  }
  const entries=RELEASES.map(([v,z,j,year=2026],i)=>{
   const item=el('section','release-entry');item.append(el('h2','','v'+v));
-  if(v==='1.26.0')append126Outlook(item,z,j);
+  if(v==='1.26.1'){
+   const body=el('div','v26-release');
+   body.append(el('p','',L(z,j,
+    'Added a 50-topic user guide separate from the disclaimer. Added Korean, Vietnamese and Burmese text for all 33 procedure guides. Improved tool, dashboard and footer translations. The calendar highlights weekends, holidays and today.',
+    '사용법 50개와 면책 사항을 분리했습니다. 절차 안내 33건에 한국어·베트남어·미얀마어 본문을 추가했습니다. 도구, 내 생활, 하단 메뉴 번역과 달력의 주말·공휴일·오늘 표시를 개선했습니다.',
+    'Tách 50 mục hướng dẫn khỏi trang miễn trừ. Đã bổ sung tiếng Hàn, Việt và Myanmar cho 33 hướng dẫn. Cải thiện bản dịch công cụ, trang cá nhân và chân trang. Lịch làm nổi bật cuối tuần, ngày lễ và hôm nay.',
+    'သုံးနည်း ၅၀ နှင့် တာဝန်ကင်းလွတ်ချက် ခွဲထားသည်။ လမ်းညွှန် ၃၃ ခုတွင် ကိုရီးယား၊ ဗီယက်နမ်နှင့် မြန်မာစာ ဖြည့်ထားသည်။ ကိရိယာ၊ ကိုယ်ပိုင်စာမျက်နှာနှင့် အောက်ခြေ ဘာသာပြန်ကိုပြင်ပြီး စနေ၊ တနင်္ဂနွေ၊ ရုံးပိတ်ရက်နှင့် ယနေ့ကို ခွဲပြထားသည်။')),languageCoverage());
+   const manual=el('a','',loc('功能使用说明','使い方')+' →');manual.href='#how-to-use';body.append(manual);
+   item.append(body);
+  }else if(v==='1.26.0')append126Outlook(item,z,j);
   else item.append(el('p','',loc(z,j)));
   if(i<3)root.append(item);
   else{
@@ -190,10 +224,23 @@ function renderProject(){
  const nav=$('project-nav');nav.setAttribute('aria-label',loc('项目信息','プロジェクト情報'));nav.replaceChildren(...PROJECT_PAGES.map(([id,z,j])=>{const a=el('a','',loc(z,j));a.href='#'+id;if(page===id)a.setAttribute('aria-current','page');return a;}));
  const info=PROJECT_PAGES.find(x=>x[0]===page);if(!info)return;
  const root=$('project-page');const heading=el('div','project-heading');heading.append(el('p','project-status',releaseCopy()[2]),el('h1','',loc(info[1],info[2])));root.replaceChildren(heading);const content=el('div','project-body');root.append(content);
+ if(page==='how-to-use'){
+  heading.append(el('p','project-intro',v111T('按功能查找说明，展开查看操作步骤和实例。','項目を開いて手順を確認し、各機能へ移動できます。','Find a topic, expand the steps and open the feature.','주제를 펼쳐 사용법을 확인하고 기능으로 이동하세요.','Mở chủ đề để xem hướng dẫn rồi tới chức năng.','အကြောင်းအရာဖွင့်၍ သုံးနည်းကြည့်ပြီး လုပ်ဆောင်ချက်ဖွင့်ပါ။')));
+  renderUserGuide(content);
+ }
+ if(page==='about'||page==='schools')root.insertBefore(languageCoverage(),content);
  const copy=PROJECT_COPY[page];if(B42_PROJECT[activeLocale()]?.[page]){const v=B42_PROJECT[activeLocale()][page];heading.append(el('p','project-intro',v.intro));for(const [title,text] of v.sections){const sec=el('section','project-section');sec.append(el('h2','',title),...projectParagraphs(text));content.append(sec);}}else if(copy&&extraIndex()>=0&&POLICY_ROWS[page]){content.append(el('p','',POLICY_ROWS[page][0][extraIndex()]));}else if(copy){heading.append(el('p','project-intro',loc(...copy.intro)));for(const [z,j,cz,cj] of copy.sections){const s=el('section','project-section');s.append(el('h2','',loc(z,j)),...projectParagraphs(loc(cz,cj)));content.append(s);}}
  if(page==='about'){const section=el('section','project-section');section.append(el('h2','',loc('体验网站功能','主な機能')));const links=el('div','project-inline-links');for(const [id,z,j] of PAGES.filter(x=>['planner','guide','phrases','tools'].includes(x[0]))){const a=el('a','',loc(z,j)+' →');a.href='#'+id;links.append(a);}section.append(links);content.append(section);}
  if(page==='schools'){const section=el('section','project-section');section.append(el('h2','',v172L(['可直接使用的功能','主な機能へのリンク','Explore relevant features','주요 기능 바로가기','Các chức năng liên quan','သက်ဆိုင်သော လုပ်ဆောင်ချက်များ'])));const links=el('div','project-inline-links');for(const [id,labels] of [["planner",["个性化路线图","個別ロードマップ","Personal roadmap","개인별 로드맵","Lộ trình cá nhân","ကိုယ်ပိုင်အစီအစဉ်"]],["guide",["生活指南","生活ガイド","Life guides","생활 가이드","Hướng dẫn đời sống","လူနေမှုလမ်းညွှန်"]],["life-events",["生活场景中心","生活場面ガイド","Life events","생활 상황","Tình huống đời sống","လူနေမှုအခြေအနေများ"]],["local-life",["地区生活中心","地域生活センター","Local life","지역 생활","Dịch vụ địa phương","ဒေသဝန်ဆောင်မှု"]],["life-rights",["制度与生活权益","制度・生活の権利","Life and rights","제도와 권리","Chế độ và quyền lợi","စနစ်နှင့် အခွင့်အရေး"]],["tools",["生活实用工具","生活便利ツール","Practical tools","생활 도구","Công cụ đời sống","လူနေမှုကိရိယာများ"]],["apps",["实用资源","リソース","Resources","자료","Tài nguyên","ရင်းမြစ်များ"]],["my-life",["我的日本生活","マイ生活管理","My life","내 생활","Cuộc sống của tôi","ကျွန်ုပ်၏ လူနေမှု"]],["install-app",["安装与离线","アプリ・オフライン","Install & offline","설치 및 오프라인","Cài đặt và ngoại tuyến","တပ်ဆင်ခြင်းနှင့် အော့ဖ်လိုင်း"]],["feedback",["意见反馈","ご意見・情報提供","Feedback","의견 보내기","Góp ý","အကြံပြုချက်"]]]){const a=el('a','',v172L(labels)+' →');a.href='#'+id;links.append(a);}section.append(links);content.append(section);}
  if(page==='privacy-policy'){const a=el('a','guide-link',loc('GitHub 隐私声明 ↗','GitHub プライバシー声明 ↗'));a.href='https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement';a.target='_blank';a.rel='noopener noreferrer';const cf=el('a','guide-link','Cloudflare Privacy Policy ↗');cf.href='https://www.cloudflare.com/privacypolicy/';cf.target='_blank';cf.rel='noopener noreferrer';content.append(a,cf);const b=el('button','secondary',loc('删除本站本地数据','本サイトの保存データを削除'));b.type='button';const status=el('p','muted');status.setAttribute('role','status');b.onclick=()=>{if(!confirm(loc('确定删除进度、收藏、计划和偏好设置？此操作不可撤销。','進捗・お気に入り・計画・設定を削除しますか？元に戻せません。')))return;try{sessionStorage.removeItem('lsj-library-selects');}catch{}try{localStorage.removeItem(KEY);localStorage.removeItem(HAN_NOTEBOOK_KEY);localStorage.removeItem(V15_KEY);localStorage.removeItem('lsj-access-v172');for(const key of ['lsj-textbook-progress-v1','lsj-textbook-official-links-v1','lsj-open-pdf-progress-v1'])localStorage.removeItem(key);location.reload();}catch{status.textContent=loc('无法直接清除，请在浏览器设置中删除本站的数据。','削除できませんでした。ブラウザーの設定から本サイトのデータを削除してください。');}};content.append(el('p','muted',v14Text('生字本仅在本机保存你主动收藏的汉字（最多500字），不会保存查询的姓名。删除本地数据也会清空生字本。','漢字帳には保存を選んだ漢字のみ（最大500字）を端末内に保存し、検索した氏名は保存しません。ローカルデータの削除で漢字帳も消えます。','The character notebook stores only characters you explicitly save (up to 500) on this device, not queried names. Clearing local data also clears the notebook.')),b,status);}
  if(page==='feedback'){heading.append(el('p','project-intro',loc('欢迎提供内容错误、翻译问题、使用体验或功能建议。','内容・翻訳の誤り、使いにくい点、機能の提案などをお寄せいただくための準備ページです。')));const s=el('section','project-section');s.append(el('h2','',loc('反馈模板','意見提供用テンプレート')),el('p','',loc('以下模板可以复制或下载。本站不会发送或保存你的反馈；线上 GitHub Pages 项目可通过下方公开 Issues 入口自行提交（需仓库启用 Issues 并登录）。请勿填写姓名、证件号码或其他个人信息。','以下のテンプレートをコピー・保存できます。本サイトから送信・保存は行いません。GitHub Pages では下の公開 Issues から投稿できます（リポジトリでの有効化・ログインが必要）。氏名・証明書番号などの個人情報は記載しないでください。')));const template=el('textarea','feedback-template');template.id='feedback-template';template.rows=8;template.setAttribute('aria-label',loc('反馈模板','意見提供用テンプレート'));template.value=loc('版本：v1.0 Beta 3.1\n问题类别（内容／翻译／功能／设计）：\n涉及页面或项目：\n问题描述：\n建议修改：\n官方参考链接（如有）：','バージョン：v1.0 Beta 3.1\n種類（内容／翻訳／機能／デザイン）：\n該当ページ・項目：\n気づいた点：\n改善案：\n公式参考URL（あれば）：');template.value=B42_FEEDBACK_TEMPLATE[activeLocale()]||template.value.replace(/Beta 3\.1/g,'Beta 4.2 Preview');template.value=template.value.replace(/Beta 4\.2 Preview|Beta 3\.1|v1\.0 RC1/g,'v'+LSJ_VERSION);if(activeLocale()==='zh-Hant')template.value=traditional(template.value);const copyBtn=el('button','secondary',loc('复制模板','テンプレートをコピー'));copyBtn.type='button';const result=el('p','muted');result.setAttribute('role','status');copyBtn.onclick=async()=>{try{await navigator.clipboard.writeText(template.value);result.textContent=loc('已复制。','コピーしました。');}catch{template.focus();template.select();result.textContent=loc('已选中文本，请按 Ctrl+C 或使用系统复制。','テキストを選択しました。Ctrl+Cなどでコピーしてください。');}};const dl=el('button','secondary',loc('下载文本','テキストを保存'));dl.type='button';dl.onclick=()=>{const url=URL.createObjectURL(new Blob([template.value],{type:'text/plain;charset=utf-8'}));const a=el('a');a.href=url;a.download='lifestart-feedback.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};const controls=el('div','project-inline-links');controls.append(copyBtn,dl);s.append(template,controls,result);const url=betaIssuesUrl(location.hostname,location.pathname,location.protocol);if(url){const a=el('a','guide-link',loc('打开公开 GitHub Issues ↗','公開 GitHub Issues を開く ↗'));a.href=url;a.target='_blank';a.rel='noopener noreferrer';s.append(el('p','muted',loc('注意：公开反馈可被他人查看。不要发布任何个人信息或私人文件。','注意：投稿は第三者も閲覧できます。個人情報や私的な資料は投稿しないでください。')),a);}else{s.append(el('p','muted',loc('当前为本地或非标准部署地址，线上反馈入口暂不显示。','ローカルまたは非標準の公開先のため、オンライン受付リンクは表示されません。')));}content.append(s);}
+ if(['about','schools','how-to-use','disclaimer'].includes(page)){
+  const links=el('nav','usage-links');
+  for(const [id,z,j] of PROJECT_PAGES.filter(r=>['how-to-use','disclaimer'].includes(r[0])&&r[0]!==page)){
+   const a=el('a','',loc(z,j)+' →');a.href='#'+id;links.append(a);
+  }
+  if(page==='about'||page==='schools')root.querySelector('.lsj-languages').append(links);
+  else content.append(links);
+ }
  if(page==='releases'){heading.append(el('p','project-intro',loc('从初版任务清单到日本生活综合平台的开发记录。','初期チェックリストから生活支援ポータルへの開発記録。')));renderReleaseArchive(content);}
 }
