@@ -1,5 +1,22 @@
 # LifeStart Japan — 更新记录 / 更新履歴
 
+## v1.26.0 — Japan Life Database
+
+- Add 33 guides covering resident registration, immigration, health insurance, pensions, taxes, certificates, work, housing and families. Link each guide to public sources, local guidance and related procedures.
+- Add a certificate selector, a material checklist and local calendar reminders. Add direct links for seven municipalities and retain the national directory for other areas.
+- Index titles in all seven interface locales and load detailed Chinese, Japanese and English guidance on demand. Reuse cached versioned data if a forced refresh fails offline.
+### 接下来计划更新
+
+- v1.27.0 地区生活中心深化。覆盖更多市区町村，补充垃圾回收、防灾和多语言咨询窗口。
+- v1.28.0 智能手续办理助手。根据搬家、毕业、就职等情况生成材料清单和办理日程。
+- v1.29.0 行政文件与表格中心。解读常见通知书，提供申请表逐栏填写示例。
+
+以上为初步计划，内容和顺序可能调整。
+
+### Maintenance
+
+- Run node scripts/build-life-db.cjs after editing v2600-data.js. CI checks dates, official hosts, related IDs, localized fields, index freshness and the browser flow.
+
 ## v1.25.0 — Smart search and on-demand data
 
 - Add multilingual synonyms, content filters, related destinations and literature text search across public collections. Personal records stay out of search.

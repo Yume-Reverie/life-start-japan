@@ -1,0 +1,173 @@
+"""Procedure guides: routes, page geometry, reminders, regional results and offline recovery."""
+import functools, http.server, os, pathlib, threading
+from playwright.sync_api import sync_playwright
+
+root=pathlib.Path(__file__).resolve().parents[1]
+blocked=threading.Event()
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
+    def do_GET(self):
+        if blocked.is_set() and self.path.partition('?')[0]=='/v2600-data.js':
+            self.send_error(503)
+            return
+        super().do_GET()
+    def copyfile(self,*args):
+        try:super().copyfile(*args)
+        except (ConnectionResetError,BrokenPipeError):pass
+
+server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=str(root)))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+url=f'http://127.0.0.1:{server.server_port}/?lang='
+def go(p,slug):
+    p.evaluate("""async slug=>{if(location.hash==='#'+slug)return applyRoute();
+        await new Promise(done=>{window.addEventListener('hashchange',done,{once:true});location.hash=slug})}""",slug)
+def geometry(p,context):
+    over=p.evaluate("""()=>[...document.querySelectorAll('.v26 :is(button,a,select,input,summary,dd,h1)')]
+      .filter(n=>n.getClientRects().length&&n.getBoundingClientRect().right>innerWidth+2)
+      .map(n=>n.outerHTML.slice(0,135))""")
+    assert not over,(context,over[:3])
+    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),context
+
+def run(p):
+    q=p.locator
+    p.goto(url+'zh-CN#home')
+    assert p.evaluate("!V25Data.loaded('database')")
+    assert p.evaluate("searchResults('新宿区 国保')[0].key==='db:area-Shinjuku'")
+    assert p.evaluate("searchResults('Shinjuku tax')[0].key==='db:area-Shinjuku'")
+    assert p.evaluate("!searchResults('住民票').some(r=>r.area)")
+    assert p.evaluate("searchResults('课税证明','procedures').some(r=>r.key==='db:assessment')")
+    assert not p.evaluate("V25Data.loaded('database')")
+    go(p,'life-journey')
+    q('.v26-gateway a').first.click()
+    q('#v26-search').wait_for()
+    assert q('.v26-results>a').count()==33
+    q('#v26-search').fill('新宿区 国保')
+    assert q('.v26-results .v26-local a[href^="https://www.city.shinjuku.lg.jp/"]').count()==3
+    assert 0<q('.v26-results>a').count()<33
+    q('#v26-search').fill('横滨')
+    assert '横浜市' in q('.v26-results .v26-local').inner_text()
+    q('.v26-bar button').click()
+    assert not q('.v26-results .v26-local').count()
+    q('[data-group=proof]').click()
+    assert q('.v26-results>a').count()==6
+    q('#v26-search').fill('非課税')
+    q('.v26-results>a[href="#life-db-assessment"]').click()
+    q('.v26-plan').wait_for()
+    assert '2025' in q('.v26-facts + h2 + p').inner_text()
+    q('.v26-plan input[type=checkbox]').first.check()
+    assert '1 /' in q('.v26-plan [role=status]').first.inner_text()
+    day=p.evaluate("v15Shift(v15Today(),8)")
+    q('#v26-reminder').fill(day)
+    for _ in range(2):q('.v26-plan button').click()
+    assert p.evaluate('v15State.tasks.length')==1
+    assert day==p.evaluate('v15State.tasks[0].date')
+    p.reload()
+    q('.v26-plan').wait_for()
+    assert p.evaluate('v15State.tasks.length')==1
+    q('.v26-plan a').click()
+    q('[data-task-state]',has_text='课税及非课税证明').first.wait_for()
+    go(p,'local-life')
+    q('#v110-pref').select_option('東京都')
+    q('#v110-city').fill('新宿区')
+    q('#v110-city').blur()
+    q('.v26-region .v26-local').wait_for()
+    assert q('.v26-region a[href^="https://www.city.shinjuku.lg.jp/"]').count()==3
+    q('#v110-city').fill('未知区')
+    q('#v110-city').blur()
+    assert not q('.v26-region .v26-local').count()
+    q('#v1401-global-search').click()
+    field=q('#v1401-dialog-query')
+    field.fill('横滨 国保')
+    field.press('Enter')
+    q('[data-scope=procedures]').click()
+    q('[data-search-key="db:area-Yokohama"] button').last.click()
+    q('.v26-picker .v26-local').wait_for()
+    assert '横浜市' in q('.v26-picker .v26-local').inner_text()
+    for key in p.evaluate("Object.keys(V26Index.local)"):
+        q('.v26-picker select').select_option(key)
+        assert q('.v26-picker .v26-links a').count()==3
+        assert key.split('|')[1] in q('.v26-picker .v26-local').inner_text()
+    go(p,'life-db')
+    q('#v26-search').fill('NoSuchRecord_123')
+    assert q('.v26-results>a').count()==0
+    q('.v26-bar button').click()
+    assert q('.v26-results>a').count()==33
+    ids=p.evaluate('V26DB.records.map(r=>r.id)')
+    assert p.evaluate("""()=>V26DB.records.every(r=>v26Fees[r.fee]&&v26Office[r.office]&&V26_GROUPS[r.group])""")
+    total=0
+    for w in [320,390,768,1024,1440]:
+        p.set_viewport_size(dict(width=w,height=900))
+        for id in ids:
+            go(p,'life-db-'+id)
+            assert q('.v26-plan').count()==1,id
+            assert q('.v26-source a[href^="https://"]').count()>0,id
+            geometry(p,(w,id))
+            total+=1
+            if w==390:
+                route=q('.v26-layout aside section:last-of-type a').last.get_attribute('href')[1:]
+                go(p,route)
+                assert p.evaluate('page')!='home',(id,route)
+    print('Guides, material lists, reminders, filters, all related tool routes and regions passed', total,flush=True)
+    themes=p.locator('#ds-theme-select option').evaluate_all('a=>a.map(n=>n.value)')
+    for i,lang in enumerate(['zh-CN','zh-Hant','ja','en','ko','vi','my']):
+        p.set_viewport_size(dict(width=320,height=840))
+        p.goto(url+lang+'#life-db')
+        q('#v26-search').wait_for()
+        q('#ds-theme-select').select_option(themes[i])
+        geometry(p,lang)
+        q('.v26-finder summary').focus()
+        p.keyboard.press('Enter')
+        q('.v26-finder a').first.wait_for()
+        geometry(p,lang)
+        for id in ids:
+            go(p,'life-db-'+id)
+            geometry(p,(lang,id))
+            assert q('.v26-head h1').inner_text().strip()
+        go(p,'releases')
+        latest=q('.release-entry').first
+        assert latest.locator('h2').inner_text()=='v1.26.0'
+        assert latest.locator('a[href="#life-db"]').count()==1
+        assert latest.locator('.v26-outlook [data-planned-version]').count()==3
+        assert q('.v26-outlook').count()==1
+        geometry(p,(lang,'releases'))
+        q('.archive-controls input').fill('1.28.0')
+        assert q('.release-entry:visible').count()==1 and latest.is_visible()
+        q('.archive-controls input').fill('1.25.0')
+        assert not latest.is_visible()
+    print('Seven themes and locales with all guides at 320px passed',flush=True)
+
+def offline(b,errors):
+    c=b.new_context(reduced_motion='reduce')
+    p=c.new_page()
+    p.on('pageerror',lambda e:errors.append(str(e)))
+    p.goto(url+'zh-CN#home')
+    p.wait_for_function('!!navigator.serviceWorker.controller',timeout=60000)
+    blocked.set()
+    go(p,'life-db-copy')
+    p.locator('#v15-page button',has_text='重新加载').wait_for()
+    blocked.clear()
+    p.locator('#v15-page button',has_text='重新加载').click()
+    p.locator('.v26-plan').wait_for()
+    assert p.evaluate("""async()=>!!await caches.match('v2600-data.js?v='+V26Index.rev)""")
+    blocked.set()
+    c.set_offline(True)
+    p.reload()
+    p.locator('.v26-plan').wait_for()
+    assert '住民票' in p.locator('.v26 h1').inner_text()
+    c.close()
+    print('Offline retry and reuse passed',flush=True)
+
+try:
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_EXECUTABLE'))
+        page=browser.new_page(viewport=dict(width=390,height=840),service_workers='block',reduced_motion='reduce')
+        page.set_default_timeout(8500)
+        errors=[]
+        page.on('pageerror',lambda e:errors.append(str(e)))
+        run(page)
+        page.close()
+        offline(browser,errors)
+        browser.close()
+        assert not errors,errors
+finally:
+    server.shutdown()

@@ -1,9 +1,10 @@
 'use strict';
 // Project information is separate from the study guides. Optional aggregate web analytics is configured only at publication.
 const PROJECT_PAGES=[['about','关于项目','プロジェクトについて'],['schools','学校及教育机构','学校関係者の方へ'],['privacy-policy','隐私说明','プライバシーについて'],['disclaimer','使用说明与免责声明','利用上の注意'],['feedback','意见反馈','ご意見・情報提供'],['releases','版本记录','更新履歴'],['install-app','安装应用与离线','アプリ・オフライン'],['site-health','网站状态','サイト・データ状況']];
-const LSJ_VERSION='1.25.0';
+const LSJ_VERSION='1.26.0';
 const RELEASES=[
-[LSJ_VERSION,'全站检索可按内容类型筛选，支持跨语言同义词与关联推荐。诗文和教材按需加载，修正总览排序、和纸手机头图与首页链接样式。','横断検索に多言語の類義語、種別フィルター、関連項目を追加。漢詩・教材の遅延読み込み、概要の並べ替えとモバイル表示を改善。'],
+[LSJ_VERSION,'日本生活数据库新增 33 项办事指南，支持按用途选证明、核对官方来源和准备材料、添加个人日程。7 个地区可直达住民票、税务和国保页面。','日本生活データベースに33件の手続きガイドを追加。証明書選び、提出物と出典の確認、予定登録に対応。7自治体の住民票・税・国保ページへ直接移動できます。'],
+['1.25.0','全站检索可按内容类型筛选，支持跨语言同义词与关联推荐。诗文和教材按需加载，修正总览排序、和纸手机头图与首页链接样式。','横断検索に多言語の類義語、種別フィルター、関連項目を追加。漢詩・教材の遅延読み込み、概要の並べ替えとモバイル表示を改善。'],
 ['1.24.1','智能个人生活中心支持按需在首页显示待办数量和常用工具。精简分类与页脚，教材馆分区浏览，词典可筛选收藏，版本记录可检索。','マイ生活の予定数とツールを任意でホームに表示。分類・フッターと教材館を整理し、辞書のお気に入り絞り込みと更新履歴検索を追加。'],
 ['1.24.0','智能个人生活中心：可定制总览、月周日程、准备清单、工时与收支、物资复查、学习计划、工具与新版备份。','スマート生活センターに、カスタマイズ可能な概要、月・週の予定、準備リスト、勤務と家計、備蓄点検、学習計画、ツール、新しいバックアップを追加。'],
 ['1.23.3','个人中心增加近期事项、快捷操作及学习管理，独立模块按需渲染；待办状态筛选、工时历史逐步展开、制度指南、情景日语及教材馆统一折叠操作。为智能个人生活中心奠定基础。','マイ生活に直近の予定・クイック操作・学習管理を追加し、管理画面を必要時に描画。予定の絞り込み、勤務履歴の追加表示、制度案内・場面別日本語・教材館の開閉操作を改善。'],
@@ -110,6 +111,33 @@ function projectParagraphs(text){
  const out=[];let group='',count=0;const limit=/[。！？။]/u.test(raw)?125:240;
  for(const chunk of chunks){if(!chunk.trim())continue;if(group&&(count>=2||group.length+chunk.length>limit)){out.push(group.trim());group='';count=0;}group+=chunk;count++;}if(group.trim())out.push(group.trim());return out.map(x=>el('p','project-paragraph',x));
 }
+function append126Outlook(item,z,j){
+ const L=v111T;
+ const summary=L(z,j,
+  '33 guides now cover everyday procedures in Japan. Choose certificates, check materials and sources, and add reminders. Seven municipalities have direct links for resident records, tax and health insurance.',
+  '일본 생활 절차 안내 33건을 추가했습니다. 증명서 선택, 준비물과 출처 확인, 일정 등록이 가능합니다. 7개 지자체의 주민표·세금·국민건강보험 페이지로 바로 이동할 수 있습니다.',
+  'Thêm 33 hướng dẫn thủ tục tại Nhật. Chọn giấy tờ, kiểm tra hồ sơ và nguồn chính thức, thêm lịch nhắc. Có liên kết trực tiếp về cư trú, thuế và bảo hiểm y tế tại 7 địa phương.',
+  'ဂျပန်တွင် လုပ်ဆောင်ရမည့် လုပ်ငန်းစဉ် ၃၃ ခုအတွက် လမ်းညွှန်များ ထည့်ထားသည်။ လိုအပ်သည့် စာရွက်စာတမ်းနှင့် ရင်းမြစ်များကို စစ်ဆေးပြီး သတိပေးချက် ထည့်နိုင်သည်။ ဒေသ ၇ ခုအတွက် အိမ်ထောင်စုစာရင်း၊ အခွန်နှင့် ကျန်းမာရေးအာမခံ လင့်ခ်များ ပါရှိသည်။');
+ const body=el('div','v26-release'),link=el('a','',v26Title()+' →');
+ link.href='#life-db';
+ body.append(el('p','',summary),link);
+ const plan=el('section','v26-outlook'),list=el('ol');
+ plan.append(el('h3','',L('接下来计划更新','今後の更新予定','Planned updates','다음 업데이트 계획','Kế hoạch cập nhật','လာမည့် အစီအစဉ်များ')));
+ const rows=[
+  ['1.27.0',L('地区生活中心深化','地域の生活情報を拡充','More local services','지역 생활 정보 확대','Mở rộng thông tin địa phương','ဒေသဆိုင်ရာ အချက်အလက် တိုးချဲ့ရန်'),
+   L('覆盖更多市区町村，补充垃圾回收、防灾和多语言咨询窗口。','対象の自治体を増やし、ごみ収集・防災・多言語相談の窓口を掲載。','Find waste collection, disaster preparedness and multilingual help in more municipalities.','더 많은 지자체의 쓰레기 수거, 방재, 다국어 상담 창구를 안내합니다.','Thêm địa phương, lịch thu gom rác, thông tin phòng chống thiên tai và tư vấn đa ngôn ngữ.','ဒေသအလိုက် အမှိုက်သိမ်းခြင်း၊ ဘေးအန္တရာယ် ကြိုတင်ပြင်ဆင်ခြင်းနှင့် ဘာသာစုံ အကူအညီများ။')],
+  ['1.28.0',L('智能手续办理助手','手続きナビ','Personal procedure planner','맞춤형 절차 도우미','Trợ lý thủ tục','လုပ်ငန်းစဉ် အကူအညီ'),
+   L('根据搬家、毕业、就职等情况，生成材料清单和办理日程。','引越し・卒業・就職などに合わせて必要書類と手続きの日程を作成。','Build a checklist and schedule for moving, graduating or starting work.','이사, 졸업, 취업 상황에 맞춰 서류 목록과 일정을 만듭니다.','Lập danh sách hồ sơ và lịch làm thủ tục khi chuyển nhà, tốt nghiệp hoặc đi làm.','အိမ်ပြောင်း၊ ဘွဲ့ရ၊ အလုပ်ဝင်ချိန်အတွက် လိုအပ်သည့်စာရင်းနှင့် အချိန်ဇယား။')],
+  ['1.29.0',L('行政文件与表格中心','行政文書・申請書ガイド','Notices and forms','행정 문서와 서식','Văn bản và biểu mẫu','အစိုးရစာနှင့် ပုံစံများ'),
+   L('解读常见通知书，提供申请表逐栏填写示例。','よく届く通知書の読み方と申請書の項目別記入例を紹介。','Understand common notices and see field-by-field examples for applications.','자주 받는 통지서를 설명하고 신청서 항목별 작성 예시를 제공합니다.','Giải thích thông báo thường gặp và minh họa cách điền từng mục trong đơn.','အများသုံး အကြောင်းကြားစာ ရှင်းလင်းချက်နှင့် လျှောက်လွှာ တစ်ကွက်ချင်း ဖြည့်နည်း။')]
+ ];
+ for(const [version,title,detail] of rows){
+  const row=el('li');row.dataset.plannedVersion=version;
+  row.append(el('span','','v'+version),el('strong','',title),el('p','',detail));list.append(row);
+ }
+ plan.append(list,el('small','',L('以上为初步计划，内容和顺序可能调整。','内容や順序は変更になる場合があります。','Plans and order may change.','내용과 순서는 변경될 수 있습니다.','Nội dung và thứ tự có thể thay đổi.','အစီအစဉ်နှင့် အစဉ်အတိုင်း ပြောင်းလဲနိုင်သည်။')));
+ body.append(plan);item.append(body);
+}
 function renderReleaseArchive(root){
  const L=v111T,search=el('input'),bar=el('div','archive-controls'),count=el('span','muted');
  search.type='search';search.placeholder=L('搜索版本号或关键词','バージョン・キーワードを検索','Search versions or keywords','버전 검색','Tìm phiên bản','ဗားရှင်းရှာရန်');
@@ -121,7 +149,9 @@ function renderReleaseArchive(root){
   toggle.textContent=open?L('收起历史','履歴を閉じる','Collapse history','기록 접기','Thu gọn','ခေါက်ရန်'):L('展开全部','すべて表示','Expand all','모두 펼치기','Mở tất cả','အားလုံးပြရန်');
  }
  const entries=RELEASES.map(([v,z,j,year=2026],i)=>{
-  const item=el('section','release-entry');item.append(el('h2','','v'+v),el('p','',loc(z,j)));
+  const item=el('section','release-entry');item.append(el('h2','','v'+v));
+  if(v==='1.26.0')append126Outlook(item,z,j);
+  else item.append(el('p','',loc(z,j)));
   if(i<3)root.append(item);
   else{
    if(!groups.has(year)){

@@ -18,9 +18,10 @@ function v25PoetryRows(){
  }));
 }
 const V25Data=(()=>{
- const files={books:'v2300-textbooks.js',poetry:'v2100-poems.js',lines:'v2500-verses.js',readings:'v2500-readings.js'};
+ const files={database:'v2600-data.js',books:'v2300-textbooks.js',poetry:'v2100-poems.js',lines:'v2500-verses.js',readings:'v2500-readings.js'};
  const pending=new Map();
  function loaded(k){
+  if(k==='database')return typeof V26DB!=='undefined';
   if(k==='readings')return !!globalThis.LSJ_READING_PHRASES;
   if(k==='books')return typeof V2300_TEXTBOOKS!=='undefined';
   if(k==='poetry')return V2100_WORKS.length>0;
@@ -32,7 +33,7 @@ const V25Data=(()=>{
   const file=files[k];
   const task=new Promise((resolve,reject)=>{
    const script=document.createElement('script');
-   script.src=file+'?v='+(k==='readings'?globalThis.LSJ_READING_REV:V25_CATALOG.revisions[file]);
+   script.src=file+'?v='+(k==='database'?V26Index.rev:k==='readings'?globalThis.LSJ_READING_REV:V25_CATALOG.revisions[file]);
    script.async=true;script.fetchPriority=k==='lines'?'low':'auto';
    script.onerror=()=>{script.remove();reject(Error(file));};
    script.onload=()=>{
@@ -48,10 +49,10 @@ const V25Data=(()=>{
  const previous=v15Render;
  v15Render=function(){
   const turn=++generation,route=page;
-  const key=route==='classical-poetry'?'poetry':route==='textbook-library'?'books':null;
+  const key=route==='life-db'?'database':route==='classical-poetry'?'poetry':route==='textbook-library'?'books':null;
   $('v15-page').removeAttribute('aria-busy');
   if(!key||loaded(key))return previous();
-  const root=$('v15-page'),label=key==='books'?v172L(V2300_TITLE):v2100L('poetry');
+  const root=$('v15-page'),label=key==='database'?v26Title():key==='books'?v172L(V2300_TITLE):v2100L('poetry');
   const status=el('p','muted',v111T('加载资料中…','資料を読み込み中…','Loading materials…','자료 불러오는 중…','Đang tải…','တင်နေသည်…'));
   status.setAttribute('role','status');
   root.replaceChildren(el('h1','',label),status);root.setAttribute('aria-busy','true');
@@ -62,7 +63,7 @@ const V25Data=(()=>{
    if(turn!==generation||route!==page)return;
    root.removeAttribute('aria-busy');
    status.textContent=v111T('暂时无法加载。首次打开需要联网，其他功能仍可使用。','初回は接続が必要です。他の機能は利用できます。','Unable to load. Connect for the first visit or use another section.','처음 열 때는 인터넷 연결이 필요합니다.','Cần kết nối mạng khi mở lần đầu.','ပထမအကြိမ်ဖွင့်ရန် အင်တာနက် လိုအပ်သည်။');
-   root.append(v15Btn(v111T('重新加载','再試行','Retry','재시도','Thử lại','ထပ်စမ်းပါ'),()=>render()),v15A('language-learning',v1700L('language')));
+   root.append(v15Btn(v111T('重新加载','再試行','Retry','재시도','Thử lại','ထပ်စမ်းပါ'),()=>render()),key==='database'?v15A('life-journey',v1700L('journey')):v15A('language-learning',v1700L('language')));
   });
  };
  return {load,loaded};
@@ -146,6 +147,7 @@ const V25Search=(()=>{
  const groups=V25_TOPICS.map(([keys,names])=>({keys:keys.split(' '),names:names.split('|').map(norm)}));
  const labels={
   all:['全部','すべて','All','전체','Tất cả','အားလုံး'],
+  procedures:['办事与证明','手続き・証明','Procedures','행정 절차','Thủ tục','လုပ်ထုံးလုပ်နည်းများ'],
   guides:['生活指南','生活ガイド','Guides','생활 안내','Hướng dẫn','လမ်းညွှန်'],
   tools:['工具与日程','ツール・予定','Tools & plans','도구 및 일정','Công cụ','ကိရိယာများ'],
   words:['词汇与情景','用語・会話','Words & phrases','단어와 회화','Từ và hội thoại','ဝေါဟာရ'],
@@ -154,6 +156,7 @@ const V25Search=(()=>{
   poetry:['诗文','漢詩・古典','Literature','고전','Thơ văn','ကဗျာ']
  };
  function category(r){
+  if(r.database||r.id==='life-db')return 'procedures';
   if(r.key.startsWith('poem:'))return 'poetry';
   if(r.key.startsWith('textbook:')||r.key.startsWith('textbook-volume:'))return 'books';
   if(['word','scene'].includes(r.kind))return 'words';
@@ -168,7 +171,7 @@ const V25Search=(()=>{
    id:m.route,kind:'tool',key:'center:'+m.route,z:v1700L(m.label),j:v1700L(m.label),
    hay:(V1700_TX[m.label]||[]).join(' '),direct:true
   }));
-  const data=[...portalIndex(),...personal];
+  const data=[...portalIndex(),...personal,...v26SearchRows()];
   const names=I18N_LANGS.map(c=>ML[c][8].split('|'));
   index=[];byKey=new Map();
   for(const r of data){
@@ -177,9 +180,9 @@ const V25Search=(()=>{
    if(r.kind==='task')extra.push(...names.map(a=>a[ML_IDS.indexOf(r.id)]),...(LOCAL_GUIDES.get(r.id)||[]));
    if(r.kind==='word')extra.push(...(WORD_TRANSLATIONS.get(r.id)||[]),...Object.values(B4_WORD_DEFS.get(r.id)||{}));
    if(r.kind==='app')extra.push(...(APP_TRANSLATIONS[LIFE_APPS.findIndex(a=>a[2]===r.id)]||[]));
-   const titles=[r.z,r.j,v25Title(r),cleanRuby(r.ruby||''),readingText(r.ruby||'')].filter(Boolean).map(norm);
+   const titles=[r.z,r.j,...(r.translatedTitles||[]),v25Title(r),cleanRuby(r.ruby||''),readingText(r.ruby||'')].filter(Boolean).map(norm);
    const hay=norm([r.hay,r.zdesc,r.jdesc,...extra].join(' '));
-   const item={r,titles,hay,group:category(r)};
+   const item={r,titles,hay,group:category(r),area:r.area?.map(norm)};
    index.push(item);byKey.set(r.key,item);
   }
   locale=lang;
@@ -201,7 +204,16 @@ const V25Search=(()=>{
   if(searchText&&!verses&&V25Data.loaded('lines'))verses=new Map(Object.entries(V25_VERSES).map(([id,line])=>['poem:'+id,norm(line)]));
   const lookup=v25Lookup(raw);
   const hits=lookup?[{r:lookup,group:'tools',score:180}]:[];
-  for(const {r,titles,hay,group} of index){
+  for(const {r,titles,hay,group,area} of index){
+   // A local service record is only relevant when the query actually names that area.
+   if(area){
+    const place=area.find(a=>value.includes(a));
+    if(place){
+     const rest=value.replace(place,'').trim();
+     if(!rest||rest.split(' ').every(t=>hay.includes(t)))hits.push({r,group,score:160});
+    }
+    continue;
+   }
    let total=0;
    const text=group==='poetry'&&searchText?verses?.get(r.key):'';
    for(const alternatives of terms){
@@ -290,6 +302,7 @@ function v25SearchPage(){
     const card=el('article','result-card'),top=el('div','result-top');top.append(el('span','eyebrow',v172L(V25Search.labels[group])));
     if(!r.direct)top.append(bookmarkButton(r.key));
     card.append(top,el('h3','',v25Title(r)));
+    if(r.database)card.append(el('p','muted',r.jdesc));
     if(!r.direct)card.append(el('p','muted',activeLocale()==='ja'?r.jdesc:r.zdesc));
     card.append(v15Btn(L('打开 →','開く →','Open →','열기 →','Mở →','ဖွင့်ရန် →'),()=>showEntry(r)));grid.append(card);
    }else grid.append(resultCard(r));

@@ -628,7 +628,8 @@ try:
             assert page.locator('#ds-quick-slot a[href="#extra-tools-renewal"]').count()==0
             page.goto(base+'?lang=zh-CN#releases')
             entries=page.locator('.release-entry')
-            assert '全站检索' in entries.first.inner_text()
+            assert '日本生活数据库' in entries.first.inner_text()
+            assert '全站检索' in entries.filter(has_text='1.25.0').first.inner_text()
             assert '智能个人生活中心' in entries.filter(has_text='1.24.1').first.inner_text()
             page.locator('.archive-controls button').click()
             # Locate historic releases by version; preserve coverage after adding new ones.

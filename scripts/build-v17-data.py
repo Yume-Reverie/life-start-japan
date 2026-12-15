@@ -18,7 +18,7 @@ if not a.without_tokenizer:
     literal=re.compile(r"'(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\"")
     texts=set()
     for f in root.glob('*.js'):
-        if f.name in ('v17-generated.js','v2500-readings.js','v2500-verses.js','v2500-catalog.js','sw.js','hant.js'):continue
+        if f.name in ('v17-generated.js','v2500-readings.js','v2500-verses.js','v2500-catalog.js','v2600-index.js','sw.js','hant.js'):continue
         for match in literal.finditer(f.read_text(encoding='utf8')):
             s=match.group()[1:-1]
             if 1<=len(s)<=320 and kanji.search(s) and (kana.search(s) or re.fullmatch(r'[\u3400-\u9fff々・、。・　 0-9（）()／/]+',s)) and not re.search(r'[<>\\\[\]{}]|https?://',s):texts.add(s)

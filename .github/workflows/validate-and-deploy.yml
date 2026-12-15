@@ -37,6 +37,7 @@ jobs:
         run: |
           for f in *.js; do node --check "$f"; done
           node scripts/build-search.cjs --check
+          node scripts/build-life-db.cjs --check
           node tests/v2101-poetry.cjs
           node tests/v2300-textbooks.cjs
           node scripts/audit-textbook-links.cjs --output ui-review/interior/textbook-links.json
@@ -105,6 +106,7 @@ jobs:
           python3 tests/v2100-browser.py
           python3 tests/v2400-browser.py
           python3 tests/v2500-browser.py
+          python3 tests/v2600-browser.py
       - name: Interior route screenshot audit
         if: ${{ !cancelled() && (steps.browser_smoke.outcome == 'success' || steps.browser_smoke.outcome == 'failure') }}
         run: python3 tests/v2300-ui-audit.py
@@ -112,7 +114,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: ui-review-v1.25.0
+          name: ui-review-v1.26.0
           path: |
             ui-review/**/*.png
             ui-review/interior/audit.json

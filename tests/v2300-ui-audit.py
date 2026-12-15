@@ -21,6 +21,8 @@ def go(page,route):
 def audit(page,route,width,errors,tag='washi-zh-CN',theme='washi',locale='zh-CN'):
     errors.clear()
     go(page,route)
+    if route=='life-db':
+        page.locator('#v26-search').wait_for(state='attached')
     if route in ('textbook-library','classical-poetry'):
         page.locator('#v15-page[aria-busy=true]').wait_for(state='hidden',timeout=10000)
         page.locator('.v2300-desk' if route=='textbook-library' else '.v2100-result-count').first.wait_for(state='attached')
