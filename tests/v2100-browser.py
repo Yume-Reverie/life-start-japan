@@ -628,13 +628,13 @@ try:
             assert page.locator('#ds-quick-slot a[href="#extra-tools-renewal"]').count()==0
             page.goto(base+'?lang=zh-CN#releases')
             entries=page.locator('.release-entry')
-            assert '日本生活数据库' in entries.filter(has_text='1.26.0').first.inner_text()
-            assert '全站检索' in entries.filter(has_text='1.25.0').first.inner_text()
+            # Older releases move into a collapsed year group as new versions ship.
             page.locator('.archive-controls button').click()
-            assert '智能个人生活中心' in entries.filter(has_text='1.24.1').first.inner_text()
-            # Locate historic releases by version; preserve coverage after adding new ones.
-            for version, expected in [('1.23.3','学习管理'),('1.23.2','254'),('1.23.1','211'),('1.23.0','1054'),('1.23.0','143')]:
-                assert expected in entries.filter(has_text=version).first.inner_text(),(version,expected)
+            assert page.locator('.release-entry:visible').count()==page.evaluate('RELEASES.length')
+            for version, expected in [('1.26.0','日本生活数据库'),('1.25.0','全站检索'),('1.24.1','智能个人生活中心'),
+                                      ('1.23.3','学习管理'),('1.23.2','254'),('1.23.1','211'),('1.23.0','1054'),('1.23.0','143')]:
+                entry=entries.filter(has=page.get_by_role('heading',name='v'+version,exact=True))
+                assert entry.is_visible() and expected in entry.inner_text(),(version,expected)
             page.goto(base+'?lang=zh-CN#privacy-policy')
             keys=['lsj-textbook-progress-v1','lsj-textbook-official-links-v1','lsj-open-pdf-progress-v1']
             page.evaluate("(keys)=>keys.forEach(k=>localStorage.setItem(k,'{}'))",keys)
