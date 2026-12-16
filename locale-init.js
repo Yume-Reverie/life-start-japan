@@ -6,5 +6,22 @@
  g.LSJLocale={match,choose,html:c=>c==='zh'?'zh-CN':c};
  if(typeof document==='undefined')return;
  let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch{}
- const q=new URL(location.href).searchParams.get('lang');const locale=choose(q,saved,[...(navigator.languages||[]),navigator.language]);g.LSJInitialLocale=locale;g.LSJLocaleOverride=match(q);g.LSJSavedLocale=codes.includes(saved.locale)?saved.locale:(['zh','ja'].includes(saved.lang)?saved.lang:null);document.documentElement.lang=g.LSJLocale.html(locale);
+ const homeLang=document.querySelector('base')?.dataset.locale;
+ // A language-specific URL overrides local preferences for this visit only.
+ const q=match(new URL(location.href).searchParams.get('lang'))||homeLang;
+ if(homeLang){
+  // <base> points at the asset root. Keep fragment links on the current document.
+  const resolveFragment=event=>{
+   const a=event.target.closest?.('a[href^="#"]');
+   if(!a||event.defaultPrevented||a.hasAttribute('download'))return;
+   // Use native navigation, including skip links and opening a route in a new tab.
+   const fragment=a.getAttribute('href');
+   const target=new URL(fragment,location.href).href;
+   a.href=target;
+   setTimeout(()=>{if(a.getAttribute('href')===target)a.setAttribute('href',fragment);},0);
+  };
+  window.addEventListener('click',resolveFragment);
+  window.addEventListener('auxclick',resolveFragment);
+ }
+ const locale=choose(q,saved,[...(navigator.languages||[]),navigator.language]);g.LSJInitialLocale=locale;g.LSJLocaleOverride=match(q);g.LSJSavedLocale=codes.includes(saved.locale)?saved.locale:(['zh','ja'].includes(saved.lang)?saved.lang:null);document.documentElement.lang=g.LSJLocale.html(locale);
 })(typeof window==='undefined'?globalThis:window);

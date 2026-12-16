@@ -27,11 +27,26 @@ def exercise(ctx,url,path):
     assert page.evaluate('ls162Root().pathname')==path
     assert page.evaluate("new URL(ls162PackURL('assets/postal/100.json')).pathname")==path+'assets/postal/100.json'
     assert page.evaluate("async()=>{const m=await (await fetch('manifest.webmanifest')).json();return new URL(m.start_url,document.baseURI).pathname}")==path
-    page.goto(url+'languages/en.html',wait_until='load');assert page.locator('a.go').get_attribute('href')=='../?lang=en';page.locator('a.go').click();page.wait_for_function('document.documentElement.lang==="en"')
+    for lang in ['ja','zh-CN','zh-Hant','en','ko','vi','my']:
+        page.goto(url+'languages/'+lang+'.html',wait_until='load')
+        page.wait_for_selector('#mobile-dock a', state='attached')
+        assert page.locator('#hero-title').is_visible() and page.locator('html').get_attribute('lang')==lang
+        assert page.locator('#locale-select').input_value()==('zh' if lang=='zh-CN' else lang)
+        assert page.evaluate('ls162Root().pathname')==path
+        assert page.locator('.go').count()==0 and page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+        assert page.locator('meta[name="description"]').get_attribute('content')==page.locator('meta[property="og:description"]').get_attribute('content')
+    page.select_option('#locale-select','en')
+    assert page.url==url+'languages/en.html'
+    page.reload(wait_until='load')
+    assert page.locator('html').get_attribute('lang')=='en'
+    page.locator('header a.brand').click()
+    assert page.url==url+'languages/en.html#home'
     page.goto(url+'?lang=ja#local-life',wait_until='load');page.wait_for_selector('.v110-area-controls');assert not errors,errors
     ctx.set_offline(True)
     try:
         page.goto(url+'?lang=ja#home',wait_until='load');page.reload(wait_until='load');assert page.locator('#hero-title').is_visible()
+        page.goto(url+'languages/ja.html',wait_until='load')
+        assert page.locator('#hero-title').is_visible() and page.locator('html').get_attribute('lang')=='ja'
         page.goto(url+'#support-1',wait_until='load');assert page.locator('#support-page').is_visible()
     finally:ctx.set_offline(False)
     assert not errors,errors;return page

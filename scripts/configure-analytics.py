@@ -16,7 +16,7 @@ def configure(root,base,token):
         raise ValueError('CF_WEB_ANALYTICS_TOKEN must be the 32-hex-character site token, not an API token or the full snippet')
     # Only page-load metrics. Hash-route tracking is intentionally disabled; no custom event payloads.
     snippet=START+'<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\''+json.dumps({'token':token,'spa':False},separators=(',',':'))+'\'></script>'+END if enabled else ''
-    pages=[root/'index.html']+sorted((root/'languages').glob('*.html'))+sorted((root/'discover').rglob('*.html'))
+    pages=[root/'index.html']+sorted((root/'languages').glob('*.html'))+sorted((root/'about').glob('*.html'))+sorted((root/'discover').rglob('*.html'))
     for f in pages:
         source=f.read_text(encoding='utf-8'); clean=MARKER.sub('',source)
         if 'static.cloudflareinsights.com/beacon.min.js' in clean:

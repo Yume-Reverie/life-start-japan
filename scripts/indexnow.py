@@ -17,7 +17,9 @@ def page_hashes(site,base):
     hashes={}
     for u in urls:
         if not u.startswith(base):raise ValueError('Different URL origin')
-        name=u[len(base):] or 'index.html';p=(site/name).resolve()
+        name=u[len(base):] or 'index.html'
+        if name.endswith('/'):name+='index.html'
+        p=(site/name).resolve()
         if p.parent!=site.resolve() and site.resolve() not in p.parents:raise ValueError('Unsafe path')
         if not p.is_file():raise ValueError('Missing indexable page: '+name)
         hashes[u]=hashlib.sha256(p.read_bytes()).hexdigest()

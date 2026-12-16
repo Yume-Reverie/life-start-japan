@@ -26,8 +26,8 @@ def check(root,base):
     m=json.loads((root/'discovery-index.json').read_text());assert m['base']==base
     assert m['counts']=={'hub':8,'region':329,'guide':42,'document':36,'tool':18,'annual-data':3,'surname':9},m['counts']
     loc=[x.text for x in ET.parse(root/'sitemap.xml').findall('.//'+NS+'loc')]
-    assert len(loc)==len(set(loc))==453
-    expected={base,*(base+'languages/'+l+'.html' for l in LANGS),*(base+f for f in m['pages'])};assert set(loc)==expected
+    assert len(loc)==len(set(loc))==461
+    expected={base,base+'about/',*(base+'about/'+l+'.html' for l in LANGS),*(base+'languages/'+l+'.html' for l in LANGS),*(base+f for f in m['pages'])};assert set(loc)==expected
     assert not any('#' in u for u in loc)
     assert (root/'robots.txt').read_text().endswith('Sitemap: '+base+'sitemap.xml\n')
     assert 'noindex,follow' in (root/'404.html').read_text();assert base+'404.html' not in loc
@@ -44,7 +44,7 @@ def check(root,base):
             # Every internal link resolves relative to its actual URL, under either deployment base.
             target=urllib.parse.urljoin(base+f,href);assert target.startswith(base),(f,href,target)
             dest=urllib.parse.urlsplit(target[len(base):]).path
-            assert dest in m['pages'] or dest=='index.html',(f,href,dest)
+            assert dest in m['pages'] or dest=='index.html' or dest=='about/'+t.lang+'.html',(f,href,dest)
         if r['kind']=='region':assert len(t.alt)==7 and all(l in t.alt for l in LANGS),f
         if r['kind'] in ('guide','document','tool','annual-data','surname'):assert set(t.alt)=={'ja','zh-CN','en'},f
         if t.alt:assert t.alt[t.lang]==base+f,f
@@ -52,7 +52,8 @@ def check(root,base):
         for l,url in t.alt.items():
             other=alltags[url[len(base):]];assert other.lang==l and other.alt==t.alt,(f,l,url)
     for l in LANGS:
-        f='languages/'+l+'.html';t=Tags();t.feed((root/f).read_text());assert '../discover/'+l+'/index.html' in t.links
+        f='languages/'+l+'.html';t=Tags();t.feed((root/f).read_text());assert 'discover/'+l+'/index.html' in t.links and t.h1==1
+        assert t.lang==l and t.og==t.canon==[base+f]
     assert 'href="discover/index.html"' in (root/'index.html').read_text()
     tokyo=(root/'discover/zh-CN/regions/tokyo.html').read_text();assert '練馬区' in tokyo and '1280' in tokyo and '2026-10-01' in tokyo and '9.85' in tokyo
     # Re-running the generator must not duplicate URLs or entry links.

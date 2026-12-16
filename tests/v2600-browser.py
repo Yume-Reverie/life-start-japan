@@ -128,11 +128,15 @@ def run(p):
                 assert texts==[q('.v26-facts + h2 + p').inner_text(),*q('.v26-plan label span').all_inner_texts()],(lang,id)
         go(p,'releases')
         latest=q('.release-entry').first
+        assert latest.locator('h2').inner_text()=='v1.26.2'
+        assert latest.locator('a[href^="about/"]').count()==1
+        assert latest.locator('.lsj-locale-list').count()==1
+        latest=q('.release-entry').nth(1)
         assert latest.locator('h2').inner_text()=='v1.26.1'
         coverage=latest.locator('.lsj-locale-list').inner_text()
         assert ['缅甸语','緬甸語','ミャンマー語','Burmese','미얀마어','Myanmar','မြန်မာ'][i] in coverage
         assert latest.locator('a[href="#how-to-use"]').count()==1
-        latest=q('.release-entry').nth(1)
+        latest=q('.release-entry').nth(2)
         assert latest.locator('h2').inner_text()=='v1.26.0'
         assert latest.locator('a[href="#life-db"]').count()==1
         assert latest.locator('.v26-outlook [data-planned-version]').count()==3

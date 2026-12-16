@@ -75,6 +75,7 @@ jobs:
           python3 tests/v112-metadata.py
           node scripts/build-discovery.cjs . "$SITE_URL"
           python3 tests/v1110-discovery.py
+          python3 tests/v262-brand.py
           python3 tests/v1110-indexnow.py
           python3 tests/v1112-indexnow.py
           python3 tests/v1111-analytics.py
@@ -93,6 +94,7 @@ jobs:
           python3 tests/v172-browser.py
           python3 tests/v18-browser.py
           python3 tests/v112-domain.py
+          python3 tests/v262-browser.py
           python3 tests/v1110-browser.py
           python3 tests/v1112-mobile.py
           python3 tests/v1120-brand.py
@@ -127,7 +129,7 @@ jobs:
           mkdir _site
           python3 -c 'import json,datetime,os; print(json.dumps({"version":json.load(open("version.json"))["version"],"checkedUTC":datetime.datetime.now(datetime.timezone.utc).isoformat(),"commit":os.environ["GITHUB_SHA"]}))' > health.json
           cp *.html *.js *.css manifest.webmanifest version.json offline-catalog.json sitemap.xml health.json quality.json _site/
-          cp -a assets languages discover _site/
+          cp -a assets languages discover about _site/
           cp robots.txt discovery-index.json _site/
           touch _site/.nojekyll
       - name: Prepare optional Cloudflare Web Analytics

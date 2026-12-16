@@ -1,0 +1,170 @@
+{
+  "ja": {
+    "lang": "日本語",
+    "title": "外国人のための日本生活ガイド・便利ツール",
+    "desc": "LifeStart Japan（日本生活スタートナビ）は、外国人や留学生のために個人が運営する無料の生活支援サイトです。行政手続き、住まい、仕事、日本語学習、在留期限の管理を7言語でサポート。登録は不要です。",
+    "about": "LifeStart Japan について",
+    "open": "日本語で開く",
+    "guide": "ガイドとデータ",
+    "feedback": "情報の訂正・お問い合わせ",
+    "sections": [
+      [
+        "はじめの一歩を見つける",
+        "引っ越しで手続きが重なるとき、必要な情報を一つずつ探す負担を軽くするために作りました。生活ナビで次の手順を確認し、必要な書類や予定を「マイ生活」で整理できます。"
+      ],
+      [
+        "運営と情報源",
+        "個人が開発・運営する独立したプロジェクトです。行政機関や学校の公式サイトではありません。国や自治体の公開資料を参照し、ガイドに出典を掲載しています。手続きの前には窓口で最新の条件をご確認ください。"
+      ],
+      [
+        "言語とプライバシー",
+        "開発と翻訳にAIを活用しています。画面は7言語に対応し、一部の資料や用語は原文のままです。予定やチェックリストはこのブラウザに保存されます。端末を替える前にバックアップしてください。"
+      ]
+    ],
+    "release": "検索結果から各言語のホームを直接開けるようになりました。プロジェクト紹介、検索用の説明文、アイコン、共有画像を更新しました。"
+  },
+  "zh-CN": {
+    "lang": "简体中文",
+    "title": "日本生活指南・留学、工作与实用工具",
+    "desc": "LifeStart Japan 是面向在日外国人和留学生的免费生活指南，由个人独立开发。查行政手续、住房和就业信息，学日语，管理在留期限。支持七种界面语言，无需注册。",
+    "about": "关于 LifeStart Japan",
+    "open": "打开简体中文版",
+    "guide": "生活指南与数据",
+    "feedback": "反馈与纠错",
+    "sections": [
+      [
+        "从眼前的一件事开始",
+        "搬家时，手续、材料和时间常常分散在不同网站。这个项目把它们按生活场景整理在一起。你可以先在生活导航查步骤，再到“我的生活”记录待办和期限。"
+      ],
+      [
+        "谁在维护，资料从哪里来",
+        "本站由个人开发和维护，独立于政府、学校和商业机构。指南汇总日本政府、自治体等公开资料，附有来源链接。政策和办理条件可能变化，办事前请向受理窗口确认。"
+      ],
+      [
+        "语言与个人数据",
+        "开发和翻译使用了 AI 辅助。部分专题及官方术语保留原文。个人日程和清单保存在当前浏览器，换设备或清除浏览器数据前请先备份。"
+      ]
+    ],
+    "release": "从搜索结果直达七种语言的完整首页。新增独立项目介绍页，更新搜索摘要、站点图标和分享封面。"
+  },
+  "zh-Hant": {
+    "lang": "繁體中文",
+    "title": "日本生活指南・留學、工作與實用工具",
+    "desc": "LifeStart Japan 是為在日外國人和留學生設計的免費生活指南，由個人獨立開發。查詢行政手續、租屋及就業資訊，學習日語，管理在留期限。提供七種介面語言，無須註冊。",
+    "about": "關於 LifeStart Japan",
+    "open": "開啟繁體中文版",
+    "guide": "生活指南與資料",
+    "feedback": "意見回饋與勘誤",
+    "sections": [
+      [
+        "從眼前的一件事開始",
+        "搬家時，手續、文件和期限往往分散在不同網站。我們依生活情境整理資訊，方便你先在生活導覽查看步驟，再到「我的生活」記下待辦事項和期限。"
+      ],
+      [
+        "維護方式與資料來源",
+        "本站由個人開發和維護，獨立於政府、學校及商業機構。指南整理日本政府及地方自治體的公開資料，並附來源連結。政策和申辦條件可能變動，請先向受理窗口確認。"
+      ],
+      [
+        "語言與個人資料",
+        "開發及翻譯使用 AI 輔助。部分專題及官方用語保留原文。個人行程和清單儲存於目前使用的瀏覽器，換裝置或清除資料前請先備份。"
+      ]
+    ],
+    "release": "從搜尋結果直接開啟七種語言的完整首頁。新增獨立專案介紹頁，更新搜尋摘要、網站圖示和分享封面。"
+  },
+  "en": {
+    "lang": "English",
+    "title": "Living in Japan · Guides and everyday tools",
+    "desc": "LifeStart Japan is a free, independent guide for international residents and students. Find help with paperwork, housing, work and Japanese study. Track deadlines in seven languages without an account.",
+    "about": "About LifeStart Japan",
+    "open": "Open in English",
+    "guide": "Guides and data",
+    "feedback": "Send feedback or a correction",
+    "sections": [
+      [
+        "Start with one task",
+        "Moving house often means searching several websites for forms and deadlines. LifeStart Japan brings the steps together by situation. Look up what to do, then save tasks and dates in My Life."
+      ],
+      [
+        "Who runs the site",
+        "An individual developer maintains this independent project. It has no government or school affiliation. Guides link to public sources from Japanese ministries and municipalities. Check current requirements with the office handling your application."
+      ],
+      [
+        "Languages and personal data",
+        "AI assists development and translation. The interface supports seven languages. Some materials and official terms remain in their original language. Your calendar and lists stay in this browser. Back them up before clearing data or switching devices."
+      ]
+    ],
+    "release": "Search results now open the full homepage in each language. Added standalone project pages and updated search descriptions, icons and sharing images."
+  },
+  "ko": {
+    "lang": "한국어",
+    "title": "외국인을 위한 일본 생활 가이드와 편의 도구",
+    "desc": "LifeStart Japan은 일본에 거주하는 외국인과 유학생을 위해 개인이 운영하는 무료 생활 안내 사이트입니다. 행정 절차, 주거, 취업, 일본어 학습, 체류 기한 관리를 회원 가입 없이 7개 언어로 이용하세요.",
+    "about": "LifeStart Japan 소개",
+    "open": "한국어로 열기",
+    "guide": "생활 가이드와 자료",
+    "feedback": "의견 및 오류 제보",
+    "sections": [
+      [
+        "한 가지 일부터 시작하세요",
+        "이사를 할 때 여러 사이트에서 서류와 기한을 찾는 수고를 덜기 위해 만들었습니다. 생활 안내에서 순서를 확인하고 내 생활에 할 일과 일정을 기록하세요."
+      ],
+      [
+        "운영 및 정보 출처",
+        "개인이 개발하고 관리하는 독립 프로젝트입니다. 정부나 학교의 공식 사이트가 아닙니다. 일본 정부와 지자체의 공개 자료를 참고하고 출처를 표시합니다. 신청 전 담당 창구에서 최신 조건을 확인하세요."
+      ],
+      [
+        "언어와 개인정보",
+        "개발 및 번역에 AI를 활용합니다. 일부 자료와 공식 용어는 원문으로 표시됩니다. 일정과 목록은 이 브라우저에 저장되므로 기기를 바꾸거나 데이터를 지우기 전에 백업하세요."
+      ]
+    ],
+    "release": "검색 결과에서 7개 언어별 홈 화면으로 바로 연결됩니다. 프로젝트 소개 페이지를 추가하고 검색 설명, 아이콘과 공유 이미지를 개선했습니다."
+  },
+  "vi": {
+    "lang": "Tiếng Việt",
+    "title": "Hướng dẫn và công cụ cho cuộc sống tại Nhật Bản",
+    "desc": "LifeStart Japan là trang hướng dẫn miễn phí do cá nhân phát triển cho người nước ngoài và du học sinh tại Nhật. Tra cứu thủ tục, nhà ở, việc làm và quản lý thời hạn lưu trú bằng 7 ngôn ngữ, không cần đăng ký.",
+    "about": "Giới thiệu LifeStart Japan",
+    "open": "Mở bằng tiếng Việt",
+    "guide": "Hướng dẫn và dữ liệu",
+    "feedback": "Góp ý hoặc báo lỗi",
+    "sections": [
+      [
+        "Bắt đầu từ một việc cụ thể",
+        "Khi chuyển nhà, bạn thường phải tìm giấy tờ và thời hạn ở nhiều trang khác nhau. Dự án tập hợp các bước theo tình huống để bạn dễ tra cứu và lưu lịch cá nhân."
+      ],
+      [
+        "Người vận hành và nguồn tin",
+        "Đây là dự án độc lập do cá nhân phát triển và duy trì, không trực thuộc chính phủ hay trường học. Các hướng dẫn liên kết đến tài liệu công khai của chính phủ và địa phương Nhật Bản. Hãy xác nhận điều kiện mới nhất với nơi tiếp nhận hồ sơ."
+      ],
+      [
+        "Ngôn ngữ và dữ liệu cá nhân",
+        "AI hỗ trợ phát triển và dịch thuật. Một số tài liệu và thuật ngữ được giữ nguyên bản. Lịch và danh sách lưu trong trình duyệt này. Hãy sao lưu trước khi đổi thiết bị hoặc xóa dữ liệu."
+      ]
+    ],
+    "release": "Kết quả tìm kiếm mở thẳng trang chủ theo từng ngôn ngữ. Thêm trang giới thiệu và cập nhật mô tả tìm kiếm, biểu tượng cùng ảnh chia sẻ."
+  },
+  "my": {
+    "lang": "မြန်မာဘာသာ",
+    "title": "ဂျပန်တွင် နေထိုင်ရန် လမ်းညွှန်နှင့် အသုံးဝင်သော ကိရိယာများ",
+    "desc": "LifeStart Japan သည် ဂျပန်ရှိ နိုင်ငံခြားသားများနှင့် ကျောင်းသားများအတွက် တစ်ဦးတည်း စီမံထားသော အခမဲ့လမ်းညွှန်ဖြစ်သည်။ စာရွက်စာတမ်း၊ အိမ်ရာ၊ အလုပ်နှင့် နေထိုင်ခွင့်သက်တမ်းကို ဘာသာစကား ၇ မျိုးဖြင့် မှတ်ပုံတင်စရာမလိုဘဲ ကြည့်နိုင်သည်။",
+    "about": "LifeStart Japan အကြောင်း",
+    "open": "မြန်မာဘာသာဖြင့် ဖွင့်ရန်",
+    "guide": "လမ်းညွှန်နှင့် အချက်အလက်",
+    "feedback": "အကြံပြုရန်နှင့် အမှားပြင်ရန်",
+    "sections": [
+      [
+        "အလုပ်တစ်ခုမှ စတင်ပါ",
+        "အိမ်ပြောင်းချိန်တွင် လိုအပ်သည့် စာရွက်စာတမ်းနှင့် ရက်စွဲများကို ဝဘ်ဆိုက်အမျိုးမျိုးတွင် ရှာရလေ့ရှိသည်။ လိုအပ်သော အဆင့်များကို ဤနေရာတွင် ကြည့်ပြီး ကိုယ်ပိုင်ပြက္ခဒိန်တွင် မှတ်ထားနိုင်သည်။"
+      ],
+      [
+        "စီမံသူနှင့် အချက်အလက်ရင်းမြစ်",
+        "တစ်ဦးတည်းက ဖန်တီးထိန်းသိမ်းသော လွတ်လပ်သည့် စီမံကိန်းဖြစ်သည်။ အစိုးရ သို့မဟုတ် ကျောင်း၏ တရားဝင်ဆိုက် မဟုတ်ပါ။ ဂျပန်အစိုးရနှင့် ဒေသဆိုင်ရာဌာနများ၏ မူရင်းစာမျက်နှာများကို ချိတ်ဆက်ထားသည်။ မလျှောက်မီ သက်ဆိုင်ရာရုံးတွင် စစ်ဆေးပါ။"
+      ],
+      [
+        "ဘာသာစကားနှင့် ကိုယ်ရေးအချက်အလက်",
+        "ဖန်တီးခြင်းနှင့် ဘာသာပြန်ခြင်းတွင် AI ကို အသုံးပြုထားသည်။ အချို့စာတမ်းများကို မူရင်းအတိုင်း ဖော်ပြသည်။ အစီအစဉ်နှင့် စာရင်းများကို ဤဘရောက်ဇာတွင် သိမ်းထားသဖြင့် စက်မပြောင်းမီ အရန်ကူးပါ။"
+      ]
+    ],
+    "release": "ရှာဖွေမှုမှ ဘာသာစကားအလိုက် ပင်မစာမျက်နှာသို့ တိုက်ရိုက်ဝင်နိုင်သည်။ စီမံကိန်းအကြောင်း၊ ရှာဖွေမှုစာသား၊ အိုင်ကွန်နှင့် မျှဝေသည့်ပုံကို ပြင်ဆင်ထားသည်။"
+  }
+}
