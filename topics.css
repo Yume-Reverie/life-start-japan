@@ -252,7 +252,7 @@ body:is([data-page=my-life],[data-page=life-events],[data-page=favorites],[data-
 @media(max-width:520px){
  #main .literature-actions{gap:8px}
  #main #v15-page .literature-actions .v213-library-note>summary{gap:7px}
- #main #v15-page .literature-actions :is(.v213-library-note,.v2300-classics-link){flex:1 1 auto;padding-inline:8px!important;font-size:.82rem!important}
+ #main #v15-page .literature-actions :is(.v213-library-note,.v2300-classics-link){flex:1 1 auto;padding-inline:10px!important;font-size:.82rem!important}
 }
 #main .v2100-poem-choice:is([aria-current],[aria-pressed=true]){background:var(--paper-mix)!important;color:var(--ink-mix)!important;border-color:var(--tone)!important}
 #main .v2100-original{background:var(--wash);border-radius:var(--ds-radius);padding:clamp(12px,2vw,26px);box-sizing:border-box}

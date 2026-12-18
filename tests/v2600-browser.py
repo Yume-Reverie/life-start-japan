@@ -133,6 +133,10 @@ def run(p):
         assert current.locator('h2').inner_text()=='v1.26.3'
         assert current.locator('.lsj-locale-list').count()==1
         assert current.locator('a[href^="discover/"]').count()==1
+        # Inspect earlier releases after opening their year groups.
+        assert q('.release-entry:visible').count()==3
+        q('.archive-controls button').click()
+        assert q('.release-entry:visible').count()==p.evaluate('RELEASES.length')
         latest=by_version('1.26.2')
         assert latest.locator('h2').inner_text()=='v1.26.2'
         assert latest.locator('a[href^="about/"]').count()==1

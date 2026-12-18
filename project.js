@@ -189,7 +189,7 @@ function renderReleaseArchive(root){
    item.append(body);
   }else if(v==='1.26.0')append126Outlook(item,z,j);
   else item.append(el('p','',releaseTranslation(z,j)));
-  if(i<4)root.append(item);
+  if(i<3)root.append(item);
   else{
    if(!groups.has(year)){
     const d=el('details','archive-year');d.append(el('summary'));d.ontoggle=sync;groups.set(year,d);root.append(d);
