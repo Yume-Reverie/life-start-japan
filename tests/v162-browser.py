@@ -13,6 +13,10 @@ with sync_playwright() as p:
         ctx=browser.new_context(locale=locale,viewport={'width':390,'height':844}); page=ctx.new_page(); errs=[];page.on('pageerror',lambda e:errs.append(str(e)))
         page.goto(url,wait_until='load');page.wait_for_function(f'document.documentElement.lang === {expected!r} && document.querySelector("#hero-title").textContent.length > 0');assert not errs,errs
         if locale=='ja-JP':
+            # A navigation during clients.claim() can replace the first document
+            # before Chromium attaches its controller. Verify that first claim
+            # independently, then check the following navigations and cold reload.
+            page.wait_for_function('!!navigator.serviceWorker.controller',timeout=60000)
             page.locator('#locale-select').select_option('zh');page.reload(wait_until='load');assert page.locator('html').get_attribute('lang')=='zh-CN'
             page.goto(url+'?lang=ja#about',wait_until='load');page.wait_for_selector('#project-page h1');assert page.locator('html').get_attribute('lang')=='ja';assert '自動メンテナンス' in page.locator('#project-page').inner_text();assert '認証は受けていません' not in page.locator('#project-page').inner_text()
             page.goto(url+'#install-app',wait_until='load');page.wait_for_selector('#ls162-install-button',state='attached')
