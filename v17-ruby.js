@@ -17,4 +17,58 @@ function v17RubySpans(text){
 // Keep okurigana outside ruby where the literal kana matches the token reading.
 function v171TrimRuby(word,reading){if(!reading||!/[\u3400-\u9fff々]/.test(word))return null;let a=0,b=word.length,r=reading;const hira=c=>c.replace(/[ァ-ヶ]/g,x=>String.fromCharCode(x.charCodeAt(0)-96));while(a<b&&/[ぁ-ゖァ-ヶ]/.test(word[a])&&r.startsWith(hira(word[a]))){r=r.slice(1);a++;}while(b>a&&/[ぁ-ゖァ-ヶ]/.test(word[b-1])&&r.endsWith(hira(word[b-1]))){r=r.slice(0,-1);b--;}return r&&b>a?[a,b,r]:null;}
 
-v161Ruby=function(root=document.body){if(!root)return;if(state.reading==='off'){for(const ruby of root.querySelectorAll('ruby[data-v161-ruby]'))ruby.replaceWith(document.createTextNode(ruby.firstChild.textContent));return;}v25RequestReadings();v17BuildRuby();const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];let n;while(n=walker.nextNode()){const p=n.parentElement;if(!p||!n.nodeValue||!/[\u3400-\u9fff々]/.test(n.nodeValue)||p.closest('[hidden],ruby,rt,rp,script,style,textarea,input,select,option,code,pre,svg,[contenteditable],.han-root,.han-card,.han-batch-card,.han-result,.ls13-result,.word-card strong,.translation,.v15-metrics,.v15-task,.v17-print-card,.v17-personal-text,[data-ruby-exclude]'))continue;const lang=p.closest('[lang]')?.lang;const japanese=lang?lang==='ja'||lang.startsWith('ja-'):activeLocale()==='ja';if(japanese)nodes.push(n);}for(const node of nodes){const text=node.nodeValue,spans=v17RubySpans(text).map(([a,b,r])=>{const t=v171TrimRuby(text.slice(a,b),r);return t?[a+t[0],a+t[1],t[2]]:null;}).filter(Boolean);if(!spans.length)continue;const frag=document.createDocumentFragment();let last=0;for(const [a,b,r] of spans){if(a<last||!r)continue;frag.append(document.createTextNode(text.slice(last,a)));const ruby=el('ruby');ruby.lang='ja';ruby.dataset.v161Ruby='true';ruby.append(document.createTextNode(text.slice(a,b)),el('rt','',state.reading==='kata'?r.replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)):r));frag.append(ruby);last=b;}frag.append(document.createTextNode(text.slice(last)));node.replaceWith(frag);}};
+// Reassemble complete text nodes before switching reading dictionaries or turning ruby off.
+function v17ClearRuby(root){
+ const parents=new Set();
+ for(const ruby of root.querySelectorAll('ruby[data-v161-ruby]')){
+  parents.add(ruby.parentNode);
+  ruby.replaceWith(document.createTextNode(ruby.firstChild.textContent));
+ }
+ for(const parent of parents){
+  parent.normalize();
+  if(parent.hasAttribute('data-ruby-run'))parent.replaceWith(...parent.childNodes);
+ }
+}
+
+v161Ruby=function(root=document.body){
+ if(!root)return;
+ if(state.reading==='off')return v17ClearRuby(root);
+ v25RequestReadings();
+ v17BuildRuby();
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ const groups=new Map(),pending=[];
+ let node;
+ while(node=walker.nextNode()){
+  const p=node.parentElement,text=node.nodeValue;
+  if(!p||!text||!/[\u3400-\u9fff々]/.test(text)||p.closest('[hidden],ruby,rt,rp,script,style,textarea,input,select,option,code,pre,svg,[contenteditable],.han-root,.han-card,.han-batch-card,.han-result,.ls13-result,.word-card strong,.translation,.v15-metrics,.v15-task,.v17-print-card,.v17-personal-text,[data-ruby-exclude]'))continue;
+  const lang=p.closest('[lang]')?.lang;
+  if(lang?lang!=='ja'&&!lang.startsWith('ja-'):activeLocale()!=='ja')continue;
+  const spans=v17RubySpans(text).map(([a,b,r])=>{
+   const t=v171TrimRuby(text.slice(a,b),r);
+   return t?[a+t[0],a+t[1],t[2]]:null;
+  }).filter(Boolean);
+  if(!spans.length)continue;
+  // Read layout before any DOM writes. A flex/grid item must contain the
+  // entire label, including punctuation and kana outside the ruby elements.
+  if(!groups.has(p))groups.set(p,/flex|grid/.test(getComputedStyle(p).display));
+  pending.push({node,text,spans,group:groups.get(p)});
+ }
+ for(const {node,text,spans,group} of pending){
+  const frag=group?el('span'):document.createDocumentFragment();
+  if(group)frag.dataset.rubyRun='';
+  let last=0;
+  for(const [a,b,r] of spans){
+   if(a<last||!r)continue;
+   if(a>last)frag.append(text.slice(last,a));
+   const ruby=el('ruby');
+   ruby.lang='ja';
+   ruby.dataset.v161Ruby='true';
+   const reading=state.reading==='kata'?r.replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)):r;
+   ruby.append(text.slice(a,b),el('rt','',reading));
+   frag.append(ruby);
+   last=b;
+  }
+  if(last<text.length)frag.append(text.slice(last));
+  node.replaceWith(frag);
+ }
+};

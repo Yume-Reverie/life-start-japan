@@ -2,7 +2,7 @@
 
 ![LifeStart Japan — 日本生活スタートナビ](assets/github-cover.png)
 
-**v1.26.3 · Seven-language guides and topic navigation**
+**v1.26.4 · Furigana layout and resource categories**
 
 [项目介绍](https://lifestartjapan.com/about/zh-CN.html) · [プロジェクトについて](https://lifestartjapan.com/about/ja.html) · [About LifeStart Japan](https://lifestartjapan.com/about/en.html) · [7 languages](https://lifestartjapan.com/about/)
 

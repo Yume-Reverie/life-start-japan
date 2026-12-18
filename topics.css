@@ -41,6 +41,11 @@ body:is([data-page=my-life],[data-page=life-events],[data-page=favorites],[data-
   font:590 .94rem/1.5 var(--ds-font)!important;text-decoration:none;color:var(--ds-text)!important;
   padding:8px 14px!important;box-sizing:border-box;overflow-wrap:anywhere}
 #main #home-links .v141-hub .v141-small-category{background:var(--ds-surface);border:1px solid var(--hair);border-radius:var(--ds-radius)}
+#main #home-links .v141-hub :is(small,.category-count){flex:none;white-space:nowrap}
+/* Keep long category labels and the bookmark within each resource card. */
+@media(max-width:540px){
+ #main .ls13-res-grid{grid-template-columns:minmax(0,1fr)}
+}
 #main #home-links .v141-hub small{font-size:.77rem;color:var(--ink-mix);font-variant-numeric:tabular-nums}
 #main #home-links .v141-hub .front-toggle{
   display:grid;place-items:center;min-height:44px;min-width:44px;border:none!important;background:none!important;

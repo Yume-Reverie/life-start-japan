@@ -76,12 +76,7 @@ function v25RequestReadings(){
  v25RubyPending=true;
  V25Data.load('readings').then(()=>{
   if(state.reading==='off')return;
-  const parents=new Set();
-  for(const ruby of document.querySelectorAll('ruby[data-v161-ruby]')){
-   parents.add(ruby.parentNode);
-   ruby.replaceWith(document.createTextNode(ruby.firstChild.textContent));
-  }
-  for(const p of parents)p.normalize();
+  v17ClearRuby(document.body);
   v161Ruby(document.body);
  },()=>{}).finally(()=>{v25RubyPending=false;});
 }

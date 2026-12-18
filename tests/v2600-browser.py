@@ -130,13 +130,14 @@ def run(p):
         def by_version(version):
             return q('.release-entry').filter(has=p.get_by_role('heading',name='v'+version,exact=True,include_hidden=True))
         current=q('.release-entry').first
-        assert current.locator('h2').inner_text()=='v1.26.3'
+        assert current.locator('h2').inner_text()=='v'+p.evaluate('LSJ_VERSION')
         assert current.locator('.lsj-locale-list').count()==1
-        assert current.locator('a[href^="discover/"]').count()==1
         # Inspect earlier releases after opening their year groups.
         assert q('.release-entry:visible').count()==3
         q('.archive-controls button').click()
         assert q('.release-entry:visible').count()==p.evaluate('RELEASES.length')
+        assert by_version('1.26.4').locator('.v26-release>p').first.inner_text().strip()
+        assert by_version('1.26.3').locator('a[href^="discover/"]').count()==1
         latest=by_version('1.26.2')
         assert latest.locator('h2').inner_text()=='v1.26.2'
         assert latest.locator('a[href^="about/"]').count()==1

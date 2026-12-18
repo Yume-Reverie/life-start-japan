@@ -24,3 +24,5 @@ ruby{ruby-align:center;ruby-position:over;line-height:1.65}rt{font-weight:400;fo
 /* Editorial sections share the same horizontal grid lines as the four main actions. */
 :root[data-theme=editorial] #ds-quick-slot,:root[data-theme=editorial] #home-links>.v17-home,:root[data-theme=editorial] #home-links>.v141-hub,:root[data-theme=editorial] #home-links>.v15-hub,:root[data-theme=editorial] #home-links>.v141-tools-bar{padding-inline:0!important}
 :root[data-theme=editorial] #home-links>.v17-home .ls13-hub-title h2,:root[data-theme=editorial] #home-links>.v141-hub .ls13-hub-title h2,:root[data-theme=editorial] #ds-quick-slot h2{margin-left:0}
+/* One shrinkable text item per annotated label; keep its children inline. */
+[data-ruby-run]{min-inline-size:0;overflow-wrap:anywhere}
