@@ -17,7 +17,7 @@ if f'<link rel="canonical" href="{base}">' not in head or f'<meta property="og:u
     raise ValueError('Index canonical/OG metadata missing')
 data=json.loads(pathlib.Path(__file__).with_name('brand.json').read_text('utf-8'))
 texts={k:(v['title'],v['desc'],v['open']) for k,v in data.items()}
-runtime={l:{k:c[k] for k in ('title','desc','about','release')} for l,c in data.items()}
+runtime={l:{k:c[k] for k in ('title','desc','about','release','languageNames','languageNote','release263')} for l,c in data.items()}
 (root/'brand-meta.js').write_text('// Generated from scripts/brand.json\nglobalThis.LSJBrand='+json.dumps(runtime,ensure_ascii=False,indent=2)+';\n',encoding='utf-8')
 # Keep the same reciprocal hreflang set and all app resources on both hosts.
 # The relative base resolves scripts, styles, the manifest and lazy data at site root.

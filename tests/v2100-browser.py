@@ -67,7 +67,22 @@ try:
                 assert page.locator('.v2100-result-count').inner_text()==f'{total} / {total}'
                 assert page.locator('.v2100-reading ruby').count()>0
                 assert page.locator('.v2100-reading[data-reading-kind="ja"] ruby').count()>0
-                expected_author={'zh-CN':'名家专题','zh-Hant':'名家專題','ja':'名家特集'}.get(lang,'Author collections')
+                # The two actions must stay inside the banner with room to tap,
+                # even after long translations wrap or the disclosure opens.
+                banner=page.locator('.v213-head')
+                toggle=banner.locator('summary')
+                for expanded in (False,True):
+                    if expanded:toggle.click()
+                    assert banner.locator('details').evaluate('n=>n.open')==expanded
+                    assert banner.evaluate('''head=>{
+                        const box=head.getBoundingClientRect();
+                        const controls=[...head.querySelectorAll('a,summary')].map(n=>n.getBoundingClientRect());
+                        return controls.length===2 && controls.every(r=>r.height>=43.9 &&
+                            r.left>=box.left+8 && r.right<=box.right-8 && r.bottom<=box.bottom-8) &&
+                            (controls[0].right<=controls[1].left || controls[0].bottom<=controls[1].top);
+                    }'''),(lang,width,expanded)
+                toggle.click()
+                expected_author={'zh-CN':'名家专题','zh-Hant':'名家專題','ja':'名家特集','en':'Author collections','ko':'작가별 작품','vi':'Tác phẩm theo tác giả','my':'စာရေးသူအလိုက် လက်ရာများ'}[lang]
                 assert page.locator('.v220-knowledge-card').first.locator('summary').inner_text()==expected_author,(lang,width)
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(lang,width)
             page.goto(base+'?lang=zh-CN#classical-poetry')
@@ -168,6 +183,17 @@ try:
                     assert page.locator(f'.v213-pair [data-reading-kind="{layer}"]').count()==rows,(work_id,layer)
                 assert page.locator('.v213-pair [data-reading-kind="ja"] ruby').count()>0,work_id
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(work_id,width)
+                mode=page.locator('.v2102-reader-controls select').nth(1)
+                mode.select_option('sections')
+                assert page.locator('.v2103-prose').evaluate('''n=>{
+                    const title=n.parentElement.querySelector('.v2100-title');
+                    const line=n.querySelector('.v2100-line');
+                    return n.clientWidth>=title.clientWidth-2 && parseFloat(getComputedStyle(n).paddingLeft)>=12 &&
+                        line.clientWidth>=title.clientWidth*.86 && n.scrollWidth<=n.clientWidth+1 &&
+                        [...n.querySelectorAll('.v2100-line')].every(p=>p.scrollWidth<=p.clientWidth+1);
+                }'''),(work_id,width)
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(work_id,width)
+                mode.select_option('all')
             page.goto(base+'?lang=ja#my-life-expiry')
             assert page.locator('#v15-expiry .v220-action-link').inner_text()=='更新ガイド →'
             page.goto(base+'?lang=ja#my-life-settings')

@@ -8,7 +8,7 @@ root=pathlib.Path(__file__).resolve().parents[1]
 brand=json.loads((root/'scripts/brand.json').read_text(encoding='utf8'))
 base=json.loads((root/'discovery-index.json').read_text(encoding='utf8'))['base']
 urls=[x.text for x in ET.parse(root/'sitemap.xml').findall('.//{*}loc')]
-assert len(set(urls))==len(urls)==461
+assert len(set(urls))==len(urls)==605
 class Head(HTMLParser):
     def __init__(self):
         super().__init__();self.meta={};self.alt={};self.links=[];self.canon=[]
@@ -51,7 +51,7 @@ for u in urls:
         assert h.meta['description']==brand[ld['inLanguage']]['desc']
         assert base+'about/'+ld['inLanguage']+'.html' in h.links
     counts[ld.get('mainEntity',{}).get('@type',ld['@type'])]+=1
-assert counts['Dataset']==3 and counts['Article']==42 and counts['AboutPage']==7,counts
+assert counts['Dataset']==7 and counts['Article']==98 and counts['AboutPage']==7,counts
 for asset,size in [('share',(1200,630)),('github-cover',(1280,640))]:
     assert struct.unpack('>II',(root/'assets'/(asset+'.png')).read_bytes()[16:24])==size
 print('Brand SEO',len(urls),dict(counts))

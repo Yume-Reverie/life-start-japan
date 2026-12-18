@@ -127,16 +127,22 @@ def run(p):
                 texts=p.evaluate('id=>{const r=V26DB.records.find(x=>x.id===id);const idx={ko:3,vi:4,my:5}[activeLocale()];return [r.steps[idx],...r.materials[idx]]}',id)
                 assert texts==[q('.v26-facts + h2 + p').inner_text(),*q('.v26-plan label span').all_inner_texts()],(lang,id)
         go(p,'releases')
-        latest=q('.release-entry').first
+        def by_version(version):
+            return q('.release-entry').filter(has=p.get_by_role('heading',name='v'+version,exact=True,include_hidden=True))
+        current=q('.release-entry').first
+        assert current.locator('h2').inner_text()=='v1.26.3'
+        assert current.locator('.lsj-locale-list').count()==1
+        assert current.locator('a[href^="discover/"]').count()==1
+        latest=by_version('1.26.2')
         assert latest.locator('h2').inner_text()=='v1.26.2'
         assert latest.locator('a[href^="about/"]').count()==1
-        assert latest.locator('.lsj-locale-list').count()==1
-        latest=q('.release-entry').nth(1)
+        latest=by_version('1.26.1')
         assert latest.locator('h2').inner_text()=='v1.26.1'
-        coverage=latest.locator('.lsj-locale-list').inner_text()
+        assert q('.lsj-locale-list').count()==1
+        coverage=current.locator('.lsj-locale-list').inner_text()
         assert ['缅甸语','緬甸語','ミャンマー語','Burmese','미얀마어','Myanmar','မြန်မာ'][i] in coverage
         assert latest.locator('a[href="#how-to-use"]').count()==1
-        latest=q('.release-entry').nth(2)
+        latest=by_version('1.26.0')
         assert latest.locator('h2').inner_text()=='v1.26.0'
         assert latest.locator('a[href="#life-db"]').count()==1
         assert latest.locator('.v26-outlook [data-planned-version]').count()==3

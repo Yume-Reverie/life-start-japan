@@ -18,7 +18,7 @@ const V1401_TX={
  rights:['生活权益','生活の権利','Life & rights','생활 권리','Quyền trong cuộc sống','နေထိုင်မှု အခွင့်အရေးများ'],
  checkdesc:['三问找到下一步','3問で次の一歩','Find your next step','다음 단계 찾기','Tìm bước tiếp theo','နောက်တစ်ဆင့် ရှာရန်']
 };
-const v1401L=k=>{const a=V1401_TX[k],i=({zh:0,'zh-Hant':0,ja:1,en:2,ko:3,vi:4,my:5})[activeLocale()]??2;return a[i];};
+const v1401L=k=>{const a=V1401_TX[k],i=({zh:0,'zh-Hant':0,ja:1,en:2,ko:3,vi:4,my:5})[activeLocale()]??2;return activeLocale()==='zh-Hant'?traditional(a[0]):localizedEnglish(a[i],activeLocale());};
 function v1401SearchIcon(){const s=el('span','v1401-search-icon');s.setAttribute('aria-hidden','true');s.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>';return s;}
 let v1401ReturnFocus=null;
 function v1401Close(){const d=$('v1401-search-dialog');if(!d?.open)return;const previous=v1401ReturnFocus;v1401ReturnFocus=null;d.close();if(previous?.isConnected)previous.focus({preventScroll:true});}

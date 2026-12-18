@@ -37,7 +37,10 @@ function aboutPages(base,write){
   const ld={'@type':hub?'CollectionPage':'AboutPage',url,name:heading,description:desc,inLanguage:l,isPartOf:website(base),about:website(base),breadcrumb:crumbs([[brand,base],[heading,url]])};
   const home='../languages/'+l+'.html';
   const sections=hub?langs.map(k=>'<section lang="'+k+'"><h2><a href="'+k+'.html">'+esc(copy[k].about)+' →</a></h2><p>'+esc(copy[k].desc)+'</p></section>').join(''):
-    c.sections.map(([h,b])=>'<section><h2>'+esc(h)+'</h2><p>'+esc(b)+'</p></section>').join('');
+    c.sections.map(([h,b],i)=>{
+      const note=i===c.sections.length-1?'<p><strong>'+esc(c.languageNames)+'</strong></p><p>'+esc(c.languageNote)+'</p>':'';
+      return '<section><h2>'+esc(h)+'</h2>'+note+'<p>'+esc(b)+'</p></section>';
+    }).join('');
   write(hub?'about/index.html':path(code),`<!doctype html>
 <html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(heading)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">${alts}

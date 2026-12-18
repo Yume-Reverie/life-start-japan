@@ -207,8 +207,53 @@ body:is([data-page=my-life],[data-page=life-events],[data-page=favorites],[data-
 #main :is(.v2300-book,.v2100-detail) .muted{line-height:1.6}
 #main #v15-page .v213-head{background:linear-gradient(120deg,#173747,#235a58)!important;min-height:0!important}
 #main #v15-page .v213-head:after{opacity:.15}
-#main #v15-page .v213-head .v213-library-note{background:var(--ds-surface)!important;color:var(--ds-text)!important;border-radius:10px;border:0;padding:0 14px}
-#main #v15-page .v213-head .v213-library-note .muted{color:var(--ds-text)!important}
+/* The disclosure and the library link share one compact row until text wraps. */
+#main #v15-page .v213-head{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;
+ align-items:center;column-gap:20px;padding:clamp(18px,2.2vw,32px);
+}
+#main #v15-page .v213-head :is(.v1700-kicker,h1){
+ grid-column:1;max-width:none;margin:0!important;padding:0!important;overflow-wrap:anywhere
+}
+#main #v15-page .v213-head .v1700-kicker{letter-spacing:.06em!important}
+#main .literature-actions{
+ grid-area:1/2/3;display:flex;align-items:stretch;flex-wrap:wrap;gap:10px;min-width:0;max-width:min(58vw,740px)
+}
+#main #v15-page .literature-actions :is(.v213-library-note,.v2300-classics-link){
+ box-sizing:border-box;min-width:0;max-width:100%!important;margin:0!important;
+ padding:0 14px!important;font:600 .91rem/1.55 var(--ds-font)!important;
+ color:#fffdf4!important;border:1px solid #ffffff70;border-radius:var(--ds-radius);
+ background:#ffffff0a!important;text-decoration:none;overflow-wrap:anywhere;
+}
+#main #v15-page .literature-actions :is(.v2300-classics-link,.v213-library-note>summary){
+ display:flex!important;align-items:center;justify-content:center;min-height:44px;text-align:center;
+ gap:10px;color:inherit;padding-block:6px!important;box-sizing:border-box;white-space:normal
+}
+#main #v15-page .literature-actions .v213-library-note>summary{
+ list-style:none;font:inherit!important;color:inherit!important;padding-inline:0!important;border:0!important
+}
+#main .literature-actions summary::-webkit-details-marker{display:none}
+#main #v15-page .literature-actions summary:after{
+ content:"";position:static;color:currentColor;flex:0 0 auto;width:.5em;height:.5em;
+ border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 2px 4px
+}
+#main #v15-page .literature-actions details[open] summary:after{transform:rotate(225deg);margin-block:4px 0}
+#main #v15-page .literature-actions :is(details,a):hover{background:#ffffff22!important}
+#main .literature-actions :is(summary,a):focus-visible{outline:2px solid #ffda9a;outline-offset:3px}
+#main #v15-page .v213-head:has(details[open]){grid-template-columns:minmax(0,1fr)}
+#main .v213-head:has(details[open]) .literature-actions{grid-area:auto;margin-top:14px;max-width:100%;align-items:flex-start}
+#main #v15-page .literature-actions details[open]{flex:1 1 30rem}
+#main #v15-page .literature-actions details[open] summary{justify-content:space-between}
+#main #v15-page .literature-actions details[open] .muted{margin:0!important;padding:10px 0 14px;border-top:1px solid #ffffff40}
+@media(max-width:1050px){
+ #main #v15-page .v213-head{grid-template-columns:minmax(0,1fr)}
+ #main .literature-actions{grid-area:auto;margin-top:14px;max-width:100%;align-items:flex-start}
+}
+@media(max-width:520px){
+ #main .literature-actions{gap:8px}
+ #main #v15-page .literature-actions .v213-library-note>summary{gap:7px}
+ #main #v15-page .literature-actions :is(.v213-library-note,.v2300-classics-link){flex:1 1 auto;padding-inline:8px!important;font-size:.82rem!important}
+}
 #main .v2100-poem-choice:is([aria-current],[aria-pressed=true]){background:var(--paper-mix)!important;color:var(--ink-mix)!important;border-color:var(--tone)!important}
 #main .v2100-original{background:var(--wash);border-radius:var(--ds-radius);padding:clamp(12px,2vw,26px);box-sizing:border-box}
 #main :is(.project-body,.career-section,.support-panel,.lsj162-panel){line-height:1.75}
@@ -383,6 +428,8 @@ body[data-page=knowledge] #main #v15-page>a.v15-link:has(+h1){justify-self:start
  #main #v15-page .v2300-head .v1700-kicker{min-height:50px}
  #main #v15-page .v2300-head .v2310-library-title{padding:0!important;min-height:0}
  #main #v15-page .v213-head h1{padding-right:0!important;min-height:auto}
+ #main #v15-page .v1700-head:not(.v2300-head,.v213-head) h1{min-height:32px}
+ #main #v15-page .v1700-head .v1700-kicker:lang(my){letter-spacing:0!important}
  #main #v15-page .v1700-head .muted{font-size:.87rem!important}
  #main .inner-hero:has(>.bookmark-btn) .inner-hero-copy{padding-bottom:0!important}
  #main .inner-hero:has(>.bookmark-btn) .inner-hero-copy p{padding-right:42px!important}

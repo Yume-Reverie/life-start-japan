@@ -69,7 +69,7 @@ const V1400_NEEDS=[
 ];
 const V1400_ROLE={student:['school','gakutoku','work','attendance','exam','job','status'],worker:['workcontract','tax'],family:['health','insurance'],other:[]};
 const V1400_STUDENT_ONLY=new Set(['school','gakutoku','work','attendance','exam','job','status']);
-function v1400L(key){const row=V1400_TX[key];if(!row)return key;const l=activeLocale(),i=({zh:0,'zh-Hant':0,ja:1,en:2,ko:3,vi:4,my:5})[l]??2;return row[i];}
+function v1400L(key){const row=V1400_TX[key];if(!row)return key;const l=activeLocale(),i=({zh:0,'zh-Hant':0,ja:1,en:2,ko:3,vi:4,my:5})[l]??2;return l==='zh-Hant'?traditional(row[0]):localizedEnglish(row[i],l);}
 function v1400Recommendations(stage,role,need){
  const s=V1400_STAGES.find(x=>x[0]===stage);if(!s||!Object.hasOwn(V1400_ROLE,role))return [];
  const focus=V1400_NEEDS.find(x=>x[0]===need);

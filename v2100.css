@@ -98,8 +98,23 @@ body[data-page=home] #ds-quick-slot .ds-quick-tile{min-height:76px!important;min
 @media print{#v15-page .v2102-bookmark{display:none!important}}
 
 /* Long-form prose is paragraph-aligned, not set as centered verse. */
-#v15-page .v2103-prose{max-width:76ch!important;margin-inline:auto;text-align:start!important}
-#v15-page .v2103-prose .v2100-line{display:block!important;max-width:none!important;text-align:start!important;text-indent:2em;font-size:clamp(1.08rem,1.8vw,1.3rem)!important;line-height:2!important;margin:0 0 1em!important;overflow-wrap:anywhere}
+#v15-page .v2100-detail>.tool-note{max-width:none!important;box-sizing:border-box}
+#v15-page .v2100-original.v2103-prose{
+ width:100%;max-width:none!important;box-sizing:border-box;text-align:start!important;
+ padding:clamp(14px,2vw,24px) clamp(12px,2.5vw,36px)!important
+}
+#v15-page .v2103-prose .v2100-line:last-child{margin-bottom:0!important}
+/* Keep punctuation with its character even though each Han glyph is a lookup button. */
+#v15-page .v2100-line .v263-cluster{white-space:nowrap}
+#v15-page .v2103-prose+.v2100-readings .v2100-reading,
+#v15-page .v213-parallel-prose .v213-pair>.v2100-reading{padding:clamp(12px,1.5vw,22px)!important}
+#v15-page .v2103-prose+.v2100-readings .v2100-reading p+p{margin-top:.85em!important}
+#v15-page .v213-parallel-prose .v213-pair .v2100-line{line-height:2!important}
+@media (max-width:760px){
+ #v15-page .v2100-detail.v15-panel:has(.v2103-prose,.v213-parallel-prose){padding-inline:8px!important}
+ #v15-page .v2100-original.v2103-prose{margin-inline:-8px;width:calc(100% + 16px);border-radius:0}
+}
+#v15-page .v2103-prose .v2100-line{display:block!important;max-width:none!important;text-align:start!important;line-break:strict;text-indent:2em;font-size:clamp(1.08rem,1.8vw,1.3rem)!important;line-height:2!important;margin:0 0 1em!important;overflow-wrap:anywhere}
 #v15-page .v2103-prose .v2100-char{display:inline!important;padding:0!important;font:inherit!important;vertical-align:baseline!important}
 
 /* v1.21.3: compact catalog, aligned reader, responsive navigation. */
@@ -139,7 +154,7 @@ body[data-page=home] #ds-quick-slot .ds-quick-tile{min-height:76px!important;min
 }
 @media print{#v15-page .v213-back{display:none!important}#v15-page .v213-pair{break-inside:avoid!important;color:black!important;background:white!important}}
 
-#v15-page .v213-head{margin-bottom:8px!important;padding-bottom:0!important}
+#v15-page .v213-head{margin-bottom:12px!important}
 #v15-page .v213-library-note{margin:4px 0!important;padding:0!important;max-width:100%!important;font-size:.8rem!important}
 #v15-page .v213-library-note summary{cursor:pointer;color:var(--ds-muted,var(--ds-text));width:fit-content}
 #v15-page .v213-library-note p{max-width:100%!important;margin:6px 0!important;font-size:.83rem!important;line-height:1.6!important}

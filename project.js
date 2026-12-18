@@ -1,9 +1,10 @@
 'use strict';
 // Project information is separate from the study guides. Optional aggregate web analytics is configured only at publication.
 const PROJECT_PAGES=[['about','关于项目','プロジェクトについて'],['schools','学校及教育机构','学校関係者の方へ'],['privacy-policy','隐私说明','プライバシーについて'],['how-to-use','功能使用说明','使い方'],['disclaimer','免责声明','免責事項'],['feedback','意见反馈','ご意見・情報提供'],['releases','版本记录','更新履歴'],['install-app','安装应用与离线','アプリ・オフライン'],['site-health','网站状态','サイト・データ状況']];
-const LSJ_VERSION='1.26.2';
+const LSJ_VERSION='1.26.3';
 const RELEASES=[
-[LSJ_VERSION,'从搜索结果直达七种语言的完整首页。新增独立项目介绍页，更新搜索摘要、站点图标和分享封面。','検索結果から各言語のホームを直接開けるようになりました。プロジェクト紹介、検索用の説明文、アイコン、共有画像を更新しました。'],
+[LSJ_VERSION,'为 36 个专题补齐繁体中文、韩语、越南语和缅甸语，更新工具、资源、版本记录和语言说明。调整古诗文专题的参考资料和教材入口。','36件の特集に繁体字中国語、韓国語、ベトナム語、ミャンマー語を追加し、ツール、資料、更新履歴と言語案内を改善しました。古典文学の参考資料と教科書へのリンクも整理しました。'],
+['1.26.2','从搜索结果直达七种语言的完整首页。新增独立项目介绍页，更新搜索摘要、站点图标和分享封面。','検索結果から各言語のホームを直接開けるようになりました。プロジェクト紹介、検索用の説明文、アイコン、共有画像を更新しました。'],
 ['1.26.1','新增 50 个功能使用主题，使用说明与免责声明分开。补全日本生活数据库 33 项指南的韩语、越南语和缅甸语内容，改进常用工具、个人中心和页脚翻译。祝日日历区分周六、周日、祝日和今天。','使い方50項目と免責事項を別ページに分けました。日本生活データベースの全33件に韓国語・ベトナム語・ミャンマー語の本文を追加し、ツール・マイ生活・フッターの翻訳を改善。祝日カレンダーで土日・祝日・今日を見分けやすくしました。'],
 ['1.26.0','日本生活数据库新增 33 项办事指南，支持按用途选证明、核对官方来源和准备材料、添加个人日程。7 个地区可直达住民票、税务和国保页面。','日本生活データベースに33件の手続きガイドを追加。証明書選び、提出物と出典の確認、予定登録に対応。7自治体の住民票・税・国保ページへ直接移動できます。'],
 ['1.25.0','全站检索可按内容类型筛选，支持跨语言同义词与关联推荐。诗文和教材按需加载，修正总览排序、和纸手机头图与首页链接样式。','横断検索に多言語の類義語、種別フィルター、関連項目を追加。漢詩・教材の遅延読み込み、概要の並べ替えとモバイル表示を改善。'],
@@ -142,12 +143,7 @@ function append126Outlook(item,z,j){
 }
 function languageCoverage(){
  const panel=el('aside','lsj-languages');
- const names=v111T('简体中文、繁体中文、日语、英语、韩语、越南语、缅甸语',
-  '簡体字中国語、繁体字中国語、日本語、英語、韓国語、ベトナム語、ミャンマー語',
-  'Simplified Chinese, Traditional Chinese, Japanese, English, Korean, Vietnamese and Burmese',
-  '중국어 간체, 중국어 번체, 일본어, 영어, 한국어, 베트남어, 미얀마어',
-  'Tiếng Trung giản thể, tiếng Trung phồn thể, tiếng Nhật, tiếng Anh, tiếng Hàn, tiếng Việt và tiếng Myanmar',
-  'တရုတ်စာအကျဉ်း၊ တရုတ်စာအပြည့်၊ ဂျပန်၊ အင်္ဂလိပ်၊ ကိုရီးယား၊ ဗီယက်နမ်နှင့် မြန်မာ');
+ const copy=LSJBrand[LSJLocale.html(activeLocale())],names=copy.languageNames;
  const title=v111T('7 种界面语言','7つの表示言語','7 interface languages','화면 언어 7종','7 ngôn ngữ giao diện','မျက်နှာပြင် ဘာသာစကား ၇ မျိုး');
  const list=el('p','lsj-locale-list');
  if(['zh','zh-Hant','ja'].includes(activeLocale())){
@@ -155,13 +151,7 @@ function languageCoverage(){
   parts.forEach((name,i)=>list.append(el('span','',name+(i<parts.length-1?'、':''))));
  }else list.textContent=names;
  panel.append(el('strong','',title),list);
- if(page!=='releases')panel.append(el('p','muted',v111T(
-  '可在页面顶部切换语言。33 项办事指南提供以上语言版本。窗口日语和官方资料名称保留日文，部分专题和外部资料仅提供原文或英语说明。',
-  'ページ上部で切り替えられます。33件の手続きガイドは全言語に対応。窓口での会話例や公的資料名は日本語のままです。一部の特集・外部資料は原文または英語のみです。',
-  'Use the language menu at the top. All 33 procedure guides are available in these languages. Counter phrases and official source titles stay in Japanese. Some topics and external materials are available only in the original language or English.',
-  '상단에서 언어를 바꿀 수 있습니다. 절차 안내 33건은 모두 지원됩니다. 창구 회화와 공식 자료명은 일본어로 유지하며 일부 주제와 외부 자료는 원문 또는 영어로만 제공됩니다.',
-  'Đổi ngôn ngữ ở đầu trang. Cả 33 hướng dẫn đều có đủ các ngôn ngữ trên. Mẫu câu tại quầy và tên nguồn chính thức giữ tiếng Nhật. Một số chủ đề và tài liệu ngoài chỉ có bản gốc hoặc tiếng Anh.',
-  'အပေါ်တွင် ဘာသာပြောင်းနိုင်သည်။ လမ်းညွှန် ၃၃ ခုကို ဘာသာအားလုံးဖြင့် ဖတ်နိုင်သည်။ ရုံးသုံးစကားနှင့် တရားဝင်စာအမည်များကို ဂျပန်လိုထားသည်။ အချို့အကြောင်းအရာနှင့် ပြင်ပစာများမှာ မူရင်း သို့မဟုတ် အင်္ဂလိပ်လိုသာ ရှိသည်။')));
+ panel.append(el('p','muted',copy.languageNote));
  return panel;
 }
 function renderReleaseArchive(root){
@@ -176,11 +166,17 @@ function renderReleaseArchive(root){
  }
  const entries=RELEASES.map(([v,z,j,year=2026],i)=>{
   const item=el('section','release-entry');item.append(el('h2','','v'+v));
-  if(v==='1.26.2'){
+  if(v==='1.26.3'){
+   const code=LSJLocale.html(activeLocale()),copy=LSJBrand[code];
+   const body=el('div','v26-release'),link=el('a','',v15ItemLabel('knowledge')+' →');
+   link.href='discover/'+code+'/index.html';
+   body.append(el('p','',copy.release263),languageCoverage(),link);
+   item.append(body);
+  }else if(v==='1.26.2'){
    const code=LSJLocale.html(activeLocale()),copy=LSJBrand[code];
    const body=el('div','v26-release'),about=el('a','',copy.about+' →');
    about.href='about/'+code+'.html';
-   body.append(el('p','',copy.release),languageCoverage(),about);
+   body.append(el('p','',copy.release),about);
    item.append(body);
   }else if(v==='1.26.1'){
    const body=el('div','v26-release');
@@ -188,12 +184,12 @@ function renderReleaseArchive(root){
     'Added a 50-topic user guide separate from the disclaimer. Added Korean, Vietnamese and Burmese text for all 33 procedure guides. Improved tool, dashboard and footer translations. The calendar highlights weekends, holidays and today.',
     '사용법 50개와 면책 사항을 분리했습니다. 절차 안내 33건에 한국어·베트남어·미얀마어 본문을 추가했습니다. 도구, 내 생활, 하단 메뉴 번역과 달력의 주말·공휴일·오늘 표시를 개선했습니다.',
     'Tách 50 mục hướng dẫn khỏi trang miễn trừ. Đã bổ sung tiếng Hàn, Việt và Myanmar cho 33 hướng dẫn. Cải thiện bản dịch công cụ, trang cá nhân và chân trang. Lịch làm nổi bật cuối tuần, ngày lễ và hôm nay.',
-    'သုံးနည်း ၅၀ နှင့် တာဝန်ကင်းလွတ်ချက် ခွဲထားသည်။ လမ်းညွှန် ၃၃ ခုတွင် ကိုရီးယား၊ ဗီယက်နမ်နှင့် မြန်မာစာ ဖြည့်ထားသည်။ ကိရိယာ၊ ကိုယ်ပိုင်စာမျက်နှာနှင့် အောက်ခြေ ဘာသာပြန်ကိုပြင်ပြီး စနေ၊ တနင်္ဂနွေ၊ ရုံးပိတ်ရက်နှင့် ယနေ့ကို ခွဲပြထားသည်။')),languageCoverage());
+    'သုံးနည်း ၅၀ နှင့် တာဝန်ကင်းလွတ်ချက် ခွဲထားသည်။ လမ်းညွှန် ၃၃ ခုတွင် ကိုရီးယား၊ ဗီယက်နမ်နှင့် မြန်မာစာ ဖြည့်ထားသည်။ ကိရိယာ၊ ကိုယ်ပိုင်စာမျက်နှာနှင့် အောက်ခြေ ဘာသာပြန်ကိုပြင်ပြီး စနေ၊ တနင်္ဂနွေ၊ ရုံးပိတ်ရက်နှင့် ယနေ့ကို ခွဲပြထားသည်။')));
    const manual=el('a','',loc('功能使用说明','使い方')+' →');manual.href='#how-to-use';body.append(manual);
    item.append(body);
   }else if(v==='1.26.0')append126Outlook(item,z,j);
-  else item.append(el('p','',loc(z,j)));
-  if(i<3)root.append(item);
+  else item.append(el('p','',releaseTranslation(z,j)));
+  if(i<4)root.append(item);
   else{
    if(!groups.has(year)){
     const d=el('details','archive-year');d.append(el('summary'));d.ontoggle=sync;groups.set(year,d);root.append(d);
@@ -222,10 +218,10 @@ function renderProject(){
  toggle.onclick=()=>toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'));
  const surname=$('seo-surnames-link');
  if(surname){
-  const lang=activeLocale(),code=['zh','zh-Hant'].includes(lang)?'zh-CN':lang==='ja'?'ja':'en';
+  const code=LSJLocale.html(activeLocale());
   surname.href='discover/'+code+'/data/surnames.html';
   surname.hreflang=code;
-  surname.textContent=v172L(['中日姓氏排行','日中名字ランキング','Surname rankings','중일 성씨 순위 (EN)','Xếp hạng họ Trung – Nhật (EN)','မျိုးရိုးအမည် အဆင့် (EN)']);
+  surname.textContent=v172L(['中日姓氏排行','日中名字ランキング','Surname rankings','중일 성씨 순위','Xếp hạng họ Trung – Nhật','မျိုးရိုးအမည် အဆင့်']);
  }
  const discovery=$('seo-discover-link');if(discovery){const locale=activeLocale(),code=locale==='zh'?'zh-CN':locale;discovery.href='discover/'+(['ja','zh-CN','zh-Hant','en','ko','vi','my'].includes(code)?code:'ja')+'/index.html';discovery.textContent=v172L(['生活指南与数据（阅读版）','生活ガイド・データ（読み物）','Life guides & data','생활 가이드와 데이터','Hướng dẫn và dữ liệu đời sống','လူနေမှု လမ်းညွှန်နှင့် ဒေတာ']);}
  const nav=$('project-nav');nav.setAttribute('aria-label',loc('项目信息','プロジェクト情報'));nav.replaceChildren(...PROJECT_PAGES.map(([id,z,j])=>{const a=el('a','',loc(z,j));a.href='#'+id;if(page===id)a.setAttribute('aria-current','page');return a;}));
@@ -235,7 +231,7 @@ function renderProject(){
   heading.append(el('p','project-intro',v111T('按功能查找说明，展开查看操作步骤和实例。','項目を開いて手順を確認し、各機能へ移動できます。','Find a topic, expand the steps and open the feature.','주제를 펼쳐 사용법을 확인하고 기능으로 이동하세요.','Mở chủ đề để xem hướng dẫn rồi tới chức năng.','အကြောင်းအရာဖွင့်၍ သုံးနည်းကြည့်ပြီး လုပ်ဆောင်ချက်ဖွင့်ပါ။')));
   renderUserGuide(content);
  }
- if(page==='about'||page==='schools')root.insertBefore(languageCoverage(),content);
+ if(['about','schools','how-to-use'].includes(page))root.insertBefore(languageCoverage(),content);
  const copy=PROJECT_COPY[page];if(B42_PROJECT[activeLocale()]?.[page]){const v=B42_PROJECT[activeLocale()][page];heading.append(el('p','project-intro',v.intro));for(const [title,text] of v.sections){const sec=el('section','project-section');sec.append(el('h2','',title),...projectParagraphs(text));content.append(sec);}}else if(copy&&extraIndex()>=0&&POLICY_ROWS[page]){content.append(el('p','',POLICY_ROWS[page][0][extraIndex()]));}else if(copy){heading.append(el('p','project-intro',loc(...copy.intro)));for(const [z,j,cz,cj] of copy.sections){const s=el('section','project-section');s.append(el('h2','',loc(z,j)),...projectParagraphs(loc(cz,cj)));content.append(s);}}
  if(page==='about'){
   const code=LSJLocale.html(activeLocale()),link=el('a','guide-link',LSJBrand[code].about+' →');

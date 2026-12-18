@@ -32,9 +32,8 @@ const V1900_LABELS={
  privacy:['不自动发送或保存；公开 Issues 可被任何人查看。请勿填写个人资料、医疗记录、证件号码。','自動送信・保存はしません。公開 Issues は誰でも閲覧できます。個人情報・診療情報・証明書番号を記入しないでください。','Nothing is sent or saved automatically. Public Issues can be viewed by anyone. Do not include personal details, medical records or ID numbers.','자동 전송·저장하지 않습니다. 공개 Issues에는 개인정보·진료정보·증명서 번호를 쓰지 마세요.','Không tự gửi hay lưu. Issues công khai; không nhập thông tin cá nhân, hồ sơ y tế hoặc số giấy tờ.','အလိုအလျောက် မပို့၊ မသိမ်းပါ။ အများမြင် Issues တွင် ကိုယ်ရေး၊ ဆေးမှတ်တမ်း၊ စာရွက်စာတမ်းနံပါတ် မထည့်ပါနှင့်။']
 };
 const v1900L=k=>v172L(V1900_LABELS[k]);
-function v1900T(z,j,e){const l=activeLocale();return l==='zh'?z:l==='zh-Hant'?traditional(z):l==='ja'?j:e;}
-function v1900Notice(root){if(!['zh','zh-Hant','ja','en'].includes(activeLocale()))root.append(el('p','tool-note',v172L(['详细内容暂用英文；官方链接可能有更多语言。','詳細は英語で表示します。公式サイトの多言語案内もご利用ください。','Detailed content is currently in English; official sites may offer other languages.','상세 내용은 현재 영어로 표시됩니다. 공식 사이트의 다국어 안내도 확인하세요.','Nội dung chi tiết hiện bằng tiếng Anh; trang chính thức có thể hỗ trợ thêm ngôn ngữ.','အသေးစိတ်ကို လက်ရှိ အင်္ဂလိပ်လို ဖော်ပြထားသည်။ တရားဝင်ဝက်ဘ်ဆိုက်တွင် အခြားဘာသာစကား ရှိနိုင်သည်။'])));}
-function v1900Head(root,key,z,j,e){const h=el('div','v1900-head');h.append(el('h1','',v1900L(key)),el('p','muted',v1900T(z,j,e)));root.append(h);v1900Notice(root);}
+function v1900T(z,j,e){const l=activeLocale();return l==='zh'?z:l==='zh-Hant'?traditional(z):l==='ja'?j:localizedEnglish(e,l);}
+function v1900Head(root,key,z,j,e){const h=el('div','v1900-head');h.append(el('h1','',v1900L(key)),el('p','muted',v1900T(z,j,e)));root.append(h);}
 function v1900Ext(url,label){const a=el('a','v1900-source',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
 function v1900Section(root,title,body,links=[]){const s=el('section','v1900-panel');s.append(el('h2','',v1900T(...title)));for(const p of body)s.append(el('p','',v1900T(...p)));const row=el('div','v1900-links');for(const [url,z,j,e] of links)row.append(v1900Ext(url,v1900T(z,j,e)));if(links.length)s.append(row);root.append(s);return s;}
 function v1900LinkStrip(ids){const n=el('nav','v1900-links v1900-related');for(const id of ids)n.append(v15A(id,v1900L(id)));return n;}

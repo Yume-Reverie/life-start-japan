@@ -44,3 +44,9 @@ for(const g of grammar){const work=all.find(x=>x.id===g[5]);assert(work&&work.or
 for(const id of Object.keys(notes))assert(all.some(x=>x.id===id),id);
 assert(all.filter(x=>x.jp).every(x=>notes[x.id]),'Japanese-source notes coverage');
 console.log('v1.22.0: 258 originals, 258 complete study drafts, 0 bilingual paragraph drafts, zero original-only records, 21 Japanese-source records, 22 author profiles, 27 grammar topics.');
+
+const glosses=JSON.parse(fs.readFileSync('v2100.js','utf8').split('const GRAMMAR_GLOSSES = ')[1].split(';\nfunction grammarExplanation')[0]);
+for(const [id] of grammar){
+ assert.equal(glosses[id].length,4,id);
+ assert(glosses[id].every(s=>typeof s==='string'&&s.trim().length>0),id);
+}

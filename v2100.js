@@ -61,6 +61,130 @@ const V2100_LABELS={
  note:['中国2022义教课标：小学75首、初中40首诗词曲及20组文言文；高中2025修订课标40首诗词曲及32组文言文。组合篇目可拆分阅读。名家拓展另计，日本仅标注有明确教材或副教材出处的篇目。通行原文及本站参考训读和原创译文尚未全部专业校勘。','中国の2022年義務教育課程・2025年高校課程の推薦作品と発展作品。複数作品を含む項目は分割して表示。本文・参考訓読・独自訳は全件校訂済みではありません。','Chinese curriculum selections (2022 compulsory education and 2025 high school), supplementary classics and documented Japanese textbook selections. Grouped selections may have separate records. Reference readings and original translations are not fully collated.','중국 2022·2025 교육과정 및 심화 작품. 본문과 독자 번역은 전체 교정 전입니다.','Tác phẩm chương trình Trung Quốc 2022 và 2025 cùng tác phẩm mở rộng. Văn bản và bản dịch tham khảo chưa được hiệu đính toàn bộ.','တရုတ် ၂၀၂၂ နှင့် ၂၀၂၅ သင်ရိုး၊ ထပ်ဆင့်စာပေ။ ကိုးကားဖတ်ပုံနှင့် ဘာသာပြန်များကို အားလုံး မစစ်ဆေးရသေးပါ။']
 };
 const v2100L=k=>v172L(V2100_LABELS[k]);
+const SCOPE_LABELS = {
+ "指定十二章": [
+  "指定の12章",
+  "12 assigned chapters",
+  "지정된 12장",
+  "12 chương được chỉ định",
+  "သတ်မှတ်ထားသော အခန်း ၁၂ ခန်း"
+ ],
+ "孟子三则": [
+  "『孟子』三編",
+  "Three passages from Mencius",
+  "맹자 세 편",
+  "Ba đoạn trong Mạnh Tử",
+  "မုန့်ဇီမှ ကောက်နုတ်ချက် ၃ ပုဒ်"
+ ],
+ "指定节选": [
+  "指定の抜粋",
+  "Assigned excerpt",
+  "지정 발췌문",
+  "Đoạn trích được chỉ định",
+  "သတ်မှတ်ထားသော ကောက်နုတ်ချက်"
+ ],
+ "必修": [
+  "必修",
+  "Required",
+  "필수",
+  "Bắt buộc",
+  "မသင်မနေရ"
+ ],
+ "选择性必修": [
+  "選択必修",
+  "Required elective",
+  "선택 필수",
+  "Tự chọn bắt buộc",
+  "မဖြစ်မနေ ရွေးချယ်ရသော ဘာသာ"
+ ],
+ "选修": [
+  "選択",
+  "Elective",
+  "선택",
+  "Tự chọn",
+  "ရွေးချယ်ဘာသာ"
+ ],
+ "两段": [
+  "2段落",
+  "Two paragraphs",
+  "두 문단",
+  "Hai đoạn",
+  "စာပိုဒ် ၂ ပိုဒ်"
+ ],
+ "2025版调整排列次序": [
+  "2025年版で収録順を変更",
+  "Order revised in 2025",
+  "2025년판 수록 순서 변경",
+  "Đổi thứ tự trong bản 2025",
+  "၂၀၂၅ မူတွင် အစီအစဉ် ပြောင်းထားသည်"
+ ],
+ "2025版明确三段": [
+  "2025年版で指定された3段落",
+  "Three passages specified in 2025",
+  "2025년판 지정 세 문단",
+  "Ba đoạn được chỉ định trong bản 2025",
+  "၂၀၂၅ မူတွင် သတ်မှတ်ထားသော စာပိုဒ် ၃ ပိုဒ်"
+ ],
+ "第8、12、15、22、24、27、33、81章": [
+  "第8・12・15・22・24・27・33・81章",
+  "Chapters 8, 12, 15, 22, 24, 27, 33 and 81",
+  "제8·12·15·22·24·27·33·81장",
+  "Chương 8, 12, 15, 22, 24, 27, 33 và 81",
+  "အခန်း 8၊ 12၊ 15၊ 22၊ 24၊ 27၊ 33 နှင့် 81"
+ ],
+ "通行本，章节存在异文": [
+  "通行本を使用。章ごとに異文あり",
+  "Standard text, with variant readings in some chapters",
+  "통행본 기준, 일부 장에 이문 있음",
+  "Theo bản phổ biến, một số chương có dị bản",
+  "အသုံးများသောမူရှိ အချို့အခန်းများတွင် စာသားကွဲများ ရှိသည်"
+ ],
+ "2025版指定": [
+  "2025年版の指定範囲",
+  "2025 selection",
+  "2025년판 지정 범위",
+  "Phạm vi bản 2025",
+  "၂၀၂၅ မူ သတ်မှတ်ချက်"
+ ],
+ "2020版范围不同": [
+  "2020年版とは範囲が異なる",
+  "The 2020 selection differs",
+  "2020년판과 범위가 다름",
+  "Phạm vi khác bản 2020",
+  "၂၀၂၀ မူနှင့် သတ်မှတ်ချက် ကွဲပြားသည်"
+ ],
+ "2025课标指定": [
+  "2025年の課程基準で指定",
+  "2025 curriculum selection",
+  "2025년 교육과정 지정",
+  "Theo chương trình 2025",
+  "၂၀၂၅ သင်ရိုး သတ်မှတ်ချက်"
+ ],
+ "古代文论选段": [
+  "古代文学論の抜粋",
+  "Excerpts from classical literary criticism",
+  "고대 문학 이론 발췌문",
+  "Trích đoạn lý luận văn học cổ đại",
+  "ရှေးဟောင်း စာပေဝေဖန်ရေးမှ ကောက်နုတ်ချက်များ"
+ ]
+};
+function curriculumScope(scope){
+ const cjk=['zh-CN','zh-Hant','ja','zh'].includes(activeLocale());
+ const sep=cjk?'：':': ';
+ const note=el('p','tool-note',v2100L('scope')+sep);
+ // Translate instructions separately from the quoted first and last words.
+ scope.replace('2025版指定敢问','2025版指定：敢问').split('；').forEach((part,i)=>{
+  if(i)note.append(cjk?'；':' · ');
+  const [label,quotes]=part.split('：');
+  note.append(SCOPE_LABELS[label]?v172L([label,...SCOPE_LABELS[label]]):label);
+  if(quotes){
+   const text=el('span','',quotes.replaceAll('至',' … '));
+   text.lang='zh-CN';text.dataset.hanValue='true';
+   note.append(sep,text);
+  }
+ });
+ return note;
+}
 let V2100_WORKS=typeof V2100_POEMS==="undefined"?[]:[...V2100_POEMS,...V2100_LITERATURE];
 V1700_TX.resources=V2100_LABELS.apps;
 V1700_TX.poetry=V2100_LABELS.poetry;
@@ -721,17 +845,193 @@ const V220_WORK_NOTES={
   ]
 };
 
-const v220B=(zh,ja,en)=>{const locale=activeLocale();return locale==='ja'?ja:locale==='zh-Hant'?traditional(zh):['zh','zh-CN'].includes(locale)?zh:en;};
+const v220B=(zh,ja,en)=>{const locale=activeLocale();return locale==='ja'?ja:locale==='zh-Hant'?traditional(zh):['zh','zh-CN'].includes(locale)?zh:localizedEnglish(en,locale);};
+// Preserve the example itself and localize its explanation in both readers.
+const GRAMMAR_GLOSSES = {
+ "order": [
+  "In Japanese, read 暁 before 覚. The mark レ reverses two adjacent characters. 一 and 二 can span several characters.",
+  "일본어로는 暁을 覚보다 먼저 읽습니다. レ는 바로 다음 글자를 먼저 읽는 표시이고 一·二는 여러 글자를 건너뛸 수 있습니다.",
+  "Khi đọc theo tiếng Nhật, đọc 暁 trước 覚. Dấu レ đảo thứ tự hai chữ liền nhau. 一 và 二 có thể cách nhau nhiều chữ.",
+  "ဂျပန်လိုဖတ်ရာတွင် 暁 ကို 覚 မတိုင်မီ ဖတ်ပါ။ レ သည် ကပ်လျက်နှစ်လုံးကို ပြောင်းဖတ်စေပြီး 一 နှင့် 二 သည် စာလုံးများစွာ ကျော်နိုင်သည်။"
+ ],
+ "negation": [
+  "The double negative 非不 affirms that the wall was high.",
+  "非不은 이중 부정으로 성벽이 높았음을 긍정합니다.",
+  "Hai lần phủ định 非不 khẳng định thành cao.",
+  "非不 သည် နှစ်ကြိမ်ငြင်းဆိုပြီး မြို့ရိုးမြင့်ကြောင်း အတည်ပြုသည်။"
+ ],
+ "reread": [
+  "未 can be read as 未だ〜ず, 将 as 将に〜んとす and 当 as 当に〜べし. Context determines the reading.",
+  "문맥에 따라 未는 未だ〜ず, 将은 将に〜んとす, 当은 当に〜べし로 읽습니다.",
+  "Tùy ngữ cảnh, 未 đọc là 未だ〜ず, 将 là 将に〜んとす, 当 là 当に〜べし.",
+  "ရှေ့နောက်အဓိပ္ပာယ်အရ 未 ကို 未だ〜ず၊ 将 ကို 将に〜んとす၊ 当 ကို 当に〜べし ဟု ဖတ်နိုင်သည်။"
+ ],
+ "particle": [
+  "于 marks the person one learns from. In 余に学ぶ it becomes に.",
+  "于는 배움의 상대를 나타내며 余に学ぶ에서는 に가 됩니다.",
+  "于 chỉ người mà ta học hỏi. Trong 余に学ぶ nó thành に.",
+  "于 သည် သင်ယူရာ ပုဂ္ဂိုလ်ကို ပြပြီး 余に学ぶ တွင် に ဖြစ်သည်။"
+ ],
+ "rhetoric": [
+  "安能 asks “How could one possibly …?” without expecting an answer.",
+  "安能은 ‘어찌 …할 수 있겠는가’라는 반문입니다.",
+  "安能 là câu hỏi tu từ “Làm sao có thể …?”",
+  "安能 သည် “မည်သို့ ဖြစ်နိုင်မည်နည်း” ဟု တုံ့ပြန်မေးခြင်း ဖြစ်သည်။"
+ ],
+ "causative": [
+  "使 followed by a person and an action means making someone do something.",
+  "使 뒤에 사람과 동작을 놓으면 그 사람에게 무엇을 시킨다는 뜻입니다.",
+  "使 đi với người và hành động có nghĩa là khiến ai làm gì.",
+  "使 နောက်တွင် လူနှင့် လုပ်ရပ်ကို ထည့်ပါက တစ်စုံတစ်ဦးအား လုပ်စေခြင်းကို ဆိုလိုသည်။"
+ ],
+ "passive": [
+  "为 introduces the people doing the action. Here the man is laughed at by the people of Song.",
+  "为 뒤에 행위자가 옵니다. 여기서는 송나라 사람들의 비웃음을 받는다는 뜻입니다.",
+  "为 dẫn ra người thực hiện hành động. Ở đây người ấy bị dân nước Tống chê cười.",
+  "为 သည် လုပ်ဆောင်သူကို ပြသည်။ ဤနေရာတွင် ဆုန့်ပြည်သားများ၏ လှောင်ပြောင်ခြင်းကို ခံရသည်။"
+ ],
+ "comparison": [
+  "于 introduces a comparison. The dye is bluer than the indigo plant.",
+  "于는 비교 대상을 나타냅니다. 쪽에서 얻은 푸른 물감이 쪽보다 더 푸르다는 뜻입니다.",
+  "于 nêu đối tượng so sánh. Màu nhuộm xanh hơn cả cây chàm.",
+  "于 သည် နှိုင်းယှဉ်ရာကို ပြသည်။ ဆိုးဆေးသည် မဲနယ်ပင်ထက် ပိုပြာသည်။"
+ ],
+ "judgement": [
+  "者 and 也 frame a statement that the lotus is the gentleman among flowers.",
+  "者와 也는 판단을 나타냅니다. 연꽃을 꽃 중의 군자에 비유합니다.",
+  "者 và 也 tạo câu phán đoán, ví sen là quân tử trong các loài hoa.",
+  "者 နှင့် 也 သည် ကြာပန်းကို ပန်းများထဲမှ လူကြီးလူကောင်းဟု တင်စားဖော်ပြသည်။"
+ ],
+ "fronting": [
+  "何 comes before 以. The question asks what can relieve sorrow.",
+  "何가 以 앞에 놓여 무엇으로 근심을 풀지 묻습니다.",
+  "何 đứng trước 以, hỏi dùng gì để giải sầu.",
+  "何 ကို 以 ရှေ့ထားပြီး ပူဆွေးမှုကို မည်သည့်အရာဖြင့် ဖြေမည်နည်းဟု မေးသည်။"
+ ],
+ "conversion": [
+  "师 functions as a verb meaning to take someone as a teacher.",
+  "여기서 师는 스승으로 삼는다는 동사입니다.",
+  "师 là động từ, nghĩa là tôn ai làm thầy.",
+  "师 ကို ဆရာအဖြစ် ခံယူသည်ဟူသော ကြိယာအဖြစ် သုံးသည်။"
+ ],
+ "archaic": [
+  "交通 describes intersecting paths between fields.",
+  "交通은 논밭 사이 길들이 서로 이어진 모습을 뜻합니다.",
+  "交通 chỉ đường đi giữa ruộng đồng đan xen, thông nhau.",
+  "交通 သည် လယ်ကွင်းကြား လမ်းများ ဆက်စပ်နေခြင်းကို ဆိုလိုသည်။"
+ ],
+ "borrowed": [
+  "Here 与 stands for 举, pronounced jǔ, meaning to select.",
+  "여기서 与는 举를 대신하며 jǔ로 읽고 뽑는다는 뜻입니다.",
+  "Ở đây 与 thay cho 举, đọc jǔ, nghĩa là tuyển chọn.",
+  "ဤနေရာတွင် 与 သည် 举 အစားသုံးပြီး jǔ ဟုဖတ်ကာ ရွေးချယ်သည်ဟု ဆိုလိုသည်။"
+ ],
+ "polysemy": [
+  "食 in 食马 is sì, to feed. In 一食 it is shí, a meal.",
+  "食马의 食는 sì로 먹이다, 一食에서는 shí로 한 끼를 뜻합니다.",
+  "食 trong 食马 đọc sì, cho ăn. Trong 一食 đọc shí, một bữa ăn.",
+  "食马 တွင် 食 ကို sì ဟုဖတ်ပြီး ကျွေးသည်ဟု ဆိုသည်။ 一食 တွင် shí ဖြစ်ပြီး တစ်နပ်ကို ဆိုသည်။"
+ ],
+ "intertext": [
+  "The Red Cliff prose poem quotes Cao Cao’s Short Song to reflect on history and the brevity of life.",
+  "《적벽부》는 조조의 《단가행》을 인용해 역사의 흥망과 인생의 덧없음을 떠올립니다.",
+  "Phú Xích Bích trích Đoản ca hành của Tào Tháo để suy ngẫm về lịch sử và đời người ngắn ngủi.",
+  "《赤壁赋》 က ချောင်ချောင်း၏ 《短歌行》 ကို ကိုးကား၍ သမိုင်းနှင့် ဘဝတိုတောင်းမှုကို ဆင်ခြင်သည်။"
+ ],
+ "fronting-negative": [
+  "The object 之 comes between the negative 弗 and the verb 怠. It means not neglecting the task.",
+  "목적어 之가 부정사 弗와 동사 怠 사이에 와서 그 일을 게을리하지 않는다는 뜻입니다.",
+  "Tân ngữ 之 đứng giữa 弗 và 怠, nghĩa là không sao nhãng việc đó.",
+  "ကံပုဒ် 之 သည် 弗 နှင့် 怠 ကြားတွင်ရှိပြီး ထိုအလုပ်ကို မပေါ့ဆဟု ဆိုလိုသည်။"
+ ],
+ "passive-yu": [
+  "于 marks the constraint. The person is free of the conventions of the time.",
+  "于는 제약 요인을 나타냅니다. 당시 풍조에 얽매이지 않는다는 뜻입니다.",
+  "于 nêu yếu tố ràng buộc. Người đó không bị bó buộc bởi tập tục đương thời.",
+  "于 သည် ကန့်သတ်ချက်ကို ပြသည်။ ထိုခေတ်အစဉ်အလာကြောင့် မချုပ်နှောင်ခံရဟု ဆိုသည်။"
+ ],
+ "choice-comparison": [
+  "孰与 compares two people. Who is better looking, Xu or me?",
+  "孰与로 두 사람을 비교합니다. 나와 서공 중 누가 더 아름다운가요?",
+  "孰与 so sánh hai người. Tôi và Từ Công, ai đẹp hơn?",
+  "孰与 သည် လူနှစ်ဦးကို နှိုင်းယှဉ်သည်။ ကျွန်ုပ်နှင့် 徐公 မည်သူပိုလှသနည်း။"
+ ],
+ "preposition-question": [
+  "何 is the object of 以. What can we rely on to fight?",
+  "何는 以의 목적어로 무엇에 의지해 싸울지 묻습니다.",
+  "何 là tân ngữ của 以. Dựa vào đâu để chiến đấu?",
+  "何 သည် 以 ၏ ကံပုဒ်ဖြစ်ပြီး ဘာကိုအားကိုး၍ တိုက်မည်နည်းဟု မေးသည်။"
+ ],
+ "adverb-noun": [
+  "斗 and 蛇 evoke the bends of the Big Dipper and a winding snake.",
+  "斗와 蛇는 북두칠성처럼 꺾이고 뱀처럼 굽이치는 모습을 나타냅니다.",
+  "斗 và 蛇 gợi dáng gấp khúc như chòm Bắc Đẩu và uốn lượn như rắn.",
+  "斗 နှင့် 蛇 သည် ကြယ်ခုနစ်စင်ကဲ့သို့ ကွေ့၍ မြွေကဲ့သို့ ကောက်နေခြင်းကို ပြသည်။"
+ ],
+ "intentional-verb": [
+  "The first 乐 means to take joy in something. The second is the people’s joy.",
+  "앞의 乐는 즐거워한다는 뜻이고 뒤의 乐는 백성의 즐거움입니다.",
+  "乐 thứ nhất là lấy làm vui, 乐 thứ hai là niềm vui của dân.",
+  "ပထမ 乐 သည် ပျော်ရွှင်သည်ဟူသော ကြိယာဖြစ်ပြီး ဒုတိယ 乐 သည် ပြည်သူတို့၏ ပျော်ရွှင်မှု ဖြစ်သည်။"
+ ],
+ "who-with": [
+  "The object comes first. Who shall I go with?",
+  "목적어가 앞으로 나와 누구와 함께할지 묻습니다.",
+  "Tân ngữ được đưa lên trước. Ta sẽ đi cùng ai?",
+  "ကံပုဒ်ကို ရှေ့ထားပြီး မည်သူနှင့် အတူသွားမည်နည်းဟု မေးသည်။"
+ ],
+ "reason-yi": [
+  "以 gives the reason. External changes do not determine the speaker’s happiness.",
+  "以가 이유를 나타냅니다. 외부 환경의 변화로 기뻐하지 않는다는 뜻입니다.",
+  "以 chỉ nguyên nhân. Không vì ngoại cảnh thay đổi mà vui.",
+  "以 သည် အကြောင်းရင်းကို ပြသည်။ ပြင်ပအခြေအနေပြောင်းလဲမှုကြောင့် မပျော်ရွှင်ဟု ဆိုသည်။"
+ ],
+ "no-means": [
+  "无以 means having no way or means to accomplish something.",
+  "无以는 어떤 일을 할 방법이나 조건이 없다는 뜻입니다.",
+  "无以 là không có cách hoặc điều kiện để làm việc gì.",
+  "无以 သည် တစ်ခုခု ပြုလုပ်ရန် နည်းလမ်း သို့မဟုတ် အခြေအနေ မရှိခြင်း ဖြစ်သည်။"
+ ],
+ "causative-implicit": [
+  "舞 means to make the hidden dragon dance, exaggerating the power of the flute.",
+  "舞는 숨어 있는 용을 춤추게 한다는 뜻으로 퉁소 소리의 힘을 과장합니다.",
+  "舞 nghĩa là khiến rồng ẩn mình nhảy múa, phóng đại sức lay động của tiếng sáo.",
+  "舞 သည် ပုန်းနေသော နဂါးကို ကစေခြင်းဖြစ်ပြီး ပုလွေသံအစွမ်းကို ချဲ့ကားဖော်ပြသည်။"
+ ],
+ "double-negative": [
+  "未尝不 uses two negatives to mean every time.",
+  "未尝不은 이중 부정으로 매번 그렇다는 뜻입니다.",
+  "未尝不 dùng hai lần phủ định để nói lần nào cũng vậy.",
+  "未尝不 သည် နှစ်ကြိမ်ငြင်းဆိုပြီး အကြိမ်တိုင်း ဖြစ်သည်ဟု ဆိုသည်။"
+ ],
+ "suo": [
+  "所 turns 言 into a noun phrase meaning what was said or what to say.",
+  "所와 言이 명사구를 이루어 한 말이나 하려는 말을 뜻합니다.",
+  "所 kết hợp với 言 thành cụm danh từ chỉ điều đã nói hoặc muốn nói.",
+  "所 နှင့် 言 ပေါင်းပြီး ပြောခဲ့သော သို့မဟုတ် ပြောမည့်အရာဟူသော နာမ်စု ဖြစ်သည်။"
+ ]
+};
+function grammarExplanation(row){
+ const i=extraIndex();
+ if(i<0)return v220Text(row[6],row[7]);
+ return el('p','',GRAMMAR_GLOSSES[row[0]][i]);
+}
 const v220Content=(zh,ja)=>activeLocale()==='ja'?ja:activeLocale()==='zh-Hant'?traditional(zh):zh;
-function v220Text(zh,ja,cls=''){const p=el('p',cls,v220Content(zh,ja));p.lang=activeLocale()==='ja'?'ja':'zh-CN';return p;}
+function v220Text(zh,ja,cls=''){const p=el('p',cls,v220Content(zh,ja));p.lang=activeLocale()==='ja'?'ja':activeLocale()==='zh-Hant'?'zh-Hant':'zh-CN';return p;}
 function v220Related(id,openWork){const w=V2100_WORKS.find(x=>x.id===id);if(!w)return null;const b=el('button','secondary v220-related',v2100Name(w)+' →');b.type='button';b.onclick=()=>openWork(w);return b;}
 function v220LibraryKnowledge(openWork,openAuthor){
  const root=el('section','v220-knowledge'),authors=el('details','v220-knowledge-card'),grammar=el('details','v220-knowledge-card');
  authors.append(el('summary','',v220B('名家专题','名家特集','Author collections')));
  const chips=el('div','v220-chips');for(const [key,a] of Object.entries(V220_AUTHOR_PROFILES)){const work=V2100_WORKS.find(w=>w.author===key);if(!work)continue;const b=el('button','secondary v220-author-filter',(activeLocale()==='ja'?work.authorJ:key==='陶潜'?'陶渊明':key)+' · '+V2100_WORKS.filter(w=>w.author===key).length);b.type='button';b.onclick=()=>openAuthor(key);chips.append(b);}authors.append(chips);
  grammar.append(el('summary','',v220B('文言文语法与汉文句法','文言文・漢文句法','Classical grammar and kundoku')));
- grammar.append(v220Text('本站参考训读采用便于现代学习的表记；返り点示例仅解释读序，不是教材的原始训点。置き字、再读文字需依语境判断。','本サイトの参考訓読は学習用の表記。返り点の例は読む順の説明で、教科書の訓点を再現するものではない。置き字・再読文字は文脈に従う。','tool-note'));
- const items=el('div','v220-grammar-grid');for(const g of V220_GRAMMAR){const card=el('div','v220-grammar-item');card.append(el('h3','',v220B(g[1],g[2],g[3])),el('p','v220-example',g[4]),v220Text(g[6],g[7]));const b=v220Related(g[5],openWork);if(b)card.append(b);items.append(card);}grammar.append(items,link('https://www.mext.go.jp/a_menu/shotou/new-cs/1407074.htm','文部科学省：高等学校学習指導要領解説 ↗','guide-link'),link('https://kundoku.org/nyumon/','漢文読書：訓読入門 ↗','guide-link'));
+ grammar.append(el('p','tool-note',v111T(
+  '参考训读采用现代学习用表记。返り点示例用于解释读序，教材原有训点可能不同。置き字、再读文字需依语境判断。',
+  '参考訓読は学習用の表記です。返り点は読む順の説明で、教科書の訓点を再現するものではありません。置き字・再読文字は文脈に従います。',
+  'The Japanese readings are study aids. Marks show reading order and may differ from the textbook. Context determines which characters to skip or read twice.',
+  '일본어 훈독은 학습용입니다. 읽는 순서를 나타낸 표시는 교과서와 다를 수 있습니다. 문맥에 따라 읽지 않거나 두 번 읽는 글자가 있습니다.',
+  'Cách đọc tiếng Nhật dùng để học. Dấu chỉ thứ tự đọc có thể khác sách giáo khoa. Tùy ngữ cảnh, có chữ được bỏ qua hoặc đọc hai lần.',
+  'ဂျပန်စာဖတ်နည်းသည် လေ့လာရန်ဖြစ်သည်။ ဖတ်စဉ်အမှတ်များသည် စာအုပ်နှင့် ကွာနိုင်သည်။ အကြောင်းအရာအရ အချို့စာလုံးကို ကျော်ဖတ်ခြင်း သို့မဟုတ် နှစ်ကြိမ်ဖတ်ခြင်း ရှိသည်။')));
+ const items=el('div','v220-grammar-grid');for(const g of V220_GRAMMAR){const card=el('div','v220-grammar-item');card.append(el('h3','',v220B(g[1],g[2],g[3])),el('p','v220-example',g[4]),grammarExplanation(g));const b=v220Related(g[5],openWork);if(b)card.append(b);items.append(card);}grammar.append(items,link('https://www.mext.go.jp/a_menu/shotou/new-cs/1407074.htm','文部科学省：高等学校学習指導要領解説 ↗','guide-link'),link('https://kundoku.org/nyumon/','漢文読書：訓読入門 ↗','guide-link'));
  root.append(authors,grammar);return root;
 }
 function v220WorkKnowledge(p,openWork,openAuthor){
@@ -739,12 +1039,15 @@ function v220WorkKnowledge(p,openWork,openAuthor){
  const root=el('details','v220-knowledge-card v220-work-knowledge');root.append(el('summary','',v220B('作者・背景・典故・语法','作者・背景・典故・句法','Author, context and grammar')));
  if(profile){const section=el('section','v220-profile');section.append(el('h3','',(activeLocale()==='ja'?p.authorJ:p.author==='陶潜'?'陶渊明':p.author)+' · '+profile[0]),v220Text(profile[1],profile[2]),link(profile[4],profile[3]+' ↗','guide-link'));const related=el('div','v220-chips');for(const w of V2100_WORKS.filter(w=>w.author===p.author&&w.id!==p.id).slice(0,6)){const b=v220Related(w.id,openWork);if(b)related.append(b);}const all=el('button','secondary v220-author-all',v220B('查看该作者全部作品','作者の全作品','All works by author')+' →');all.type='button';all.onclick=()=>openAuthor(p.author);section.append(related,all);root.append(section);}
  if(workNote){const section=el('section','v220-context');section.append(el('h3','',v220B(p.jp?'日本汉文学习・词义':'重点词义・文学背景',p.jp?'漢文教材・語句の要点':'語句・文学背景',p.jp?'Japanese kanbun study':'Vocabulary and literary context')),v220Text(workNote[0],workNote[1]));root.append(section);}
- for(const g of examples){const section=el('section','v220-context');section.append(el('h3','',v220B(g[1],g[2],g[3])),el('p','v220-example',g[4]),v220Text(g[6],g[7]));root.append(section);}
+ for(const g of examples){const section=el('section','v220-context');section.append(el('h3','',v220B(g[1],g[2],g[3])),el('p','v220-example',g[4]),grammarExplanation(g));root.append(section);}
  if(p.id==='red-cliff-fu'){const b=v220Related('short-song',openWork);if(b)root.append(b);}return root;
 }
 
 function v2100Poetry(root){
- const head=el('div','v1700-head v213-head');head.append(el('span','v1700-kicker','CLASSICAL LITERATURE'),el('h1','',v2100L('poetry')));const info=el('details','v213-library-note');info.append(el('summary','',v2100L('sources')),el('p','muted',v2100L('note')));head.append(info);root.append(head);
+ const head=el('div','v1700-head v213-head');head.append(el('span','v1700-kicker',v111T('古典文学','古典文学','Classical literature','고전 문학','Văn học cổ điển','ဂန္ထဝင်စာပေ')),el('h1','',v2100L('poetry')));const info=el('details','v213-library-note');info.append(el('summary','',v2100L('sources')),el('p','muted',v2100L('note')));const actions=el('div','literature-actions');
+ actions.append(info);
+ head.append(actions);
+ root.append(head);
  const controls=el('div','v2100-controls v213-library-controls'),q=el('input'),filter=el('select'),random=el('button','secondary',v2100L('random'));q.type='search';q.placeholder=v2100L('search');q.setAttribute('aria-label',q.placeholder);q.value=v2100Query;filter.setAttribute('aria-label',v2100L('sources'));for(const k of ['all','primary','middle','senior','japan','shared','extra','saved']){const o=el('option','',k==='all'?v15T('来源 · 全部','出典 · すべて','Source · All'):v2100L(k));o.value=k;filter.append(o);}filter.value=v2100Filter;random.type='button';
  const select=(key,items,value)=>{const s=el('select');s.setAttribute('aria-label',v2100L(key));for(const [v,t] of [['all',v2100L(key)+' · '+v2100L('all')],...items]){const o=el('option','',t);o.value=v;s.append(o);}s.value=value;return s;};
  const era=select('period',Object.keys(V2100_PERIODS).map(k=>[k,v2100Period(k)]),v2100Era),authors=[...new Map(V2100_WORKS.map(p=>[p.author,activeLocale()==='ja'?p.authorJ:p.author])).entries()].sort((a,b)=>a[1].localeCompare(b[1],activeLocale()==='ja'?'ja':'zh')),author=select('author',authors,v2100Author);
@@ -757,13 +1060,17 @@ function v2100Poetry(root){
   detail.replaceChildren();if(!p){detail.append(el('p','muted',v2100L('empty')));return;}v2100Selected=p.id;
   const back=el('button','secondary v213-back',v2100L('backCatalog'));back.type='button';back.onclick=()=>jump(catalog.querySelector('[aria-pressed=true]')||catalog);detail.append(back);
   const top=el('div','v2100-title'),title=el('h2','',v2100Name(p));title.lang=activeLocale()==='ja'?(p.reading?'ja':'zh-Hant'):activeLocale()==='zh-Hant'?'zh-Hant':'zh-CN';title.dataset.rubyExclude='true';title.dataset.hanValue='true';const author=el('p','muted',[activeLocale()==='ja'?p.authorJ:p.author,p.authorReading?'（'+p.authorReading+'）':'',v2100Period(p.period),activeLocale()==='ja'?p.genreJ:p.genre].filter(Boolean).join(' · '));author.lang=activeLocale()==='ja'?'ja':'zh-CN';author.dataset.rubyExclude='true';author.classList.add('v2102-author');const mark=bookmarkButton('poem:'+p.id);mark.classList.add('v2102-bookmark');top.append(title,author,mark);detail.append(top);
-  const tags=el('div','v2100-tags');for(const k of [p.cn||(!p.jp?'extra':''),...(p.jpSources||[]),p.cn&&p.jp?'shared':'',p.kind==='prose'?'prose':'verse'].filter(Boolean))tags.append(el('span','v2020-kind',v2100L(k)));detail.append(tags);if(p.scope){const s=el('p','tool-note',v2100L('scope')+'：'+p.scope);s.lang='zh-CN';detail.append(s);}if(p.level!=='study')detail.append(el('p','tool-note',p.paragraphDraft?v220B('已提供逐段中日译文；拼音、训读与假名尚待补齐。','段落ごとの中日訳を収録済み。拼音・訓読・振り仮名は準備中。','Paragraph translations available; pinyin, kundoku and ruby pending.'):v2100L(p.level==='index'?'missingText':'missingStudy')));
+  const tags=el('div','v2100-tags');for(const k of [p.cn||(!p.jp?'extra':''),...(p.jpSources||[]),p.cn&&p.jp?'shared':'',p.kind==='prose'?'prose':'verse'].filter(Boolean))tags.append(el('span','v2020-kind',v2100L(k)));detail.append(tags);if(p.scope)detail.append(curriculumScope(p.scope));if(p.level!=='study')detail.append(el('p','tool-note',p.paragraphDraft?v220B('已提供逐段中日译文；拼音、训读与假名尚待补齐。','段落ごとの中日訳を収録済み。拼音・訓読・振り仮名は準備中。','Paragraph translations available; pinyin, kundoku and ruby pending.'):v2100L(p.level==='index'?'missingText':'missingStudy')));
   const bar=el('div','v2100-controls v2102-reader-controls'),fmt=el('select');fmt.setAttribute('aria-label',v2100L('original'));for(const [k,t] of [['auto',v15T('原文表记：自动','原文表記：自動','Original: auto')],['simplified','简体中文'],['traditional','繁體中文']]){const o=el('option','',t);o.value=k;fmt.append(o);}fmt.value=v2100Format;fmt.onchange=()=>{v2100Format=fmt.value;show(p);};
   const check=(key,value,fn)=>{const l=el('label','v2100-check'),i=el('input');i.type='checkbox';i.checked=value;i.onchange=()=>fn(i.checked);l.append(i,el('span','',v2100L(key)));return l;};
   const print=el('button','secondary',v2100L('print'));print.type='button';print.onclick=()=>window.print();
   if(p.original.length){bar.append(fmt);if(p.level==='study'){const layout=select('layout',[['parallel',v2100L('parallel')],['sections',v2100L('sections')]],v213Layout==='auto'?'all':v213Layout);layout.options[0].textContent=v2100L('autoLayout');layout.onchange=()=>{v213Layout=layout.value==='all'?'auto':layout.value;show(p);};bar.append(layout,check('ruby',v2100Ruby,x=>{v2100Ruby=x;show(p);}));}bar.append(check('recite',v2100Recite,x=>{v2100Recite=x;show(p);}),print);detail.append(bar);}
   const useT=v2100Format==='traditional'||v2100Format==='auto'&&['ja','zh-Hant'].includes(activeLocale()), originals=useT?p.traditional:p.original, originalLang=useT?'zh-Hant':'zh-CN';
-  const makeOriginal=s=>{const l=el('p','v2100-line');l.lang=originalLang;l.dataset.hanValue='true';l.dataset.rubyExclude='true';for(const ch of s){if(!/\p{Script=Han}/u.test(ch)){l.append(document.createTextNode(ch));continue;}const b=el('button','v2100-char',ch);b.type='button';b.title=v2100L('lookup')+'：'+ch;b.setAttribute('aria-label',b.title);b.onclick=()=>{hanMem.char=ch;toolState.tab='han';goWithFocus('tools');};l.append(b);}return l;};
+  const makeOriginal=s=>{const l=el('p','v2100-line');l.lang=originalLang;l.dataset.hanValue='true';l.dataset.rubyExclude='true';const groups=p.kind==='prose'?s.match(/[「『“‘（《〈【]*.[，。、；：？！）》〉】」』”’…]*/gsu):null;
+   for(const group of groups||s){
+    const target=[...group].length>1?el('span','v263-cluster'):l;
+    if(target!==l)l.append(target);
+    for(const ch of group){if(!/\p{Script=Han}/u.test(ch)){target.append(document.createTextNode(ch));continue;}const b=el('button','v2100-char',ch);b.type='button';b.title=v2100L('lookup')+'：'+ch;b.setAttribute('aria-label',b.title);b.onclick=()=>{hanMem.char=ch;toolState.tab='han';goWithFocus('tools');};target.append(b);}}return l;};
   const reading=(key,lang,value,i)=>{const line=key==='kun'?v2100RubyLine(value,v2100Ruby):key==='ja'&&p.translationRuby?.[i]?v2100RubyLine(p.translationRuby[i],v2100Ruby):el('p','',value);line.lang=lang;line.dataset.rubyExclude='true';if(key==='ja'||key==='kun')line.dataset.hanValue='true';return line;};
   if(p.preface&&!v2100Recite){const pre=el('details','v2102-preface');pre.append(el('summary','',v15T('序文','序文','Preface')));const t=el('p','',useT?p.prefaceTraditional:p.preface);t.lang=originalLang;t.dataset.hanValue='true';t.dataset.rubyExclude='true';pre.append(t);detail.append(pre);}
   const parallel=p.level==='study'&&!v2100Recite&&(v213Layout==='parallel'||v213Layout==='auto'&&(originals.length>12||p.kind==='prose'));

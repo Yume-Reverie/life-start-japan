@@ -4,7 +4,7 @@ from html.parser import HTMLParser
 ROOT=pathlib.Path(__file__).resolve().parent.parent
 BASES=['https://lifestartjapan.com/','https://yume-reverie.github.io/life-start-japan/']
 LANGS=['ja','zh-CN','zh-Hant','en','ko','vi','my']
-INPUTS=['index.html','support.js','v17.js','v15-guides.js','v18-data.js','v19-data.js','v110-data.js','v19-regions.js','scripts/surnames-data.json']
+INPUTS=['index.html','hant.js','v263-locales.js','support.js','v17.js','v15-guides.js','v18-data.js','v19-data.js','v110-data.js','v19-regions.js','scripts/surnames-data.json']
 NS='{http://www.sitemaps.org/schemas/sitemap/0.9}'
 class Tags(HTMLParser):
     def __init__(self):super().__init__();self.canon=[];self.alt={};self.og=[];self.links=[];self.h1=0;self.lang='';self.ld=[];self.in_ld=False;self.text=[]
@@ -24,9 +24,9 @@ class Tags(HTMLParser):
         else:self.text.append(t)
 def check(root,base):
     m=json.loads((root/'discovery-index.json').read_text());assert m['base']==base
-    assert m['counts']=={'hub':8,'region':329,'guide':42,'document':36,'tool':18,'annual-data':3,'surname':9},m['counts']
+    assert m['counts']=={'hub':8,'region':329,'guide':98,'document':84,'tool':42,'annual-data':7,'surname':21},m['counts']
     loc=[x.text for x in ET.parse(root/'sitemap.xml').findall('.//'+NS+'loc')]
-    assert len(loc)==len(set(loc))==461
+    assert len(loc)==len(set(loc))==605
     expected={base,base+'about/',*(base+'about/'+l+'.html' for l in LANGS),*(base+'languages/'+l+'.html' for l in LANGS),*(base+f for f in m['pages'])};assert set(loc)==expected
     assert not any('#' in u for u in loc)
     assert (root/'robots.txt').read_text().endswith('Sitemap: '+base+'sitemap.xml\n')
@@ -46,7 +46,7 @@ def check(root,base):
             dest=urllib.parse.urlsplit(target[len(base):]).path
             assert dest in m['pages'] or dest=='index.html' or dest=='about/'+t.lang+'.html',(f,href,dest)
         if r['kind']=='region':assert len(t.alt)==7 and all(l in t.alt for l in LANGS),f
-        if r['kind'] in ('guide','document','tool','annual-data','surname'):assert set(t.alt)=={'ja','zh-CN','en'},f
+        if r['kind'] in ('guide','document','tool','annual-data','surname'):assert set(t.alt)==set(LANGS),f
         if t.alt:assert t.alt[t.lang]==base+f,f
     for f,t in alltags.items():
         for l,url in t.alt.items():
@@ -56,9 +56,24 @@ def check(root,base):
         assert t.lang==l and t.og==t.canon==[base+f]
     assert 'href="discover/index.html"' in (root/'index.html').read_text()
     tokyo=(root/'discover/zh-CN/regions/tokyo.html').read_text();assert '練馬区' in tokyo and '1280' in tokyo and '2026-10-01' in tokyo and '9.85' in tokyo
+    for l in LANGS:
+        assert base+'languages/'+l+'.html' in (root/'404.html').read_text()
+        folder=root/'discover'/l
+        hub=alltags[f'discover/{l}/index.html']
+        details=[f for f,r in m['pages'].items() if r['language']==l and r['kind'] not in ('hub','region')]
+        assert len(details)==36
+        for f in details:
+            assert f.split('/',2)[2] in hub.links,(l,f)
+            assert any('?lang='+l+'#' in link for link in alltags[f].links),f
+        assert '14' in (folder/'guides/arrival.html').read_text(),l
+        assert '119' in (folder/'guides/medical.html').read_text(),l
+        assert '1000001' in (folder/'tools/postal-code.html').read_text(),l
+        assert 'ＡＢＣ１２３ → ABC123' in (folder/'tools/width.html').read_text(),l
+    assert m['pages']['discover/ja/tools/postal-code.html']['title']=='郵便番号検索'
+    assert m['pages']['discover/zh-CN/tools/postal-code.html']['title']=='日本邮编查询'
     # Re-running the generator must not duplicate URLs or entry links.
     assert (root/'index.html').read_text().count('id="seo-discover-link"')==1
-    print(f'SEO: {len(loc)} sitemap URLs, 445 generated pages, reciprocal translations and links: {base}',flush=True)
+    print(f'SEO: {len(loc)} sitemap URLs, 589 generated pages, reciprocal translations and links: {base}',flush=True)
 if __name__=='__main__':
     with tempfile.TemporaryDirectory() as d:
         root=pathlib.Path(d)
