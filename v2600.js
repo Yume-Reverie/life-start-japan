@@ -308,6 +308,10 @@ function v26Gateway(root){
   a.prepend(d2Icon('guide'));nav.append(a);
   if(related.length)for(const id of related.slice(0,3))nav.append(v26Link(id,v26Name(id)));
   else nav.append(el('span','muted',v26L('查材料与办理时间|必要書類・手続き時期|Documents and deadlines|준비물과 신청 시기|Hồ sơ và thời điểm|စာရွက်နှင့်အချိန်')));
+  if(page==='life-rights'){
+    const related=root.querySelector(':scope > .v1900-related');
+    if(related){nav.append(...related.children);related.remove();}
+  }
   const anchor=root.querySelector(':scope > .v1700-head,:scope > h1,:scope > .v15-hero,:scope > .v1700-subnav:last-child');
   if(anchor)anchor.after(nav);else root.append(nav);
 }

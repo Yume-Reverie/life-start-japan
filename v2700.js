@@ -89,6 +89,13 @@ const V27=(()=>{
   }
   const name=r=>r.pref+' · '+r.city;
   const paths={
+    plane:'M2 10 22 3 15 22 11 14 2 10Zm9 4L22 3',
+    home:'M3 10 12 3l9 7v11h-7v-7h-4v7H3Z',
+    work:'M3 7h18v13H3ZM9 7V4h6v3M3 11q9 5 18 0M12 12v3',
+    study:'M2 9 12 4 22 9 12 14 2 9Zm4 3v5q6 5 12 0v-5m4-3v7',
+    wallet:'M20 8V5H5a2 2 0 0 0 0 4h16v11H5a2 2 0 0 1-2-2V7m18 6h-5v3h5',
+    exit:'M11 3H4v18h7M10 12h12m-5-5 5 5-5 5',
+    card:'M3 5h18v14H3ZM6 15c0-3 5-3 5 0m-1-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0Zm4 0h4m-4 4h4',
     search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6',
     office:'M2 9l10-6 10 6H2Zm3 3v6m5-6v6m4-6v6m5-6v6M2 21h20',
     family:'M8 7a3 3 0 1 0-6 0 3 3 0 1 0 6 0Zm12 4a2.5 2.5 0 1 0-5 0 2.5 2.5 0 1 0 5 0ZM2 20v-4q0-4 4-4t5 4v4m2 0v-1q0-3 4-3t5 3v1',
@@ -317,10 +324,15 @@ const V27=(()=>{
       if(!v15Save()){tasks.splice(-pending.length);msg.textContent=failed();return;}
       msg.textContent=saved()+' · '+pending.map(t=>t.date).join(' / ');render();
     };
-    form.append(kind,freq,date,submit);render();
+    for(const control of [kind,freq,date]){
+      const field=el('label','local-field');
+      field.append(el('span','',control.getAttribute('aria-label')),control);form.append(field);
+    }
+    form.append(submit);render();
     box.append(el('h3','',L('地区日程|地域の予定|Local calendar|지역 일정|Lịch địa phương|ဒေသပြက္ခဒိန်')),
       el('p','muted',L('请按所在街区的官方日历确认每个日期，节假日可能调整。仅写入本站待办，不会预约或推送。|町名別の公式カレンダーで祝日を含む各日を確認。サイト内の予定のみで、予約・通知は行いません。|Check each date against the official neighbourhood calendar, including holidays. Local tasks only, no bookings or push alerts.|공휴일을 포함한 날짜를 동네 일정표에서 확인하세요. 할 일에만 추가되며 예약·푸시 알림은 없습니다.|Kiểm tra từng ngày theo lịch khu phố, kể cả ngày lễ. Chỉ thêm việc, không đặt hẹn hay gửi thông báo.|ပိတ်ရက်အပါအဝင် ရက်တိုင်းကို ရပ်ကွက်ပြက္ခဒိန်ဖြင့် စစ်ပါ။ စာရင်းသာထည့်ပြီး ကြိုတင်မှာခြင်း၊ အသိပေးခြင်း မရှိပါ။')),
       form,msg,list,v15A('my-life-calendar',L('查看日程|カレンダー|Calendar|일정|Lịch|ပြက္ခဒိန်')+' →'),v15A('my-life-tasks',L('管理待办|予定の管理|Manage tasks|할 일 관리|Quản lý việc|စာရင်းပြင်ရန်')+' →'));
+    const links=el('div','local-links');links.append(...box.querySelectorAll(':scope > a'));box.append(links);
     return box;
   }
 
@@ -410,9 +422,13 @@ const V27=(()=>{
           if(refs.has(link.href)||(link.dataset.topic==='copy'&&!link.classList.contains('v27-fee')))link.remove();
         }
       }
-      direct.after(region);
+      const database=region.querySelector(':scope > a');
+      if(database)guides.append(database);
+      if(region.childElementCount)direct.after(region);else region.remove();
     }
-    box.replaceChildren(office,info,grid,calendar);
+    const actions=el('div','local-actions');
+    actions.append(guides,calendar);
+    box.replaceChildren(office,info,grid,actions);
     // Keep the full fallback when the profile cannot load. After loading, retain
     // extra sources, but do not repeat a direct link or offer a weaker search.
     const more=box.parentNode.querySelector('.v27-more');

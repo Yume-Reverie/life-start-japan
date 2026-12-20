@@ -84,7 +84,8 @@ def check(p):
           return x.questions.length && x.steps.every(t=>t.guide.materials.length===6 &&
             t.guide.id===t.id && t.areaCode===(t.id==='moveout'?null:'131041') && t.needsConfirmation)
         }""",scenario)
-    form=q('.v27-schedule form')
+    assert q('.local-actions > .v27-guides').is_visible()
+    form=q('.local-actions > .v27-schedule form')
     form.locator('input').fill('2096-12-29')
     form.locator('select').last.select_option('7')
     for _ in range(2):
@@ -148,6 +149,73 @@ def check(p):
         assert ev('document.documentElement.scrollWidth<=innerWidth+2'),lang
     print('7 locale and theme pairs at 320px passed',flush=True)
 
+def check_navigation(p):
+    q = p.locator
+    p.set_viewport_size(dict(width=1440,height=900))
+    p.goto(url+'zh-CN#life-rights')
+    topics = q('.v111-topic > summary')
+    topics.first.wait_for()
+    assert topics.count() == 8
+    assert abs(topics.nth(0).bounding_box()['y'] - topics.nth(1).bounding_box()['y']) < 2
+    go(p,'knowledge')
+    rows = q('.v15-guide-row')
+    total = rows.count()
+    q('.journey-filters [data-category=housing]').click()
+    assert 0 < rows.count() < total
+    q('.journey-search input').fill('no-matching-guide-271')
+    q('.journey-empty button').click()
+    assert rows.count() == total
+    go(p,'life-events')
+    tasks = q('.v17-plan-task input')
+    tasks.first.uncheck()
+    assert f'{tasks.count()-1} / {tasks.count()}' in q('.journey-events .journey-count').inner_text()
+    tasks.first.check()
+    for width in (1440,390):
+        p.set_viewport_size(dict(width=width,height=900))
+        go(p,'tools-han')
+        reverse = q('.han-v14-reverse')
+        assert reverse.locator('.han-v14-search').is_visible()
+        reverse.locator('summary').click()
+        assert not reverse.locator('.han-v14-search').is_visible()
+        go(p,'tools-name')
+        assert q('.han-person .han-input input').first.is_visible()
+    print('Rights, knowledge, life events and lookup forms passed',flush=True)
+
+def check_verses(p):
+    p.set_viewport_size(dict(width=320,height=850))
+    q=p.locator
+    p.goto(url+'zh-CN#home')
+    line=q('#home-verse > span')
+    button=q('#home-verse button')
+    line.wait_for()
+    assert not q(".hero #privacy").is_visible() and q("#hero-description #home-verse").is_visible()
+    assert p.evaluate("""()=>['2026-02-28T14:59Z','2026-02-28T15:00Z','2026-03-20','2026-07-07',
+            '2026-09-01','2026-12-31T14:59Z','2026-12-31T15:00Z']
+            .map(t=>{const {season,special}=HomeVerses.calendar(new Date(t));return [season,special]})""")==[
+            [3,-1],[0,-1],[0,1],[1,2],[2,-1],[3,3],[3,0]]
+    title=q('#hero-title').text_content()
+    seen={line.text_content()}
+    for _ in range(16):
+        button.evaluate('b=>b.click()')
+        seen.add(line.text_content())
+    assert len(seen)==17 and '' not in seen
+    selected=line.text_content()
+    go(p,'tools')
+    go(p,'home')
+    assert line.text_content()==selected and q('#hero-title').text_content()==title
+    p.reload()
+    line.wait_for()
+    assert {title,q('#hero-title').text_content()}=={'在日本，开启新的生活。','心有所向，生活有方。'}
+    for lang in ['zh-CN','zh-Hant','ja','en','ko','vi','my']:
+        p.goto(url+lang+'#home')
+        line.wait_for()
+        old=line.text_content()
+        button.focus()
+        button.press('Enter')
+        assert line.text_content() and line.text_content()!=old and button.get_attribute('aria-label')
+        assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),lang
+    print('Seasonal calendar, rotation, navigation, keyboard and seven locales passed',flush=True)
+
 def offline(browser, errors):
     c=browser.new_context(reduced_motion='reduce')
     p=c.new_page()
@@ -166,6 +234,11 @@ def offline(browser, errors):
     p.reload()
     p.locator('.v27-office').wait_for(timeout=9000)
     assert '新宿区役所' in p.locator('.v27-office').inner_text()
+    go(p,'home')
+    line=p.locator('#home-verse span')
+    old=line.text_content()
+    p.locator('#home-verse button').click()
+    assert old and line.text_content()!=old
     c.close()
     print('Offline retry and local profile reuse passed',flush=True)
 
@@ -177,6 +250,8 @@ try:
         errors=[]
         p.on('pageerror',lambda e:errors.append(str(e)))
         check(p)
+        check_navigation(p)
+        check_verses(p)
         p.close()
         offline(browser,errors)
         browser.close()

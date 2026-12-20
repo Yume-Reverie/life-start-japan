@@ -40,8 +40,18 @@ function v2330DisclosureTools(root,selector,anchor,group){
 }
 function v111Rights(root){const body=root.querySelector('.v17-rights'),oldNav=root.querySelector(':scope > .v17-card-grid');if(!body||body.querySelector('.v111-fold'))return;
  // Each subject is one disclosure; original IDs and source links remain intact.
- for(const p of [...body.querySelectorAll(':scope > section')]){const label=v111Name(p);if(label){const fold=v111Fold([p],label,false,'v111-topic');if(fold){p.classList.add('v111-topic-content');p.querySelector(':scope > h2')?.classList.add('v111-sr');}}}
- const title=el('h2','v111-subhead',V111_LABEL.systems());body.prepend(title);v2330DisclosureTools(body,'.v111-topic',body.querySelector('.v111-topic'),'rights');if(oldNav)oldNav.remove();const docs=root.querySelector('#v18-docs'),wage=root.querySelector('#v19-wage');const others=v111Sections(root).filter(p=>p!==docs&&p!==wage);v111Jumps(root,[[body,V111_LABEL.systems()],[docs,v111Name(docs)],...others.map(p=>[p,v111Name(p)]),[wage,v111Name(wage)]],body);
+ for(const p of [...body.querySelectorAll(':scope > section')]){const label=v111Name(p);if(label){const fold=v111Fold([p],label,false,'v111-topic');if(fold){
+   const key=p.id.slice('v17-right-'.length);
+   const glyph={income:'wallet','resident-tax':'office',insurance:'health',labor:'work','housing-rights':'home',consumer:'safety',children:'family',residence:'card'}[key];
+   const summary=fold.querySelector('summary');
+   summary.replaceChildren(V27.icon(glyph),el('span','',label));
+   fold.dataset.topic=key;
+   p.classList.add('v111-topic-content');p.querySelector(':scope > h2')?.classList.add('v111-sr');}}}
+ const title=el('h2','v111-subhead',V111_LABEL.systems());body.prepend(title);v2330DisclosureTools(body,'.v111-topic',body.querySelector('.v111-topic'),'rights');
+ const tools=body.querySelector('[data-fold-group="rights"]');
+ const head=el('div','journey-topic-head');
+ body.prepend(head);head.append(title,tools);
+ if(oldNav)oldNav.remove();const docs=root.querySelector('#v18-docs'),wage=root.querySelector('#v19-wage');const others=v111Sections(root).filter(p=>p!==docs&&p!==wage);v111Jumps(root,[[body,V111_LABEL.systems()],[docs,v111Name(docs)],...others.map(p=>[p,v111Name(p)]),[wage,v111Name(wage)]],body);
 }
 function v111Personal(root){if(page==='my-life')return;const panels=v111Sections(root);if(!panels.length||root.querySelector('.v111-section-nav'))return;if(page==='my-life'){const extension=root.querySelector(':scope > .v15-metrics + .v15-panel');if(extension&&extension.querySelector('.v17-links')){root.append(extension);v111Fold([extension],V111_LABEL.related(),false,'v111-secondary');}}
  const primary=v111Sections(root);v111Jumps(root,primary.map(p=>[p,v111Name(p)]),primary[0]);}

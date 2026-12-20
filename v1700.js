@@ -70,9 +70,15 @@ const V1700_LANG=[['language-learning','overview','words'],['words','words','wor
 const V1700_CATS={procedures:['lost','renew','leave'],housing:['deposit','move'],money:['bank','pension','tax'],work:['jobless','wages','quit','child'],health:['sick','disaster','scam'],region:['garbage','move']};
 function v1700Group(){if(page==='life-db')return 'life-journey';if(V1700_P.some(r=>r[0]===page))return 'my-life';if(V1700_LANG.some(r=>r[0]===page))return 'language-learning';if(V1700_J.some(r=>r[0]===page)||page.startsWith('career-')||page==='housing-guide'||page==='family-school'||page.startsWith('support-'))return 'life-journey';return page;}
 function v1700Label(k){return k==='knowledge'?v15ItemLabel('knowledge'):v1700L(k);}
-function v1700NavLink(r,k,i,cls,active){const a=el('a',cls);a.href='#'+r;a.dataset.destination=r;const label=v1700Label(k);a.setAttribute('aria-label',label);a.append(cls==='portal-link'?lsIcon(i,'nav-icon'):d2Icon(i));if(cls==='portal-link')a.append(el('span','nav-label-full',label),el('span','nav-label-short',label));else a.append(el('span','',label));if(active)a.setAttribute('aria-current','page');return a;}
+function journeyIcon(route,fallback){
+ const key={'life-journey':'home','life-start':'plane','life-check':'search','life-events':'schedule',guide:'guides',knowledge:'book','local-life':'city','life-rights':'safety'}[route];
+ if(!key)return d2Icon(fallback);
+ const glyph=el('span','d2-icon');
+ glyph.setAttribute('aria-hidden','true');glyph.append(V27.icon(key));return glyph;
+}
+function v1700NavLink(r,k,i,cls,active){const a=el('a',cls);a.href='#'+r;a.dataset.destination=r;const label=v1700Label(k);a.setAttribute('aria-label',label);a.append(cls==='portal-link'?lsIcon(i,'nav-icon'):journeyIcon(r,i));if(cls==='portal-link')a.append(el('span','nav-label-full',label),el('span','nav-label-short',label));else a.append(el('span','',label));if(active)a.setAttribute('aria-current','page');return a;}
 function v1700Nav(){const items=[['home','home','home'],['life-journey','journey','planner'],['my-life','personal','home'],['tools','tools','tools'],['language-learning','language','words'],['apps','resources','apps']],g=v1700Group();$('portal-nav').replaceChildren(...items.map(([r,k,i])=>v1700NavLink(r,k,i,'portal-link',g===r)));$('mobile-dock').replaceChildren(...[...items.slice(0,4),['favorites','favorites','favorites']].map(([r,k,i])=>v1700NavLink(r,k,i,'dock-link',r==='favorites'?page===r:r===g&&page!=='favorites')));document.querySelector('header .languages .v15-header-link')?.remove();}
-function v1700Card(r,k,desc,ico,cls=''){const a=el('a','v1700-card '+cls);a.href='#'+r;const c=el('div','v1700-copy');c.append(el('h2','',v1700Label(k)));if(desc)c.append(el('p','',v1700L(desc)));a.append(d2Icon(ico),c,el('span','v1700-arrow','→'));return a;}
+function v1700Card(r,k,desc,ico,cls=''){const a=el('a','v1700-card '+cls);a.href='#'+r;const c=el('div','v1700-copy');c.append(el('h2','',v1700Label(k)));if(desc)c.append(el('p','',v1700L(desc)));a.append(journeyIcon(r,ico),c,el('span','v1700-arrow','→'));return a;}
 // v1.17.1: compact home information columns, independent of the inner hubs.
 const V1701_LABELS={
  todo:['待办事项','予定・ToDo','Tasks','할 일','Việc cần làm','လုပ်စရာများ'],
@@ -126,7 +132,10 @@ v15Render=function(){v1700RenderOld();const root=$('v15-page');if(!root)return;i
 function v1700CenterNav(){document.querySelectorAll('.v1700-subnav').forEach(n=>n.remove());if(page==='life-journey'||page==='language-learning')return;const g=v1700Group();let root;if(page==='planner')root=$('planner');else if(page==='guide')root=$('career-entry-slot');else if(page==='words')root=$('life-tools');else if(page==='phrases')root=$('phrase-page');else if(page==='favorites')root=$('saved-page');else if(page==='housing-guide')root=$('housing-page');else if(page.startsWith('career-'))root=$('career-page');else if(page==='family-school')root=$('family-school-page');else if(page.startsWith('support-'))root=$('support-page');else if([...V1700_J,...V1700_P,...V1700_LANG].some(x=>x[0]===page))root=$('v15-page');if(!root)return;const items=g==='life-journey'?V1700_J:g==='my-life'?V2320_PERSONAL_TABS:V1700_LANG;const nav=el('nav','v1700-subnav');nav.setAttribute('aria-label',v1700L(g==='life-journey'?'journey':g==='my-life'?'personal':'language'));for(const [r,k,i] of items)nav.append(v1700NavLink(r,k,i,'v1700-tab',r===(g==='my-life'?v2320PersonalRoute():page)));root.prepend(nav);
  requestAnimationFrame(()=>{
    const current=nav.querySelector('[aria-current]');
-   if(current&&nav.scrollWidth>nav.clientWidth)nav.scrollLeft+=current.getBoundingClientRect().left-nav.getBoundingClientRect().left-5;
+   if(current&&nav.scrollWidth>nav.clientWidth){
+     const offset=current.getBoundingClientRect().left-nav.getBoundingClientRect().left;
+     nav.scrollLeft+=offset-(g==='life-journey'?(nav.clientWidth-current.offsetWidth)/2:5);
+   }
  });
  if(activeLocale()==='zh-Hant')translateTraditionalDOM(root);}
 const v1700DialogOld=v1401Dialog;

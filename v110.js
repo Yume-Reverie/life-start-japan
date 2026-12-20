@@ -57,7 +57,7 @@ function v110Local(root){
  const sites=el('div','v27-sites');
  sites.append(...h.querySelectorAll(':scope > a,:scope > .v26-region'));
  if(sites.childElementCount)h.append(sites);
- const current=el('div','v110-quick-links');current.append(v15A('waste-tools',v15ItemLabel('waste-tools')),v15A('support-2',v110T('多语言支援','多言語支援','Multilingual support')),v15A('support-1',v110T('紧急求助','緊急連絡','Emergency help')),v15A('life-events',v15ItemLabel('life-events')),v15A('extra-tools-postal',v110T('日本邮编','郵便番号','Postal codes')));out.append(current);const fee=v110Service(v110D.feeExtra,pref,city);if(fee){const f=v110Detail(v110T('其他证明办理渠道','その他の証明書交付方法','Other certificate channels'));f.append(v17External(fee[1],v110T('住民票等便利店交付（符合条件时）','住民票等のコンビニ交付（対象条件あり）','Convenience-store certificate (if eligible)')+' · ¥'+fee[0]));out.append(f);}
+ const current=el('div','v110-quick-links');current.append(v15A('waste-tools',v15ItemLabel('waste-tools')),v15A('support-2',v110T('多语言支援','多言語支援','Multilingual support')),v15A('support-1',v110T('紧急求助','緊急連絡','Emergency help')),v15A('life-events',v15ItemLabel('life-events')),v15A('extra-tools-postal',v110T('日本邮编','郵便番号','Postal codes')));(out.querySelector('.v27-more')||out).append(current);const fee=v110Service(v110D.feeExtra,pref,city);if(fee){const f=v110Detail(v110T('其他证明办理渠道','その他の証明書交付方法','Other certificate channels'));f.append(v17External(fee[1],v110T('住民票等便利店交付（符合条件时）','住民票等のコンビニ交付（対象条件あり）','Convenience-store certificate (if eligible)')+' · ¥'+fee[0]));out.append(f);}
  }
  ps.onchange=()=>{msg.textContent='';ci.value='';cities();draw();};ci.oninput=draw;ci.onchange=draw;cities();draw();
 }

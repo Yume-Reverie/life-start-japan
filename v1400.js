@@ -88,7 +88,7 @@ function v1400Link(route,label,cls=''){const a=el('a',cls,label);a.href='#'+rout
 function v1400Icon(id){return d2Icon(id);}
 function v1400Home(){
  const root=$('v1400-home');if(!root)return;
- $('hero-description').textContent=v1400L('subtitle');
+ HomeVerses.render(activeLocale());
  const brand=el('div','v1400-brandline');brand.append(el('span','v1400-slogan','Start your life. Follow your dreams.'));
  if(activeLocale()!=='en')brand.append(el('span','v1400-dream',v1400L('dream')));
  if(['zh','zh-Hant'].includes(activeLocale())){const jp=el('span','v1400-jp',V1400_TX.subtitle[1]);jp.lang='ja';brand.append(jp);}
