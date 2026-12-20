@@ -10,24 +10,56 @@ function v110Service(table,pref,city){const clean=String(city||'').trim().replac
 function v110URL(pref,city){const key=v110AreaKey(pref,city);return V17_CITY_HOME[key]||V17_CITY_HOME[pref+'|'+String(city).replace(/^.+?郡(?=.+[町村]$)/,'')]||null;}
 function v110Search(pref,city,q,home){let scope='';if(home&&v19RegionURL(home))scope='site:'+new URL(home).hostname+' ';return 'https://www.google.com/search?q='+encodeURIComponent(scope+[pref,city,q,'公式'].filter(Boolean).join(' '));}
 function v110Detail(title){const d=el('details','v110-details');d.append(el('summary','',title));return d;}
-function v110LinkCard(title,url,kind,note){const a=v17External(url,title);a.classList.add('v110-service-card');const t=el('span','v110-service-kind',kind);a.append(t);if(note)a.append(el('small','muted',note));return a;}
+function v110LinkCard(title,url,kind,note,id){
+ const link=v17External(url,'');
+ link.classList.add('v110-service-card');
+ const glyph={waste:'waste',consult:'support',fees:'guides',admin:'office',medical:'health',child:'family',facilities:'book',shelter:'safety'}[id];
+ link.dataset.service=glyph;
+ const text=el('span','v27-service-text');
+ text.append(el('strong','',title),el('span','v110-service-kind',kind));
+ if(note)text.append(el('small','muted',note));
+ link.replaceChildren(V27.icon(glyph),text,V27.icon('link'));
+ return link;
+}
 function v110PrefOptions(){return [['','—'],...PREFS.map(x=>[x[0],x[0]])];}
 function v110LocaleName(){return v110T('资料主要提供中日英；其他语言使用英文辅助，外部官方网页语言各异。','主に中・日・英で提供。他の言語は英語補助。外部公式サイトの言語は異なります。','New text is in Chinese, Japanese and English; other locales use English fallback. External sites vary.');}
 function v110Local(root){
  v17Head(root,'local-life',v110T('选择居住地区，一次查看当地生活服务。无需定位或详细住址。','居住地域を選んで生活情報をまとめて確認。位置情報や詳細住所は不要です。','Choose your area to find local services. No GPS or street address needed.'));
  const data=v15State.smart,[pw,ps]=v17Select(v110T('都道府县','都道府県','Prefecture'),v110PrefOptions(),data.pref),[cw,ci]=v15Field(v110T('市区町村（日语）','市区町村','Municipality (Japanese)'),'text',data.city);ps.id='v110-pref';ci.id='v110-city';ci.setAttribute('list','v17-cities');ci.autocomplete='off';const dl=el('datalist');dl.id='v17-cities';const form=el('div','v15-inline v110-area-controls'),out=el('section','v15-panel v110-local-result'),msg=el('p','tool-note');msg.setAttribute('role','status');
- const save=v15Btn(v110T('保存地区','地域を保存','Save area'),()=>{data.pref=ps.value;data.city=ci.value.trim().slice(0,80);msg.textContent=v15Save()?v110T('已保存到本机','端末に保存しました','Saved on this device'):v110T('保存失败','保存できません','Save failed');draw();},'primary');form.append(pw,cw,save);root.append(form,dl,msg,out);
+ const save=v15Btn(v110T('保存地区','地域を保存','Save area'),null,'primary');form.append(pw,cw,save);root.append(form,dl,msg,out);
+ V27.selector(form,ps,ci,msg,save,draw);
  function cities(){dl.replaceChildren();let names=[...new Set([...(globalThis.LSJ_MUNICIPALITIES?.[ps.value]||[]),...Object.keys(V17_CITY_HOME).filter(k=>k.startsWith(ps.value+'|')).map(k=>k.split('|')[1])])].filter(x=>!(ps.value==='静岡県'&&V110_OLD_HAMAMATSU.has(x))).sort((a,b)=>a.localeCompare(b,'ja'));for(const city of names){const o=el('option');o.value=city;dl.append(o);}}
- function draw(){const pref=ps.value,city=ci.value.trim(),home=v110URL(pref,city),prefHome=PREFS.find(x=>x[0]===pref);out.replaceChildren();const h=el('div','v110-region-header');h.append(el('div','eyebrow',v110T('地区生活','地域生活','LOCAL LIFE')),el('h2','',`${pref||v110T('请选择地区','地域を選択','Choose an area')} ${city}`.trim()));if(home)h.append(v17External(home,v110T('市区町村官网','市区町村公式サイト','Municipality official site')));if(prefHome)h.append(v17External('https://'+prefHome[2],v110T('都道府县官网','都道府県公式サイト','Prefecture official site')));out.append(h);
+ function draw(){const pref=ps.value,city=ci.value.trim(),home=v110URL(pref,city),prefHome=PREFS.find(x=>x[0]===pref);out.replaceChildren();const h=el('div','v110-region-header');h.append(el('div','eyebrow',v110T('地区生活','地域生活','LOCAL LIFE')),el('h2','',`${pref||v110T('请选择地区','地域を選択','Choose an area')} ${city}`.trim()));if(home)h.append(v17External(home,v110T('市区町村官网','市区町村公式サイト','Municipality official site')));if(prefHome)h.append(v17External('https://'+prefHome[2],v110T('都道府县官网','都道府県公式サイト','Prefecture official site')));out.append(h);form.placeRegionToolbar(h.querySelector("h2"));
  if(pref==='静岡県'&&V110_OLD_HAMAMATSU.has(city))out.append(el('p','muted',v110T('这是2024年以前的旧区名，请确认当前地址。','2024年以前の旧区名です。現在の住所を確認してください。','Historical ward name before 2024; confirm the current address.')),v17External(v110D.sources.hamamatsu,'浜松市・行政区再編'));
  const direct=v110T('官方资料直达','公式資料へのリンク','Direct official reference'),search=v110T('外部检索 · 未核实具体页面','外部検索・個別ページ未確認','External search · unverified page');
  const groups=[['waste','垃圾分类与回收','ごみ分別・収集','Waste & recycling','ごみ 分別 収集日'],['consult','多语言咨询','多言語相談','Multilingual advice','外国人 相談 多言語'],['fees','行政证明与费用','証明書・手数料','Certificates & fees','住民票 手数料'],['admin','行政窗口','役所・行政手続','Municipal services','役所 窓口'],['medical','医疗与药局','医療機関・薬局','Medical & pharmacies','医療 外国語'],['child','育儿与教育','子育て・教育','Childcare & education','子育て 教育'],['facilities','图书馆与公共设施','図書館・公共施設','Libraries & facilities','図書館 公共施設'],['shelter','地区防灾','地域防災','Local disaster planning','指定避難場所 避難所']];
+ V27.mount(out,pref,city);
  out.append(v26LocalPanel(pref,city));const grid=el('div','v110-service-grid');out.append(el('h2','',v110T('地区生活服务','地域の生活サービス','Local services')),grid);
- for(const [id,z,j,e,q] of groups){let record=v110Service(v110D[id]||{},pref,city),url=Array.isArray(record)?record[1]:record;let note=Array.isArray(record)?`${v110T('住民票窗口 · 每份','住民票窓口・1通','Residence certificate at counter · each')} ¥${record[0]}`:null;if(id==='consult'&&!url){url=pref?v110D.sources.clair:v110D.sources.consult;note=pref?(v110D.prefConsultNames[pref]||'CLAIR')+' · '+v110T('都道府县级咨询名单（在原目录查找）','都道府県の窓口名（一覧から確認）','Prefectural contact name (see source list)'):v110T('全国咨询窗口目录','全国の相談窓口一覧','National directory');}if(id==='shelter'&&!url&&!city)url=v110D.sources.shelterTerms;grid.append(v110LinkCard(v110T(z,j,e),url||v110Search(pref,city,q,home),url?direct:search,note));}
+ for(const [id,z,j,e,q] of groups){let record=v110Service(v110D[id]||{},pref,city),url=Array.isArray(record)?record[1]:record;let note=Array.isArray(record)?`${v110T('住民票窗口 · 每份','住民票窓口・1通','Residence certificate at counter · each')} ¥${record[0]}`:null;if(id==='consult'&&!url){url=pref?v110D.sources.clair:v110D.sources.consult;note=pref?(v110D.prefConsultNames[pref]||'CLAIR')+' · '+v110T('都道府县级咨询名单（在原目录查找）','都道府県の窓口名（一覧から確認）','Prefectural contact name (see source list)'):v110T('全国咨询窗口目录','全国の相談窓口一覧','National directory');}if(id==='shelter'&&!url&&!city)url=v110D.sources.shelterTerms;const card=v110LinkCard(v110T(z,j,e),url||v110Search(pref,city,q,home),url?direct:search,note,id);
+   if(!url)card.dataset.search='true';
+   grid.append(card);
+ }
  out.append(el('p','muted',v110T('未收录的项目会打开外部搜索，并发送所选地区与关键词；不代表已核实当地规则。费用、受理时间及预约条件请以官方最新说明为准。','未収録項目は地域と検索語を外部検索に送信します。個別ルール確認済みではありません。料金・受付・予約は公式情報で確認。','Unlisted items open an external search with the area and keywords; they are not verified local rules. Confirm fees, hours and booking with the official provider.')));
+ if(!V27Plan.area(pref,city)){
+   const refs=out.querySelector('.v26-region');
+   if(!refs.querySelector('.v26-local'))h.append(refs);
+   if(!pref){
+     const title=h.querySelector('h2 span');
+     title.textContent=grid.previousElementSibling.textContent;
+     grid.previousElementSibling.remove();
+   }
+ }else{
+   const more=el('details','v27-more'),heading=grid.previousElementSibling,notice=grid.nextElementSibling;
+   grid.before(more);
+   more.append(el('summary','',v26L('更多地区服务|その他の地域サービス|More local services|기타 지역 서비스|Dịch vụ địa phương khác|အခြားဒေသဆိုင်ရာ ဝန်ဆောင်မှုများ')),grid,notice);
+   heading.remove();
+ }
+ const sites=el('div','v27-sites');
+ sites.append(...h.querySelectorAll(':scope > a,:scope > .v26-region'));
+ if(sites.childElementCount)h.append(sites);
  const current=el('div','v110-quick-links');current.append(v15A('waste-tools',v15ItemLabel('waste-tools')),v15A('support-2',v110T('多语言支援','多言語支援','Multilingual support')),v15A('support-1',v110T('紧急求助','緊急連絡','Emergency help')),v15A('life-events',v15ItemLabel('life-events')),v15A('extra-tools-postal',v110T('日本邮编','郵便番号','Postal codes')));out.append(current);const fee=v110Service(v110D.feeExtra,pref,city);if(fee){const f=v110Detail(v110T('其他证明办理渠道','その他の証明書交付方法','Other certificate channels'));f.append(v17External(fee[1],v110T('住民票等便利店交付（符合条件时）','住民票等のコンビニ交付（対象条件あり）','Convenience-store certificate (if eligible)')+' · ¥'+fee[0]));out.append(f);}
  }
- ps.onchange=()=>{ci.value='';cities();draw();};ci.oninput=draw;ci.onchange=draw;cities();draw();
+ ps.onchange=()=>{msg.textContent='';ci.value='';cities();draw();};ci.oninput=draw;ci.onchange=draw;cities();draw();
 }
 // Disable older duplicated local blocks; v19 wrapper calls the new directory panel below.
 v17Local=v110Local;v18Local=function(){};

@@ -61,7 +61,15 @@ def exercise(page,url=None):
         page.locator('#v15-page .v111-jump').nth(index).click()
     go('tax-tools');assert page.locator('.v111-calculator-grid > section').count()==4;jump_to(-1);assert page.locator('#v110-history').is_visible();page.locator('.v18-panel').first.locator('input').fill('6500000');assert '890,822' in page.locator('.v18-panel').first.inner_text()
     go('smart-life');jump_to(1);page.locator('#v15-page input[type=number]').nth(0).fill('180000');page.locator('#v15-page input[type=number]').nth(1).fill('0');page.get_by_role('button',name='保存预算').click();assert page.evaluate('v15State.smart.income')==180000
-    go('local-life');assert page.locator('.v110-area-controls').is_visible();assert page.locator('.v111-secondary').count()>=2
+    go('local-life')
+    saved=page.evaluate('v15State.smart.city')
+    if saved:
+        assert page.locator('.v110-area-controls').is_hidden()
+        assert saved in page.locator('.v110-region-header h2').inner_text()
+        page.locator('.v27-edit').click()
+        assert page.locator('#v110-city').input_value()==saved
+    assert page.locator('.v110-area-controls').is_visible()
+    assert page.locator('.v111-secondary').count()>=2
     go('phrases');assert page.locator('.v111-scene-fold').count()>0;assert page.locator('.v111-scene-fold[open]').count()==0;page.locator('.v111-scene-fold summary').first.click();assert page.locator('.v111-scene-fold[open] .dialogue').count()>0;page.locator('#phrase-page .word-search').fill('银行');assert page.locator('.v111-scene-fold[open]').count()>0;page.locator('[data-fold-group=scenes] button').last.click();assert page.locator('.v111-scene-fold[open]').count()==0;page.locator('[data-fold-group=scenes] button').first.click();assert page.locator('.v111-scene-fold[open]').count()==page.locator('.v111-scene-fold').count()
     go('words');assert page.locator('.word-card:visible').count()==12;page.locator('.v111-word-actions button').first.click();assert page.locator('.word-card:visible').count()==24;page.locator('#tools-content .word-search').fill('敷金');assert 0<page.locator('.word-card:visible').count()<=24
     go('career-job');assert page.locator('#career-page .v111-section-nav').count()==1;go('disclaimer');assert page.locator('#project-page .v111-section-nav').count()==1

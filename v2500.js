@@ -18,9 +18,10 @@ function v25PoetryRows(){
  }));
 }
 const V25Data=(()=>{
- const files={database:'v2600-data.js',books:'v2300-textbooks.js',poetry:'v2100-poems.js',lines:'v2500-verses.js',readings:'v2500-readings.js'};
+ const files={city:'v2700-data.js',database:'v2600-data.js',books:'v2300-textbooks.js',poetry:'v2100-poems.js',lines:'v2500-verses.js',readings:'v2500-readings.js'};
  const pending=new Map();
  function loaded(k){
+  if(k==='city')return typeof V27Data!=='undefined';
   if(k==='database')return typeof V26DB!=='undefined';
   if(k==='readings')return !!globalThis.LSJ_READING_PHRASES;
   if(k==='books')return typeof V2300_TEXTBOOKS!=='undefined';
@@ -33,7 +34,7 @@ const V25Data=(()=>{
   const file=files[k];
   const task=new Promise((resolve,reject)=>{
    const script=document.createElement('script');
-   script.src=file+'?v='+(k==='database'?V26Index.rev:k==='readings'?globalThis.LSJ_READING_REV:V25_CATALOG.revisions[file]);
+   script.src=file+'?v='+(k==='city'?V27Index.rev:k==='database'?V26Index.rev:k==='readings'?globalThis.LSJ_READING_REV:V25_CATALOG.revisions[file]);
    script.async=true;script.fetchPriority=k==='lines'?'low':'auto';
    script.onerror=()=>{script.remove();reject(Error(file));};
    script.onload=()=>{
@@ -167,7 +168,7 @@ const V25Search=(()=>{
    hay:(V1700_TX[m.label]||[]).join(' '),direct:true
   }));
   const help=['使用说明','使い方','User guide','사용 설명서','Hướng dẫn sử dụng','သုံးစွဲနည်း'];
-  const data=[...portalIndex(),...personal,...v26SearchRows(),{id:'how-to-use',key:'help:manual',kind:'knowledge',direct:true,z:v172L(help),translatedTitles:help,hay:help.join(' ')+' 操作手册 功能使用说明 使用說明 help manual'}];
+  const data=[...portalIndex(),...personal,...v26SearchRows(),...V27.searchRows(),{id:'how-to-use',key:'help:manual',kind:'knowledge',direct:true,z:v172L(help),translatedTitles:help,hay:help.join(' ')+' 操作手册 功能使用说明 使用說明 help manual'}];
   const names=I18N_LANGS.map(c=>ML[c][8].split('|'));
   index=[];byKey=new Map();
   for(const r of data){
@@ -237,6 +238,7 @@ const V25Search=(()=>{
 })();
 const v25Show=showEntry;
 showEntry=function(r){
+ if(r.cityCode)return V27.openCity(V27Index.rows.find(x=>x.code===r.cityCode));
  if(r.key==='lookup:postal'){
   return goWithFocus(r.id,()=>{
    const panel=$('ls13-tool-postal');
@@ -265,7 +267,7 @@ function v25SearchPage(){
  let postalAddress='';
  function showAddress(){
   const target=grid.querySelector('[data-search-key="lookup:postal"] h3');
-  if(target&&postalAddress)target.after(el('p','muted',postalAddress));
+  if(target&&postalAddress){V27.postalLinks(target,postalAddress.split(' · '));target.after(el('p','muted',postalAddress));}
  }
  const refresh=()=>{
   const updated=V25Search.query(q);

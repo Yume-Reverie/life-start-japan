@@ -1,9 +1,10 @@
 'use strict';
 // Project information is separate from the study guides. Optional aggregate web analytics is configured only at publication.
 const PROJECT_PAGES=[['about','关于项目','プロジェクトについて'],['schools','学校及教育机构','学校関係者の方へ'],['privacy-policy','隐私说明','プライバシーについて'],['how-to-use','功能使用说明','使い方'],['disclaimer','免责声明','免責事項'],['feedback','意见反馈','ご意見・情報提供'],['releases','版本记录','更新履歴'],['install-app','安装应用与离线','アプリ・オフライン'],['site-health','网站状态','サイト・データ状況']];
-const LSJ_VERSION='1.26.4';
+const LSJ_VERSION='1.27.0';
 const RELEASES=[
-[LSJ_VERSION,'修复日语注音导致首页资源分类、展开按钮和站内导航文字分散的问题。长分类名可自然换行，数量保持横排。','ふりがなを表示すると、ホームのリソース分類や開閉ボタン、ナビゲーションの文字間隔が広がる問題を修正しました。長い分類名は折り返し、件数は1行に収めます。'],
+[LSJ_VERSION,'地区生活中心新增 50 个市区的详细资料。按地名或邮编查找市区役所、垃圾收集日、医疗、防灾及多语言咨询，确认日期后可加入个人日程。下一版将根据搬家、毕业和就职等情况整理手续与材料清单。','地域生活センターに50市区の詳細情報を追加。地名・郵便番号で役所、ごみ収集日、医療、防災、多言語相談を探し、確認した日付を予定に追加できます。次回は引越し・卒業・就職などに合わせた手続きと準備リストを予定しています。'],
+['1.26.4','修复日语注音导致首页资源分类、展开按钮和站内导航文字分散的问题。长分类名可自然换行，数量保持横排。','ふりがなを表示すると、ホームのリソース分類や開閉ボタン、ナビゲーションの文字間隔が広がる問題を修正しました。長い分類名は折り返し、件数は1行に収めます。'],
 ['1.26.3','为 36 个专题补齐繁体中文、韩语、越南语和缅甸语，更新工具、资源、版本记录和语言说明。调整古诗文专题的参考资料和教材入口。','36件の特集に繁体字中国語、韓国語、ベトナム語、ミャンマー語を追加し、ツール、資料、更新履歴と言語案内を改善しました。古典文学の参考資料と教科書へのリンクも整理しました。'],
 ['1.26.2','从搜索结果直达七种语言的完整首页。新增独立项目介绍页，更新搜索摘要、站点图标和分享封面。','検索結果から各言語のホームを直接開けるようになりました。プロジェクト紹介、検索用の説明文、アイコン、共有画像を更新しました。'],
 ['1.26.1','新增 50 个功能使用主题，使用说明与免责声明分开。补全日本生活数据库 33 项指南的韩语、越南语和缅甸语内容，改进常用工具、个人中心和页脚翻译。祝日日历区分周六、周日、祝日和今天。','使い方50項目と免責事項を別ページに分けました。日本生活データベースの全33件に韓国語・ベトナム語・ミャンマー語の本文を追加し、ツール・マイ生活・フッターの翻訳を改善。祝日カレンダーで土日・祝日・今日を見分けやすくしました。'],
@@ -167,13 +168,21 @@ function renderReleaseArchive(root){
  }
  const entries=RELEASES.map(([v,z,j,year=2026],i)=>{
   const item=el('section','release-entry');item.append(el('h2','','v'+v));
-  if(v==='1.26.4'){
+  if(v==='1.27.0'){
+   const body=el('div','v26-release');
+   body.append(el('p','',L(z,j,
+    'Find 50 cities and wards by name or postcode. Check offices, waste calendars, healthcare, disaster maps and multilingual advice. Add confirmed dates to your calendar. Next up, personal checklists for moving, graduation and work.',
+    '지역명이나 우편번호로 50개 시·구의 관공서, 쓰레기 수거일, 의료, 방재 및 다국어 상담 정보를 찾고 확인한 날짜를 일정에 추가하세요. 다음 버전은 이사·졸업·취업 절차와 준비물 안내입니다.',
+    'Tra 50 thành phố và quận bằng tên hoặc mã bưu điện. Xem cơ quan, lịch rác, y tế, phòng thiên tai và tư vấn đa ngôn ngữ. Thêm ngày đã xác nhận vào lịch. Bản tới sẽ có danh sách thủ tục chuyển nhà, tốt nghiệp và đi làm.',
+    'မြို့နှင့် ရပ်ကွက် ၅၀ ကို အမည် သို့မဟုတ် စာပို့ကုဒ်ဖြင့်ရှာပါ။ ရုံး၊ အမှိုက်၊ ဆေးခန်း၊ ဘေးအန္တရာယ်နှင့် ဘာသာစုံအကူအညီကြည့်ပြီး ရက်ထည့်နိုင်သည်။ နောက်တစ်ကြိမ်တွင် အိမ်ပြောင်း၊ ဘွဲ့ရ၊ အလုပ်စဝင်အတွက် လုပ်ငန်းစာရင်း ထည့်ပါမည်။')),v15A('local-life',V27.title()+' →'),languageCoverage());
+   item.append(body);
+  }else if(v==='1.26.4'){
    const body=el('div','v26-release');
    body.append(el('p','',L(z,j,
     'Fixed uneven spacing in resource categories, the expand button and navigation when Japanese readings are on. Long labels wrap without splitting the counts.',
     '일본어 후리가나를 켰을 때 홈의 자료 분류, 펼치기 버튼과 메뉴 글자가 벌어지는 문제를 수정했습니다. 긴 분류명은 줄을 바꾸고 개수는 한 줄에 표시합니다.',
     'Đã sửa lỗi giãn chữ ở các danh mục tài nguyên trên trang chủ, nút mở rộng và thanh điều hướng khi bật furigana. Tên dài có thể xuống dòng nhưng số lượng vẫn nằm trên một dòng.',
-    'ဂျပန်စာ အသံထွက်ဖော်ပြချိန်တွင် ပင်မစာမျက်နှာရှိ ရင်းမြစ်အမျိုးအစားများ၊ ဖြန့်ကြည့်ရန် ခလုတ်နှင့် မီနူးတို့၌ စာလုံးများ ကွာနေခြင်းကို ပြင်ဆင်ထားသည်။ အမည်ရှည်များကို စာကြောင်းခွဲပြီး အရေအတွက်ကို တစ်ကြောင်းတည်း ပြထားသည်။')),languageCoverage());
+    'ဂျပန်စာ အသံထွက်ဖော်ပြချိန်တွင် ပင်မစာမျက်နှာရှိ ရင်းမြစ်အမျိုးအစားများ၊ ဖြန့်ကြည့်ရန် ခလုတ်နှင့် မီနူးတို့၌ စာလုံးများ ကွာနေခြင်းကို ပြင်ဆင်ထားသည်။ အမည်ရှည်များကို စာကြောင်းခွဲပြီး အရေအတွက်ကို တစ်ကြောင်းတည်း ပြထားသည်။')));
    item.append(body);
   }else if(v==='1.26.3'){
    const code=LSJLocale.html(activeLocale()),copy=LSJBrand[code];

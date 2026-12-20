@@ -181,19 +181,22 @@ const LifeCenter=(()=>{
     dialog(T('layout'),[],()=>{if(!chosen.size){list.querySelector('input').focus();list.querySelector('input').setCustomValidity(L('至少保留一个模块','1つ以上選択','Choose at least one module'));list.querySelector('input').reportValidity();return false;}
       current.layout=options.filter(k=>chosen.has(k));current.compact=compact;current.homeSummary=homeSummary;},
       [small(L('至少保留一个模块。','1つ以上選択してください。','Keep at least one module.')),list,check(T('compact'),compact,v=>compact=v),
-       check(L('首页显示待办数量和常用工具','ホームに予定数とツールを表示','Show counts and tools on the homepage','홈에 일정 수와 도구 표시','Hiện số việc và công cụ ở trang chủ','ပင်မတွင် အလုပ်အရေအတွက်နှင့် ကိရိယာများပြရန်'),homeSummary,v=>homeSummary=v)]);
+       check(L('首页显示城市名、待办数量和常用工具','ホームに地域名・予定数・ツールを表示','Show city, task counts and tools on the homepage','홈에 지역명, 일정 수와 도구 표시','Hiện thành phố, số việc và công cụ ở trang chủ','ပင်မတွင် မြို့၊ အလုပ်အရေအတွက်နှင့် ကိရိယာများပြရန်'),homeSummary,v=>homeSummary=v)]);
   }
   function recentTools(){
     return v15State.recent.filter(k=>v15KnownKey(k)&&!v15State.pins.includes(k)&&!k.startsWith('my-life'));
   }
   function homeSummary(){
     $('personal-glance')?.remove();
-    if(page!=='home'||!S().homeSummary)return;
+    $('v27-home')?.remove();
+    if(page!=='home')return;
+    const hero=document.querySelector('#v1400-home .v1700-core');
+    if(!hero)return;
+    if(v15State.smart.pref&&v15State.smart.city){const region=V27.shortcut(true);region.id='v27-home';hero.after(region);}
+    if(!S().homeSummary)return;
     const d=today(),tasks=v15State.tasks.filter(t=>!t.done&&t.date&&t.date<=d);
     const box=el('section','');box.id='personal-glance';
     const dueLabel=L('今天及逾期待办','本日・期限超過','Tasks due','오늘 및 기한 초과','Việc đến hạn','ယနေ့နှင့် ရက်လွန်')+' · '+tasks.length;
-    const hero=document.querySelector('#v1400-home .v1700-core');
-    if(!hero)return;
     const target=hero.querySelector('a[href="#my-life-tasks"]');
     if(target){const badge=el('span','personal-count',String(tasks.length));badge.title=dueLabel;badge.setAttribute('aria-label',dueLabel);target.append(badge);}
     const seen=new Set([...document.querySelectorAll('main a[href]')].map(a=>a.hash));
@@ -233,6 +236,7 @@ const LifeCenter=(()=>{
     for(const n of [...root.children])if(!n.matches('.v1700-subnav,.v15-hero,#v15-storage,#v2330-overview'))n.remove();
     const journey=row(link('life-journey',v1700L('journey')),link('life-check',v1700L('check')),link('planner',v1700L('roadmap')));
     journey.classList.add('v1400-dashboard');
+    box.before(V27.shortcut());
     root.append(journey,v1900LinkStrip(['policy-updates','content-directory']));
     if(c.layout.includes('agenda')&&!c.compact){
       const next=el('div','lc-next'),text=el('span','');

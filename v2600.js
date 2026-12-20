@@ -92,23 +92,42 @@ function v26AreaPicker(row,area){
   const label=v26L('地区窗口|自治体の公式窓口|Municipal services|지자체 공식 창구|Trang địa phương|ဒေသဆိုင်ရာဌာန');
   select.setAttribute('aria-label',label);
   select.append(new Option(v26L('选择地区查看办事页|地域を選択|Select a municipality|지역 선택|Chọn địa phương|ဒေသရွေးပါ'), ''));
-  for(const [key,[en]] of v26Regions)select.append(new Option(key.replace('|',' · ')+' / '+en,key));
+  const groups=new Map();
+  for(const r of V27Index.rows){
+    if(!groups.has(r.pref)){
+      const group=el('optgroup');group.label=r.pref;groups.set(r.pref,group);select.append(group);
+    }
+    groups.get(r.pref).append(new Option(r.city+' / '+r.en,r.pref+'|'+r.city));
+  }
   const {pref,city}=v15State.smart;
   const saved=v26Region(pref,city);
   const current=area||saved;
   if(current)select.value=current[0];
+  else if(V27Plan.area(pref,city))select.value=pref+'|'+V27Plan.area(pref,city).city;
   function draw(){
     out.replaceChildren();
     const choice=v26Regions.find(([key])=>key===select.value);
     if(choice)out.append(v26AreaLinks(choice));
-    else if(pref&&city&&!saved){
+    else if(select.value){
+      const r=V27Plan.area(...select.value.split('|'));
+      const key=V27Plan.topic(row?.id);
+      const button=v15Btn(r.city+' · '+V27.title()+' →',()=>V27.openCity(r));
+      out.append(button);
+      if(key)V25Data.load('city').then(()=>{
+        if(button.isConnected&&V27Data.details[r.code].links[key])out.prepend(V27.service(r,V27Data.details[r.code],key));
+      },()=>{});
+    }
+    else if(pref&&city&&!saved&&!V27Plan.area(pref,city)){
       const url=v110URL(pref,city);
       if(url&&v19RegionURL(url))out.append(v17External(url,city+' · '+v26L('自治体官网|自治体公式サイト|Official site|지자체 공식 사이트|Trang chính quyền địa phương|ဒေသရုံးဆိုက်')));
     }
     if(row&&['assessment','paid','resident'].includes(row.id))out.append(el('small','muted',v26L('先核对征税年度和当时住址。|年度・当時の住所を確認。|Check the fiscal year and address at that time.|과세 연도와 당시 주소를 먼저 확인하세요.|Xem năm thuế và địa chỉ lúc đó trước.|အခွန်နှစ်နှင့် ထိုစဉ်လိပ်စာ အရင်စစ်ပါ။')));
   }
   select.onchange=draw;
-  box.append(el('summary','',label),select,out,v15A('local-life',v26L('全国目录与地区设置 →|全国一覧・地域を保存 →|Other municipalities and saved area →|전국 목록과 지역 설정 →|Danh mục toàn quốc và cài đặt →|တစ်နိုင်ငံလုံးစာရင်းနှင့် ဒေသရွေးရန် →')));
+  const header=el('summary','');
+  header.append(V27.icon('city'),el('span','',label));
+  out.className='v27-picker-results';
+  box.append(header,select,out,v15A('local-life',v26L('全国目录与地区设置 →|全国一覧・地域を保存 →|Other municipalities and saved area →|전국 목록과 지역 설정 →|Danh mục toàn quốc và cài đặt →|တစ်နိုင်ငံလုံးစာရင်းနှင့် ဒေသရွေးရန် →')));
   draw();
   return box;
 }
