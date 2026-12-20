@@ -1,9 +1,10 @@
 'use strict';
 // Project information is separate from the study guides. Optional aggregate web analytics is configured only at publication.
 const PROJECT_PAGES=[['about','关于项目','プロジェクトについて'],['schools','学校及教育机构','学校関係者の方へ'],['privacy-policy','隐私说明','プライバシーについて'],['how-to-use','功能使用说明','使い方'],['disclaimer','免责声明','免責事項'],['feedback','意见反馈','ご意見・情報提供'],['releases','版本记录','更新履歴'],['install-app','安装应用与离线','アプリ・オフライン'],['site-health','网站状态','サイト・データ状況']];
-const LSJ_VERSION='1.27.1';
+const LSJ_VERSION='1.27.2';
 const RELEASES=[
-[LSJ_VERSION,'首页轮换两句标语，新增 36 组七语原创短诗，含四季与节日限定，可手动换句。生活场景可查看已选事项数，知识库可按六类主题筛选。更新生活指南、路线图和诊断页，修复生活权益的专题错位。地区手续和日程分区展示，更新实用工具目录和姓名读音界面，汉字读音反查默认展开。下一步将完善智能手续办理助手。','ホームに2つのキャッチコピーと、季節や行事に合わせた全36編のオリジナル短詩を7言語で用意しました。ボタンで別の詩を読めます。生活シーンで選択した件数を表示し、生活ナレッジを6分野で絞り込めるようにしました。ガイド、ロードマップ、診断を見直し、生活と権利の項目のずれを修正しました。地域の手続きと予定を分け、ツール一覧と氏名の読み方の画面を改善しました。漢字の読みからの逆引きは最初から表示されます。次回は手続きナビを拡充します。'],
+[LSJ_VERSION,'首页轮换五句标语和 45 组古典、近现代诗句。按四季、节气和节日选诗，标明作者和篇名，译文可切换到原文。快速生活诊断和日程中心已移至日本生活导航。','ホームに5つの見出しと古典・近現代の詩句45組を用意しました。季節・二十四節気・行事に合わせて選び、作者と作品名を表示します。訳文は原文と切り替えられます。3問の生活ナビとカレンダーは日本の生活ナビへ移動しました。'],
+['1.27.1','首页轮换两句标语，新增 36 组七语原创短诗，含四季与节日限定，可手动换句。生活场景可查看已选事项数，知识库可按六类主题筛选。更新生活指南、路线图和诊断页，修复生活权益的专题错位。地区手续和日程分区展示，更新实用工具目录和姓名读音界面，汉字读音反查默认展开。下一步将完善智能手续办理助手。','ホームに2つのキャッチコピーと、季節や行事に合わせた全36編のオリジナル短詩を7言語で用意しました。ボタンで別の詩を読めます。生活シーンで選択した件数を表示し、生活ナレッジを6分野で絞り込めるようにしました。ガイド、ロードマップ、診断を見直し、生活と権利の項目のずれを修正しました。地域の手続きと予定を分け、ツール一覧と氏名の読み方の画面を改善しました。漢字の読みからの逆引きは最初から表示されます。次回は手続きナビを拡充します。'],
 ['1.27.0','地区生活中心新增 50 个市区的详细资料。按地名或邮编查找市区役所、垃圾收集日、医疗、防灾及多语言咨询，确认日期后可加入个人日程。下一版将根据搬家、毕业和就职等情况整理手续与材料清单。','地域生活センターに50市区の詳細情報を追加。地名・郵便番号で役所、ごみ収集日、医療、防災、多言語相談を探し、確認した日付を予定に追加できます。次回は引越し・卒業・就職などに合わせた手続きと準備リストを予定しています。'],
 ['1.26.4','修复日语注音导致首页资源分类、展开按钮和站内导航文字分散的问题。长分类名可自然换行，数量保持横排。','ふりがなを表示すると、ホームのリソース分類や開閉ボタン、ナビゲーションの文字間隔が広がる問題を修正しました。長い分類名は折り返し、件数は1行に収めます。'],
 ['1.26.3','为 36 个专题补齐繁体中文、韩语、越南语和缅甸语，更新工具、资源、版本记录和语言说明。调整古诗文专题的参考资料和教材入口。','36件の特集に繁体字中国語、韓国語、ベトナム語、ミャンマー語を追加し、ツール、資料、更新履歴と言語案内を改善しました。古典文学の参考資料と教科書へのリンクも整理しました。'],
@@ -169,14 +170,23 @@ function renderReleaseArchive(root){
  }
  const entries=RELEASES.map(([v,z,j,year=2026],i)=>{
   const item=el('section','release-entry');item.append(el('h2','','v'+v));
-  if(v==='1.27.1'){
+  if(v==='1.27.2'){
+   const body=el('div','v26-release');
+   body.append(el('p','',L(z,j,
+    'Five headlines and 45 credited excerpts from classic and modern poems rotate with the seasons, solar terms and holidays. Switch between the translation and the original. Find Quick life check and Calendar in Your life in Japan.',
+    '홈에서 문구 5개와 고전·근현대 시구 45개를 계절, 절기, 기념일에 맞춰 보여 줍니다. 작가와 제목을 확인하고 원문과 번역을 전환할 수 있습니다. 생활 진단과 달력은 일본 생활 안내에서 이용하세요.',
+    'Trang chủ có 5 khẩu hiệu và 45 trích đoạn thơ cổ điển và hiện đại theo mùa, tiết khí và ngày lễ. Có tên tác giả, tác phẩm và nút xem bản gốc. Kiểm tra nhanh và lịch đã chuyển vào mục hướng dẫn cuộc sống tại Nhật.',
+    'ပင်မစာမျက်နှာတွင် ဆောင်ပုဒ် ၅ ခုနှင့် ရာသီ၊ ပွဲတော်အလိုက် ကဗျာဟောင်းနှင့် ခေတ်သစ်ကဗျာ ကောက်နုတ်ချက် ၄၅ ခု ပါဝင်သည်။ ကဗျာဆရာနှင့် ခေါင်းစဉ်ကို ဖော်ပြပြီး ဘာသာပြန်နှင့် မူရင်းကို ပြောင်းဖတ်နိုင်သည်။ အမြန်လမ်းညွှန်နှင့် ပြက္ခဒိန်ကို ဂျပန်ဘဝလမ်းညွှန်သို့ ရွှေ့ထားသည်။')),
+    v15A('life-journey',v1700L('title')+' →'),languageCoverage());
+   item.append(body);
+  }else if(v==='1.27.1'){
    const body=el('div','v26-release');
    body.append(el('p','',L(z,j,
     'The homepage rotates two headlines and offers 36 original verses in seven languages, including seasonal and holiday poems. Tap to read another. See how many tasks you selected for a life event and filter guides by six topics. We updated the roadmap and self-check and aligned the rights topics. Local procedures and reminders now have separate sections. The tools directory and name reading form have a new layout. Reverse kanji lookup opens by default. A personal procedure planner is next.',
     '홈 화면에서 두 가지 표어와 계절 및 기념일을 담은 창작시 36편을 7개 언어로 만나 보세요. 버튼을 눌러 다른 시를 읽을 수 있습니다. 생활 상황별로 선택한 항목 수를 확인하고 생활 지식을 6개 주제로 필터링할 수 있습니다. 가이드, 로드맵, 진단과 생활 권리 화면을 정리했습니다. 지역 절차와 일정을 구분하고 도구 목록과 이름 읽기 화면을 개선했습니다. 한자 독음 역검색은 기본으로 펼쳐집니다. 다음은 맞춤형 절차 도우미입니다.',
     'Trang chủ luân phiên hai khẩu hiệu và có 36 bài thơ ngắn bằng 7 ngôn ngữ, gồm cả thơ theo mùa và dịp đặc biệt. Nhấn để đổi bài. Xem số việc đã chọn theo tình huống và lọc hướng dẫn theo 6 chủ đề. Cải tiến lộ trình, trang tự đánh giá và bố cục mục quyền lợi. Tách thủ tục và lịch địa phương, sắp xếp lại danh mục công cụ và phần đọc tên. Khung tìm chữ Hán theo âm đọc được mở sẵn. Tiếp theo là trợ lý thủ tục.',
     'ပင်မစာမျက်နှာမှာ ဆောင်ပုဒ် ၂ ခုနဲ့ ရာသီအလိုက်၊ ပွဲတော်အလိုက် ကဗျာတို အပါအဝင် မူရင်းကဗျာ ၃၆ ပုဒ်ကို ဘာသာစကား ၇ မျိုးဖြင့် ဖတ်နိုင်ပါပြီ။ ခလုတ်နှိပ်ပြီး ကဗျာပြောင်းနိုင်ပါတယ်။ ရွေးထားသော လုပ်စရာအရေအတွက်ကို ကြည့်နိုင်ပြီး လမ်းညွှန်များကို ကဏ္ဍ ၆ ခုဖြင့် စစ်ထုတ်နိုင်သည်။ လုပ်ငန်းစဉ်၊ စစ်ဆေးချက်နှင့် အခွင့်အရေးစာမျက်နှာများကို ပြင်ဆင်ထားသည်။ ဒေသဆိုင်ရာ လုပ်ထုံးလုပ်နည်းများနှင့် အချိန်ဇယားကို ခွဲထားပြီး ကိရိယာစာရင်းနှင့် အမည်ဖတ်နည်း စာမျက်နှာကို ပြင်ဆင်ထားသည်။ အသံထွက်ဖြင့် ခန်းဂျီးရှာရန် အကွက်ကို ဖွင့်ထားသည်။ နောက်တစ်ဆင့်တွင် လုပ်ထုံးလုပ်နည်း အကူအညီကို ထည့်မည်။')),
-    v15A('life-journey',v1700L('title')+' →'),languageCoverage());
+    v15A('life-journey',v1700L('title')+' →'));
    item.append(body);
   }else if(v==='1.27.0'){
    const body=el('div','v26-release');

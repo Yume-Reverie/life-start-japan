@@ -185,14 +185,35 @@ def check_verses(p):
     p.set_viewport_size(dict(width=320,height=850))
     q=p.locator
     p.goto(url+'zh-CN#home')
-    line=q('#home-verse > span')
-    button=q('#home-verse button')
+    line=q('#home-verse .verse-line')
+    button=q('#home-verse .verse-next')
     line.wait_for()
     assert not q(".hero #privacy").is_visible() and q("#hero-description #home-verse").is_visible()
-    assert p.evaluate("""()=>['2026-02-28T14:59Z','2026-02-28T15:00Z','2026-03-20','2026-07-07',
+    assert q('.v1700-journey .v2000-cta a').count()==2
+    assert p.evaluate("""()=>['2026-02-03T14:59Z','2026-02-03T15:00Z','2026-03-20','2026-07-07',
             '2026-09-01','2026-12-31T14:59Z','2026-12-31T15:00Z']
-            .map(t=>{const {season,special}=HomeVerses.calendar(new Date(t));return [season,special]})""")==[
-            [3,-1],[0,-1],[0,1],[1,2],[2,-1],[3,3],[3,0]]
+            .map(t=>{const {season,term,featured}=HomeVerses.calendar(new Date(t));return [season,term,featured]})""")==[
+            [3,-1,[]],[0,2,['term2']],[0,5,['graduation','term5']],[1,12,['tanabata','term12']],
+            [2,-1,[]],[3,-1,['yearEnd']],[3,-1,['newYear']]]
+    assert p.evaluate("""()=>['2027-02-05T14:59Z','2027-02-05T15:00Z','2027-02-07','2026-09-25']
+        .map(t=>HomeVerses.calendar(new Date(t)).featured)""")==[[],['lunarYear'],[],['moon']]
+    assert p.evaluate("""()=>{
+        for(let y=2024;y<=2036;y++){
+            const terms=new Set(),holidays=[];
+            for(let m=0;m<12;m++)for(let d=1;d<=new Date(Date.UTC(y,m+1,0)).getUTCDate();d++){
+                const {term,featured}=HomeVerses.calendar(new Date(Date.UTC(y,m,d)));
+                if(term>=0)terms.add(term);
+                holidays.push(...featured.filter(k=>k==='moon'||k==='lunarYear'));
+            }
+            if(terms.size!==24||holidays.join(',')!=='lunarYear,moon')return false;
+        }
+        return true}""")
+    assert p.evaluate("""()=>{const counts=[0,0,0,0,0];
+        for(let n=0;n<2000;n++)counts[HomeVerses.headlineIndex(-1,(n+.5)/2000)]++;
+        return counts}""")==[100,475,475,475,475]
+    assert p.evaluate("""()=>[0,1,2,3,4].every(last=>[0,.05,.4,.8,.99999]
+        .every(x=>HomeVerses.headlineIndex(last,x)!==last))""")
+    assert q('.verse-work').inner_text()
     title=q('#hero-title').text_content()
     seen={line.text_content()}
     for _ in range(16):
@@ -205,11 +226,17 @@ def check_verses(p):
     assert line.text_content()==selected and q('#hero-title').text_content()==title
     p.reload()
     line.wait_for()
-    assert {title,q('#hero-title').text_content()}=={'在日本，开启新的生活。','心有所向，生活有方。'}
+    assert title != q('#hero-title').text_content()
     for lang in ['zh-CN','zh-Hant','ja','en','ko','vi','my']:
         p.goto(url+lang+'#home')
         line.wait_for()
         old=line.text_content()
+        toggle=q('.verse-original')
+        if toggle.count():
+            toggle.click()
+            assert line.text_content()!=old
+            toggle.click()
+            assert line.text_content()==old
         button.focus()
         button.press('Enter')
         assert line.text_content() and line.text_content()!=old and button.get_attribute('aria-label')
@@ -235,9 +262,9 @@ def offline(browser, errors):
     p.locator('.v27-office').wait_for(timeout=9000)
     assert '新宿区役所' in p.locator('.v27-office').inner_text()
     go(p,'home')
-    line=p.locator('#home-verse span')
+    line=p.locator('#home-verse .verse-line')
     old=line.text_content()
-    p.locator('#home-verse button').click()
+    p.locator('#home-verse .verse-next').click()
     assert old and line.text_content()!=old
     c.close()
     print('Offline retry and local profile reuse passed',flush=True)

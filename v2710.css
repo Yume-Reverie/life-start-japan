@@ -428,25 +428,25 @@ body:is([data-page=tools],[data-page=extra-tools]) #main{--jr-ink:#235554;--jr-a
 }
 :root[data-theme=washi] body[data-page=home] main#main>.hero{min-height:clamp(225px,18.6vw,290px)!important}
 :root[data-theme] body[data-page=home] main#main>.hero #hero-title{overflow-wrap:anywhere}
-:root[data-theme] body[data-page=home] main#main>.hero #hero-title .hero-title-part{max-width:100%;white-space:normal}
-:root[data-theme]:lang(my) body[data-page=home] main#main>.hero #hero-title{line-height:1.58!important}
+:root[data-theme] body[data-page=home] main#main>.hero #hero-title .hero-title-part{font-family:inherit!important;font-weight:inherit!important;max-width:100%;white-space:normal}
+:root[data-theme]:lang(my) body[data-page=home] main#main>.hero #hero-title{line-height:1.85!important;padding-block:.08em!important}
 
 :root[data-theme] body[data-page=home] #main .hero #home-verse{
-  display:flex;align-items:center;flex-wrap:nowrap;gap:5px;text-align:start;min-width:0;max-width:100%;width:fit-content;
+  display:grid;grid-template-columns:minmax(0,1fr) 40px;align-items:center;gap:0 5px;text-align:start;min-width:0;max-width:100%;width:fit-content;
   margin:2px 0 0;padding:0;background:transparent;border:0;
   font:500 clamp(.94rem,1.26vw,1.16rem)/1.65 var(--ds-heading);color:var(--ds-text)
 }
 #main .hero #home-verse>span{min-width:0;overflow-wrap:anywhere;text-wrap:pretty}
-:root[data-theme] body[data-page=home] #main .hero #home-verse button{
+:root[data-theme] body[data-page=home] #main .hero #home-verse .verse-next{
   display:inline-grid;place-items:center;flex:none;min-width:40px;min-height:40px;width:40px;height:40px;
   border:0!important;background:transparent!important;border-radius:50%!important;box-shadow:none!important;
   padding:0;margin:0;color:inherit!important;cursor:pointer
 }
-:root[data-theme] body[data-page=home] #main .hero #home-verse button:is(:hover,:focus-visible){
+:root[data-theme] body[data-page=home] #main .hero #home-verse .verse-next:is(:hover,:focus-visible){
   background:color-mix(in srgb,currentColor 9%,transparent)!important
 }
 :root[data-theme=washi] body[data-page=home] #main .hero #home-verse{color:#7d4029}
-:root[data-theme] body[data-page=home] #main .hero:has(#home-verse) .v2000-cta{margin-top:6px!important}
+:root[data-theme] body[data-page=home] #main .hero #home-verse .verse-line{align-self:center}
 @media(max-width:760px){
   :root[data-theme] body[data-page=home] #main .hero #home-verse{font-size:.9rem;gap:2px;margin-block:0}
   :root[data-theme=washi] body[data-page=home] #main .hero>div:first-child{padding:16px 16px 0!important}
@@ -457,4 +457,50 @@ body:is([data-page=tools],[data-page=extra-tools]) #main{--jr-ink:#235554;--jr-a
 @media(prefers-reduced-motion:no-preference){
   #home-verse button svg{transition:transform .22s ease}
   #home-verse button:active svg{transform:rotate(100deg)}
+}
+
+/* Keep attribution separate from the quoted line, including when Japanese ruby is enabled. */
+:root[data-theme] body[data-page=home] #main .hero #home-verse .verse-credit{
+  grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:1px 8px;font:500 .79rem/1.55 var(--ds-font);
+  letter-spacing:.01em;min-width:0;color:var(--ds-muted);overflow-wrap:anywhere
+}
+#home-verse .verse-credit:before{content:"";width:16px;border-top:1px solid currentColor}
+#home-verse .verse-occasion{font-weight:700;color:var(--ds-action)}
+#home-verse .verse-occasion:after{content:"  ·"}
+:root[data-theme] body[data-page=home] #main .hero #home-verse .verse-original{
+  display:inline-flex;justify-content:center;align-items:center;min-width:38px;min-height:32px;padding:1px 4px;
+  font:inherit;line-height:1.4;color:inherit!important;background:none!important;box-shadow:none!important;
+  text-decoration:underline;text-underline-offset:3px;border:none!important;cursor:pointer
+}
+:root[data-theme=washi] body[data-page=home] main#main>.hero #hero-description{margin-top:9px!important}
+#main #v1400-home .v1700-core>.v1700-journey{gap:8px!important}
+#main #v1400-home .v1700-journey .v1700-journey-main p{display:none!important}
+#main #v1400-home .v1700-journey .v2000-cta{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:auto 0 0!important
+}
+#main #v1400-home .v1700-journey .v2000-cta a{
+  display:flex!important;align-items:center;justify-content:center;gap:6px;text-align:center;line-height:1.4;
+  font-size:.91rem!important;font-weight:650;min-height:44px;padding:8px 5px!important;min-width:0;overflow-wrap:anywhere;
+  background:#ffffff13!important;border:1px solid #ffffff6b!important;border-radius:9px!important;
+  color:#fff!important;text-decoration:none
+}
+#main #v1400-home .v2000-cta :is(svg,.d2-icon){flex:none;width:17px;height:17px;color:inherit!important;padding:0;background:none!important}
+#main #v1400-home .v1700-journey .lc-guides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+#main #v1400-home .v1700-journey .lc-guides a{
+  position:relative;min-width:0;min-height:44px;padding:5px!important;border:0!important;
+  background:transparent!important;overflow-wrap:anywhere;text-align:center;font-weight:500
+}
+#main #v1400-home .v1700-journey .lc-guides a+a:before{
+  position:absolute;content:"";inset-inline-start:0;top:30%;height:40%;border-left:1px solid #ffffff48
+}
+#main #v1400-home .v1700-journey :is(.v2000-cta,.lc-guides) a:hover{text-decoration:underline;text-underline-offset:4px}
+#main #v1400-home .v1700-journey :is(.v2000-cta,.lc-guides) a rt{color:inherit!important}
+#main #v1400-home .v1700-journey .v1701-journey-head :is(ruby,rt){color:#fffdf3!important}
+@media(max-width:369px),(min-width:961px) and (max-width:1160px){
+  #main #v1400-home .v1700-journey .v2000-cta a{font-size:.83rem!important}
+  #main #v1400-home .v1700-journey .v2000-cta a>:is(svg,.d2-icon){display:none!important}
+}
+@media(max-width:760px){
+  :root[data-theme=washi] body[data-page=home] main#main>.hero #hero-description{margin-top:2px!important}
+  #main #v1400-home .v1700-core>.v1700-journey{gap:5px!important;padding-bottom:6px!important}
 }

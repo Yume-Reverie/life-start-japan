@@ -26,13 +26,13 @@ try:
                 if os.getenv('LSJ_CAPTURE') and code in ['ja','zh-CN']:
                     p.screenshot(path=os.path.join(os.environ['LSJ_CAPTURE'],f'about-{code}-{w}.png'),full_page=True)
                 p.locator('a.start').click()
-                p.wait_for_selector('.hero a[href="#my-life-calendar"]')
+                p.wait_for_selector('.v1700-journey a[href="#my-life-calendar"]')
                 assert p.url==url+'languages/'+code+'.html' and p.title()=='LifeStart Japan | '+c['title'],(code,p.title())
                 assert p.locator('meta[name=description]').get_attribute('content')==c['desc']
                 assert p.locator('#brand-about').get_attribute('href')=='about/'+code+'.html'
                 assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(code,w)
                 if code=='ja':
-                    p.locator('.hero a[href="#my-life-calendar"]').first.click()
+                    p.locator('.v1700-journey a[href="#my-life-calendar"]').first.click()
                     p.wait_for_url('**/languages/ja.html#my-life-calendar')
                     p.go_back()
                     p.wait_for_selector('.hero')

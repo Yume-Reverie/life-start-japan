@@ -1,72 +1,145 @@
 'use strict';
 // Each line is one scene in the same order, so changing language keeps the scene.
-// Original lines for LifeStart Japan. Order: zh, zh-Hant, ja, en, ko, vi, my.
+// UI copy and quotations. Order: zh, zh-Hant, ja, en, ko, vi, my.
 const HomeVerses=(()=>{
  const locales=['zh','zh-Hant','ja','en','ko','vi','my'];
  const lines=rows=>rows.map(row=>row.split('|'));
  const titles=lines([
   '在日本，开启新的生活。|在日本，開啟新的生活。|日本で、新しい暮らしを。|A new life in Japan starts here.|일본에서 새로운 생활을 시작하세요.|Bắt đầu cuộc sống mới tại Nhật Bản.|ဂျပန်တွင် ဘဝသစ် စတင်လိုက်ပါ။',
-  '心有所向，生活有方。|心有所向，生活有方。|心に夢を、暮らしに道しるべを。|A dream to follow, a way forward.|마음엔 꿈을, 일상엔 길잡이를.|Có ước mơ dẫn lối, có cách lo toan mỗi ngày.|စိတ်ထဲမှာ အိပ်မက်၊ နေ့စဉ်ဘဝမှာ လမ်းပြ။'
+  '心有所向，生活有方。|心有所向，生活有方。|心に夢を、暮らしに道しるべを。|A dream to follow, a way forward.|마음엔 꿈을, 일상엔 길잡이를.|Có ước mơ dẫn lối, có cách lo toan mỗi ngày.|စိတ်ထဲမှာ အိပ်မက်၊ နေ့စဉ်ဘဝမှာ လမ်းပြ။',
+  '山海有期，生活有序。|山海有期，生活有序。|山と海に会う日を、暮らしにリズムを。|Adventures ahead, a rhythm to daily life.|산과 바다를 기약하며, 일상에는 리듬을.|Hẹn ngày gặp núi biển, giữ nhịp sống mỗi ngày.|တောင်ပင်လယ်နဲ့ ဆုံဖို့ရက်ချိန်း၊ နေ့စဉ်ဘဝမှာ စည်းချက်ရှိစေ။',
+  '心之所向，步履不停。|心之所向，步履不停。|心の向くまま、歩みを止めず。|Keep walking where your heart leads.|마음이 향하는 곳으로, 걸음을 멈추지 말고.|Cứ bước về nơi trái tim hướng tới.|စိတ်ကူးရှိရာ မရပ်မနား လျှောက်လှမ်းပါ။',
+  '生活在此启程，梦想由此延伸。|生活在此啟程，夢想由此延伸。|暮らしはここから、夢はその先へ。|Life starts here. Dreams reach further.|여기서 일상이 시작되고 꿈은 더 멀리 뻗어요.|Cuộc sống bắt đầu từ đây, ước mơ vươn xa.|ဒီကနေ ဘဝစတင်ပြီး အိပ်မက်တွေ ပိုဝေးဝေး ပျံသန်းမယ်။'
  ]);
  const next='换一句诗|換一句詩|別の詩を読む|Show another verse|다른 시 읽기|Đọc câu thơ khác|နောက်ထပ်ကဗျာ ဖတ်ရန်'.split('|');
- const everyday=lines([
-  '车票夹进书里，那一页便有了远方。|車票夾進書裡，那一頁便有了遠方。|切符を挟んだページから、旅が始まる。|A ticket marks the page where the journey begins.|차표를 끼운 책장 너머로 여행이 시작된다.|Kẹp vé tàu vào sách, trang ấy mở ra chân trời xa.|လက်မှတ်ညှပ်ထားတဲ့ စာမျက်နှာက ခရီးစတယ်။',
-  '从前问路的街角，今天我来指路。|從前問路的街角，今天我來指路。|道を尋ねたあの角で、今日は道を教えた。|Today I give directions where I once asked the way.|길을 묻던 그 모퉁이에서 오늘은 길을 알려 준다.|Góc phố từng hỏi đường, nay tôi chỉ lối cho người qua.|လမ်းမေးဖူးတဲ့ လမ်းထောင့်မှာ ဒီနေ့ ကိုယ်က လမ်းညွှန်ပေးတယ်။',
-  '小小的信箱，第一次认得我的名字。|小小的信箱，第一次認得我的名字。|小さな郵便受けが、私の名前を覚えた。|A little mailbox has learned my name.|작은 우편함이 내 이름을 익혔다.|Hòm thư nhỏ đã nhớ tên tôi.|စာတိုက်ပုံးလေးက ကိုယ့်နာမည် မှတ်မိသွားပြီ။',
-  '两地的月亮，落在同一通电话里。|兩地的月亮，落在同一通電話裡。|電話の向こうも、こちらも、同じ月。|One moon shines at both ends of the call.|전화기 너머에도 이곳에도 같은 달이 떴다.|Hai đầu điện thoại, chung một vầng trăng.|ဖုန်းတစ်ဖက်စီမှာ လမင်းက တစ်စင်းတည်း။',
-  '一声早安，巷子就近了一点。|一聲早安，巷子就近了一點。|おはようのひと言で、路地が少し近くなる。|One good morning brings the whole lane closer.|아침 인사 한마디에 골목이 한결 가까워진다.|Một lời chào sớm, cả ngõ bỗng thân quen.|မင်္ဂလာပါ တစ်ခွန်းနဲ့ လမ်းလေးက ပိုရင်းနှီးလာတယ်။',
-  '沿河慢慢走，给晚霞一点时间。|沿河慢慢走，給晚霞一點時間。|川沿いをゆっくり。夕焼けを待ちながら。|Walk slowly by the river. Give dusk a little time.|강가를 천천히 걸으며 노을을 기다린다.|Đi chậm bên sông, đợi chiều lên màu.|မြစ်ကမ်းဘေး ဖြည်းဖြည်းလျှောက်ရင်း ညနေခင်းကို စောင့်တယ်။',
-  '租来的小屋，煮出了家里的香。|租來的小屋，煮出了家裡的香。|借りた部屋の小さな鍋から、実家の匂い。|A pot on a rented stove fills the room with home.|자취방 작은 냄비에서 집밥 냄새가 난다.|Căn phòng trọ nhỏ thơm mùi cơm nhà.|အခန်းငှားလေးထဲ အိမ်ကထမင်းနံ့ သင်းလာတယ်။',
-  '第一把钥匙，轻轻转动一座城。|第一把鑰匙，輕輕轉動一座城。|初めての合鍵を回すと、街がそっと動き出す。|My first key turns. A city opens.|첫 열쇠를 돌리니 도시 하나가 열린다.|Chìa khóa đầu tiên xoay nhẹ, cả thành phố mở ra.|ပထမဆုံးသော့ကို လှည့်လိုက်တော့ မြို့တစ်မြို့ ပွင့်လာတယ်။',
-  '电车穿过清晨，窗里坐着一排朝阳。|電車穿過清晨，窗裡坐著一排朝陽。|朝の電車、窓ごとに一つずつの朝日。|On the early train, a sunrise in every window.|첫차의 창마다 아침 해가 하나씩 뜬다.|Chuyến tàu sớm, mỗi ô cửa một bình minh.|မနက်ရထားရဲ့ ပြတင်းပေါက်တိုင်းမှာ နေထွက်တယ်။',
-  '学会的新词，傍晚就用来买了花。|學會的新詞，傍晚就用來買了花。|朝に覚えた言葉で、夕方、花を買った。|With a word I learned at dawn, I bought flowers at dusk.|아침에 배운 말로 저녁에 꽃을 샀다.|Chiều mua hoa bằng lời vừa học sáng nay.|မနက်က သင်ခဲ့တဲ့ စကားနဲ့ ညနေမှာ ပန်းဝယ်တယ်။',
-  '地图折起的地方，已经成了日常。|地圖摺起的地方，已經成了日常。|地図の折り目のあたりが、今はいつもの道。|The crease in my map is now my daily walk.|지도에 접힌 자리가 이제는 늘 걷는 길이다.|Nếp gấp trên bản đồ giờ là con đường quen.|မြေပုံခေါက်ရာလေးက အခု နေ့တိုင်းလျှောက်တဲ့လမ်း။',
-  '走过许多站，终于有一站叫回家。|走過許多站，終於有一站叫回家。|いくつもの駅を過ぎて、ただいまと言える街へ。|After so many stops, one finally means home.|수많은 역을 지나 드디어 집이라 부를 곳에 닿았다.|Qua bao nhiêu ga, cuối cùng có một ga tên là nhà.|ဘူတာတွေ အများကြီးလွန်မှ အိမ်လို့ခေါ်ရမယ့် တစ်နေရာ ရောက်လာတယ်။'
+ // Source locale, author, work, then localized excerpts. See docs/home-poetry.md.
+ // Do not load the complete literature database to display one line.
+ const quotes={
+  "term0": ["zh","白居易","问刘十九","绿蚁新醅酒，红泥小火炉。","綠蟻新醅酒，紅泥小火爐。","緑の泡の新酒、赤土の小さな炉。","New wine flecked with green, a little red clay stove.","푸른 거품 이는 새 술과 작은 붉은 화로.","Rượu mới nổi men xanh, bếp đất hồng nho nhỏ.","အမြှုပ်စိမ်းနဲ့ အရက်သစ်၊ မြေနီမီးဖိုလေး။"],
+  "term1": ["zh","王安石","梅花","墙角数枝梅，凌寒独自开。","牆角數枝梅，凌寒獨自開。","塀の隅の梅の枝、寒さに耐えひとり咲く。","A few plum branches bloom alone against the cold.","담 모퉁이 매화 몇 가지, 추위를 이겨 홀로 핀다.","Mấy cành mai góc tường, vượt rét nở một mình.","နံရံထောင့်က ဇီးပန်းတွေ အအေးကြား တစ်ပင်တည်းပွင့်တယ်။"],
+  "term2": ["zh","朱熹","春日","等闲识得东风面，万紫千红总是春。","等閒識得東風面，萬紫千紅總是春。","東風とすぐわかる。千紫万紅、すべて春。","I know the east wind by a thousand shades of spring.","동풍을 알아보니 울긋불긋 온통 봄이다.","Nhận ra gió đông, muôn hồng nghìn tía đều là xuân.","အရှေ့လေကို မှတ်မိတယ်။ အရောင်စုံတိုင်းမှာ နွေဦးပဲ။"],
+  "term3": ["zh","杜甫","春夜喜雨","随风潜入夜，润物细无声。","隨風潛入夜，潤物細無聲。","風に乗って夜に忍び、音もなく万物を潤す。","On the wind it slips into night, softly watering all things.","바람 따라 밤에 스며들어 소리 없이 만물을 적신다.","Theo gió lẻn vào đêm, lặng thầm tưới muôn vật.","လေနဲ့အတူ ညထဲဝင်လာပြီး အရာရာကို တိတ်တိတ်လေး စိုစေတယ်။"],
+  "term4": ["zh","孟浩然","春晓","春眠不觉晓，处处闻啼鸟。","春眠不覺曉，處處聞啼鳥。","春眠、暁を覚えず。あちこちに鳥の声。","I sleep through spring dawn. Birds sing everywhere.","봄잠에 날 새는 줄 모르니 곳곳에서 새가 운다.","Giấc xuân chẳng biết trời sáng, khắp nơi chim hót.","နွေဦးအိပ်မောကျလို့ မိုးလင်းမှန်းမသိ၊ နေရာတိုင်းမှာ ငှက်သံ။"],
+  "term5": ["zh","杜甫","绝句","迟日江山丽，春风花草香。","遲日江山麗，春風花草香。","長い春の日に山河は麗しく、風に草花が香る。","Hills and rivers glow in long days. Spring air carries flowers and grass.","긴 해에 강산이 곱고 봄바람에 풀꽃이 향기롭다.","Ngày dài non nước đẹp, gió xuân thơm cỏ hoa.","နေ့ရှည်ရက်မှာ တောင်ရေတင့်တယ်၊ နွေဦးလေနဲ့ ပန်းမြက်မွှေးတယ်။"],
+  "term6": ["zh","杜牧","清明","清明时节雨纷纷。","清明時節雨紛紛。","清明の頃、雨がしきりに降る。","At Qingming the rain falls thick and fast.","청명 무렵 비가 하염없이 내린다.","Tiết Thanh minh mưa rơi không dứt.","ချင်းမင်အချိန် မိုးဖွဲဖွဲ မစဲနိုင်ဘူး။"],
+  "term7": ["zh","翁卷","乡村四月","绿遍山原白满川，子规声里雨如烟。","綠遍山原白滿川，子規聲裏雨如煙。","山野は緑、川は白く、ほととぎすの声に雨が煙る。","Green hills, white streams. Misty rain fills the cuckoo’s call.","산들은 푸르고 물은 희다. 두견새 소리에 비가 안개 같다.","Đồi xanh sông trắng, mưa như khói trong tiếng chim quyên.","တောင်ကုန်းစိမ်း ရေဖြူဖြူ၊ ဥဩသံကြား မိုးက မြူလိုပဲ။"],
+  "term8": ["zh","范成大","四时田园杂兴","梅子金黄杏子肥。","梅子金黃杏子肥。","梅は黄金色、杏はふっくらと実る。","Plums turn gold and apricots grow plump.","매실은 황금빛, 살구는 통통하게 여문다.","Mơ vàng óng, hạnh căng tròn.","ဇီးသီးတွေ ရွှေဝါ၊ အက်ပရီကော့သီးတွေ ဝဖြိုးလာတယ်။"],
+  "term9": ["zh","杨万里","小池","小荷才露尖尖角，早有蜻蜓立上头。","小荷才露尖尖角，早有蜻蜓立上頭。","蓮の葉が先を出したばかり、もうとんぼがとまっている。","A lotus leaf just shows its tip. Already a dragonfly rests there.","연잎이 뾰족이 나오자 벌써 잠자리가 앉았다.","Lá sen vừa nhú mũi, chuồn chuồn đã đậu bên trên.","ကြာရွက်ဖျားလေး ပြူရုံနဲ့ ပုစဉ်းက နားနှင့်ပြီ။"],
+  "term10": ["zh","范成大","四时田园杂兴","童孙未解供耕织，也傍桑阴学种瓜。","童孫未解供耕織，也傍桑陰學種瓜。","まだ田畑や機織りを知らぬ子も、桑の木陰で瓜を植える。","Too young to plough or weave, children plant melons in mulberry shade.","밭일도 길쌈도 모르는 아이들이 뽕나무 그늘에서 참외 심기를 배운다.","Trẻ chưa biết cày dệt cũng học trồng dưa dưới bóng dâu.","လယ်မထွန်တတ် ရက်မကန်းတတ်သေးတဲ့ ကလေးတွေ ပိုးစာရိပ်မှာ ဖရဲစိုက်သင်တယ်။"],
+  "term11": ["zh","范成大","四时田园杂兴","日长篱落无人过，惟有蜻蜓蛱蝶飞。","日長籬落無人過，惟有蜻蜓蛺蝶飛。","長い昼、垣根を過ぎる人はなく、とんぼと蝶だけが飛ぶ。","All the long day no one passes the hedge, only dragonflies and butterflies.","긴 낮 울타리에 인적 없고 잠자리와 나비만 난다.","Ngày dài vắng người qua giậu, chỉ chuồn chuồn và bướm bay.","နေ့ရှည်ရှည် ခြံစည်းရိုးမှာ လူသွားလူလာမရှိ၊ ပုစဉ်းနဲ့ လိပ်ပြာပဲ ပျံတယ်။"],
+  "term12": ["zh","杨万里","晓出净慈寺送林子方","接天莲叶无穷碧，映日荷花别样红。","接天蓮葉無窮碧，映日荷花別樣紅。","空まで続く蓮の葉の緑、日に映える花のひときわ赤いこと。","Lotus leaves meet the sky in endless green, flowers glow red in the sun.","하늘에 닿은 연잎은 끝없이 푸르고 햇살 속 연꽃은 유난히 붉다.","Lá sen xanh ngút trời, hoa sen đỏ rực dưới nắng.","မိုးထိစိမ်းတဲ့ ကြာရွက်တွေ၊ နေရောင်မှာ ထူးထူးနီတဲ့ ကြာပန်းတွေ။"],
+  "term13": ["zh","苏轼","六月二十七日望湖楼醉书","卷地风来忽吹散，望湖楼下水如天。","卷地風來忽吹散，望湖樓下水如天。","風が雲を吹き払い、望湖楼の下の水は空のよう。","A gust sweeps the clouds away. Below the tower, water mirrors sky.","바람이 구름을 걷어 가니 망호루 아래 물은 하늘 같다.","Gió cuốn mây tan, dưới lầu Vọng Hồ nước tựa trời.","လေက တိမ်ဖယ်လိုက်တော့ မျှော်စင်အောက်က ရေဟာ ကောင်းကင်လိုပဲ။"],
+  "term14": ["zh","王维","山居秋暝","空山新雨后，天气晚来秋。","空山新雨後，天氣晚來秋。","静かな山に雨が上がり、夕暮れには秋の気配。","After fresh rain in empty hills, evening brings autumn.","빈산에 비가 막 개니 저녁 기운이 가을이다.","Núi vắng sau mưa mới, chiều xuống đã hơi thu.","တောင်တိတ်တိတ်မှာ မိုးစဲပြီး ညနေရောက်တော့ ဆောင်းဦးရနံ့။"],
+  "term15": ["zh","苏轼","饮湖上初晴后雨","水光潋滟晴方好，山色空蒙雨亦奇。","水光瀲灩晴方好，山色空濛雨亦奇。","晴れてきらめく水もよく、雨に霞む山もまた美しい。","Sunlight shimmers on water. Rain works wonders on misty hills.","햇살에 일렁이는 물도 좋고 비에 흐린 산도 묘하다.","Nắng đẹp trên mặt nước, mưa làm núi thêm huyền ảo.","နေပူတော့ ရေပြင်လက်တယ်၊ မိုးရွာတော့ တောင်တွေ မှုန်ဝါးလှတယ်။"],
+  "term16": ["zh","诗经","蒹葭","蒹葭苍苍，白露为霜。","蒹葭蒼蒼，白露為霜。","葦は青々と茂り、白露は霜となる。","Reeds grow thick and green. White dew turns to frost.","갈대는 푸르게 우거지고 흰 이슬은 서리가 된다.","Lau sậy xanh um, móc trắng đọng thành sương giá.","ကျူပင်တွေ စိမ်းလန်းထူထပ်၊ နှင်းရည်ဖြူက နှင်းခဲဖြစ်တယ်။"],
+  "term17": ["zh","刘禹锡","望洞庭","湖光秋月两相和。","湖光秋月兩相和。","湖の光と秋の月が溶け合う。","The lake’s light blends with the autumn moon.","호수 빛과 가을 달이 어우러진다.","Ánh hồ hòa với trăng thu.","ရေကန်အလင်းနဲ့ ဆောင်းဦးလရောင် ရောယှက်တယ်။"],
+  "term18": ["zh","张继","枫桥夜泊","姑苏城外寒山寺，夜半钟声到客船。","姑蘇城外寒山寺，夜半鐘聲到客船。","蘇州の町はずれの寒山寺から、夜半の鐘が旅の舟に届く。","From Hanshan Temple outside Suzhou, midnight bells reach a traveller’s boat.","고소성 밖 한산사에서 한밤의 종소리가 나그네 배에 닿는다.","Chuông khuya chùa Hàn Sơn ngoài thành Cô Tô vọng tới thuyền khách.","စူးကျိုးမြို့ပြင် ဟန်ရှန်ကျောင်းရဲ့ သန်းခေါင်ခေါင်းလောင်းသံ ခရီးသည်လှေဆီ ရောက်လာတယ်။"],
+  "term19": ["zh","杜牧","山行","霜叶红于二月花。","霜葉紅於二月花。","霜に染まる葉は春の花より赤い。","Frost-touched leaves are redder than spring flowers.","서리 맞은 잎이 이월 꽃보다 붉다.","Lá nhuốm sương đỏ hơn hoa tháng hai.","နှင်းခဲထိတဲ့ အရွက်တွေ နွေဦးပန်းထက် နီတယ်။"],
+  "term20": ["zh","岑参","白雪歌送武判官归京","忽如一夜春风来，千树万树梨花开。","忽如一夜春風來，千樹萬樹梨花開。","一夜に春風が吹いたように、幾千もの木に梨の花。","As if a spring wind blew overnight, pear blossoms fill a thousand trees.","밤새 봄바람이 분 듯 수많은 나무에 배꽃이 피었다.","Tựa gió xuân về một đêm, muôn cây lê nở trắng.","တစ်ညတည်း နွေဦးလေတိုက်သလို သစ်ပင်ထောင်သောင်းမှာ သစ်တော်ပန်းပွင့်တယ်။"],
+  "term21": ["zh","白居易","问刘十九","晚来天欲雪，能饮一杯无？","晚來天欲雪，能飲一杯無？","夕暮れに雪が降りそうだ。一杯いかが。","It looks like snow tonight. Will you share a cup?","저녁에 눈이 올 듯하니 한잔하겠는가?","Chiều xuống trời sắp tuyết, cùng uống một chén chăng?","ညနေ နှင်းကျတော့မယ်၊ တစ်ခွက်လောက် သောက်မလား။"],
+  "term22": ["zh","柳宗元","江雪","孤舟蓑笠翁，独钓寒江雪。","孤舟蓑笠翁，獨釣寒江雪。","一艘の舟に蓑笠の老人、雪の川でひとり釣る。","One boat, an old man in straw, fishing alone in river snow.","외배에 도롱이 입은 노인, 눈 내리는 강에서 홀로 낚시한다.","Thuyền đơn, ông lão áo tơi một mình câu giữa sông tuyết.","တစ်စင်းတည်းသောလှေပေါ် ကောက်ရိုးဝတ်အဘိုး နှင်းကျတဲ့မြစ်မှာ တစ်ယောက်တည်း ငါးမျှားတယ်။"],
+  "term23": ["zh","杜甫","小至","冬至阳生春又来。","冬至陽生春又來。","冬至に陽の気が生まれ、また春が来る。","At the winter solstice light returns, and spring comes again.","동지에 양기가 돋아 다시 봄이 온다.","Đông chí dương sinh, xuân lại về.","ဆောင်းယဉ်စွန်းချိန်မှာ အလင်းပြန်လာပြီး နွေဦးပြန်ရောက်တယ်။"],
+  "newYear": ["zh","王安石","元日","爆竹声中一岁除，春风送暖入屠苏。","爆竹聲中一歲除，春風送暖入屠蘇。","爆竹の音に年が去り、春風がお屠蘇に暖かさを運ぶ。","Firecrackers see the old year off. Spring wind warms the festival wine.","폭죽 소리에 한 해가 저물고 봄바람이 도소주를 덥힌다.","Pháo tiễn năm cũ, gió xuân đem hơi ấm vào rượu Đồ Tô.","ဗြောက်သံကြား နှစ်ဟောင်းကုန်လို့ နွေဦးလေက နှစ်ကူးအရက်ကို နွေးစေတယ်။"],
+  "lunarYear": ["zh","王安石","元日","千门万户曈曈日，总把新桃换旧符。","千門萬戶曈曈日，總把新桃換舊符。","朝日が家々を照らし、古い桃の札を新しくする。","Sunlight fills a thousand doors as new peachwood charms replace the old.","집집마다 해가 밝아 낡은 부적을 새 복숭아나무 부적으로 바꾼다.","Nắng mai khắp ngàn nhà, bùa đào mới thay bùa cũ.","နေခြည်က အိမ်တိုင်းကို လင်းစေတယ်၊ မက်မွန်သားအဆောင်တွေ အသစ်လဲကြတယ်။"],
+  "graduation": ["zh","王勃","送杜少府之任蜀州","海内存知己，天涯若比邻。","海內存知己，天涯若比鄰。","心を知る友がいれば、地の果ても隣のよう。","With a true friend, the ends of the earth are next door.","마음 아는 벗이 있으면 하늘 끝도 이웃 같다.","Có tri kỷ trên đời, chân trời cũng như bên cạnh.","နားလည်တဲ့မိတ်ဆွေရှိရင် ကမ္ဘာ့အဆုံးလည်း အိမ်နီးချင်းလိုပဲ။"],
+  "children": ["zh","高鼎","村居","儿童散学归来早，忙趁东风放纸鸢。","兒童散學歸來早，忙趁東風放紙鳶。","学校から早く帰った子らは、東風に急いで凧を揚げる。","Home early from school, children hurry to fly kites in the east wind.","일찍 학교를 마친 아이들이 동풍에 서둘러 연을 날린다.","Tan học sớm, lũ trẻ vội theo gió đông thả diều.","ကျောင်းစောစောဆင်းတဲ့ ကလေးတွေ အရှေ့လေနဲ့ စွန်လွှတ်ဖို့ ပြေးကြတယ်။"],
+  "tanabata": ["zh","秦观","鹊桥仙","两情若是久长时，又岂在朝朝暮暮。","兩情若是久長時，又豈在朝朝暮暮。","想いがいつまでも続くなら、朝夕を共にせずともよい。","If love endures, must we be together every dawn and dusk?","두 마음이 오래 간다면 어찌 아침저녁 함께해야 하랴.","Tình đôi ta bền lâu, há cần sớm tối bên nhau.","ချစ်ခြင်းတည်မြဲရင် မနက်ညနေတိုင်း အတူရှိဖို့ လိုသေးလား။"],
+  "moon": ["zh","苏轼","水调歌头","但愿人长久，千里共婵娟。","但願人長久，千里共嬋娟。","どうか健やかに。千里離れても同じ月を眺めよう。","May we live long and share this moon a thousand miles apart.","오래도록 무탈하여 천 리 밖에서도 이 달을 함께 보기를.","Mong người mãi bình an, ngàn dặm chung vầng trăng.","အသက်ရှည်ပါစေ၊ မိုင်ထောင်ချီဝေးလည်း တစ်လတည်းကို အတူကြည့်ရအောင်။"],
+  "yearEnd": ["zh","王湾","次北固山下","海日生残夜，江春入旧年。","海日生殘夜，江春入舊年。","夜の明けぬ間に海から日が昇り、年の暮れに川に春が来る。","The sea gives birth to dawn. River spring steals into the old year.","밤이 채 가기 전 바다에 해가 뜨고 묵은해에 강의 봄이 든다.","Đêm chưa tàn mặt trời lên biển, năm chưa hết xuân đã vào sông.","ညမကုန်ခင် ပင်လယ်မှာ နေထွက်၊ နှစ်မကုန်ခင် မြစ်မှာ နွေဦးရောက်တယ်။"],
+  "stork-tower": ["zh","王之涣","登鹳雀楼","欲穷千里目，更上一层楼。","欲窮千里目，更上一層樓。","千里の先を望むなら、さらに一階上へ。","To see a thousand miles, climb one floor higher.","천 리 밖을 보려거든 한 층 더 오르라.","Muốn nhìn xa nghìn dặm, lên thêm một tầng lầu.","မိုင်ထောင်ချီမြင်ချင်ရင် တစ်ထပ်ထပ်တက်ပါ။"],
+  "baidi": ["zh","李白","早发白帝城","轻舟已过万重山。","輕舟已過萬重山。","軽やかな舟はもう幾重もの山を過ぎた。","My little boat has passed ten thousand mountains.","가벼운 배는 벌써 첩첩산중을 지났다.","Thuyền nhẹ đã qua muôn lớp núi.","လှေငယ်က တောင်တန်းပေါင်းများစွာကို ဖြတ်ပြီးပြီ။"],
+  "hard-road": ["zh","李白","行路难","长风破浪会有时，直挂云帆济沧海。","長風破浪會有時，直掛雲帆濟滄海。","風を受け波を切る時は来る。帆を雲まで揚げ大海を渡ろう。","My time will come to ride the wind and sail across the sea.","거센 바람에 파도를 가를 때가 오리니 높은 돛을 달고 바다를 건너리.","Sẽ đến lúc cưỡi gió rẽ sóng, giương buồm mây vượt biển xanh.","လေနဲ့လှိုင်းကို ခွင်းမယ့်အချိန်ရောက်မယ်၊ ရွက်မြင့်တင်ပြီး ပင်လယ်ဖြတ်မယ်။"],
+  "shanxi-village": ["zh","陆游","游山西村","山重水复疑无路，柳暗花明又一村。","山重水復疑無路，柳暗花明又一村。","山と川に道が尽きたかと思えば、柳の陰に花咲く村。","Where hills and streams seem to end the road, a village blooms among willows.","산과 물에 길이 끊긴 듯하더니 버들과 꽃 사이에 또 한 마을.","Núi sông trùng điệp ngỡ hết đường, liễu rợp hoa tươi lại một làng.","တောင်နဲ့မြစ်ကြား လမ်းဆုံးပြီထင်တော့ မိုးမခနဲ့ပန်းတွေကြား ရွာတစ်ရွာ။"],
+  "mountain-evening": ["zh","王维","山居秋暝","明月松间照，清泉石上流。","明月松間照，清泉石上流。","松の間に月が照り、清水が石の上を流れる。","Moonlight through the pines, clear water over stones.","솔 사이로 달이 비치고 맑은 샘이 돌 위로 흐른다.","Trăng soi qua kẽ thông, suối trong chảy trên đá.","ထင်းရှူးကြား လရောင်ဖြာ၊ ကျောက်ပေါ်မှာ စမ်းရေကြည် စီးတယ်။"],
+  "spring-river": ["zh","张若虚","春江花月夜","春江潮水连海平，海上明月共潮生。","春江潮水連海平，海上明月共潮生。","春の川の潮は海とつながり、海の月も潮と昇る。","Spring tides join river and sea. The bright moon rises with them.","봄 강물이 바다에 이어지고 밝은 달은 밀물과 함께 오른다.","Triều xuân nối sông với biển, trăng sáng cùng triều lên.","နွေဦးဒီရေက မြစ်နဲ့ပင်လယ်ဆက်၊ လမင်းက ဒီရေနဲ့အတူ တက်လာတယ်။"],
+  "chance": ["zh","徐志摩","偶然","我是天空里的一片云，偶尔投影在你的波心──","我是天空裡的一片雲，偶爾投影在你的波心──","私は空の一片の雲。たまに君の波に影を落とす。","I am a cloud in the sky, sometimes casting a shadow on your waves.","나는 하늘 한 조각 구름, 가끔 그대 물결에 그림자를 드리운다.","Tôi là áng mây trời, đôi khi in bóng vào lòng sóng của em.","ငါဟာ ကောင်းကင်က တိမ်တစ်စ၊ တစ်ခါတလေ မင်းရဲ့လှိုင်းပေါ် အရိပ်ကျတယ်။"],
+  "cambridge": ["zh","徐志摩","再别康桥","我挥一挥衣袖，不带走一片云彩。","我揮一揮衣袖，不帶走一片雲彩。","私は袖をひと振りし、雲ひとつ持ち去らない。","I wave my sleeve and take not a single cloud away.","소매를 한 번 흔들고 구름 한 점 가져가지 않는다.","Tôi phất nhẹ tay áo, chẳng mang theo một áng mây.","အင်္ကျီလက်ကို ဝှေ့လိုက်တယ်၊ တိမ်တစ်စတောင် ယူမသွားဘူး။"],
+  "sayonara": ["zh","徐志摩","沙扬娜拉","最是那一低头的温柔，","最是那一低頭的溫柔，","何よりも、うつむいたその優しさ。","Above all, the tenderness of that bowed head.","무엇보다 고개 숙인 그 다정함.","Dịu dàng nhất là cái cúi đầu ấy.","အနူးညံ့ဆုံးက ခေါင်းလေးငုံ့လိုက်တဲ့ အခိုက်။"],
+  "rain": ["ja","宮澤賢治","雨ニモマケズ","不向雨低头，也不向风低头。","不向雨低頭，也不向風低頭。","雨ニモマケズ　風ニモマケズ","Unbowed by rain, unbowed by wind.","비에도 지지 않고 바람에도 지지 않고.","Không khuất phục mưa, không khuất phục gió.","မိုးကိုလည်း အရှုံးမပေး၊ လေကိုလည်း အရှုံးမပေး။"],
+  "firstLove": ["ja","島崎藤村","初戀","你伸出温柔洁白的手，给了我一颗苹果。","你伸出溫柔潔白的手，給了我一顆蘋果。","やさしく白き手をのべて　林檎をわれにあたへしは","You held out a gentle white hand and gave me an apple.","희고 고운 손을 내밀어 내게 사과를 건네던 그대.","Em đưa bàn tay trắng dịu dàng, trao tôi một quả táo.","ဖြူနူးညံ့တဲ့ လက်ကလေးလှမ်းပြီး ပန်းသီးတစ်လုံး ပေးခဲ့တယ်။"],
+  "hope": ["en","Emily Dickinson","Hope (314)","希望是长着羽毛、栖在灵魂里的东西。","希望是長著羽毛、棲在靈魂裡的東西。","希望とは羽のあるもの。魂にとまるもの。","“Hope” is the thing with feathers - That perches in the soul -","희망은 깃털이 달려 영혼에 내려앉는 것.","Hy vọng là thứ có lông vũ, đậu trong tâm hồn.","မျှော်လင့်ချက်ဟာ ဝိညာဉ်ထဲ နားခိုတဲ့ အမွေးအတောင်ရှိတဲ့အရာ။"],
+  "road": ["en","Robert Frost","The Road Not Taken","金黄的树林里，分出了两条路。","金黃的樹林裡，分出了兩條路。","黄葉の森で、道が二つに分かれた。","Two roads diverged in a yellow wood,","노랗게 물든 숲에서 두 갈래 길이 나뉘었다.","Giữa rừng vàng, hai con đường rẽ lối.","ရွှေဝါရောင်တောထဲမှာ လမ်းနှစ်သွယ် ကွဲသွားတယ်။"],
+  "innisfree": ["en","W. B. Yeats","The Lake Isle of Innisfree","此刻我要起身，去茵尼斯弗里。","此刻我要起身，去茵尼斯弗里。","今こそ立ち上がり、イニスフリーへ行こう。","I will arise and go now, and go to Innisfree,","이제 일어나 이니스프리로 가리라.","Giờ tôi sẽ đứng dậy và đi đến Innisfree.","အခု ထပြီး အင်းနစ်စ်ဖရီကို သွားတော့မယ်။"],
+ };
+ // Japan Standard Time. Each pair holds the two days in that month.
+ // NAOJ: https://eco.mtk.nao.ac.jp/cgi-bin/koyomi/cande/phenomena_sy.cgi?year=2028
+ const days={
+  2024:[6,20,4,19,5,20,4,19,5,20,5,21,6,22,7,22,7,22,8,23,7,22,7,21],
+  2025:[5,20,3,18,5,20,4,20,5,21,5,21,7,22,7,23,7,23,8,23,7,22,7,22],
+  2026:[5,20,4,19,5,20,5,20,5,21,6,21,7,23,7,23,7,23,8,23,7,22,7,22],
+  2027:[5,20,4,19,6,21,5,20,6,21,6,21,7,23,8,23,8,23,8,24,8,22,7,22],
+  2028:[6,20,4,19,5,20,4,19,5,20,5,21,6,22,7,22,7,22,8,23,7,22,6,21],
+  2029:[5,20,3,18,5,20,4,20,5,21,5,21,7,22,7,23,7,23,8,23,7,22,7,21],
+  2030:[5,20,4,18,5,20,5,20,5,21,5,21,7,23,7,23,7,23,8,23,7,22,7,22],
+  2031:[5,20,4,19,6,21,5,20,6,21,6,21,7,23,8,23,8,23,8,23,8,22,7,22],
+  2032:[6,20,4,19,5,20,4,19,5,20,5,21,6,22,7,22,7,22,8,23,7,22,6,21],
+  2033:[5,20,3,18,5,20,4,20,5,21,5,21,7,22,7,23,7,23,8,23,7,22,7,21],
+  2034:[5,20,4,18,5,20,5,20,5,21,5,21,7,23,7,23,7,23,8,23,7,22,7,22],
+  2035:[5,20,4,19,6,21,5,20,6,21,6,21,7,23,8,23,8,23,8,23,7,22,7,22],
+  2036:[6,20,4,19,5,20,4,19,5,20,5,21,6,22,7,22,7,22,8,23,7,22,6,21],
+ };
+ // Lunar New Year and Mid-Autumn, month * 100 + day. HKO calendar tables.
+ // https://www.hko.gov.hk/tc/gts/time/calendar/pdf/files/2027.pdf
+ const lunarDates={
+  2024:[210,917],
+  2025:[129,1006],
+  2026:[217,925],
+  2027:[206,915],
+  2028:[126,1003],
+  2029:[213,922],
+  2030:[203,912],
+  2031:[123,1001],
+  2032:[211,919],
+  2033:[131,908],
+  2034:[219,927],
+  2035:[208,916],
+  2036:[128,1004],
+ };
+ const terms=lines([
+  '小寒|大寒|立春|雨水|惊蛰|春分|清明|谷雨|立夏|小满|芒种|夏至|小暑|大暑|立秋|处暑|白露|秋分|寒露|霜降|立冬|小雪|大雪|冬至',
+  '小寒|大寒|立春|雨水|驚蟄|春分|清明|穀雨|立夏|小滿|芒種|夏至|小暑|大暑|立秋|處暑|白露|秋分|寒露|霜降|立冬|小雪|大雪|冬至',
+  '小寒|大寒|立春|雨水|啓蟄|春分|清明|穀雨|立夏|小満|芒種|夏至|小暑|大暑|立秋|処暑|白露|秋分|寒露|霜降|立冬|小雪|大雪|冬至',
+  'Minor Cold|Major Cold|Start of Spring|Rain Water|Awakening of Insects|Spring Equinox|Clear and Bright|Grain Rain|Start of Summer|Grain Buds|Grain in Ear|Summer Solstice|Minor Heat|Major Heat|Start of Autumn|End of Heat|White Dew|Autumn Equinox|Cold Dew|Frost’s Descent|Start of Winter|Minor Snow|Major Snow|Winter Solstice',
+  '소한|대한|입춘|우수|경칩|춘분|청명|곡우|입하|소만|망종|하지|소서|대서|입추|처서|백로|추분|한로|상강|입동|소설|대설|동지',
+  'Tiểu hàn|Đại hàn|Lập xuân|Vũ thủy|Kinh trập|Xuân phân|Thanh minh|Cốc vũ|Lập hạ|Tiểu mãn|Mang chủng|Hạ chí|Tiểu thử|Đại thử|Lập thu|Xử thử|Bạch lộ|Thu phân|Hàn lộ|Sương giáng|Lập đông|Tiểu tuyết|Đại tuyết|Đông chí',
+  'အအေးစ|အအေးလွန်|နွေဦးအစ|မိုးရေ|ပိုးမွှားနိုးချိန်|နွေဦးနေ့ညညီ|ကြည်လင်ချိန်|သီးနှံမိုး|နွေရာသီအစ|နှံစို့ချိန်|စပါးစိုက်ချိန်|နွေယဉ်စွန်းချိန်|အပူစ|အပူလွန်|ဆောင်းဦးအစ|အပူလျော့ချိန်|နှင်းရည်ဖြူ|ဆောင်းဦးနေ့ညညီ|နှင်းရည်အေး|နှင်းခဲကျချိန်|ဆောင်းရာသီအစ|နှင်းအနည်းငယ်|နှင်းထူချိန်|ဆောင်းယဉ်စွန်းချိန်'
  ]);
- const seasons=[
-  lines([
-   '樱花落进车篮，陪我骑过小桥。|櫻花落進車籃，陪我騎過小橋。|かごに桜をひとひら乗せて、橋を渡る。|A cherry petal rides in my basket across the bridge.|자전거 바구니에 벚잎 한 장 싣고 다리를 건넌다.|Cánh anh đào trong giỏ xe cùng tôi qua cầu.|စက်ဘီးခြင်းထဲက ချယ်ရီပွင့်ဖတ်နဲ့အတူ တံတားဖြတ်တယ်။',
-   '春风翻开了新课本的第一页。|春風翻開了新課本的第一頁。|新しい教科書の一ページ目を、春風がめくる。|A spring breeze turns the first page of a new book.|봄바람이 새 교과서의 첫 장을 넘긴다.|Gió xuân lật trang đầu cuốn sách mới.|နွေဦးလေက စာအုပ်သစ်ရဲ့ ပထမစာမျက်နှာကို လှန်လိုက်တယ်။',
-   '河堤一夜新绿，上学的路长高了。|河堤一夜新綠，上學的路長高了。|一晩で土手が緑に。通学路も背が伸びた。|Overnight the school path grew a little taller and green.|밤새 푸르러진 둑길 따라 등굣길도 키가 컸다.|Qua đêm bờ đê xanh biếc, đường đến trường cũng lớn lên.|တစ်ညတည်းနဲ့ မြစ်ကမ်းစိမ်းပြီး ကျောင်းသွားလမ်းလည်း ကြီးလာတယ်။',
-   '晾起白衬衫，阳台便有了春帆。|晾起白襯衫，陽臺便有了春帆。|干した白シャツ、ベランダに春の帆が立つ。|White shirts set sail on a spring balcony.|널어 둔 흰 셔츠가 베란다에 봄 돛을 올린다.|Áo trắng phơi ban công, cánh buồm mùa xuân.|ဝရန်တာက ရှပ်အဖြူလေး နွေဦးရွက်လွှင့်တယ်။',
-   '春雨刚停，鞋尖沾了几瓣晴天。|春雨剛停，鞋尖沾了幾瓣晴天。|春雨のあと、靴先に青空がひとひら。|After spring rain, a petal of blue sky on my shoe.|봄비가 그치자 신발 끝에 푸른 하늘 한 잎.|Mưa xuân vừa tạnh, mũi giày vương một cánh trời xanh.|နွေဦးမိုးအပြီး ဖိနပ်ဦးမှာ ကောင်းကင်ပြာ တစ်စ။'
-  ]),
-  lines([
-   '风铃轻响，夏天有了回音。|風鈴輕響，夏天有了回音。|風鈴がひとつ鳴って、夏にこだまが生まれる。|A wind chime gives summer an echo.|풍경이 울리자 여름에 메아리가 생겼다.|Chuông gió khẽ ngân, hè có tiếng vọng.|လေခေါင်းလောင်းသံနဲ့ နွေမှာ ပဲ့တင်သံ ရှိလာတယ်။',
-   '烟花散了，河里还亮着半个夏天。|煙火散了，河裡還亮著半個夏天。|花火が消えても、川にはまだ夏の半分。|Fireworks fade. Half of summer still glows in the river.|불꽃이 져도 강에는 여름이 반쯤 남아 빛난다.|Pháo hoa đã tắt, nửa mùa hè còn sáng trên sông.|မီးပန်းတွေ ငြိမ်းပေမဲ့ မြစ်ထဲမှာ နွေတစ်ဝက် လင်းနေဆဲ။',
-   '梅雨把小巷洗成绣球花的蓝。|梅雨把小巷洗成繡球花的藍。|梅雨の路地は、あじさい色に洗われて。|June rain washes the lane hydrangea blue.|장맛비가 골목을 수국 빛으로 씻어 놓았다.|Mưa tháng sáu nhuộm ngõ xanh màu cẩm tú cầu.|ဇွန်မိုးက လမ်းကြားလေးကို ဟိုက်ဒရိန်းဂျားပန်းပြာရောင် ဆေးပေးတယ်။',
-   '西瓜切开来，分你一弯红月亮。|西瓜切開來，分你一彎紅月亮。|すいかを切って、赤い三日月を君に。|A slice of watermelon, a red crescent for you.|수박을 잘라 빨간 초승달 하나를 네게.|Bổ dưa hấu, chia bạn một vành trăng đỏ.|ဖရဲသီးလှီးပြီး လခြမ်းနီလေး မင်းကိုပေးမယ်။',
-   '蝉声追着单车，一直追到海边。|蟬聲追著單車，一直追到海邊。|自転車を追う蝉の声、海までずっと。|Cicadas chase my bicycle all the way to the sea.|매미 소리가 바다까지 자전거를 따라온다.|Tiếng ve đuổi theo xe đạp đến tận bờ biển.|ပုစဉ်းရင်ကွဲသံက စက်ဘီးနောက် ပင်လယ်အထိ လိုက်လာတယ်။'
-  ]),
-  lines([
-   '一枚银杏叶，替秋天签了名。|一枚銀杏葉，替秋天簽了名。|いちょうの葉が一枚、秋の署名を残した。|A ginkgo leaf signs autumn’s name.|은행잎 한 장이 가을의 이름을 쓴다.|Một lá ngân hạnh ký tên mùa thu.|ဂင်ကိုရွက်လေးက ဆောင်းဦးရဲ့ လက်မှတ်ကို ထိုးပေးတယ်။',
-   '车窗收下了整座山的红。|車窗收下了整座山的紅。|車窓にすっぽり、山ひとつぶんの紅葉。|A whole mountain of red fits in the train window.|차창 하나에 산 하나의 단풍이 담겼다.|Một ô cửa tàu ôm trọn sắc đỏ cả ngọn núi.|ရထားပြတင်းတစ်ပေါက်မှာ တောင်တစ်လုံးလုံးရဲ့ အနီရောင်။',
-   '烤红薯的香气，先到了街角。|烤地瓜的香氣，先到了街角。|角を曲がる前に、焼きいもの香りが来た。|Roasted sweet potatoes turn the corner by scent alone.|모퉁이에 먼저 닿은 건 군고구마 냄새였다.|Hương khoai nướng đã tới góc phố trước tôi.|ကန်စွန်းဥမီးဖုတ်နံ့က လမ်းထောင့်ကို အရင်ရောက်နေတယ်။',
-   '今夜月圆，饭团也捏得圆一些。|今夜月圓，飯糰也捏得圓一些。|今夜は満月。おむすびも少し丸くしよう。|Full moon tonight. I shape the rice a little rounder.|보름달 뜬 밤, 주먹밥도 좀 더 동그랗게.|Đêm nay trăng tròn, nắm cơm cũng tròn hơn một chút.|ဒီည လပြည့်တော့ ထမင်းဆုပ်ကိုလည်း ပိုဝိုင်းအောင် ဆုပ်တယ်။',
-   '扫过的石阶，又落下一封秋信。|掃過的石階，又落下一封秋信。|掃いたばかりの石段に、また秋からの手紙。|Another letter from autumn lands on the swept steps.|막 쓸어 놓은 돌계단에 가을 편지가 또 한 장.|Trên bậc đá vừa quét, thu lại gửi một lá thư.|လှည်းပြီးစ ကျောက်လှေကားပေါ် ဆောင်းဦးဆီက စာတစ်စောင် ထပ်ကျလာတယ်။'
-  ]),
-  lines([
-   '初雪悄悄，给站台画了一条白边。|初雪悄悄，給月臺畫了一條白邊。|初雪がそっと、ホームに白い縁を描いた。|First snow draws a quiet white line along the platform.|첫눈이 승강장에 살며시 흰 테를 두른다.|Tuyết đầu mùa khẽ viền trắng sân ga.|ပထမနှင်းက ဘူတာစင်္ကြံကို အဖြူရောင် အနားကွပ်ပေးတယ်။',
-   '冬日很短，橘子一瓣一瓣地甜。|冬日很短，橘子一瓣一瓣地甜。|短い冬の日、みかんの甘さをひと房ずつ。|A short winter day, sweet one orange segment at a time.|짧은 겨울날, 귤 한 쪽씩 달아진다.|Ngày đông ngắn, quýt ngọt từng múi.|ဆောင်းနေ့တိုတို လိမ္မော်တစ်စိတ်စီ ချိုတယ်။',
-   '两手捧着热茶，掌心也有了暖炉。|兩手捧著熱茶，掌心也有了暖爐。|両手で包む湯のみ、手のひらの小さな暖炉。|A cup of tea, a tiny hearth between my hands.|두 손으로 감싼 찻잔, 손안의 작은 난로.|Chén trà nóng, bếp lửa nhỏ trong hai bàn tay.|လက်နှစ်ဖက်ကြားက လက်ဖက်ရည်ခွက် အပူပေးမီးဖိုလေးလို။',
-   '窗上呵一口气，画一座冒烟的家。|窗上呵一口氣，畫一座冒煙的家。|息で曇った窓に、煙突のある家を描く。|On a misted window I draw a house with a chimney.|입김 서린 창에 굴뚝 달린 집을 그린다.|Hà hơi lên kính, vẽ một mái nhà có khói bay.|အငွေ့တက်နေတဲ့ မှန်ပေါ်မှာ မီးခိုးခေါင်းတိုင်နဲ့ အိမ်လေးဆွဲတယ်။',
-   '街灯亮得早，像有人等我回家。|街燈亮得早，像有人等我回家。|早く灯る街灯。誰かが帰りを待っているようだ。|Streetlights come on early, as if expecting me home.|일찍 켜진 가로등, 누군가 나를 기다리는 듯하다.|Đèn phố lên sớm như có ai mong tôi về.|လမ်းမီးတွေ စောစောလင်းတယ်၊ ကိုယ်ပြန်လာမှာ စောင့်နေသလိုပဲ။'
-  ])
- ];
- const specials=lines([
-  '新年第一缕光，照亮还没写下的日子。|新年第一縷光，照亮還沒寫下的日子。|初日の光が、まだ白い手帳を照らす。|New Year’s light falls on the days still unwritten.|새해 첫빛이 아직 쓰지 않은 날들을 비춘다.|Nắng đầu năm soi những ngày chưa viết.|နှစ်သစ်ရဲ့ ပထမအလင်းက မရေးရသေးတဲ့ နေ့တွေကို ထွန်းလင်းပေးတယ်။',
-  '毕业照里并肩，往后的路各自生花。|畢業照裡並肩，往後的路各自生花。|卒業写真では隣同士。別々の道にも花が咲く。|Side by side in the class photo, we bloom on different roads.|졸업 사진 속 나란히 선 우리, 각자의 길에 꽃이 핀다.|Kề vai trong ảnh tốt nghiệp, mỗi lối đi rồi sẽ nở hoa.|ဘွဲ့ဓာတ်ပုံထဲမှာ ပခုံးချင်းယှဉ်လို့၊ ကိုယ့်လမ်းကိုယ်စီမှာ ပန်းပွင့်ကြမယ်။',
-  '七夕的竹枝，挂满了写给星星的信。|七夕的竹枝，掛滿了寫給星星的信。|七夕の笹に、星への手紙が揺れている。|Tanabata letters to the stars sway on bamboo branches.|칠석 밤 대나무에 별에게 쓴 편지가 흔들린다.|Đêm Thất Tịch, thư gửi sao đung đưa trên cành trúc.|တနာဘာတာည ဝါးကိုင်းပေါ်မှာ ကြယ်တွေဆီ ရေးတဲ့စာတွေ လှုပ်နေတယ်။',
-  '岁末钟声里，向这一年的自己道声辛苦。|歲末鐘聲裡，向這一年的自己道聲辛苦。|除夜の鐘。今年の自分にも、おつかれさま。|Year-end bells. A quiet thank you to the self who got me here.|제야의 종소리, 올해의 나에게도 수고했다고.|Chuông giao thừa, khẽ cảm ơn mình đã đi hết một năm.|နှစ်ကုန်ခေါင်းလောင်းသံနဲ့ ဒီနှစ် ကြိုးစားခဲ့တဲ့ ကိုယ့်ကိုယ်ကို ကျေးဇူးတင်တယ်။'
- ]);
-
- // The date and the two choices belong to a visit, not to a particular render.
+ const events={
+  newYear:'新年|新年|お正月|New Year|새해|Năm mới|နှစ်သစ်',
+  lunarYear:'春节|春節|旧正月|Lunar New Year|설날|Tết Nguyên đán|တရုတ်နှစ်သစ်ကူး',
+  graduation:'毕业季|畢業季|卒業シーズン|Graduation|졸업 시즌|Mùa tốt nghiệp|ကျောင်းဆင်းရာသီ',
+  children:'儿童节|兒童節|こどもの日|Children’s Day|어린이날|Ngày Trẻ em|ကလေးများနေ့',
+  tanabata:'七夕|七夕|七夕|Tanabata|칠석|Thất Tịch|တနာဘာတာ',
+  moon:'中秋|中秋|中秋の名月|Mid-Autumn|한가위|Trung thu|ဆောင်းဦးလယ်ပွဲ',
+  yearEnd:'岁末|歲末|大晦日|New Year’s Eve|섣달그믐|Đêm cuối năm|နှစ်ကုန်'
+ };
+ const translated='译|譯|訳|Translation|번역|Bản dịch|ဘာသာပြန်'.split('|');
+ const original='原文|原文|原文|Original|원문|Bản gốc|မူရင်း'.split('|');
  function calendar(date){
-  const parts=new Intl.DateTimeFormat('en',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric'}).formatToParts(date);
+  const timeZone='Asia/Tokyo';
+  const parts=new Intl.DateTimeFormat('en',{timeZone,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(date);
   const value=key=>Number(parts.find(p=>p.type===key).value);
-  const m=value('month'),d=value('day');
-  const special=m===1&&d<=3?0:m===3&&d>=15&&d<=25?1:m===7&&d===7?2:m===12&&d===31?3:-1;
-  return {season:Math.floor(((m+9)%12)/3),special};
+  const m=value('month'),d=value('day'),year=value('year'),schedule=days[year];
+  const term=schedule?schedule.findIndex((day,i)=>(i>>1)===m-1&&day===d):-1;
+  const featured=[];
+  if(m===1&&d<=3)featured.push('newYear');
+  if(m===3&&d>=15&&d<=25)featured.push('graduation');
+  if(m===5&&d===5)featured.push('children');
+  if(m===7&&d===7)featured.push('tanabata');
+  if(m===12&&d===31)featured.push('yearEnd');
+  const lunar=lunarDates[year],day=m*100+d;
+  if(lunar?.[0]===day)featured.push('lunarYear');
+  if(lunar?.[1]===day)featured.push('moon');
+  if(term>=0)featured.push('term'+term);
+  // Change seasons on 立春, 立夏, 立秋 and 立冬, including the first day.
+  const season=schedule?[2,8,14,20].filter(i=>m>1+(i>>1)||m===1+(i>>1)&&d>=schedule[i]).length-1:Math.floor(((m+9)%12)/3);
+  return {season:season<0?3:season,term,featured};
+ }
+ function headlineIndex(previous,roll){
+  if(previous!==0&&roll<.05)return 0;
+  const options=[1,2,3,4].filter(i=>i!==previous);
+  const r=previous===0?roll:(roll-.05)/.95;
+  return options[Math.floor(r*options.length)];
  }
  function shuffle(items){
   const a=items.slice();
@@ -77,22 +150,23 @@ const HomeVerses=(()=>{
   return a;
  }
  function begin(){
-  const {season,special}=calendar(new Date());
-  const local=seasons[season],holiday=specials[special];
-  const all=[...everyday,...local];
-  if(holiday)all.push(holiday);
-  let headline=Math.floor(Math.random()*titles.length);
-  // Avoid repeating the headline on reload, even when visiting from an inner page.
-  try{
-   const previous=sessionStorage.getItem('lsj-headline');
-   if(previous==='0'||previous==='1')headline=1-Number(previous);
-   sessionStorage.setItem('lsj-headline',String(headline));
-  }catch{/* Storage is optional. */}
-  let current=holiday||shuffle(Math.random()<.6?local:everyday)[0];
-  let remaining=shuffle(all.filter(line=>line!==current));
-  return {headline,get verse(){return current;},advance(){
-   if(!remaining.length)remaining=shuffle(all.filter(line=>line!==current));
-   current=remaining.pop();
+  const {season,term,featured}=calendar(new Date());
+  // Lines naming Qingming or the winter solstice only appear on the date itself.
+  const local=Array.from({length:6},(_,i)=>'term'+((2+season*6+i)%24))
+   .filter(k=>k!=='term6'&&k!=='term23');
+  const classics=['stork-tower','baidi','hard-road','shanxi-village','mountain-evening','spring-river'];
+  const modern=['chance','cambridge','sayonara','rain','firstLove','hope','road','innisfree'];
+  const all=[...new Set([...featured,...local,...classics,...modern])];
+  let previous=-1;
+  try{previous=Number(sessionStorage.getItem('lsj-headline')??-1);}catch{}
+  const headline=headlineIndex(previous,Math.random());
+  try{sessionStorage.setItem('lsj-headline',String(headline));}catch{}
+  const r=Math.random(),group=r<.45?local:r<.8?modern:classics;
+  let current=featured[0]||shuffle(group)[0];
+  let remaining=[...featured.slice(1),...shuffle(all.filter(key=>key!==current&&!featured.includes(key)))];
+  return {headline,term,get key(){return current;},advance(){
+   if(!remaining.length)remaining=shuffle(all.filter(key=>key!==current));
+   current=remaining.shift();
   }};
  }
  let visit;
@@ -101,22 +175,47 @@ const HomeVerses=(()=>{
   const i=locales.includes(locale)?locales.indexOf(locale):3;
   const title=$('hero-title');
   title.textContent=titles[visit.headline][i];
-  if(locale==='ja'){
-   const [start,end]=title.textContent.split('、');
-   title.replaceChildren(el('span','hero-title-part',start+'、'),el('span','hero-title-part',end));
+  if(locale==='ja'||locale.startsWith('zh')){
+   const parts=title.textContent.split(/(?<=[、，])/);
+   title.replaceChildren(...parts.map(text=>el('span','hero-title-part',text)));
   }
-  let row=$('home-verse');
-  if(!row){
-   row=el('span','');row.id='home-verse';
-   const line=el('span','');line.setAttribute('aria-live','polite');line.setAttribute('aria-atomic','true');
-   const button=el('button','');button.type='button';
-   button.innerHTML='<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14-4L4 9m0-5v5h5m-5 4a8 8 0 0 0 14 4l2-2m0 5v-5h-5"/></svg>';
-   row.append(line,button);$('hero-description').replaceChildren(row);
-  }
-  const button=row.querySelector('button'),line=row.firstElementChild;
+  const row=el('span','');row.id='home-verse';
+  const line=el('span','verse-line');line.setAttribute('aria-live','polite');line.setAttribute('aria-atomic','true');
+  const credit=el('small','verse-credit');
+  const button=el('button','verse-next');button.type='button';
   button.title=next[i];button.setAttribute('aria-label',next[i]);
-  line.textContent=visit.verse[i];
-  button.onclick=()=>{visit.advance();line.textContent=visit.verse[i];};
+  button.innerHTML='<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14-4L4 9m0-5v5h5m-5 4a8 8 0 0 0 14 4l2-2m0 5v-5h-5"/></svg>';
+  function paint(){
+   const key=visit.key,[lang,author,work,...texts]=quotes[key];
+   const source=locales.indexOf(lang),isTranslation=i!==source&&!(i===1&&source===0);
+   const occasion=events[key]?.split('|')[i]||(key==='term'+visit.term?terms[i][visit.term]:'');
+   const citation=el('span','verse-work',lang==='en'?author+' · '+work:lang==='ja'?author+'「'+work+'」':author+'《'+work+'》');
+   citation.lang=lang==='zh'?(i===1?'zh-Hant':'zh-CN'):lang;
+   if(i===1&&lang==='zh')citation.textContent=traditional(citation.textContent).replaceAll('扬','揚').replaceAll('鹊','鵲');
+   line.lang=locale==='zh'?'zh-CN':locale;
+   line.textContent=texts[i];
+   credit.replaceChildren();
+   if(occasion)credit.append(el('span','verse-occasion',occasion));
+   credit.append(citation);
+   if(isTranslation){
+    const toggle=el('button','verse-original',translated[i]+' ⇄');
+    toggle.type='button';toggle.title=original[i];toggle.setAttribute('aria-label',original[i]);
+    toggle.setAttribute('aria-pressed','false');
+    let show=false;
+    toggle.onclick=()=>{
+     show=!show;
+     line.lang=show?citation.lang:locale;
+     line.textContent=texts[show?source:i];
+     toggle.textContent=(show?original[i]:translated[i])+' ⇄';
+     toggle.setAttribute('aria-pressed',String(show));
+    };
+    credit.append(toggle);
+   }
+  }
+  button.onclick=()=>{visit.advance();paint();};
+  row.append(line,button,credit);
+  $('hero-description').replaceChildren(row);
+  paint();
  }
- return {render,calendar};
+ return {render,calendar,headlineIndex};
 })();

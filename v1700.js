@@ -112,7 +112,7 @@ function v1700Home(){const root=$('v1400-home'),hero=document.querySelector('.he
  const grid=el('div','v1700-core'),j=el('article','v1700-journey'),main=el('a','v1700-journey-main');main.href='#life-journey';const heading=el('div','v1701-journey-head');heading.append(d2Icon('planner'),el('h2','',v1700L('title')),el('span','v1700-arrow','→'));main.append(heading,el('span','v1700-kicker','LIFE JOURNEY'),el('p','',v1700L('desc')));j.append(main);
  const paths=el('div','lc-guides');
  for(const [route,key] of [['life-start','stages'],['planner','roadmap'],['life-events','events']]){
-  const a=v15A(route,v1700L(key));paths.append(a);
+  const a=v15A(route,'');a.append(el('span','',v1700L(key)));paths.append(a);
  }
  j.append(paths);
  grid.append(j,v1701InfoCard('personal'),v1701InfoCard('tools'));root.append(grid);

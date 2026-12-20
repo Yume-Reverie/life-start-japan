@@ -44,11 +44,18 @@ try:
                     ys=[h.bounding_box()['y'] for h in headings.all()]
                     assert max(ys)-min(ys)<8,(theme,ys)
                 assert all(a.bounding_box()['height']>=44 for a in page.locator('.v1701-info-link').all())
-                assert page.locator('.v2000-cta').is_visible()
+                assert page.locator('.v1700-journey .v2000-cta').is_visible()
+                assert page.locator('.hero .v2000-cta').count()==0
+                colors=page.locator('.v1700-journey .v2000-cta a').evaluate_all("""links=>links.map(link=>{
+                    const s=getComputedStyle(link);
+                    return [s.backgroundColor,s.borderTopColor,s.color,getComputedStyle(link.querySelector('svg')).color];
+                })""")
+                assert len(colors)==2 and colors[0]==colors[1], (theme,width,colors)
+                assert page.locator('.v1700-journey .lc-guides a').count()==3
                 assert page.locator('a[href="#my-life"]:visible').count()==1
                 assert page.locator('a[href="#tools-han"]:visible').count()==1
-                assert page.locator('.hero a[href="#life-check"]:visible').count()==1
-                assert page.locator('.hero a[href="#my-life-calendar"]:visible').count()==1
+                assert page.locator('.v1700-journey a[href="#life-check"]:visible').count()==1
+                assert page.locator('.v1700-journey a[href="#my-life-calendar"]:visible').count()==1
                 assert page.locator('#home-links>.v1900-related').count()==0
                 assert page.locator('#ds-quick-slot .ds-quick-tile').count()==12
                 assert page.locator('#ds-quick-slot .ds-quick-tile').first.get_attribute('href')=='#service-compare'

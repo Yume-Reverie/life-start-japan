@@ -16,7 +16,6 @@
 :root[data-theme=seiran] body[data-page=home] .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#276a5210 1px,transparent 1px),linear-gradient(90deg,#276a5210 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(90deg,transparent 40%,#000 95%)}
 :root:is([data-theme=modern],[data-theme=seiran]) .v2000-cta{display:flex!important;flex-wrap:wrap;gap:9px;margin-top:12px}
 :root:is([data-theme=modern],[data-theme=seiran]) .v2000-cta a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 17px!important;box-sizing:border-box;border-radius:999px!important;font-weight:650;text-decoration:none;color:var(--ds-accent)!important;background:var(--ds-surface)!important;border:1px solid var(--ds-accent)!important;font-size:.88rem}
-:root:is([data-theme=modern],[data-theme=seiran]) .v2000-cta a.v2000-primary{background:var(--ds-action)!important;color:var(--ds-on-action)!important}
 :root:is([data-theme=modern],[data-theme=seiran]) #v1400-home .v1700-core{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto;gap:12px;align-items:stretch}
 :root:is([data-theme=modern],[data-theme=seiran]) #v1400-home .v1700-journey{grid-row:auto;grid-column:auto;border:0;border-radius:18px;background:var(--ds-action);color:#fff;box-shadow:none}
 :root:is([data-theme=modern],[data-theme=seiran]) #v1400-home .v1700-journey-main{min-height:0;padding:18px 20px;justify-content:center;box-sizing:border-box;height:100%}
