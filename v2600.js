@@ -275,6 +275,7 @@ function v26Detail(root,row){
   const route=row.route;
   const dest=route==='family-school'?v26L('家庭与学校|家庭と学校|Family and school|가족과 학교|Gia đình và trường học|မိသားစုနှင့် ကျောင်း'):route==='tools-work'?v15ItemLabel('tool:work'):route==='my-life-expiry'?v26L('在留期限|在留期限|Residence expiry|체류 기한|Hạn cư trú|နေထိုင်ခွင့်သက်တမ်း'):v15ItemLabel(route);
   related.append(v15A(route,dest+' →'));
+  guide.append(v15A('procedure-planner',V28.t('procedure-planner')+' →'));
   left.append(guide,sources);
   side.append(v26Plan(row),related);
   if(['city','education','pension'].includes(row.office))side.append(v26AreaPicker(row));
@@ -308,6 +309,7 @@ function v26Gateway(root){
   a.prepend(d2Icon('guide'));nav.append(a);
   if(related.length)for(const id of related.slice(0,3))nav.append(v26Link(id,v26Name(id)));
   else nav.append(el('span','muted',v26L('查材料与办理时间|必要書類・手続き時期|Documents and deadlines|준비물과 신청 시기|Hồ sơ và thời điểm|စာရွက်နှင့်အချိန်')));
+  if(page==='life-journey')nav.append(v15A('procedure-planner',V28.t('procedure-planner')+' →'));
   if(page==='life-rights'){
     const related=root.querySelector(':scope > .v1900-related');
     if(related){nav.append(...related.children);related.remove();}

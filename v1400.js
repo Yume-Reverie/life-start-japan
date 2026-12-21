@@ -63,7 +63,7 @@ const V1400_STAGES=[
 const V1400_NEEDS=[
  ['procedures','admin','life-rights',['card','address','insurance','renew','mynumber']],
  ['housing','housing','housing-guide',['housing','rentcontract','moving','electric','gas','water']],
- ['money','tools','money-tools',['bank','pension','tax','payment']],
+ ['money','tools','tools-budget',['rentcontract','housing','payment','bank','pension','tax']],
  ['work','work','career-job',['work','workcontract','exam','job','status']],
  ['health','help','support-2',['health','hospital','disaster']]
 ];
@@ -74,6 +74,10 @@ function v1400Recommendations(stage,role,need){
  const s=V1400_STAGES.find(x=>x[0]===stage);if(!s||!Object.hasOwn(V1400_ROLE,role))return [];
  const focus=V1400_NEEDS.find(x=>x[0]===need);
  const relevant=focus?focus[3].filter(id=>s[2].includes(id)):[];
+ if(focus&&!relevant.length){
+   const fallback={procedures:['visa','card','address'],housing:['rentcontract','housing'],money:['payment','bank'],work:['school','workcontract'],health:['health']};
+   relevant.push(...fallback[need].filter(id=>role==='student'||!V1400_STUDENT_ONLY.has(id)).slice(0,1));
+ }
  const roleIds=V1400_ROLE[role].filter(id=>s[2].includes(id));
  return [...new Set([...relevant,...roleIds,...s[2]])].filter(id=>(role==='student'||!V1400_STUDENT_ONLY.has(id))&&TASKS.some(t=>t.id===id));
 }
@@ -112,27 +116,45 @@ function v1400Plan(root,diagnosis){
  if(diagnosis){const [sw,si]=v1400Select('stage',V1400_STAGES.map(x=>x[0]),v1400Stage),[nw,ni]=v1400Select('priority',['all',...V1400_NEEDS.map(x=>x[0])],v1400Need);stage=si;need=ni;form.append(rw,sw,nw,dw);const submit=el('button','primary',v1400L('generate'));submit.type='submit';form.append(submit);}
  else{for(const [key] of V1400_STAGES){const b=el('button','v1400-stage',v1400L(key));b.type='button';b.dataset.stage=key;b.onclick=()=>{v1400Stage=key;draw();};stageButtons.append(b);}form.append(rw,dw);root.append(stageButtons);}
  root.append(form,result);
- const linkrow=el('div','v1400-related');linkrow.append(el('p','muted',v1400L('event')),v1400Link('life-events',v1400L('eventlink'),'v15-link'),v1400Link('planner',v1400L('route'),'v15-link'),v1400Link(diagnosis?'life-start':'life-check',v1400L(diagnosis?'start':'check'),'v15-link'));root.append(linkrow);
+ const linkrow=el('div','v1400-related');if(diagnosis)linkrow.append(v15A('procedure-planner',V28.t('procedure-planner')+' →'));linkrow.append(el('p','muted',v1400L('event')),v1400Link('life-events',v1400L('eventlink'),'v15-link'),v1400Link('planner',v1700L('roadmap'),'v15-link'),v1400Link(diagnosis?'life-start':'life-check',v1400L(diagnosis?'start':'check'),'v15-link'));root.append(linkrow);
  function draw(){
+  if(diagnosis)JourneySteps.diagnosed=true;
   v1400Role=role.value;v1400Date=v15Date(date.value)||'';if(stage)v1400Stage=stage.value;if(need)v1400Need=need.value;
   for(const b of stageButtons.children)b.setAttribute('aria-pressed',String(b.dataset.stage===v1400Stage));
   const s=V1400_STAGES.find(x=>x[0]===v1400Stage)||V1400_STAGES[0],ids=v1400Recommendations(s[0],v1400Role,diagnosis?v1400Need:'all'),rows=[];
   result.replaceChildren(el('h2','',v1400L('result')+' · '+v1400L(s[0])));
   const list=el('div','v1400-tasklist');
+  const focus=diagnosis?v1400Need:'all';
+  const context=JourneySteps.context(s[0],v1400Role,focus);
+  result.append(context);
+  const first=ids.find(id=>!state.done.has(id)&&!v15State.tasks.some(task=>task.id==='journey-'+id));
+  const due=v1400Date&&s[1]!==null?(v15Shift(v1400Date,s[1])||''):'';
+
   for(const id of ids){const task=TASKS.find(t=>t.id===id),title=localTask(task),exists=v15State.tasks.some(t=>t.id==='journey-'+id),done=state.done.has(id);
-   const due=v1400Date&&s[1]!==null?(v15Shift(v1400Date,s[1])||''):'';
-   const row=el('div','v1400-task'),label=el('label'),c=el('input');c.type='checkbox';c.checked=!exists&&!done;c.disabled=exists;label.append(c,el('span','',title));
-   const details=el('div','v1400-task-main');details.append(label,el('small','muted',exists?v1400L('added'):done?v1400L('completed'):due?v1400L('reminder')+': '+due:v1400L('noDate')));
+
+   const row=el('div','v1400-task'),label=el('label'),c=el('input');c.type='checkbox';c.checked=id===first;c.disabled=exists||done;label.append(c,el('span','',title));
+   const details=el('div','v1400-task-main');details.append(label);
+   if(exists||done||id===first)details.append(el('small','muted',done?v1400L('completed'):exists?v1400L('added'):JourneySteps.t('first')+(due?' · '+v1400L('reminder')+' '+due:'')));
    const guide=d2Action(id,true);guide.className='v1400-guide';guide.textContent=v1400L('openGuide')+' →';row.append(details,guide);list.append(row);rows.push({id,title,date:due,c});
   }
   result.append(list);
   const msg=el('p','v1400-status');msg.setAttribute('role','status');const save=v15Btn(v1400L('add'),()=>{const n=v1400Add(rows.filter(x=>x.c.checked&&!x.c.disabled));draw();const status=result.querySelector('.v1400-status');status.textContent=n<0?v1400L('failure'):v1400L('saved')+': '+n+' · '+v1400L('limit');},'primary');
-  save.disabled=!rows.some(x=>!x.c.disabled);const actions=el('div','v1400-actions');actions.append(save,v1400Link('my-life',v1400L('personal')+' →','v15-link'));result.append(actions,msg);
+  const selected=()=>rows.filter(x=>x.c.checked&&!x.c.disabled);
+  const sync=()=>{save.disabled=!selected().length;save.textContent=v1400L('add')+' · '+selected().length;};
+  list.onchange=sync;sync();
+  const toggle=v15Btn('',()=>{const on=rows.some(x=>!x.c.disabled&&!x.c.checked);for(const {c} of rows)if(!c.disabled)c.checked=on;sync();});
+  const updateToggle=()=>toggle.textContent=JourneySteps.t(rows.some(x=>!x.c.disabled&&!x.c.checked)?'select':'clear');
+  toggle.addEventListener('click',updateToggle);list.addEventListener('change',updateToggle);updateToggle();
+  if(rows.some(x=>!x.c.disabled))result.insertBefore(toggle,list);
+  const actions=el('div','v1400-actions');actions.append(save,v1400Link('my-life',v1400L('personal')+' →','v15-link'));result.append(actions,msg);
   if(diagnosis){const related=el('div','v1400-related');related.append(el('h3','',v1400L('related')));const chosen=V1400_NEEDS.find(x=>x[0]===v1400Need);if(chosen)related.append(v1400Link(chosen[2],v1400L(chosen[0]),'v15-link'));if(v1400Role==='family')related.append(v1400Link('family-school',v1400L('family'),'v15-link'));related.append(v1400Link('local-life',v15ItemLabel('local-life'),'v15-link'));result.append(related);}
+  if(v1400Role==='student')linkrow.querySelector('a[href="#planner"]').onclick=()=>JourneySteps.handoff(s[0]);
+  else linkrow.querySelector('a[href="#planner"]').onclick=null;
   if(activeLocale()==='zh-Hant')translateTraditionalDOM(result);
  }
- form.onsubmit=ev=>{ev.preventDefault();draw();result.scrollIntoView({block:'nearest'});};
- if(!diagnosis){role.onchange=date.onchange=draw;draw();}else result.append(el('p','muted',v1400L('generate')));
+ form.onsubmit=ev=>{ev.preventDefault();draw();result.tabIndex=-1;result.focus({preventScroll:true});result.scrollIntoView({block:'start'});};
+ if(diagnosis)form.onchange=()=>{if(result.querySelector('.v1400-tasklist'))draw();};
+ if(!diagnosis){role.onchange=date.onchange=draw;draw();}else if(JourneySteps.diagnosed)draw();else result.append(el('p','muted',v1400L('generate')));
 }
 const v1400OldRender=v15Render;
 v15Render=function(){v1400OldRender();const root=$('v15-page');if(!root)return;

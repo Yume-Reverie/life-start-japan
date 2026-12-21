@@ -2,6 +2,7 @@
 // Municipality codes, guide IDs and requested facts are stable across locales.
 // These are topics to review, never determinations of eligibility or due dates.
 const V27Plan=(()=>{
+  const scenarios={arrival:'初到日本|来日|Arriving in Japan|일본 입국|Mới đến Nhật|ဂျပန်သို့ ရောက်ခါစ',moving:'跨市区搬家|他の市区町村から転入|New municipality|다른 지역에서 전입|Đến thành phố mới|အခြားမြို့မှ ပြောင်းလာခြင်း',within:'市区内搬家|市区町村内の転居|Moving locally|관내 이사|Chuyển trong thành phố|မြို့တွင်းပြောင်း',graduation:'毕业|卒業|Graduation|졸업|Tốt nghiệp|ဘွဲ့ရ',employment:'开始工作|就職|Starting work|취업|Đi làm|အလုပ်စတင်',leaving:'离职|退職|Leaving a job|퇴직|Nghỉ việc|အလုပ်မှထွက်ခြင်း'};
   const routes={
     moving:['moveout','movein','nhi','copy'],
     within:['moveinside','nhi','copy'],
@@ -43,7 +44,7 @@ const V27Plan=(()=>{
       return {...step,guide};
     })};
   }
-  return {area,topic,draft,prepare};
+  return {area,topic,draft,prepare,scenarios};
 })();
 
 const V27=(()=>{
@@ -394,11 +395,11 @@ const V27=(()=>{
     guides.classList.add('v27-guides');
     const choices=el('div','v27-links'),pick=el('select');
     pick.setAttribute('aria-label',L('选择场景查看相关指南|場面別ガイド|Guides by situation|상황별 안내|Hướng dẫn theo tình huống|အခြေအနေအလိုက် လမ်းညွှန်'));
-    const scenarios={arrival:'初到日本|来日|Arriving in Japan|일본 입국|Mới đến Nhật|ဂျပန်သို့ ရောက်ခါစ',moving:'跨市区搬家|他の市区町村から転入|New municipality|다른 지역에서 전입|Đến thành phố mới|အခြားမြို့မှ ပြောင်းလာခြင်း',within:'市区内搬家|市区町村内の転居|Moving locally|관내 이사|Chuyển trong thành phố|မြို့တွင်းပြောင်း',graduation:'毕业|卒業|Graduation|졸업|Tốt nghiệp|ဘွဲ့ရ',employment:'开始工作|就職|Starting work|취업|Đi làm|အလုပ်စတင်',leaving:'离职|退職|Leaving a job|퇴직|Nghỉ việc|အလုပ်မှထွက်ခြင်း'};
+    const scenarios=V27Plan.scenarios;
     for(const [k,t] of Object.entries(scenarios))pick.add(new Option(L(t),k));
     pick.onchange=()=>choices.replaceChildren(...V27Plan.draft(pick.value,r.pref,r.city).steps.map(s=>v26Link(s.id,v26Name(s.id))));
     pick.onchange();
-    guides.append(el('small','muted',L('相关指南，按个人情况核对适用条件。|関連ガイド。対象条件は個別に確認。|Related guides. Check applicability for your situation.|관련 안내입니다. 해당 조건을 확인하세요.|Hướng dẫn liên quan. Xem điều kiện áp dụng.|သက်ဆိုင်ရာ လမ်းညွှန်များ။ ကိုယ်တိုင် အခြေအနေကို စစ်ပါ။')),pick,choices);
+    guides.append(el('small','muted',L('相关指南，按个人情况核对适用条件。|関連ガイド。対象条件は個別に確認。|Related guides. Check applicability for your situation.|관련 안내입니다. 해당 조건을 확인하세요.|Hướng dẫn liên quan. Xem điều kiện áp dụng.|သက်ဆိုင်ရာ လမ်းညွှန်များ။ ကိုယ်တိုင် အခြေအနေကို စစ်ပါ။')),pick,choices,v15Btn(V28.t('procedure-planner')+' →',()=>V28.open(pick.value,r.pref,r.city)));
     const calendar=schedule(r);calendar.dataset.service='schedule';
     calendar.querySelector('h3').prepend(icon('schedule'));
     // Merge the previously verified local references into the procedure section.

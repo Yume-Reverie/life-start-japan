@@ -73,11 +73,11 @@ try:
             page.goto(base+'?lang=zh-CN#language-learning')
             grid=page.locator('.v1701-language-hub')
             cards=grid.locator(':scope > a.v1700-card')
-            assert cards.count()==6
+            assert cards.count()==7
             assert grid.locator(':scope > a .d2-icon').count()==cards.count()
             routes=cards.evaluate_all('(ns)=>ns.map(n=>n.getAttribute("href"))')
             assert len(set(routes))==len(routes),routes
-            for route in ('words','phrases','surname-rankings','classical-poetry','textbook-library'):
+            for route in ('words','phrases','word-contrast','surname-rankings','classical-poetry','textbook-library'):
                 assert grid.locator(f'a[href="#{route}"]').count()==1,route
             assert page.locator('#v15-page > .v1900-related').count()==0
             assert not errors,errors

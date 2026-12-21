@@ -236,7 +236,7 @@ const LifeCenter=(()=>{
     for(const n of [...root.children])if(!n.matches('.v1700-subnav,.v15-hero,#v15-storage,#v2330-overview'))n.remove();
     const journey=row(link('life-journey',v1700L('journey')),link('life-check',v1700L('check')),link('planner',v1700L('roadmap')));
     journey.classList.add('v1400-dashboard');
-    box.before(V27.shortcut());
+    box.before(V27.shortcut(),V28.dashboard());
     root.append(journey,v1900LinkStrip(['policy-updates','content-directory']));
     if(c.layout.includes('agenda')&&!c.compact){
       const next=el('div','lc-next'),text=el('span','');

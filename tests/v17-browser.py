@@ -26,7 +26,7 @@ def exercise(ctx,url):
     go('site-health');assert page.locator('.v17-health .v17-metric').count()==4
     go('disclaimer');assert not page.locator('.usage-guide,.v17-usage').count()
     assert page.locator('#project-page h1').inner_text()=='免责声明'
-    go('how-to-use');assert page.locator('.usage-topic').count()==50
+    go('how-to-use');assert page.locator('.usage-topic').count()==52
     page.locator('.usage-controls input').fill('PWA')
     page.locator('.usage-topic:visible summary').first.click()
     assert 'PWA' in page.locator('.usage-topic[open]').inner_text()

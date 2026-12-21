@@ -192,7 +192,7 @@ const HomeVerses=(()=>{
    const citation=el('span','verse-work',lang==='en'?author+' · '+work:lang==='ja'?author+'「'+work+'」':author+'《'+work+'》');
    citation.lang=lang==='zh'?(i===1?'zh-Hant':'zh-CN'):lang;
    if(i===1&&lang==='zh')citation.textContent=traditional(citation.textContent).replaceAll('扬','揚').replaceAll('鹊','鵲');
-   line.lang=locale==='zh'?'zh-CN':locale;
+   line.translate=false;line.lang=locale==='zh'?'zh-CN':locale;
    line.textContent=texts[i];
    credit.replaceChildren();
    if(occasion)credit.append(el('span','verse-occasion',occasion));
@@ -206,13 +206,14 @@ const HomeVerses=(()=>{
      show=!show;
      line.lang=show?citation.lang:locale;
      line.textContent=texts[show?source:i];
+     if(line.lang==='ja'&&state.reading!=='off')v161Ruby(line);
      toggle.textContent=(show?original[i]:translated[i])+' ⇄';
      toggle.setAttribute('aria-pressed',String(show));
     };
     credit.append(toggle);
    }
   }
-  button.onclick=()=>{visit.advance();paint();};
+  button.onclick=()=>{visit.advance();paint();if(line.lang==='ja'&&state.reading!=='off')v161Ruby(line);};
   row.append(line,button,credit);
   $('hero-description').replaceChildren(row);
   paint();

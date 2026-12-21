@@ -50,10 +50,10 @@ const V25Data=(()=>{
  const previous=v15Render;
  v15Render=function(){
   const turn=++generation,route=page;
-  const key=route==='life-db'?'database':route==='classical-poetry'?'poetry':route==='textbook-library'?'books':null;
+  const key=['life-db','procedure-planner'].includes(route)?'database':route==='classical-poetry'?'poetry':route==='textbook-library'?'books':null;
   $('v15-page').removeAttribute('aria-busy');
   if(!key||loaded(key))return previous();
-  const root=$('v15-page'),label=key==='database'?v26Title():key==='books'?v172L(V2300_TITLE):v2100L('poetry');
+  const root=$('v15-page'),label=route==='procedure-planner'?V28.t(route):key==='database'?v26Title():key==='books'?v172L(V2300_TITLE):v2100L('poetry');
   const status=el('p','muted',v111T('加载资料中…','資料を読み込み中…','Loading materials…','자료 불러오는 중…','Đang tải…','တင်နေသည်…'));
   status.setAttribute('role','status');
   root.replaceChildren(el('h1','',label),status);root.setAttribute('aria-busy','true');
@@ -152,7 +152,8 @@ const V25Search=(()=>{
   poetry:['诗文','漢詩・古典','Literature','고전','Thơ văn','ကဗျာ']
  };
  function category(r){
-  if(r.database||r.id==='life-db')return 'procedures';
+  if(r.id==='word-contrast')return 'words';
+  if(r.database||['life-db','procedure-planner'].includes(r.id))return 'procedures';
   if(r.key.startsWith('poem:'))return 'poetry';
   if(r.key.startsWith('textbook:')||r.key.startsWith('textbook-volume:'))return 'books';
   if(['word','scene'].includes(r.kind))return 'words';
@@ -174,6 +175,8 @@ const V25Search=(()=>{
   for(const r of data){
    if(byKey.has(r.key))continue;
    const extra=[];
+   if(r.id==='word-contrast')extra.push(WordContrast.keywords);
+   if(r.id==='procedure-planner')extra.push('搬家 毕业 入职 离职 材料清单 引越し 手続き 書類 moving paperwork graduation checklist');
    if(r.kind==='task')extra.push(...names.map(a=>a[ML_IDS.indexOf(r.id)]),...(LOCAL_GUIDES.get(r.id)||[]));
    if(r.kind==='word')extra.push(...(WORD_TRANSLATIONS.get(r.id)||[]),...Object.values(B4_WORD_DEFS.get(r.id)||{}));
    if(r.kind==='app')extra.push(...(APP_TRANSLATIONS[LIFE_APPS.findIndex(a=>a[2]===r.id)]||[]));

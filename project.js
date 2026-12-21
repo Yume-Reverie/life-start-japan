@@ -1,9 +1,10 @@
 'use strict';
 // Project information is separate from the study guides. Optional aggregate web analytics is configured only at publication.
 const PROJECT_PAGES=[['about','关于项目','プロジェクトについて'],['schools','学校及教育机构','学校関係者の方へ'],['privacy-policy','隐私说明','プライバシーについて'],['how-to-use','功能使用说明','使い方'],['disclaimer','免责声明','免責事項'],['feedback','意见反馈','ご意見・情報提供'],['releases','版本记录','更新履歴'],['install-app','安装应用与离线','アプリ・オフライン'],['site-health','网站状态','サイト・データ状況']];
-const LSJ_VERSION='1.27.2';
+const LSJ_VERSION='1.28.0';
 const RELEASES=[
-[LSJ_VERSION,'首页轮换五句标语和 45 组古典、近现代诗句。按四季、节气和节日选诗，标明作者和篇名，译文可切换到原文。快速生活诊断和日程中心已移至日本生活导航。','ホームに5つの見出しと古典・近現代の詩句45組を用意しました。季節・二十四節気・行事に合わせて選び、作者と作品名を表示します。訳文は原文と切り替えられます。3問の生活ナビとカレンダーは日本の生活ナビへ移動しました。'],
+[LSJ_VERSION,'智能手续办理助手支持初到日本、跨区搬家、区内搬家、毕业、入职与离职。可合并事项、核对材料并选择准备日。语言学习新增中日同形异义词和四字成语对照。','来日・転入・転居・卒業・就職・退職の手続きをまとめ、持ち物と準備日を管理できます。日中同形異義語と四字熟語の比較も追加しました。'],
+['1.27.2','首页轮换五句标语和 45 组古典、近现代诗句。按四季、节气和节日选诗，标明作者和篇名，译文可切换到原文。快速生活诊断和日程中心已移至日本生活导航。','ホームに5つの見出しと古典・近現代の詩句45組を用意しました。季節・二十四節気・行事に合わせて選び、作者と作品名を表示します。訳文は原文と切り替えられます。3問の生活ナビとカレンダーは日本の生活ナビへ移動しました。'],
 ['1.27.1','首页轮换两句标语，新增 36 组七语原创短诗，含四季与节日限定，可手动换句。生活场景可查看已选事项数，知识库可按六类主题筛选。更新生活指南、路线图和诊断页，修复生活权益的专题错位。地区手续和日程分区展示，更新实用工具目录和姓名读音界面，汉字读音反查默认展开。下一步将完善智能手续办理助手。','ホームに2つのキャッチコピーと、季節や行事に合わせた全36編のオリジナル短詩を7言語で用意しました。ボタンで別の詩を読めます。生活シーンで選択した件数を表示し、生活ナレッジを6分野で絞り込めるようにしました。ガイド、ロードマップ、診断を見直し、生活と権利の項目のずれを修正しました。地域の手続きと予定を分け、ツール一覧と氏名の読み方の画面を改善しました。漢字の読みからの逆引きは最初から表示されます。次回は手続きナビを拡充します。'],
 ['1.27.0','地区生活中心新增 50 个市区的详细资料。按地名或邮编查找市区役所、垃圾收集日、医疗、防灾及多语言咨询，确认日期后可加入个人日程。下一版将根据搬家、毕业和就职等情况整理手续与材料清单。','地域生活センターに50市区の詳細情報を追加。地名・郵便番号で役所、ごみ収集日、医療、防災、多言語相談を探し、確認した日付を予定に追加できます。次回は引越し・卒業・就職などに合わせた手続きと準備リストを予定しています。'],
 ['1.26.4','修复日语注音导致首页资源分类、展开按钮和站内导航文字分散的问题。长分类名可自然换行，数量保持横排。','ふりがなを表示すると、ホームのリソース分類や開閉ボタン、ナビゲーションの文字間隔が広がる問題を修正しました。長い分類名は折り返し、件数は1行に収めます。'],
@@ -170,14 +171,20 @@ function renderReleaseArchive(root){
  }
  const entries=RELEASES.map(([v,z,j,year=2026],i)=>{
   const item=el('section','release-entry');item.append(el('h2','','v'+v));
-  if(v==='1.27.2'){
+  if(v==='1.28.0'){
+   const body=el('div','v26-release');
+   body.append(el('p','',L(z,j,'Combine six life events into a personal checklist. Review documents, offices and preparation dates. Compare Chinese and Japanese words and idioms in context.','여섯 가지 생활 변화를 한 계획으로 묶고 서류와 창구, 준비일을 확인하세요. 중일 동형이의어와 사자성어도 예문으로 비교할 수 있습니다.','Gộp sáu tình huống vào một kế hoạch, kiểm tra hồ sơ, nơi làm và ngày chuẩn bị. So sánh từ và thành ngữ Trung–Nhật qua ví dụ.','အခြေအနေခြောက်မျိုးကို ပေါင်း၍ စာရွက်စာတမ်း၊ ရုံးနှင့် ပြင်ဆင်ရက်ကို စီစဉ်နိုင်သည်။ တရုတ်နှင့် ဂျပန်စကားလုံး၊ စကားပုံများကို ဥပမာဖြင့် နှိုင်းယှဉ်နိုင်သည်။')),
+    el('p','',L('来日前可估算首月开销，按阶段查看优先事项。统一个人中心导航，补齐专题导航并区分工具分组。','来日前に初月の費用を試算し、段階ごとに優先事項を確認できます。マイページのナビを統一し、特集のナビとツールの分類を改善しました。','Estimate your first month before arrival and see what to do first at each stage. Personal pages now share navigation, topics have clearer links and tools are grouped.','입국 전 첫 달 비용을 계산하고 단계별 우선순위를 확인하세요. 개인 메뉴를 통일하고 주제 탐색과 도구 분류를 개선했습니다.','Ước tính chi phí tháng đầu trước khi đến Nhật và xem việc ưu tiên theo từng giai đoạn. Các trang cá nhân dùng chung menu, chuyên đề và nhóm công cụ dễ tìm hơn.','ဂျပန်မလာမီ ပထမလကုန်ကျစရိတ်ကို ခန့်မှန်းပြီး အဆင့်အလိုက် ဦးစားပေးလုပ်ရန်များကို ကြည့်နိုင်သည်။ ကိုယ်ပိုင်စာမျက်နှာများတွင် မီနူးကို တူညီစေပြီး အကြောင်းအရာနှင့် ကိရိယာအုပ်စုများကို ရှာရလွယ်စေသည်။')),
+   ...['procedure-planner','word-contrast'].map(k=>v15A(k,V28.t(k)+' →')),languageCoverage());
+   item.append(body);
+  }else if(v==='1.27.2'){
    const body=el('div','v26-release');
    body.append(el('p','',L(z,j,
     'Five headlines and 45 credited excerpts from classic and modern poems rotate with the seasons, solar terms and holidays. Switch between the translation and the original. Find Quick life check and Calendar in Your life in Japan.',
     '홈에서 문구 5개와 고전·근현대 시구 45개를 계절, 절기, 기념일에 맞춰 보여 줍니다. 작가와 제목을 확인하고 원문과 번역을 전환할 수 있습니다. 생활 진단과 달력은 일본 생활 안내에서 이용하세요.',
     'Trang chủ có 5 khẩu hiệu và 45 trích đoạn thơ cổ điển và hiện đại theo mùa, tiết khí và ngày lễ. Có tên tác giả, tác phẩm và nút xem bản gốc. Kiểm tra nhanh và lịch đã chuyển vào mục hướng dẫn cuộc sống tại Nhật.',
     'ပင်မစာမျက်နှာတွင် ဆောင်ပုဒ် ၅ ခုနှင့် ရာသီ၊ ပွဲတော်အလိုက် ကဗျာဟောင်းနှင့် ခေတ်သစ်ကဗျာ ကောက်နုတ်ချက် ၄၅ ခု ပါဝင်သည်။ ကဗျာဆရာနှင့် ခေါင်းစဉ်ကို ဖော်ပြပြီး ဘာသာပြန်နှင့် မူရင်းကို ပြောင်းဖတ်နိုင်သည်။ အမြန်လမ်းညွှန်နှင့် ပြက္ခဒိန်ကို ဂျပန်ဘဝလမ်းညွှန်သို့ ရွှေ့ထားသည်။')),
-    v15A('life-journey',v1700L('title')+' →'),languageCoverage());
+    v15A('life-journey',v1700L('title')+' →'));
    item.append(body);
   }else if(v==='1.27.1'){
    const body=el('div','v26-release');
