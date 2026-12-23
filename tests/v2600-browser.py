@@ -162,14 +162,14 @@ def run(p):
             assert q('.lsj-locale-list').inner_text()==coverage
             geometry(p,(lang,route))
         go(p,'how-to-use')
-        assert q('.usage-topic').count()==52
+        assert q('.usage-topic').count()==53
         q('.usage-controls input').fill('PWA')
         assert q('.usage-topic:visible').count()==1
         q('.usage-controls button').click()
-        assert q('.usage-topic:visible').count()==52
+        assert q('.usage-topic:visible').count()==53
         q('.usage-guide details').evaluate_all('all=>all.forEach(d=>d.open=true)')
         geometry(p,(lang,'manual'))
-        assert q('.usage-steps a:visible').count()==52
+        assert q('.usage-steps a:visible').count()==53
         go(p,'disclaimer')
         assert not q('.usage-guide,.v17-usage').count()
         go(p,'extra-tools-calendar')

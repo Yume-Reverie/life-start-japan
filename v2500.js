@@ -175,6 +175,8 @@ const V25Search=(()=>{
   for(const r of data){
    if(byKey.has(r.key))continue;
    const extra=[];
+   if(r.id==='han'||r.id==='tools-han')extra.push('日本汉字 日制汉字 国字 日本漢字 普通话拟音 '+JapanReadings.title());
+   if(r.id==='arrival-prep')extra.push('赴日留学 来日准备 首月预算 行李清单 清單 来日準備 持ち物リスト 渡航費用 arrival packing budget '+Arrival.t('pack')+' '+Arrival.t('money'));
    if(r.id==='word-contrast')extra.push(WordContrast.keywords);
    if(r.id==='procedure-planner')extra.push('搬家 毕业 入职 离职 材料清单 引越し 手続き 書類 moving paperwork graduation checklist');
    if(r.kind==='task')extra.push(...names.map(a=>a[ML_IDS.indexOf(r.id)]),...(LOCAL_GUIDES.get(r.id)||[]));

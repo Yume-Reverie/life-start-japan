@@ -83,7 +83,7 @@ function v1400Recommendations(stage,role,need){
 }
 function v1400Add(items){
  const original=v15State.tasks.slice(),keys=new Set(original.map(t=>t.id));let n=0;
- for(const item of items){const task=TASKS.find(t=>t.id===item.id);if(!task||v15State.tasks.length>=300)continue;const id='journey-'+task.id;if(keys.has(id))continue;
+ for(const item of items){const task=TASKS.find(t=>t.id===item.id);if((!task&&!['documents','bags','keys','transfers'].includes(item.id))||v15State.tasks.length>=300)continue;const id='journey-'+item.id;if(keys.has(id))continue;
   v15State.tasks.push({id,title:item.title.slice(0,160),date:v15Date(item.date)||'',done:false});keys.add(id);n++;
  }
  if(n&&!v15Save()){v15State.tasks=original;return -1;}return n;

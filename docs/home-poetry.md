@@ -4,6 +4,8 @@
 
 ## 摘录依据
 
+- v1.28.1 增选王维《终南别业》、王湾《次北固山下》、李白《独坐敬亭山》，松尾芭蕉「古池や」、小林一茶「かたつぶり」、与謝蕪村「春の海」，William Wordsworth《I Wandered Lonely as a Cloud》、William Blake《Auguries of Innocence》及 P. B. Shelley《Ode to the West Wind》。俳句用首句标识，短句的标点与假名按本站排版。
+
 - 古典作品优先使用站内 [中日古诗文底本](../v2100-poems.js)，例如《春夜喜雨》《蒹葭》《山行》《江雪》《元日》和《鹊桥仙》。首页只保存需要的诗句，不预载全库。
 - 另选白居易[《问刘十九》](https://www.gushiwen.cn/mingju/juv_175a551b73b8.aspx)、王安石[《梅花》](https://zh.wikisource.org/wiki/梅花_(王安石))、杜甫[《小至》](https://www.gushiwen.cn/mingju/juv_f1722f263659.aspx)。
 - 徐志摩[《偶然》](https://zh.wikisource.org/wiki/偶然)、[《再别康桥》](https://zh.wikisource.org/wiki/再別康橋)、[《沙扬娜拉》](https://zh.wikisource.org/wiki/沙揚娜拉)的文本来自维基文库。

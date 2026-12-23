@@ -15,6 +15,15 @@ const HomeVerses=(()=>{
  // Source locale, author, work, then localized excerpts. See docs/home-poetry.md.
  // Do not load the complete literature database to display one line.
  const quotes={
+  "cloud": ["zh", "王维", "终南别业", "行到水穷处，坐看云起时。", "行到水窮處，坐看雲起時。", "水の尽きるまで歩き、座って雲の湧くのを見る。", "I walk to the water’s end, then sit and watch clouds rise.", "물길 끝까지 걸어가 앉아서 구름이 이는 걸 본다.", "Đi đến tận nguồn nước, ngồi ngắm mây lên.", "ရေဆုံးရာအထိ လမ်းလျှောက်ပြီး တိမ်တက်သည်ကို ထိုင်ကြည့်သည်။"],
+  "sail": ["zh", "王湾", "次北固山下", "潮平两岸阔，风正一帆悬。", "潮平兩岸闊，風正一帆懸。", "潮は満ちて両岸は広く、順風に一つの帆が張る。", "Full tide widens the banks. A fair wind fills one sail.", "밀물이 차니 양안이 넓고 순풍에 돛 하나가 걸렸다.", "Triều lên đôi bờ rộng, gió thuận một buồm căng.", "ဒီရေပြည့်လျှင် ကမ်းနှစ်ဖက်ကျယ်ကာ လေသင့်၍ ရွက်တစ်စင်း ဖွင့်ထားသည်။"],
+  "birds": ["zh", "李白", "独坐敬亭山", "众鸟高飞尽，孤云独去闲。", "眾鳥高飛盡，孤雲獨去閒。", "鳥たちは高く飛び去り、雲ひとつ悠々と流れる。", "The birds have all flown high away. A cloud drifts on alone.", "새들은 높이 날아 사라지고 외로운 구름만 한가로이 간다.", "Chim bay cao khuất cả, mây lẻ trôi thong dong.", "ငှက်များ အမြင့်သို့ ပျံပျောက်ပြီး တိမ်တစ်စသာ အေးအေးလွင့်သွားသည်။"],
+  "pond": ["ja", "松尾芭蕉", "古池や", "古池塘，青蛙跃入，一声水响。", "古池塘，青蛙躍入，一聲水響。", "古池や蛙飛びこむ水の音", "An old pond. A frog jumps in. The sound of water.", "오래된 연못에 개구리 뛰어드는 물소리.", "Ao xưa, ếch nhảy vào, tiếng nước vang.", "ရေကန်ဟောင်းထဲ ဖားခုန်ဆင်းသံ ရေသံ။"],
+  "snail": ["ja", "小林一茶", "かたつぶり", "小蜗牛，慢慢爬，爬上富士山。", "小蝸牛，慢慢爬，爬上富士山。", "かたつぶりそろそろ登れ富士の山", "Little snail, climb Mount Fuji slowly, slowly.", "달팽이야, 천천히 올라라 후지산을.", "Ốc sên ơi, cứ từ từ mà leo núi Phú Sĩ.", "ခရုလေးရေ ဖူဂျီတောင်ကို ဖြည်းဖြည်းချင်း တက်လေ။"],
+  "sea": ["ja", "与謝蕪村", "春の海", "春日的海，整天悠悠荡荡。", "春日的海，整天悠悠蕩蕩。", "春の海終日のたりのたりかな", "The spring sea rolls gently, all day long.", "봄 바다, 온종일 느릿느릿 일렁인다.", "Biển xuân nhấp nhô êm đềm suốt ngày.", "နွေဦးပင်လယ် တစ်နေ့လုံး ညင်သာစွာ လှိုင်းလူးနေသည်။"],
+  "wander": ["en", "William Wordsworth", "I Wandered Lonely as a Cloud", "我像一朵孤云，独自漫游。", "我像一朵孤雲，獨自漫遊。", "一片の雲のように、私はひとりさまよった。", "I wandered lonely as a cloud", "한 조각 구름처럼 홀로 거닐었다.", "Tôi lang thang một mình như áng mây.", "တိမ်တစ်စလို တစ်ယောက်တည်း လှည့်လည်ခဲ့တယ်။"],
+  "sand": ["en", "William Blake", "Auguries of Innocence", "从一粒沙中看见世界。", "從一粒沙中看見世界。", "一粒の砂に世界を見る。", "To see a World in a Grain of Sand", "한 알의 모래에서 세상을 보다.", "Thấy cả thế giới trong một hạt cát.", "သဲတစ်ပွင့်ထဲမှာ ကမ္ဘာကို မြင်ရဖို့။"],
+  "wind": ["en", "P. B. Shelley", "Ode to the West Wind", "冬天若来，春天还会远吗？", "冬天若來，春天還會遠嗎？", "冬が来れば、春はそう遠いだろうか。", "If Winter comes, can Spring be far behind?", "겨울이 오면 봄이 멀 수 있을까?", "Đông đến rồi, xuân còn xa chăng?", "ဆောင်းရောက်လာလျှင် နွေဦးက ဝေးနိုင်ပါဦးမလား။"],
   "term0": ["zh","白居易","问刘十九","绿蚁新醅酒，红泥小火炉。","綠蟻新醅酒，紅泥小火爐。","緑の泡の新酒、赤土の小さな炉。","New wine flecked with green, a little red clay stove.","푸른 거품 이는 새 술과 작은 붉은 화로.","Rượu mới nổi men xanh, bếp đất hồng nho nhỏ.","အမြှုပ်စိမ်းနဲ့ အရက်သစ်၊ မြေနီမီးဖိုလေး။"],
   "term1": ["zh","王安石","梅花","墙角数枝梅，凌寒独自开。","牆角數枝梅，凌寒獨自開。","塀の隅の梅の枝、寒さに耐えひとり咲く。","A few plum branches bloom alone against the cold.","담 모퉁이 매화 몇 가지, 추위를 이겨 홀로 핀다.","Mấy cành mai góc tường, vượt rét nở một mình.","နံရံထောင့်က ဇီးပန်းတွေ အအေးကြား တစ်ပင်တည်းပွင့်တယ်။"],
   "term2": ["zh","朱熹","春日","等闲识得东风面，万紫千红总是春。","等閒識得東風面，萬紫千紅總是春。","東風とすぐわかる。千紫万紅、すべて春。","I know the east wind by a thousand shades of spring.","동풍을 알아보니 울긋불긋 온통 봄이다.","Nhận ra gió đông, muôn hồng nghìn tía đều là xuân.","အရှေ့လေကို မှတ်မိတယ်။ အရောင်စုံတိုင်းမှာ နွေဦးပဲ။"],
@@ -154,7 +163,7 @@ const HomeVerses=(()=>{
   // Lines naming Qingming or the winter solstice only appear on the date itself.
   const local=Array.from({length:6},(_,i)=>'term'+((2+season*6+i)%24))
    .filter(k=>k!=='term6'&&k!=='term23');
-  const classics=['stork-tower','baidi','hard-road','shanxi-village','mountain-evening','spring-river'];
+  const classics=['cloud','sail','birds','pond','snail','sea','wander','sand','wind','stork-tower','baidi','hard-road','shanxi-village','mountain-evening','spring-river'];
   const modern=['chance','cambridge','sayonara','rain','firstLove','hope','road','innisfree'];
   const all=[...new Set([...featured,...local,...classics,...modern])];
   let previous=-1;

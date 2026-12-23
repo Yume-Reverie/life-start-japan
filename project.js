@@ -1,9 +1,10 @@
 'use strict';
 // Project information is separate from the study guides. Optional aggregate web analytics is configured only at publication.
 const PROJECT_PAGES=[['about','关于项目','プロジェクトについて'],['schools','学校及教育机构','学校関係者の方へ'],['privacy-policy','隐私说明','プライバシーについて'],['how-to-use','功能使用说明','使い方'],['disclaimer','免责声明','免責事項'],['feedback','意见反馈','ご意見・情報提供'],['releases','版本记录','更新履歴'],['install-app','安装应用与离线','アプリ・オフライン'],['site-health','网站状态','サイト・データ状況']];
-const LSJ_VERSION='1.28.0';
+const LSJ_VERSION='1.28.1';
 const RELEASES=[
-[LSJ_VERSION,'智能手续办理助手支持初到日本、跨区搬家、区内搬家、毕业、入职与离职。可合并事项、核对材料并选择准备日。语言学习新增中日同形异义词和四字成语对照。','来日・転入・転居・卒業・就職・退職の手続きをまとめ、持ち物と準備日を管理できます。日中同形異義語と四字熟語の比較も追加しました。'],
+[LSJ_VERSION,'第一次来日本新增八阶段时间线、住宿费用对比和行李清单。修复手机生活导航图标，首页新增低频花雨开屏。','初来日の準備を8段階で案内。住居費の比較と持ち物リストを追加。スマホのナビアイコンを修正し、ホームに花のアニメーションを追加しました。'],
+['1.28.0','智能手续办理助手支持初到日本、跨区搬家、区内搬家、毕业、入职与离职。可合并事项、核对材料并选择准备日。语言学习新增中日同形异义词和四字成语对照。','来日・転入・転居・卒業・就職・退職の手続きをまとめ、持ち物と準備日を管理できます。日中同形異義語と四字熟語の比較も追加しました。'],
 ['1.27.2','首页轮换五句标语和 45 组古典、近现代诗句。按四季、节气和节日选诗，标明作者和篇名，译文可切换到原文。快速生活诊断和日程中心已移至日本生活导航。','ホームに5つの見出しと古典・近現代の詩句45組を用意しました。季節・二十四節気・行事に合わせて選び、作者と作品名を表示します。訳文は原文と切り替えられます。3問の生活ナビとカレンダーは日本の生活ナビへ移動しました。'],
 ['1.27.1','首页轮换两句标语，新增 36 组七语原创短诗，含四季与节日限定，可手动换句。生活场景可查看已选事项数，知识库可按六类主题筛选。更新生活指南、路线图和诊断页，修复生活权益的专题错位。地区手续和日程分区展示，更新实用工具目录和姓名读音界面，汉字读音反查默认展开。下一步将完善智能手续办理助手。','ホームに2つのキャッチコピーと、季節や行事に合わせた全36編のオリジナル短詩を7言語で用意しました。ボタンで別の詩を読めます。生活シーンで選択した件数を表示し、生活ナレッジを6分野で絞り込めるようにしました。ガイド、ロードマップ、診断を見直し、生活と権利の項目のずれを修正しました。地域の手続きと予定を分け、ツール一覧と氏名の読み方の画面を改善しました。漢字の読みからの逆引きは最初から表示されます。次回は手続きナビを拡充します。'],
 ['1.27.0','地区生活中心新增 50 个市区的详细资料。按地名或邮编查找市区役所、垃圾收集日、医疗、防灾及多语言咨询，确认日期后可加入个人日程。下一版将根据搬家、毕业和就职等情况整理手续与材料清单。','地域生活センターに50市区の詳細情報を追加。地名・郵便番号で役所、ごみ収集日、医療、防災、多言語相談を探し、確認した日付を予定に追加できます。次回は引越し・卒業・就職などに合わせた手続きと準備リストを予定しています。'],
@@ -171,11 +172,15 @@ function renderReleaseArchive(root){
  }
  const entries=RELEASES.map(([v,z,j,year=2026],i)=>{
   const item=el('section','release-entry');item.append(el('h2','','v'+v));
-  if(v==='1.28.0'){
+  if(v==='1.28.1'){
+   const body=el('div','v26-release');
+   body.append(el('p','',L(z,j,'Plan your first arrival in eight stages, compare housing costs and pack for the season. Fixed the mobile navigation icon and added an occasional floral welcome.','8단계 입국 준비, 주거비 비교와 짐 목록을 추가했습니다. 모바일 아이콘을 수정하고 가끔 꽃 애니메이션을 표시합니다.','Chuẩn bị theo 8 giai đoạn, so sánh chi phí chỗ ở và soạn hành lý. Sửa biểu tượng di động và thêm màn hoa chào đón không thường xuyên.','ပြင်ဆင်မှု ၈ ဆင့်၊ နေစရိတ်နှိုင်းယှဉ်မှုနှင့် အထုပ်စာရင်း ထည့်ထားသည်။ ဖုန်းမီနူးပုံ ပြင်ပြီး ရံဖန်ရံခါ ပန်းအဖွင့်ပြသသည်။')),el('p','',L('新增 32 个日本汉字的普通话拟音（草案），首页增选中日英诗句各三组。','日本漢字32字の普通話の提案音（草案）と日中英の詩句各3編を追加。','Added draft Mandarin readings for 32 kanji and nine verses in Chinese, Japanese and English.','일본 한자 32자의 중국어 제안음(초안)과 중·일·영 시구 각 3편을 추가했습니다.','Thêm âm Quan thoại dự thảo cho 32 chữ và 9 câu thơ Trung, Nhật, Anh.','ခန်းဂျီး ၃၂ လုံးအတွက် တရုတ်အသံမူကြမ်းနှင့် တရုတ်၊ ဂျပန်၊ အင်္ဂလိပ် ကဗျာ ၉ ပုဒ် ထည့်ထားသည်။')),Arrival.link(),v15Tool('han',JapanReadings.title()+' →'),languageCoverage());
+   item.append(body);
+  }else if(v==='1.28.0'){
    const body=el('div','v26-release');
    body.append(el('p','',L(z,j,'Combine six life events into a personal checklist. Review documents, offices and preparation dates. Compare Chinese and Japanese words and idioms in context.','여섯 가지 생활 변화를 한 계획으로 묶고 서류와 창구, 준비일을 확인하세요. 중일 동형이의어와 사자성어도 예문으로 비교할 수 있습니다.','Gộp sáu tình huống vào một kế hoạch, kiểm tra hồ sơ, nơi làm và ngày chuẩn bị. So sánh từ và thành ngữ Trung–Nhật qua ví dụ.','အခြေအနေခြောက်မျိုးကို ပေါင်း၍ စာရွက်စာတမ်း၊ ရုံးနှင့် ပြင်ဆင်ရက်ကို စီစဉ်နိုင်သည်။ တရုတ်နှင့် ဂျပန်စကားလုံး၊ စကားပုံများကို ဥပမာဖြင့် နှိုင်းယှဉ်နိုင်သည်။')),
     el('p','',L('来日前可估算首月开销，按阶段查看优先事项。统一个人中心导航，补齐专题导航并区分工具分组。','来日前に初月の費用を試算し、段階ごとに優先事項を確認できます。マイページのナビを統一し、特集のナビとツールの分類を改善しました。','Estimate your first month before arrival and see what to do first at each stage. Personal pages now share navigation, topics have clearer links and tools are grouped.','입국 전 첫 달 비용을 계산하고 단계별 우선순위를 확인하세요. 개인 메뉴를 통일하고 주제 탐색과 도구 분류를 개선했습니다.','Ước tính chi phí tháng đầu trước khi đến Nhật và xem việc ưu tiên theo từng giai đoạn. Các trang cá nhân dùng chung menu, chuyên đề và nhóm công cụ dễ tìm hơn.','ဂျပန်မလာမီ ပထမလကုန်ကျစရိတ်ကို ခန့်မှန်းပြီး အဆင့်အလိုက် ဦးစားပေးလုပ်ရန်များကို ကြည့်နိုင်သည်။ ကိုယ်ပိုင်စာမျက်နှာများတွင် မီနူးကို တူညီစေပြီး အကြောင်းအရာနှင့် ကိရိယာအုပ်စုများကို ရှာရလွယ်စေသည်။')),
-   ...['procedure-planner','word-contrast'].map(k=>v15A(k,V28.t(k)+' →')),languageCoverage());
+   ...['procedure-planner','word-contrast'].map(k=>v15A(k,V28.t(k)+' →')));
    item.append(body);
   }else if(v==='1.27.2'){
    const body=el('div','v26-release');
@@ -280,6 +285,7 @@ function renderProject(){
  if(['about','schools','how-to-use'].includes(page))root.insertBefore(languageCoverage(),content);
  const copy=PROJECT_COPY[page];if(B42_PROJECT[activeLocale()]?.[page]){const v=B42_PROJECT[activeLocale()][page];heading.append(el('p','project-intro',v.intro));for(const [title,text] of v.sections){const sec=el('section','project-section');sec.append(el('h2','',title),...projectParagraphs(text));content.append(sec);}}else if(copy&&extraIndex()>=0&&POLICY_ROWS[page]){content.append(el('p','',POLICY_ROWS[page][0][extraIndex()]));}else if(copy){heading.append(el('p','project-intro',loc(...copy.intro)));for(const [z,j,cz,cj] of copy.sections){const s=el('section','project-section');s.append(el('h2','',loc(z,j)),...projectParagraphs(loc(cz,cj)));content.append(s);}}
  if(page==='about'){
+  content.append(v15Btn(FlowerIntro.label(),()=>FlowerIntro.play(true)));
   const code=LSJLocale.html(activeLocale()),link=el('a','guide-link',LSJBrand[code].about+' →');
   link.href='about/'+code+'.html';heading.append(link);
   const section=el('section','project-section');section.append(el('h2','',loc('体验网站功能','主な機能')));const links=el('div','project-inline-links');for(const [id,z,j] of PAGES.filter(x=>['planner','guide','phrases','tools'].includes(x[0]))){const a=el('a','',loc(z,j)+' →');a.href='#'+id;links.append(a);}section.append(links);content.append(section);}

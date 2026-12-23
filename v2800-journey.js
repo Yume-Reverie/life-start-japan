@@ -44,6 +44,7 @@ const JourneySteps=(()=>{
     const refs=el('div','arrival-links');
     refs.append(v15A('tools-rent',t('rent')+' →'),v15A('tools-budget',t('budget')+' →'));
     if(student){
+      refs.append(Arrival.link('money',Arrival.t('money')));
       const note=el('p','',t('avg')+' ');
       note.append(v17External('https://www.studyinjapan.go.jp/en/life/cost-of-living/','JASSO · 2023'));body.append(note);
     }
@@ -58,6 +59,7 @@ const JourneySteps=(()=>{
     note.append(el('p','',hint(s,student)));
     if(next)note.append(el('small','muted',t('next')+' · '+v1400L(next)+'　'+hint(next,student)));
     section.append(note);
+    if(s==='before'||student)note.append(Arrival.link());
     if(focus==='money'||s==='before'||s==='day'||focus==='housing')section.append(costs(focus==='money',student));
     return section;
   }
@@ -80,6 +82,7 @@ const JourneySteps=(()=>{
         const a=d2Action(task.id,true);a.textContent=localTask(task)+' →';links.append(a);
       }
       preview.replaceChildren();
+      if(stage==='before'||stage==='arrival')preview.append(Arrival.link());
       if(links.children.length){links.prepend(el('strong','',t('first')));preview.append(links);}
       if(stage==='before'||stage==='arrival')preview.append(costs(false,true));
     }

@@ -98,6 +98,7 @@ const LifeData = (() => {
       const same=(a,b)=>a===b || (a&&b&&typeof a==='object'&&typeof b==='object'&&
         Array.isArray(a)===Array.isArray(b)&&Object.keys(a).length===Object.keys(b).length&&
         Object.keys(a).every(k=>Object.hasOwn(b,k)&&same(a[k],b[k])));
+      if(d.personal.arrival!==undefined&&!same(p.arrival,d.personal.arrival))throw Error('Invalid arrival checklist');
       if(d.personal.plans!==undefined&&!same(p.plans,d.personal.plans))throw Error('Invalid procedure plans');
       if(!same(p.center,d.personal.center))throw Error('Malformed center data');
       for(const key of ['goals','ledger','papers','layout']){
