@@ -62,16 +62,25 @@ const FlowerIntro=(()=>{
     const brand=el('strong','','LifeStart Japan');
     sheet.append(bg,sky,brand,skip);
     let frame,timer;
+    function outside(e){if(!sheet.contains(e.target))close();}
     function close(){
       cancelAnimationFrame(frame);clearTimeout(timer);
       for(const e of ['hashchange','pagehide','wheel','resize'])window.removeEventListener(e,close);
       document.removeEventListener('visibilitychange',close);
+      document.removeEventListener('change',close,true);
+      document.removeEventListener('keydown',close,true);
+      document.removeEventListener('focusin',outside,true);
       sheet.close();sheet.remove();
     }
     try{
       const animate=scene(bg,sky);animate(0);
       if(!manual)localStorage.setItem(key,String(Date.now()));
-      document.body.append(sheet);sheet.showModal();
+      document.body.append(sheet);
+      // A passive welcome must not trap keyboard focus or block the page's commands.
+      sheet.open=true;
+      document.addEventListener('keydown',close,true);
+      document.addEventListener('change',close,true);
+      document.addEventListener('focusin',outside,true);
       sheet.onclick=close;sheet.oncancel=close;
       for(const e of ['hashchange','pagehide','wheel','resize'])window.addEventListener(e,close,{passive:true});
       document.addEventListener('visibilitychange',close);

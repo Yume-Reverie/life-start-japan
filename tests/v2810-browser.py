@@ -20,6 +20,12 @@ def check(p):
     p.set_default_timeout(6500)
     p.goto(url+'zh-CN#home')
     q('#flower-intro').wait_for()
+    q('.front-other summary').press('Enter')
+    assert q('.v141-small-category:visible').count()==15
+    assert not q('#flower-intro').count()
+    ev("localStorage.removeItem('lsj-flower-intro')")
+    p.goto(url+'ja#home')
+    q('#flower-intro').wait_for()
     p.keyboard.press('Escape')
     p.reload()
     assert not q('#flower-intro').count()
