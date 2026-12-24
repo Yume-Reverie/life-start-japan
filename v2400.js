@@ -263,7 +263,7 @@ const LifeCenter=(()=>{
     const start=period||today().slice(0,7);
     const date=field(T('month'),'month',start,{min:'1000-01',max:'9998-12',required:true});
     date.input.onchange=()=>{if(date.input.validity.valid){period=date.input.value;visible=20;draw();}};
-    return row(date.label,btn(T('today'),()=>{period='';visible=20;draw();}));
+    return row(date.label,btn(L('本月','今月','This month','이번 달','Tháng này','ယခုလ'),()=>{period='';visible=20;draw();}));
   }
   const ym=()=>period||today().slice(0,7);
   function stats(values){
@@ -312,7 +312,7 @@ const LifeCenter=(()=>{
         line.classList.add('lc-record');content.append(line);
       }
       if(rows.length>visible)content.append(btn(T('more'),()=>{visible+=20;draw();}));
-      content.append(trend);
+      if(series.some(([,x])=>x.in||x.out))content.append(trend);
     };
     draw();ledger.append(content);box.append(ledger);v2400Budget(box);
     const plan=box.querySelector('.v2310-budget-panel');
@@ -341,19 +341,25 @@ const LifeCenter=(()=>{
       const min=D.minutes(h,month,v15Shift(D.month(month,1),-1));
       const rate=field(L('时薪（円）','時給（円）','Hourly rate (JPY)'),'number',S().rate||'',{max:1e6,min:1});
       const preview=el('output','lc-amount');
+      const caption=L('当月预计工资','月の給与見込','Estimated monthly pay','월 예상 급여','Lương tháng dự kiến','လစဉ် ခန့်မှန်းလစာ');
+      const result=el('div','desk-total');
+      preview.setAttribute('aria-label',caption);
+      result.append(small(caption),preview);
       const est=()=>Math.round(v15PayCalc([[+rate.input.value,min/60,0,0,0,0,0,0,0,0]])?.net||0);
       const transfer=btn(L('记为收入','収入に記録','Record as income'),()=>{
         const note=T('pay')+' '+ym();
         if(S().ledger.some(e=>e.type==='in'&&e.note===note)&&!confirm(L('已有同月工资记录，继续添加？','同月の記録があります。追加しますか？','Pay already recorded for this month. Add another?')))return;
         ledgerEntry(null,{date:today(),amount:est(),type:'in',category:'pay',note});
       });
-      const update=()=>{const ok=rate.input.validity.valid&&min>0;preview.textContent=ok?yen(est()):'—';transfer.disabled=!ok;};
+      const update=()=>{const ok=rate.input.validity.valid&&min>0;result.classList.toggle('is-empty',!ok);
+        preview.textContent=ok?yen(est()):min?L('请输入有效时薪','時給を入力してください','Enter a valid hourly rate','시급을 입력하세요','Nhập mức lương theo giờ','တစ်နာရီလုပ်ခ ထည့်ပါ'):L('当月暂无工时','この月は勤務記録なし','No shifts this month','이번 달 기록 없음','Tháng này chưa có ca làm','ဤလတွင် မှတ်တမ်းမရှိပါ');
+        transfer.disabled=!ok||est()<=0;};
       rate.input.oninput=update;update();
       const saveRate=btn(T('save'),()=>{if(rate.input.reportValidity()){S().rate=+rate.input.value;save(false);}});
-      body.replaceChildren(monthBar(draw),stats([[L('本周（周一起）','今週（月曜から）','This week (Mon–Sun)'),v15Clock(D.minutes(h,start,v15Shift(start,6)))],[ym(),v15Clock(min)]]),
-        row(rate.label,saveRate,preview,transfer),row(link('my-life-finance',v1700L('finance24')),link('money-tools',v15ItemLabel('money-tools'))));
+      body.replaceChildren(monthBar(draw),stats([[L('本周（周一起）','今週（月曜から）','This week (Mon–Sun)'),v15Clock(D.minutes(h,start,v15Shift(start,6)))],[dateLabel(month,{year:'numeric',month:'long'}),v15Clock(min)]]),
+        row(rate.label,saveRate),row(result,transfer),row(link('my-life-finance',v1700L('finance24')),link('money-tools',v15ItemLabel('money-tools'))));
     }
-    draw();panel.append(body);box.querySelector('form').after(panel);
+    draw();panel.classList.add('desk-estimate');panel.append(body);box.append(panel);
   }
   function prepare(box){
     const c=S(),s=section(L('更新准备清单','更新準備リスト','Renewal checklist'),
@@ -364,7 +370,8 @@ const LifeCenter=(()=>{
     const add=()=>{if(!n.input.reportValidity()||!n.input.value.trim())return;if(c.papers.length>=80)return notice(T('limit'));
       c.papers.push({name:n.input.value.trim(),done:false});save();};
     n.input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();add();}};
-    s.append(row(n.label,btn(T('add'),add)),strong(c.papers.filter(x=>x.done).length+' / '+c.papers.length));
+    s.append(row(n.label,btn(T('add'),add)));
+    if(c.papers.length)s.append(strong(c.papers.filter(x=>x.done).length+' / '+c.papers.length));
     for(const p of c.papers)s.append(row(check(p.name,p.done,v=>{p.done=v;save();}),btn(T('del'),()=>erase(c.papers,p))));
     s.append(link('my-life-calendar',T('calendar')));box.append(s);
   }
@@ -407,7 +414,7 @@ const LifeCenter=(()=>{
     }
     const review=section(T('review'),L('按生字本复习。选择“记住了”可逐步延长复习间隔。','単語帳から復習。「覚えた」で間隔が延びます。','Review notebook entries. Remembered characters return at longer intervals.'));
     const all=hanNotebook(),due=all.filter(x=>!c.words[x]||c.words[x].due<=today());
-    review.append(row(strong(T('review')+' · '+due.length+' / '+all.length),link('tools-han',L('汉字工具','漢字ツール','Character tools'))));
+    review.append(row(strong(all.length?T('review')+' · '+due.length+' / '+all.length:T('empty')),link('tools-han',L('汉字工具','漢字ツール','Character tools'))));
     for(const ch of due.slice(0,10)){
       const reviewWord=ok=>{
         const level=ok?Math.min(5,(c.words[ch]?.level||0)+1):0;
@@ -457,6 +464,12 @@ const LifeCenter=(()=>{
       const h=root.querySelector('.v15-hero');
       h.querySelector('.eyebrow').textContent=v1700L('personal');
       h.querySelector('p').textContent=L('日本时间 · 仅保存在当前浏览器','日本時間・このブラウザーにのみ保存','Japan time · saved in this browser');
+    }
+    if(module.kind==='tasks')$(module.panel).querySelector('h2').textContent=T('newTask');
+    if(module.kind==='settings'){
+      const box=$(module.panel),files=el('section','desk-files');
+      files.append(...Array.from(box.children).filter(n=>!n.matches('.lc-block')));
+      box.append(files);
     }
     reminder();
   }

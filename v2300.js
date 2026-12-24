@@ -216,8 +216,8 @@ function v2300ReadingDesk(root,openEmbedded){
  const info=el('p','muted',candidates.length?L('优先展示同学制、同学科、年级、册次及版别的候选入口。请核对具体版本；外站实际可读性未逐册验证。','学制・教科・学年・巻・版が一致する候補を優先します。閲覧可否と版は未確認です。','Candidates match system, subject, grade, volume and edition metadata. Confirm actual edition and access.'):L('暂无精确候选，请在来源与备选入口中查找。','個別候補なし。出典・予備リンクから探してください。','No exact candidate. Check sources and fallback links.'));
  const form=el('div','v2300-progress-form'),pageNo=el('input'),stateSel=el('select'),status=el('p','muted'),save=el('button','primary',L('保存阅读记录','閲覧記録を保存','Save progress')),remove=el('button','secondary',L('清除记录','記録を消去','Clear record')),close=el('button','secondary',L('收起详情','詳細を閉じる','Close details'));
  pageNo.id='v2300-progress-page';pageNo.type='number';pageNo.min='1';pageNo.max='10000';pageNo.step='1';pageNo.value=String(p?.page||1);pageNo.setAttribute('aria-label',L('手动记录页码','記録するページ番号','Manual page number'));stateSel.id='v2300-progress-status';stateSel.setAttribute('aria-label',L('阅读状态','閲覧状態','Reading status'));for(const [value,label] of [['reading',L('阅读中','閲覧中','Reading')],['finished',L('已完成','完了','Finished')]]){const o=el('option','',label);o.value=value;stateSel.append(o);}stateSel.value=p?.status||'reading';status.setAttribute('role','status');status.id='v2300-progress-message';for(const x of [save,remove,close])x.type='button';save.id='v2300-progress-save';remove.id='v2300-progress-clear';close.id='v2300-detail-close';
- save.onclick=()=>{const n=Number(pageNo.value);if(!Number.isInteger(n)||n<1||n>10000){status.textContent=L('请输入1至10000的整数页码。','1～10000の整数を入力してください。','Enter an integer from 1 to 10000.');return;}const ok=v2300WriteProgress(b.id,{page:n,status:stateSel.value,updated:Date.now()});status.textContent=ok?L('已保存到此浏览器。','このブラウザーに保存しました。','Saved in this browser.'):L('无法保存，请检查浏览器存储。','保存できません。','Unable to save.');refresh();v2300RefreshShelf(root);};
- remove.onclick=()=>{const ok=v2300WriteProgress(b.id,null);if(ok){pageNo.value='1';stateSel.value='reading';}status.textContent=ok?L('已清除。','消去しました。','Cleared.'):L('无法清除。','消去できません。','Unable to clear.');refresh();v2300RefreshShelf(root);};close.onclick=dismiss;
+ save.onclick=()=>{const n=Number(pageNo.value);if(!Number.isInteger(n)||n<1||n>10000){status.textContent=L('请输入1至10000的整数页码。','1～10000の整数を入力してください。','Enter an integer from 1 to 10000.');return;}const ok=v2300WriteProgress(b.id,{page:n,status:stateSel.value,updated:Date.now()});status.textContent=ok?L('已保存到此浏览器。','このブラウザーに保存しました。','Saved in this browser.'):L('无法保存，请检查浏览器存储。','保存できません。','Unable to save.');refresh();v2300RefreshShelf(root);root.updateBookReturn?.();};
+ remove.onclick=()=>{const ok=v2300WriteProgress(b.id,null);if(ok){pageNo.value='1';stateSel.value='reading';}status.textContent=ok?L('已清除。','消去しました。','Cleared.'):L('无法清除。','消去できません。','Unable to clear.');refresh();v2300RefreshShelf(root);root.updateBookReturn?.();};close.onclick=dismiss;
  const header=el('div','v2310-dialog-header'),heading=el('div','');heading.append(title,meta);close.textContent=L('关闭','閉じる','Close');header.append(heading,close);const progress=el('section','v2310-progress-card'),pageField=el('label','v15-field'),stateField=el('label','v15-field'),buttons=el('div','v2300-actions');pageField.append(el('span','',L('页码','ページ','Page')),pageNo);stateField.append(el('span','',L('阅读状态','閲覧状態','Status')),stateSel);buttons.append(save,remove);form.append(pageField,stateField,buttons);progress.append(el('h4','',L('手动阅读记录','手動の閲覧記録','Manual reading progress')),form,status);const personal=v2300PersonalLink(b);detail.append(header,info,options,progress,personal,sources,links);if(!detail.open)detail.showModal();if(activeLocale()==='zh-Hant')translateTraditionalDOM(detail);
  }
  refresh();return show;
@@ -548,13 +548,20 @@ function librarySections(root,head,initial){
  }
  function activate(key,move=false){
   select.value=key;
-  for(const b of nav.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.section===key));
+  shortcut.textContent=key==='shelf'?nav.querySelector('button[data-section=catalog]').textContent:shelfButton.textContent;
+  for(const b of nav.querySelectorAll('button[data-section]'))b.setAttribute('aria-pressed',String(b.dataset.section===key));
   for(const node of nodes)if(node.dataset.pane)node.classList.toggle('pane-away',node.dataset.pane!==key);
   const primary=key==='volumes'?$('v2300-community-catalog'):key==='publishers'?$('v2320-publisher-catalog'):null;
   if(primary)primary.open=true;
   if(move)nav.scrollIntoView({block:'nearest'});
  }
  select.onchange=()=>activate(select.value,true);
+ const shelfButton=nav.querySelector('button[data-section=shelf]');
+ const shortcut=v15Btn(shelfButton.textContent,()=>activate(select.value==='shelf'?'catalog':'shelf',true),'secondary');
+ shortcut.classList.add('library-shortcut');
+ nav.append(shortcut);
+ const reading=Seasons.readerButton();
+ head.append(reading);
  head.after(nav);activate(initial);root.openLibrarySection=activate;
 }
 function v2300Library(root){
@@ -584,19 +591,51 @@ function v2300Library(root){
  filterButton.onclick=()=>filterButton.setAttribute('aria-expanded',String(filterButton.getAttribute('aria-expanded')!=='true'));
  q.after(filterButton);
  status.setAttribute('aria-live','polite');const catalogHead=el('div','lsj-catalog-heading');catalogHead.id='lsj-adoption-heading';catalogHead.append(el('h2','',L('2026 学校教材选用目录','2026年 学校の採用目録','2026 school adoption catalog')),el('p','muted',L('按学制、年级、出版社与科目筛选学校选用记录。','学制・学年・出版社・教科から採用例を絞り込みます。','Filter school adoption examples by system, grade, publisher and subject.')));const overview=el('div','v2310-catalog-overview');const counts=[D.rows.filter(b=>v2310ReadingCandidates(b).length>0).length,D.rows.filter(b=>v2310ReadingCandidates(b).some(x=>x.kebiao)).length,D.rows.length];for(const [i,label] of [L('有单册候选','個別候補あり','Volume candidates'),L('有课标网入口','課標網あり','Kebiao details'),L('全部选用记录','採用例の総数','Adoption records')].entries()){const cell=el('div','v2310-catalog-stat');cell.append(el('strong','',String(counts[i])),el('span','muted',label));overview.append(cell);}const stats=el('details','library-stats');stats.append(el('summary','',L('目录统计','目録の集計','Catalog statistics')),overview);
- catalogHead.append(stats,el('p','muted',L('封面为本站生成的书目示意图，不是出版社原书封面。','表紙は書誌用のイメージで、原本の表紙ではありません。','Covers are generated catalog illustrations, not original publisher artwork.')));root.append(catalogHead,controls,status,results,pages);head.after(catalogHead,controls,status,results,pages);
- function card(b){const c=el('article','v15-panel v2300-book');c.dataset.bookId=b.id;const top=el('div','v2300-book-top'),cover=v2320Cover(b.subject,b.grade,b.term);const copy=el('div','v2300-book-copy');const title=el('h3','',b.title);title.lang='zh-CN';title.dataset.rubyExclude='true';copy.append(el('span','muted',v2300Scheme(b.scheme)+' · '+v2300BookGrade(b)+' · '+v2300Term(b.term)),title,el('p','muted',D.publishers[b.publisher]+(b.extra?' · '+b.extra:'')));const mark=bookmarkButton('textbook:'+b.id),markClick=mark.onclick;mark.onclick=()=>{markClick();if(v2300Filters.saved)draw();v2300RefreshShelf(root);};top.append(cover,copy,mark);c.append(top);
+ stats.append(el('p','muted',L('封面为本站生成的书目示意图，不是出版社原书封面。','表紙は書誌用のイメージで、原本の表紙ではありません。','Covers are generated catalog illustrations, not original publisher artwork.')));stats.append(head.querySelector('p'),catalogHead.querySelector('p'));
+ catalogHead.append(stats);
+ const deskShortcut=el('div','library-return');
+ catalogHead.append(deskShortcut);
+ function updateDesk(){
+  const latest=v2300ShelfRows().recent.find(({p})=>p.status==='reading');
+  deskShortcut.replaceChildren();
+  if(!latest)return;
+  const {b,p}=latest;
+  const resume=v15Btn(v111T('上次记录','前回の記録','Last record','최근 기록','Lần đọc trước','နောက်ဆုံးမှတ်တမ်း')+' · '+b.title+' · '+v2300Scheme(b.scheme)+' · '+p.page+' →',()=>openDesk(b),'secondary');
+  deskShortcut.append(resume);
+ }
+ root.updateBookReturn=updateDesk;
+ updateDesk();
+ const picks=el('div','library-picks');
+ const subjects=['chinese','math','english'];
+ for(const subject of subjects){
+  const b=v15Btn(v2300Subject(subject),()=>{
+   const s=fields.subject;
+   s.value=s.value===subject?'all':subject;
+   s.dispatchEvent(new Event('change'));
+  },'secondary');
+  b.dataset.subject=subject;
+  picks.append(b);
+ }
+ const clear=v15Btn(reset.textContent,()=>{reset.click();q.focus({preventScroll:true})},'secondary');
+ clear.classList.add('library-clear');
+ picks.append(clear);
+ q.after(picks);
+ root.append(catalogHead,controls,status,results,pages);head.after(catalogHead,controls,status,results,pages);
+ function card(b){const c=el('article','v15-panel v2300-book');c.dataset.bookId=b.id;c.dataset.subject=b.subject;const top=el('div','v2300-book-top'),cover=v2320Cover(b.subject,b.grade,b.term);const copy=el('div','v2300-book-copy');const title=el('h3','',b.title);title.lang='zh-CN';title.dataset.rubyExclude='true';copy.append(el('span','muted',v2300Scheme(b.scheme)+' · '+v2300BookGrade(b)+' · '+v2300Term(b.term)),title,el('p','muted',D.publishers[b.publisher]+(b.extra?' · '+b.extra:'')));const mark=bookmarkButton('textbook:'+b.id),markClick=mark.onclick;mark.onclick=()=>{markClick();if(v2300Filters.saved)draw();v2300RefreshShelf(root);};top.append(cover,copy,mark);c.append(top);
  const actions=el('div','v2300-actions v2310-card-actions'),entry=b.scheme==='63'&&b.publisher==='pep'&&D.entries.find(e=>e.stage===b.stage&&e.subject===b.subject),detailBtn=el('button','secondary v2300-detail-open',L('详情／记录','詳細・記録','Details / record'));detailBtn.type='button';detailBtn.onclick=()=>openDesk(b);
- const matches=v2310ReadingActions(b,actions,()=>openDesk(b));actions.append(detailBtn);c.append(actions);
+ const matches=v2310ReadingActions(b,actions,()=>openDesk(b));actions.append(detailBtn);c.append(actions);c.dataset.entry=matches.length?"candidate":"catalog";
  const note=el('p','muted v2300-source');note.textContent=matches.length?L('单册候选 · 版次与实际访问待核对','個別候補・版と閲覧可否は未確認','Volume candidate · edition/access unverified'):L('学校选用记录 · 请查看来源','採用例・出典を確認','Adoption record · check sources');const more=el('details','v2310-card-sources');more.append(el('summary','',L('来源与备选入口','出典・予備リンク','Sources & fallbacks')));const extras=el('div','v2300-actions');if(b.reader)extras.append(v2300External(b.reader.url,L('出版社备选（可能403）','出版社の予備リンク（403の可能性）','Publisher fallback (may return 403)')),v2300External(D.sources[b.reader.source].url,L('链接来源','リンクの出典','Link source')));extras.append(v2300External(entry?entry.url:D.sources.national.url,entry?L('人教社目录','人教社目録','PEP catalog'):L('国家平台总目录','国家平台の総目録','National catalog')),v2300External(D.sources[b.source].url,L('目录来源','採用目録の出典','Catalog source')));more.append(extras);c.append(note,more);
  if(b.subject==='chinese'){const a=v15A('classical-poetry',L('关联古诗文学习 →','関連する漢詩・漢文 →','Classical literature →'));a.onclick=e=>{e.preventDefault();v2100Filter=b.stage;v2100Query='';v2100Selected='';v2100Status='all';v2100Era='all';v2100Author='all';v2100Kind='all';v2100Recite=false;navigate('classical-poetry');};c.append(a);}return c;}
  const limit=matchMedia('(max-width:760px)').matches?6:12;
  function draw(){
  const active=Object.values(fields).filter(s=>s.value!=='all').map(s=>s.selectedOptions[0]?.textContent);
+ for(const item of picks.querySelectorAll('button[data-subject]'))
+  item.setAttribute('aria-pressed',String(item.dataset.subject===fields.subject.value));
+ clear.hidden=!(q.value||active.length||reader.checked||saved.checked);
  if(reader.checked)active.push(rl.textContent);
  if(saved.checked)active.push(sl.textContent);
  filterButton.textContent=active.length?L('筛选','絞り込み','Filters')+' · '+active.join(' / '):L('筛选年级、科目与版本','学年・教科・版で絞り込み','Filter by grade, subject and edition');
- const rows=D.rows.filter(b=>v2300Matches(b,v2300Filters,state.favorites));const max=Math.max(1,Math.ceil(rows.length/limit));v2300Page=Math.min(max-1,Math.max(0,v2300Page));status.textContent=rows.length+' / '+D.rows.length+' '+L('教材目录记录','教材目録レコード','catalog records');results.replaceChildren(...rows.slice(v2300Page*limit,(v2300Page+1)*limit).map(card));if(!rows.length)results.append(el('p','muted',L('没有匹配记录，可调整筛选或前往官方平台搜索。','該当する記録はありません。条件を変更するか公式サイトで探してください。','No matching records. Change filters or search the official site.')));
+ const rows=D.rows.filter(b=>v2300Matches(b,v2300Filters,state.favorites));const max=Math.max(1,Math.ceil(rows.length/limit));v2300Page=Math.min(max-1,Math.max(0,v2300Page));status.textContent=rows.length+' / '+D.rows.length+' '+L('教材目录记录','教材目録レコード','catalog records');results.replaceChildren(...rows.slice(v2300Page*limit,(v2300Page+1)*limit).map(card));if(!rows.length)results.append(el('p','muted',L('没有匹配记录，可调整筛选或前往官方平台搜索。','該当する記録はありません。条件を変更するか公式サイトで探してください。','No matching records. Change filters or search the official site.')),v15Btn(reset.textContent,()=>clear.click(),'secondary'));
  pages.replaceChildren();for(const [label,step,disabled] of [[L('上一页','前へ','Previous'),-1,v2300Page===0],[L('下一页','次へ','Next'),1,v2300Page>=max-1]]){const b=el('button','secondary',label);b.type='button';b.disabled=disabled;b.onclick=()=>{v2300Page+=step;draw();status.scrollIntoView({block:'start'});};pages.append(b);if(step===-1)pages.append(el('span','muted',(v2300Page+1)+' / '+max));}}
  function change(){
   v2300Page=0;

@@ -87,6 +87,7 @@ const SiteUI=(()=>{
     });
   }
   function finish(){
+    Seasons.mount();
     for(const star of document.querySelectorAll('#main [data-pages]:not([hidden]) [data-bookmark]'))syncStar(star);
 
     $('skip-link').onclick=e=>{
@@ -262,6 +263,13 @@ const SiteUI=(()=>{
       (next[Math.max(0,Math.min(i,next.length-1))]||$('saved-page').querySelector('input,button,a'))?.focus({preventScroll:true});
     }
     if(page==='search')$('search-page').onfavoriteschange?.();
+    if(on&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      for(const star of document.querySelectorAll('[data-bookmark]')){
+        if(star.dataset.bookmark===key&&star.offsetWidth)star.animate?.(
+          [{transform:'scale(1)'},{transform:'scale(1.18) rotate(-9deg)'},{transform:'scale(1)'}],
+          {duration:290,easing:'ease-out'});
+      }
+    }
     let note=$('saved-note');
     if(!note){
       note=el('div','saved-note');note.id='saved-note';note.setAttribute('role','status');

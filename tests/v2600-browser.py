@@ -131,7 +131,10 @@ def run(p):
             return q('.release-entry').filter(has=p.get_by_role('heading',name='v'+version,exact=True,include_hidden=True))
         current=q('.release-entry').first
         assert current.locator('h2').inner_text()=='v'+p.evaluate('LSJ_VERSION')
-        assert current.locator('.lsj-locale-list').count()==1
+        assert q('.release-entry .lsj-languages').count()==0
+        notes=by_version('1.29.0').locator('.release-notes')
+        assert notes.locator('h3').count()==5 and notes.locator('p').count()==5
+        assert 'Kling 4.5 Preview' in notes.inner_text()
         # Inspect earlier releases after opening their year groups.
         assert q('.release-entry:visible').count()==3
         q('.archive-controls button').click()
@@ -143,9 +146,7 @@ def run(p):
         assert latest.locator('a[href^="about/"]').count()==1
         latest=by_version('1.26.1')
         assert latest.locator('h2').inner_text()=='v1.26.1'
-        assert q('.lsj-locale-list').count()==1
-        coverage=current.locator('.lsj-locale-list').inner_text()
-        assert ['缅甸语','緬甸語','ミャンマー語','Burmese','미얀마어','Myanmar','မြန်မာ'][i] in coverage
+        assert q('.release-entry .lsj-locale-list').count()==0
         assert latest.locator('a[href="#how-to-use"]').count()==1
         latest=by_version('1.26.0')
         assert latest.locator('h2').inner_text()=='v1.26.0'
@@ -157,9 +158,14 @@ def run(p):
         assert q('.release-entry:visible').count()==2 and latest.is_visible() and by_version('1.28.0').is_visible()
         q('.archive-controls input').fill('1.25.0')
         assert not latest.is_visible()
+        coverage=None
         for route in ['schools','about']:
             go(p,route)
-            assert q('.lsj-locale-list').inner_text()==coverage
+            names=q('.lsj-locale-list').inner_text()
+            assert ['缅甸语','緬甸語','ミャンマー語','Burmese','미얀마어','Myanmar','မြန်မာ'][i] in names
+            if coverage is not None:
+                assert names==coverage
+            coverage=names
             geometry(p,(lang,route))
         go(p,'how-to-use')
         assert q('.usage-topic').count()==53

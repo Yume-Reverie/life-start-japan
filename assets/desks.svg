@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 284 118">
+<style>.page{display:none}.page:target{display:inline}.ink{fill:none;stroke:#22505a;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}</style>
+<circle cx="151" cy="75" r="72" fill="#ecca98" opacity=".52"/>
+<circle cx="215" cy="26" r="16" fill="#e8895c"/>
+<path fill="#55988e" opacity=".34" d="M14 108Q48 59 91 86T176 75Q215 50 267 108Z"/>
+<path fill="#fff9e9" d="M32 48q3-6 16-6 9-15 23-3 13-1 17 9zm140-16q4-5 13-5 11-11 19 0 9 0 13 5Z"/>
+<path class="ink" d="M40 108h225m-158 7h104M64 96Q67 71 53 63m12 22 11-12"/>
+<path fill="#408577" d="M63 78q-24-5-18-25 18 4 18 25m2 6q-2-19 18-22 2 17-18 22"/>
+<path fill="#b74c35" d="M49 86h30l-5 21H54Z"/>
+<rect x="187" y="95" width="59" height="12" rx="4" fill="#24555b"/><rect x="185" y="83" width="54" height="12" rx="4" fill="#d58741"/><path stroke="#fff4da" stroke-width="5" d="M196 101h49m-52-12h45"/>
+<g id="log" class="page">
+<rect x="96" y="29" width="76" height="78" rx="7" fill="#255462"/>
+<rect x="102" y="36" width="64" height="65" rx="3" fill="#fff7e5"/>
+<rect x="118" y="24" width="32" height="17" rx="4" fill="#d88445"/>
+<path class="ink" d="M114 57h38m-38 13h20m-20 13h17"/>
+<circle cx="174" cy="76" r="32" fill="#be5535"/><circle cx="174" cy="76" r="26" fill="#fff8dd"/>
+<path class="ink" d="M174 59v17l13 7"/><circle cx="174" cy="76" r="3" fill="#22505a"/>
+</g>
+<g id="calendar" class="page">
+<rect x="92" y="35" width="104" height="72" rx="7" fill="#28635f"/>
+<path fill="#fff9e9" d="M92 54h98v49H92z"/>
+<path stroke="#133e4a" stroke-width="6" stroke-linecap="round" d="M112 29v14m60-14v14"/>
+<path stroke="#599994" stroke-width="7" stroke-dasharray="9 11" d="M107 69h72m-72 16h40"/>
+<circle cx="182" cy="86" r="21" fill="#bf5638"/><path d="m172 86 7 7 13-15" stroke="#fff9e9" stroke-width="4" fill="none"/>
+</g>
+<g id="wallet" class="page">
+<rect x="93" y="44" width="100" height="62" rx="8" fill="#1b444d"/>
+<path fill="#438479" d="m93 61 84-36 11 42z"/><path fill="#f7e9c6" d="m93 65 88-26 6 23z"/>
+<rect x="93" y="57" width="102" height="50" rx="7" fill="#bd5339"/>
+<rect x="159" y="71" width="39" height="18" rx="6" fill="#823e30"/>
+<circle fill="#efbb5d" cx="169" cy="80" r="4"/>
+<circle cx="103" cy="85" r="22" fill="#edb04d"/><circle cx="103" cy="85" r="16" fill="#f7cf75"/>
+<path class="ink" d="m96 76 7 9 7-9m-7 9v10m-6-10h12m-12 5h12"/>
+</g>
+<g id="files" class="page">
+<path fill="#20525a" d="M88 106V42q0-7 7-7h34l12 12h51v59z"/>
+<rect fill="#db863b" x="113" y="35" width="70" height="60" rx="5" transform="rotate(8 145 75)"/>
+<path fill="#fff7e4" d="m103 36 65-9 9 65-65 9Z"/>
+<path stroke="#83ac9f" stroke-width="3" d="m115 47 39-5m-37 16 45-6"/>
+<path fill="#357a71" d="m88 107 12-43h105l-14 43z"/><path stroke="#f3e5c1" stroke-width="5" d="M132 78h31"/>
+</g>
+<g id="books" class="page">
+<path fill="#1b4e55" d="M95 29h22v78H95zM119 39h23v68h-23z"/>
+<path fill="#d36747" d="m144 39 20-7 24 68-21 7z"/><path fill="#56998d" d="M120 39h22v68h-22z"/>
+<path stroke="#fff1ca" stroke-width="4" d="M99 41h14m-14 50h14m11-37h14m-14 34h14m12-39 13-5m5 51 13-5"/>
+</g>
+</svg>

@@ -2,6 +2,7 @@
 // Shared by static discovery pages and interactive tools. Keys are source copy,
 // never DOM text or user input. Values are Korean, Vietnamese and Burmese.
 const TOPIC_COPY = {
+ "Kuaishou’s AI video tool. Use Kling 4.5 Preview to prototype 2D animation, test character motion and camera moves, and check visual continuity across shots.": ["콰이쇼우의 AI 동영상 생성 도구입니다. 2D 애니메이션 시안을 만들고 캐릭터의 동작과 카메라 움직임, 장면 간 그림체의 일관성을 확인할 수 있습니다.", "Công cụ tạo video AI của Kuaishou. Dùng để dựng thử hoạt hình 2D, thử chuyển động nhân vật và máy quay, kiểm tra sự nhất quán về nét vẽ giữa các cảnh.", "Kuaishou ၏ AI ဗီဒီယိုဖန်တီးရေး ကိရိယာဖြစ်သည်။ 2D ကာတွန်း နမူနာဖန်တီးရန်၊ ဇာတ်ကောင်နှင့် ကင်မရာလှုပ်ရှားမှုများကို စမ်းသပ်ရန်နှင့် အခန်းဆက်များ၏ ပုံဆွဲဟန် ကိုက်ညီမှုကို စစ်ဆေးရန် အသုံးပြုနိုင်သည်။"],
  " (first 500 pages only)":["(첫 500페이지만)","(Chỉ có 500 trang đầu tiên)","(ပထမဦးဆုံး 500 စာမျက်နှာများသာ)"],
  " undated":["날짜 없음","Không có ngày","နေ့စွဲမရှိ"],
  "#7119 coverage":["#7119 커버리지","#7119 cover","#7119 လွှမ်းခြုံ"],

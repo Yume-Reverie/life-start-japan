@@ -1,9 +1,10 @@
 'use strict';
 // Project information is separate from the study guides. Optional aggregate web analytics is configured only at publication.
 const PROJECT_PAGES=[['about','关于项目','プロジェクトについて'],['schools','学校及教育机构','学校関係者の方へ'],['privacy-policy','隐私说明','プライバシーについて'],['how-to-use','功能使用说明','使い方'],['disclaimer','免责声明','免責事項'],['feedback','意见反馈','ご意見・情報提供'],['releases','版本记录','更新履歴'],['install-app','安装应用与离线','アプリ・オフライン'],['site-health','网站状态','サイト・データ状況']];
-const LSJ_VERSION='1.28.3';
+const LSJ_VERSION='1.29.0';
 const RELEASES=[
-[LSJ_VERSION,'重绘和纸物语首页，更新生活导航与语言学习的 15 个分类图标，精简个人总览。统一栏目导航与页面标题。手机可展开栏目目录，搜索支持只看收藏，收藏可筛选、排序和撤销移除。返回时恢复阅读位置和常用筛选。','和紙テーマのトップ画と、生活ナビ・語学のアイコン15点を一新し、マイ生活の概要を整理しました。メニューと見出しを統一しました。スマホの一覧表示、お気に入りの絞り込みと並べ替え、削除の取り消しに対応。戻ると閲覧位置や主な検索条件が復元されます。'],
+[LSJ_VERSION,'和纸物语新增四季昼夜景色，按日本时间自动切换，也可手动选择。更新七种主题、专题插画和手机设置栏。教材馆增加学科快选与上次阅读记录入口，古诗文、教材文字和指南可调字号与阅读底色。','和紙テーマに四季と昼夜の風景を追加。日本時間で自動切り替え、手動選択も可能です。7つのテーマ、挿絵、スマホの設定欄を刷新。教科書の教科別検索と前回の記録、古典・教材・ガイド本文の文字サイズと背景色の調整に対応しました。'],
+['1.28.3','重绘和纸物语首页，更新生活导航与语言学习的 15 个分类图标，精简个人总览。统一栏目导航与页面标题。手机可展开栏目目录，搜索支持只看收藏，收藏可筛选、排序和撤销移除。返回时恢复阅读位置和常用筛选。','和紙テーマのトップ画と、生活ナビ・語学のアイコン15点を一新し、マイ生活の概要を整理しました。メニューと見出しを統一しました。スマホの一覧表示、お気に入りの絞り込みと並べ替え、削除の取り消しに対応。戻ると閲覧位置や主な検索条件が復元されます。'],
 ['1.28.2','手续助手增加 26 个可选事项，支持跨计划核对材料、按窗口筛选和出示日语卡片。中日对照扩至 100 组，另收录 100 条日语缩略语，新增每日一词、生词本与例句练习。手机生活导航简化为「来日准备」入口。','手続きナビに26項目を追加。持ち物の一括確認、窓口別の絞り込み、日本語カードに対応しました。日中比較100組と日本語の略語100件を収録し、今日の一語・単語帳・例文クイズを追加。スマホの来日準備リンクも整理しました。'],
 ['1.28.1','第一次来日本新增八阶段时间线、住宿费用对比和行李清单。修复手机生活导航图标，首页新增低频花雨开屏。','初来日の準備を8段階で案内。住居費の比較と持ち物リストを追加。スマホのナビアイコンを修正し、ホームに花のアニメーションを追加しました。'],
 ['1.28.0','智能手续办理助手支持初到日本、跨区搬家、区内搬家、毕业、入职与离职。可合并事项、核对材料并选择准备日。语言学习新增中日同形异义词和四字成语对照。','来日・転入・転居・卒業・就職・退職の手続きをまとめ、持ち物と準備日を管理できます。日中同形異義語と四字熟語の比較も追加しました。'],
@@ -174,14 +175,52 @@ function renderReleaseArchive(root){
  }
  const entries=RELEASES.map(([v,z,j,year=2026],i)=>{
   const item=el('section','release-entry');item.append(el('h2','','v'+v));
-  if(v==='1.28.3'){
+  if(v==='1.29.0'){
+   const body=el('div','v26-release release-notes');
+   const note=(heading,text)=>body.append(el('h3','',heading),el('p','',text));
+   note(L('四季与昼夜','四季と昼夜','Seasons and lighting','계절과 낮밤','Bốn mùa và ngày đêm','ရာသီနှင့် နေ့ည'),
+    L('和纸物语的首页会随节气换上春樱、夏日花火、秋枫和冬雪。日本时间早上 6 点切到白天，傍晚 6 点转入夜景。点头图右下角的山景按钮，可以预览并固定喜欢的季节和时段。自动模式下，元旦、儿童节和七夕还有特别景色。',
+      '和紙の物語のホームに、季節の移ろいを取り入れました。春は桜、夏は花火、秋は紅葉、冬は雪景色です。日本時間の朝6時に昼、夕方6時に夜へ切り替わります。右下の山のボタンで季節と時間帯を選べます。自動設定ではお正月、こどもの日、七夕の特別な風景も楽しめます。',
+      'The Washi home scene follows the seasons, with cherry blossoms, fireworks, maple leaves and snow. Day begins at 6 am and night at 6 pm in Japan. Use the mountain button at the bottom right to preview and keep a scene. Automatic seasons also include New Year, Children’s Day and Tanabata.',
+      '와시 홈 화면에 봄 벚꽃, 여름 불꽃놀이, 가을 단풍, 겨울 설경이 펼쳐집니다. 일본 시간 오전 6시와 오후 6시에 낮밤이 바뀝니다. 오른쪽 아래 산 버튼에서 계절과 시간을 고를 수 있습니다. 자동 모드에는 새해, 어린이날, 칠석 풍경도 있습니다.',
+      'Trang chủ Washi đổi từ hoa anh đào sang pháo hoa, lá đỏ và tuyết theo mùa. Cảnh ngày bắt đầu lúc 6 giờ và cảnh đêm lúc 18 giờ theo giờ Nhật. Nhấn biểu tượng núi ở góc dưới bên phải để xem trước và giữ cảnh bạn thích. Chế độ tự động có thêm cảnh năm mới, ngày Trẻ em và lễ Tanabata.',
+      'ဝါရှီ ပင်မစာမျက်နှာတွင် ရာသီအလိုက် ချယ်ရီပန်း၊ မီးရှူးမီးပန်း၊ မေပယ်ရွက်နီနှင့် နှင်းရှုခင်းတို့ ပြောင်းလဲသည်။ ဂျပန်စံတော်ချိန် နံနက် ၆ နာရီတွင် နေ့၊ ညနေ ၆ နာရီတွင် ည ဖြစ်သည်။ ညာဘက်အောက်ရှိ တောင်ပုံကို နှိပ်၍ ရာသီနှင့်အချိန် ရွေးနိုင်သည်။ အလိုအလျောက်စနစ်တွင် နှစ်သစ်ကူး၊ ကလေးများနေ့နှင့် တနာဘာတာအတွက် အထူးရှုခင်းရှိသည်။'));
+   note(L('我的生活','マイ生活','My Life','내 생활','Cuộc sống của tôi','ကျွန်ုပ်၏ဘဝ'),
+    L('电脑端左侧登记工时、查看明细，右侧按月份和时薪估算工资。手机端先显示登记表，再显示估算结果。在留到期日和更新准备清单、站内提醒和数据备份也分别成组。预算会区分未填金额、待计算的结余和实际的 ¥0。',
+      'パソコンでは左側に勤務の入力と履歴、右側に月別の給与試算を配置しました。スマホでは入力欄の下で試算できます。在留期限と更新準備、通知とバックアップもそれぞれ分けました。予算では未入力、未計算、0円を区別して表示します。',
+      'On a computer, log shifts and review past entries on the left. Choose a month and hourly rate on the right to estimate pay. On phones, estimates follow the entry form. Renewal steps are separate from expiry dates, and backups from reminders. The budget distinguishes missing inputs and pending balances from ¥0.',
+      'PC에서는 왼쪽에서 근무 시간을 기록하고 내역을 봅니다. 오른쪽에서 월과 시급을 선택해 급여를 계산합니다. 휴대폰에서는 입력란 아래에 결과가 나옵니다. 체류 기한과 갱신 준비, 알림과 백업을 구분하고 예산에서 미입력, 계산 전, 0엔을 구별했습니다.',
+      'Trên máy tính, ghi giờ làm và xem lịch sử bên trái, chọn tháng và lương theo giờ để ước tính thu nhập bên phải. Trên điện thoại, phần tính lương nằm dưới biểu mẫu. Hạn cư trú tách khỏi việc gia hạn, nhắc việc tách khỏi sao lưu. Ngân sách phân biệt chưa nhập, chưa tính và 0 yên.',
+      'ကွန်ပျူတာတွင် ဘယ်ဘက်၌ အလုပ်ချိန်မှတ်ပြီး မှတ်တမ်းကြည့်နိုင်သည်။ ညာဘက်၌ လနှင့် တစ်နာရီလုပ်ခကို ရွေး၍ လစာခန့်မှန်းနိုင်သည်။ ဖုန်းတွင် ထည့်သွင်းသည့်နေရာအောက်၌ လစာပြသည်။ နေထိုင်ခွင့်သက်တမ်းနှင့် သက်တမ်းတိုးပြင်ဆင်မှု၊ သတိပေးချက်နှင့် အရန်သိမ်းမှုကို ခွဲထားသည်။ ငွေစာရင်းတွင် မဖြည့်ရသေး၊ မတွက်ရသေးနှင့် သုညကို ခွဲပြသည်။'));
+   note(L('教材图书馆与阅读','教科書と読書設定','Library and reading','교과서와 읽기 설정','Thư viện và cài đặt đọc','စာကြည့်တိုက်နှင့် စာဖတ်ခြင်း'),
+    L('查找中国教科书时，可以先选语文、数学或英语，再按年级、册次和出版社筛选。保存「阅读中」的页码后，可从目录回到上次的记录。古诗文、指南和站内教材正文可调整字号，选择暖纸、夜读或跟随昼夜。外站和 PDF 原页保持原样。',
+      '中国教科書は国語・数学・英語を選び、学年、巻、出版社で絞り込めます。読書中のページを記録すると、目録から直近の記録に戻れます。古典、ガイド、サイト内の教材本文は文字の大きさと紙面の色を変更できます。外部サイトとPDF原本には反映されません。',
+      'Start with Chinese, math or English, then narrow the textbook catalog by grade, volume and publisher. Save a page as Reading to reopen the latest record from the catalog. Change text size and paper color for literature, guides and on-site textbook text. External readers and original PDF pages keep their own layout.',
+      '중국 교과서를 국어·수학·영어로 고른 뒤 학년, 권, 출판사로 좁힐 수 있습니다. 읽는 중인 쪽을 기록하면 목록에서 최근 기록을 다시 열 수 있습니다. 고전, 안내문, 사이트 내 교재 본문의 글자 크기와 배경색을 조정할 수 있습니다. 외부 사이트와 PDF 원본은 그대로입니다.',
+      'Chọn Ngữ văn, Toán hoặc Tiếng Anh rồi lọc theo lớp, tập và nhà xuất bản. Lưu số trang đang đọc để mở lại bản ghi gần nhất từ danh mục. Có thể đổi cỡ chữ và màu nền của văn học, hướng dẫn và nội dung sách trên trang. Trình đọc bên ngoài và bản PDF gốc giữ nguyên.',
+      'တရုတ်စာ၊ သင်္ချာ သို့မဟုတ် အင်္ဂလိပ်စာကို ရွေးပြီး အတန်း၊ အတွဲနှင့် ထုတ်ဝေသူအလိုက် ရှာနိုင်သည်။ ဖတ်နေသည့် စာမျက်နှာကို မှတ်ထားပါက စာရင်းမှ နောက်ဆုံးမှတ်တမ်းကို ပြန်ဖွင့်နိုင်သည်။ စာပေ၊ လမ်းညွှန်နှင့် ဝဘ်ဆိုက်ရှိ သင်ရိုးစာသား၏ အရွယ်နှင့် နောက်ခံအရောင်ကို ပြင်နိုင်သည်။ ပြင်ပစာမျက်နှာနှင့် မူရင်း PDF မပြောင်းပါ။'));
+   note(L('主题与排版','テーマと表示','Themes and layout','테마와 화면','Chủ đề và bố cục','အပြင်အဆင်နှင့် စာလုံးပုံစံ'),
+    L('七种主题分别调整了头图、字体与卡片边框，手机顶部的注音、主题和配色设置更紧凑。版本号、日期和金额使用等高数字，便于逐行比较。',
+      '7つのテーマごとに挿絵、書体、カードの枠を整えました。スマホ上部のふりがな・テーマ・配色設定をコンパクトにし、バージョン番号や日付、金額の数字の高さを揃えました。',
+      'Each of the seven themes has its own artwork, typography and card styling. Mobile reading aids and appearance controls take less room. Version numbers, dates and amounts now share a consistent baseline.',
+      '일곱 테마의 삽화, 글꼴, 카드 테두리를 다듬었습니다. 휴대폰 상단의 후리가나와 테마, 색상 설정을 줄이고 버전, 날짜, 금액의 숫자 높이를 맞췄습니다.',
+      'Bảy chủ đề có minh họa, kiểu chữ và viền thẻ riêng. Cài đặt cách đọc, chủ đề và màu sắc trên điện thoại gọn hơn. Chữ số trong phiên bản, ngày và số tiền đã được căn đều.',
+      'အပြင်အဆင် ၇ မျိုးအတွက် ပုံ၊ စာလုံးနှင့် ကတ်ဘောင်များကို ပြင်ထားသည်။ ဖုန်းတွင် အသံထွက်နှင့် အရောင်ဆက်တင်များ နေရာယူမှု လျှော့ထားသည်။ ဗားရှင်း၊ ရက်စွဲနှင့် ငွေပမာဏ ဂဏန်းများကို အမြင့်တူညှိထားသည်။'));
+   note('Kling 4.5 Preview',L('「实用资源」的 AI 助手分类新增可灵 AI。搜索「可灵4.5」或「二维动画」即可找到官方入口，查看动画样片、角色动作和运镜方面的用途。',
+     '便利なリソースのAIアシスタントにKling AIを追加しました。「クリング」や「2Dアニメ」で検索すると、アニメの試作や動きの確認に使える公式サイトが見つかります。',
+     'Find Kling AI under AI assistants in Resources. Search for “Kling AI” or “2D animation” to find the official site and ideas for testing character and camera motion.',
+     '유용한 자료의 AI 도우미에 Kling AI를 추가했습니다. Kling AI 또는 2D 애니메이션을 검색하면 공식 사이트와 동작 및 카메라 연출 예시를 찾을 수 있습니다.',
+     'Đã thêm Kling AI vào nhóm trợ lý AI. Tìm “Kling AI” hoặc “hoạt hình 2D” để xem liên kết chính thức và gợi ý thử chuyển động nhân vật, máy quay.',
+     'AI အကူများတွင် Kling AI ကို ထည့်ထားသည်။ Kling AI သို့မဟုတ် 2D ကာတွန်းကို ရှာ၍ ဇာတ်ကောင်နှင့် ကင်မရာလှုပ်ရှားမှု စမ်းသပ်ပုံနှင့် တရားဝင် လင့်ခ်ကို ကြည့်နိုင်သည်။'));
+   item.append(body);
+  }else if(v==='1.28.3'){
    const body=el('div','v26-release');
    body.append(el('p','',L(z,j,
     'A new landscape for the Washi home page, 15 illustrations for life and language topics, and a simpler personal overview. Consistent navigation and headings, a mobile section menu, filters and sorting for favorites, and undo after removal. Going back restores the reading position and common filters.',
     '와시 테마의 홈 그림과 생활 안내 및 언어 학습 아이콘 15개를 새로 그렸고, 내 생활 요약을 정리했습니다. 탐색 메뉴와 제목을 통일했습니다. 모바일에서 메뉴를 펼치고 즐겨찾기를 검색하거나 정렬할 수 있습니다. 삭제 취소와 뒤로 가기 시 위치 및 주요 필터 복원을 지원합니다.',
     'Trang chủ chủ đề Washi có tranh phong cảnh mới, 15 biểu tượng mới cho các mục đời sống và ngôn ngữ, cùng trang tổng quan cá nhân gọn hơn. Thống nhất menu và tiêu đề. Mở danh mục trên điện thoại, lọc và sắp xếp mục yêu thích, hoàn tác khi xóa. Quay lại để khôi phục vị trí đọc và các bộ lọc chính.',
     'Washi ပင်မစာမျက်နှာရှိ ရှုခင်းပုံနှင့် နေထိုင်မှု၊ ဘာသာစကား ကဏ္ဍများရှိ အိုင်ကွန် ၁၅ ခုကို အသစ်ရေးဆွဲပြီး ကိုယ်ပိုင်အနှစ်ချုပ်ကို ရှင်းလင်းအောင် ပြင်ထားသည်။ မီနူးနှင့် ခေါင်းစဉ်ပုံစံကို ညှိထားသည်။ ဖုန်းတွင် မီနူးဖွင့်နိုင်ပြီး အကြိုက်များကို စစ်ထုတ်ခြင်း၊ စီခြင်း၊ ဖယ်ရှားမှု ပြန်လုပ်ခြင်းတို့ ပြုနိုင်သည်။ နောက်သို့ပြန်လျှင် ဖတ်နေရာနှင့် စစ်ထုတ်မှုများကို ပြန်ရသည်။')),
-    v15A('favorites',v1700L('favorites')+' →'),v15A('search',v1401L('search')+' →'),languageCoverage());
+    v15A('favorites',v1700L('favorites')+' →'),v15A('search',v1401L('search')+' →'));
    item.append(body);
   }else if(v==='1.28.2'){
    const body=el('div','v26-release');

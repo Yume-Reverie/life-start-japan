@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 124">
+<style>svg>g{display:none}g:target{display:inline}</style>
+<defs>
+ <g id="book"><rect width="18" height="64" rx="3"/><path stroke="#ffefd3" stroke-width="2" d="M3 6h12M3 10h12M3 55h12"/><rect x="6" y="18" width="6" height="20" rx="2" fill="#fce9c8"/></g>
+ <g id="shelf"><use href="#book" x="4" y="6" fill="#e67042"/><use href="#book" x="23" y="6" fill="#e8ab59"/><use href="#book" x="43" y="6" fill="#32767a"/><use href="#book" fill="#dfa481" transform="translate(77 4) rotate(14)"/></g>
+ <path id="page" d="M0 0Q24-18 74-12L88 34Q40 22 0 43" fill="#fff5df"/>
+ <g id="lamp"><path fill="none" stroke="#e2b270" stroke-width="4" d="M36 85 55 36 16 8 3 22"/><circle cx="55" cy="36" r="5" fill="#ffebba"/><circle cy="31" r="10" fill="#ffdc99"/><path d="M-23 30Q-21-3 11 12L20 30Z" fill="#df5733"/><path d="M12 87Q22 72 39 77L58 87Z" fill="#edb366"/></g>
+ <g id="pencil"><path fill="#ebb754" d="M0 0h10v64H0z"/><path fill="#e75e36" d="M0 0h10v11H0z"/><path fill="#ffeace" d="M0 64h10l-5 12z"/><path fill="#173145" d="M3 71h4l-2 5Z"/></g>
+</defs>
+<g id="library">
+ <circle cx="177" cy="82" r="72" fill="#ffecc1" opacity=".12"/>
+ <path fill="#ffda94" opacity=".65" d="M22 113h280v4H22z"/>
+ <use href="#shelf" x="46" y="43"/><use href="#lamp" x="225" y="26"/>
+ <path fill="#ffd28a" opacity=".15" d="M201 54h45l32 59H99Z"/>
+ <path fill="#122d37" d="M85 108l21-36h140l27 36-78 5h-32Z"/>
+ <path fill="#d89f5c" d="M91 104l17-37 70 9 69-8 14 36-82 8Z"/>
+ <use href="#page" transform="translate(178 68) scale(-.95 1)"/><use href="#page" transform="translate(178 68) scale(.95 1)"/>
+ <path stroke="#bd8962" stroke-width="1.8" fill="none" d="M178 68v42M111 68q29-4 57 6m-60 1q30-4 60 6m-63 1q32-4 63 6m20-14q25-11 54-6m-54 13q25-10 56-6m-56 13q25-10 58-6"/>
+ <path fill="#d84729" d="M205 65l10-2 9 47-6-3-5 6Z"/>
+ <path stroke="#fff1cf" stroke-width="2" d="M135 32h15m-7-7v14m25-22h10m-5-5v10"/>
+</g>
+<g id="tools">
+ <circle cx="183" cy="68" r="55" fill="#ffd99c"/><use href="#pencil" transform="translate(85 44) rotate(-24)"/>
+ <path fill="#eee3c5" d="M60 111 128 53l53 58zm36-12h47l-16-20z" fill-rule="evenodd"/>
+ <g transform="translate(166 20) rotate(9 38 47)"><rect width="76" height="94" rx="9" fill="#ef774d"/><rect x="9" y="9" width="58" height="23" rx="3" fill="#184054"/><path d="M45 23h13" stroke="#9adac7" stroke-width="4"/>
+ <path stroke="#fff0cb" stroke-width="10" stroke-dasharray="11 5" d="M10 46h58M10 62h58M10 78h58"/></g>
+ <circle cx="256" cy="91" r="24" fill="#ffc253" stroke="#e09140" stroke-width="3"/><path stroke="#9d4823" stroke-width="3" fill="none" d="m246 78 10 12 10-12m-10 12v15m-11-14h22m-22 6h22"/>
+</g>
+<g id="guide">
+ <circle cx="201" cy="63" r="53" fill="#ffc777"/>
+ <path d="M32 110 98 47l46 31 48-59 96 91" fill="#7eb6a8"/><path d="m157 62 35-43 39 42-28-12-7 9-11-14Z" fill="#fff4d9"/>
+ <path d="M23 113Q117 44 209 100L290 68 314 113" fill="#32867a"/><path d="M116 113Q152 99 137 95T180 85Q154 89 157 95T161 113" fill="#f8d896"/>
+ <path stroke="#713b2c" stroke-width="7" d="M99 19v95"/><path fill="#fef1cc" d="M65 29h75l14 10-14 10H65Z"/><path fill="#db5f39" d="M123 54H58L44 65l14 10h65Z"/>
+ <path fill="#cf452c" d="M247 91Q193 28 247 21Q301 27 247 91"/><circle cx="247" cy="45" r="12" fill="#ffebbc"/>
+</g>
+<g id="knowledge">
+ <circle cx="177" cy="67" r="55" fill="#ffd390"/>
+ <use href="#shelf" x="55" y="39"/><use href="#shelf" x="142" y="39"/>
+ <path d="M33 111h260" stroke="#ffdda6" stroke-width="6"/>
+ <circle cx="221" cy="57" r="37" stroke="#ec784a" stroke-width="8" fill="#d8eeec" fill-opacity=".86"/>
+ <path d="m248 83 29 26" stroke="#183442" stroke-width="14" stroke-linecap="round"/><path d="M197 54q2-18 22-19" stroke="#fff" stroke-width="5" fill="none"/>
+</g>
+</svg>
