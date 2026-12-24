@@ -529,15 +529,16 @@ body header .brand small{letter-spacing:.065em}
 :root[data-theme=aurora] #main .v27-shortcut :is(.v27-icon,.v27-chevron){color:var(--ds-accent)!important}
 :root[data-theme=aurora] #main .lc-next .v15-link rt{color:inherit!important}
 #main #v15-page .overview-services .pp-mini{border-radius:0!important}
-/* Compact labels stay in a single text flow when furigana splits a word. */
-#main #home-links .v141-hub .category-label{flex:1;min-width:0;text-align:start}
-#main #home-links .v141-hub .v141-other-title .category-label{flex:0 1 auto}
-#main #home-links .v141-category-title .v27-icon,
+/* Decorative marks sit outside the link's text and ruby layout. */
+#main #home-links .v141-core-card>.v27-icon{
+  position:absolute;inset-inline-start:12px;top:15px;pointer-events:none
+}
+#main #home-links .v141-core-card>.v27-icon,
 #main #v15-page #v2330-overview .v15-metric .v27-icon{
   width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;
   stroke-linejoin:round;stroke-linecap:round;flex:none;color:var(--ui-ink)
 }
-#main #home-links .v141-core-card .v141-category-title{gap:10px}
+#main #home-links .v141-hub .v141-core-card .v141-category-title{padding-inline-start:42px!important}
 #main #home-links .v141-hub a small{
   min-width:2em;padding:2px 4px;text-align:center;background:var(--ds-soft);
   color:var(--ds-muted);border-radius:6px;line-height:1.5
@@ -568,12 +569,13 @@ body header .brand small{letter-spacing:.065em}
   max-width:48%;overflow-wrap:anywhere;white-space:normal;line-height:1.5;font-weight:550
 }
 @media(max-width:600px){
-  #main #home-links .v141-hub .v141-core-card .v141-category-title{gap:5px}
-  #main #home-links .v141-category-title .v27-icon{width:16px;height:16px}
+  #main #home-links .v141-hub .v141-core-card .v141-category-title{padding-inline-start:30px!important}
+  #main #home-links .v141-core-card>.v27-icon{inset-inline-start:8px;top:17px;width:16px;height:16px}
   #main #v15-page #v2330-overview .v15-metric .v27-icon{width:16px;height:16px}
   #main #tools-content .tool-fields{gap:12px;padding:10px}
   #main #tools-content .tool-input-wrap input[type=number]+small{min-width:2em;padding-inline:5px}
 }
 @media(max-width:380px){
-  #main #home-links .v141-category-title .v27-icon{display:none}
+  #main #home-links .v141-core-card>.v27-icon{display:none}
+  #main #home-links .v141-hub .v141-core-card .v141-category-title{padding-inline-start:9px!important}
 }
