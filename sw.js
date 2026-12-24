@@ -1,6 +1,6 @@
 /* LifeStart Japan: app shell cached atomically, optional datasets cached separately. */
-const VERSION='1.28.1';
-const BUILD='85af67518e8265aa';
+const VERSION='1.28.2';
+const BUILD='31fd9c9533c06892';
 const ROOT=new URL(self.registration.scope), PREFIX='lsj:'+ROOT.pathname+':', SHELL=PREFIX+'shell-'+VERSION+'-'+BUILD, DATA=PREFIX+'data';
 const url=p=>new URL(p,ROOT).href;
 const DATA_PATH=/^assets\/(?:postal|han|han-extra|han-baxter|pdf-reader|oer)\//;
@@ -34,7 +34,7 @@ self.addEventListener('message',e=>{if(e.data?.type==='SKIP_WAITING')self.skipWa
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==ROOT.origin||!u.pathname.startsWith(ROOT.pathname))return;const p=u.pathname.slice(ROOT.pathname.length);if(r.mode==='navigate'&&(p===''||p==='index.html')){e.respondWith((async()=>{const net=ROOT.pathname==='/life-start-japan/'?await legacyNavigation(r):null;if(net?.type==='opaqueredirect'||(net&&net.status>=300&&net.status<400&&net.headers.has('Location')))return net;const cached=await (await caches.open(SHELL)).match(url('index.html'));return cached||net||fetch(r);})());return;}
  if(p==='version.json'||p==='offline-catalog.json'||p==='health.json'||p==='quality.json'){e.respondWith((async()=>{try{return await fetch(r,{cache:'no-cache'});}catch{return Response.error();}})());return;}
  // Only known, versioned static bundles are cached on first use. Private inputs never enter these URLs.
- if(['v2100-poems.js','v2300-textbooks.js','v2500-verses.js','v2500-readings.js','v2600-data.js','v2700-data.js'].includes(p)&&/^\?v=[a-f0-9]{16}$/.test(u.search)){
+ if(['v2100-poems.js','v2300-textbooks.js','v2500-verses.js','v2500-readings.js','v2600-data.js','v2700-data.js','v2820-vocabulary.js'].includes(p)&&/^\?v=[a-f0-9]{16}$/.test(u.search)){
   e.respondWith((async()=>{
    const cache=await caches.open(SHELL);
    const hit=await cache.match(r);

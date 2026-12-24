@@ -19,6 +19,11 @@ const V27Plan=(()=>{
     leaving:['endDate','nextActivity','insurance','status'],
     arrival:['arrivalDate','status','insurance']
   };
+  for(const [key,steps] of Object.entries(ProcedurePlan.extra)){
+    scenarios[key]=V26Index.rows.find(r=>r.id===key).title.join('|');
+    routes[key]=steps;
+    fields[key]=['reviewDate'];
+  }
   function area(pref,city){
     const exact=V27Index.rows.find(r=>r.pref===pref&&r.city===city);
     if(exact||!city||!/^.+市.+区$/.test(city)||!Object.hasOwn(V17_CITY_HOME,pref+'|'+city))return exact;

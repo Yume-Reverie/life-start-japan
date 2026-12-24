@@ -153,9 +153,9 @@ def check(p):
         ev('v15State.plans=[];v15Save()')
         p.goto(url+lang+'#word-contrast')
         q('.wc-entry').first.wait_for()
-        assert q('.wc-entry').count()==16
+        assert q('.wc-entry').count()==16 and ev('WordContrast.count')==100
         q('.wc-bar select').select_option('2')
-        assert q('.wc-entry').count()==4
+        assert q('.wc-entry').count()==12
         geometry((lang,'idioms'))
         search=q('.wc-bar input')
         for query in ['一刀兩斷','yidaoliangduan','イットウリョウダン']:
@@ -170,6 +170,74 @@ def check(p):
         assert q('.wc-entry').first.locator('strong').first.text_content()=='勉强'
     print('Seven locale/theme pairs at 320px, idiom filtering, kana, pinyin and script matching passed')
 
+def combined(p):
+    q, ev = p.locator, p.evaluate
+    p.set_viewport_size({'width': 390, 'height': 844})
+    p.goto(url+'zh-CN#life-journey')
+    entry=q('.v1700-head a[href="#arrival-prep"]')
+    assert entry.inner_text().startswith('来日准备') and 44 <= entry.bounding_box()['height'] < 55
+    entry.click()
+    q('.ap-head').wait_for()
+    p.goto(url+'zh-CN#procedure-planner')
+    q('.pp-choices').wait_for()
+    assert q('.pp-topic').count()==7 and q('.pp-topic input').count()==26
+    assert ev("""()=>{
+      const [old]=ProcedurePlan.normalize([{id:'pl00000',scenes:['moving']}]);
+      const personal={...v15State,plans:[old]};delete personal.contrast;
+      const backup={format:'LifeStart Japan backup',version:2,personal,site:{done:[]},notebook:[],reading:LifeCenter.readingBackup()};
+      return !('reviewDate' in old.answers) && LifeData.validateImport(backup).plans.length===1;
+    }""")
+    q('[name=scenarioPreset]').select_option('schoolchange student')
+    q('.pp-drawer summary').first.click()
+    assert q('[value=schoolchange]').first.is_checked()
+    for k in ['copy','change','renew','permission','student']:
+        option=q('.pp-topic input[value='+k+']')
+        option.evaluate('x=>x.closest("details").open=true')
+        option.check()
+    q('.pp .primary').click()
+    q('[name=reviewDate]').fill('2091-02-13')
+    q('.pp .primary').click()
+    assert q('[data-step=student]').count()==1
+    assert '2091-02-13' in q('[data-step=renew] time').inner_text()
+    tabs=q('.pp-tabs button')
+    tabs.nth(2).click()
+    q('.pp-counter summary').first.click()
+    assert q('.pp-counter blockquote:visible').first.inner_text()
+    tabs.nth(1).click()
+    count=q('.pp-pack:visible').count()
+    q('.pp-panel select').select_option(index=1)
+    assert 0<q('.pp-pack:visible').count()<count
+    q('.pp-body>.pp-row button').first.click()
+    q('.pp-body>button').click()
+    q('.pp-material input').first.check()
+    assert ev('v15State.plans[0].packed.length===1')
+    p.goto(url+'zh-CN#word-contrast')
+    q('.wc .pp-tabs button').last.click()
+    assert q('.wc-abbr').count()==100
+    q('.wc-bar input').fill('スマホ')
+    assert '智能手机' in q('.wc-abbr').inner_text()
+    q('.wc .pp-tabs button').first.click()
+    q('.wc-more').click()
+    assert q('.wc-entry').count()==32
+    q('.wc-bar input').fill('大家')
+    assert '房东' in q('.wc-sides').first.inner_text()
+    q('.wc-tip summary').first.click()
+    assert 'みんな' in q('.wc-tip').first.inner_text()
+    q('.wc-actions button').first.click()
+    p.reload()
+    q('.wc-controls button').nth(1).click()
+    assert q('.wc-entry').count()==1
+    assert ev("""()=>LifeData.validateImport({format:'LifeStart Japan backup',version:2,
+        personal:structuredClone(v15State),site:{done:[]},notebook:[],reading:LifeCenter.readingBackup()}).contrast[0]==='大家'""")
+    q('.wc-controls button').last.click()
+    q('.wc-question button').first.click()
+    q('.wc-result .primary').click()
+    q('.wc-controls button').last.click()
+    q('.wc-actions a').first.click()
+    p.wait_for_function("()=>hanMem.char==='大家'")
+    print('Arrival link, 26 topics, old backup, office filters, Japanese cards, saved words and practice passed')
+
+
 try:
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_EXECUTABLE'))
@@ -177,6 +245,7 @@ try:
         errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
         check(page)
+        combined(page)
         browser.close()
         assert not errors,errors
 finally:

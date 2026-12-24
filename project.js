@@ -1,9 +1,10 @@
 'use strict';
 // Project information is separate from the study guides. Optional aggregate web analytics is configured only at publication.
 const PROJECT_PAGES=[['about','关于项目','プロジェクトについて'],['schools','学校及教育机构','学校関係者の方へ'],['privacy-policy','隐私说明','プライバシーについて'],['how-to-use','功能使用说明','使い方'],['disclaimer','免责声明','免責事項'],['feedback','意见反馈','ご意見・情報提供'],['releases','版本记录','更新履歴'],['install-app','安装应用与离线','アプリ・オフライン'],['site-health','网站状态','サイト・データ状況']];
-const LSJ_VERSION='1.28.1';
+const LSJ_VERSION='1.28.2';
 const RELEASES=[
-[LSJ_VERSION,'第一次来日本新增八阶段时间线、住宿费用对比和行李清单。修复手机生活导航图标，首页新增低频花雨开屏。','初来日の準備を8段階で案内。住居費の比較と持ち物リストを追加。スマホのナビアイコンを修正し、ホームに花のアニメーションを追加しました。'],
+[LSJ_VERSION,'手续助手增加 26 个可选事项，支持跨计划核对材料、按窗口筛选和出示日语卡片。中日对照扩至 100 组，另收录 100 条日语缩略语，新增每日一词、生词本与例句练习。手机生活导航简化为「来日准备」入口。','手続きナビに26項目を追加。持ち物の一括確認、窓口別の絞り込み、日本語カードに対応しました。日中比較100組と日本語の略語100件を収録し、今日の一語・単語帳・例文クイズを追加。スマホの来日準備リンクも整理しました。'],
+['1.28.1','第一次来日本新增八阶段时间线、住宿费用对比和行李清单。修复手机生活导航图标，首页新增低频花雨开屏。','初来日の準備を8段階で案内。住居費の比較と持ち物リストを追加。スマホのナビアイコンを修正し、ホームに花のアニメーションを追加しました。'],
 ['1.28.0','智能手续办理助手支持初到日本、跨区搬家、区内搬家、毕业、入职与离职。可合并事项、核对材料并选择准备日。语言学习新增中日同形异义词和四字成语对照。','来日・転入・転居・卒業・就職・退職の手続きをまとめ、持ち物と準備日を管理できます。日中同形異義語と四字熟語の比較も追加しました。'],
 ['1.27.2','首页轮换五句标语和 45 组古典、近现代诗句。按四季、节气和节日选诗，标明作者和篇名，译文可切换到原文。快速生活诊断和日程中心已移至日本生活导航。','ホームに5つの見出しと古典・近現代の詩句45組を用意しました。季節・二十四節気・行事に合わせて選び、作者と作品名を表示します。訳文は原文と切り替えられます。3問の生活ナビとカレンダーは日本の生活ナビへ移動しました。'],
 ['1.27.1','首页轮换两句标语，新增 36 组七语原创短诗，含四季与节日限定，可手动换句。生活场景可查看已选事项数，知识库可按六类主题筛选。更新生活指南、路线图和诊断页，修复生活权益的专题错位。地区手续和日程分区展示，更新实用工具目录和姓名读音界面，汉字读音反查默认展开。下一步将完善智能手续办理助手。','ホームに2つのキャッチコピーと、季節や行事に合わせた全36編のオリジナル短詩を7言語で用意しました。ボタンで別の詩を読めます。生活シーンで選択した件数を表示し、生活ナレッジを6分野で絞り込めるようにしました。ガイド、ロードマップ、診断を見直し、生活と権利の項目のずれを修正しました。地域の手続きと予定を分け、ツール一覧と氏名の読み方の画面を改善しました。漢字の読みからの逆引きは最初から表示されます。次回は手続きナビを拡充します。'],
@@ -172,9 +173,18 @@ function renderReleaseArchive(root){
  }
  const entries=RELEASES.map(([v,z,j,year=2026],i)=>{
   const item=el('section','release-entry');item.append(el('h2','','v'+v));
-  if(v==='1.28.1'){
+  if(v==='1.28.2'){
    const body=el('div','v26-release');
-   body.append(el('p','',L(z,j,'Plan your first arrival in eight stages, compare housing costs and pack for the season. Fixed the mobile navigation icon and added an occasional floral welcome.','8단계 입국 준비, 주거비 비교와 짐 목록을 추가했습니다. 모바일 아이콘을 수정하고 가끔 꽃 애니메이션을 표시합니다.','Chuẩn bị theo 8 giai đoạn, so sánh chi phí chỗ ở và soạn hành lý. Sửa biểu tượng di động và thêm màn hoa chào đón không thường xuyên.','ပြင်ဆင်မှု ၈ ဆင့်၊ နေစရိတ်နှိုင်းယှဉ်မှုနှင့် အထုပ်စာရင်း ထည့်ထားသည်။ ဖုန်းမီနူးပုံ ပြင်ပြီး ရံဖန်ရံခါ ပန်းအဖွင့်ပြသသည်။')),el('p','',L('新增 32 个日本汉字的普通话拟音（草案），首页增选中日英诗句各三组。','日本漢字32字の普通話の提案音（草案）と日中英の詩句各3編を追加。','Added draft Mandarin readings for 32 kanji and nine verses in Chinese, Japanese and English.','일본 한자 32자의 중국어 제안음(초안)과 중·일·영 시구 각 3편을 추가했습니다.','Thêm âm Quan thoại dự thảo cho 32 chữ và 9 câu thơ Trung, Nhật, Anh.','ခန်းဂျီး ၃၂ လုံးအတွက် တရုတ်အသံမူကြမ်းနှင့် တရုတ်၊ ဂျပန်၊ အင်္ဂလိပ် ကဗျာ ၉ ပုဒ် ထည့်ထားသည်။')),Arrival.link(),v15Tool('han',JapanReadings.title()+' →'),languageCoverage());
+   body.append(el('p','',L(z,j,
+    'Added 26 procedure topics, shared checklists, office filters and Japanese counter cards. Look up 100 Japanese abbreviations, compare 100 word pairs, save words and practice with examples. Simplified the mobile arrival link.',
+    '절차 26개, 준비물 통합 보기, 창구 필터와 일본어 카드를 추가했습니다. 일본어 약어 100개와 중일 단어 100쌍, 오늘의 단어, 단어장, 예문 연습을 제공하고 모바일 입국 준비 링크를 간소화했습니다.',
+    'Thêm 26 mục thủ tục, danh sách hồ sơ chung, bộ lọc theo quầy và thẻ tiếng Nhật. Tra 100 từ viết tắt tiếng Nhật, so sánh 100 cặp từ, lưu từ và luyện ví dụ. Rút gọn liên kết chuẩn bị đến Nhật trên điện thoại.',
+    'လုပ်ငန်းစဉ် ၂၆ ခု၊ ပေါင်းစည်းစာရင်း၊ ကောင်တာအလိုက် စစ်ထုတ်မှုနှင့် ဂျပန်စာကတ် ထည့်ထားသည်။ ဂျပန်အတိုကောက် ၁၀၀ ရှာနိုင်သည်။ စကားလုံးအတွဲ ၁၀၀ ကို နှိုင်းယှဉ်၊ သိမ်းပြီး လေ့ကျင့်နိုင်သည်။ ဖုန်းပေါ်ရှိ ခရီးပြင်ဆင်ရန် လင့်ခ်ကို တိုစေသည်။')),
+    ...['procedure-planner','word-contrast'].map(id=>v15A(id,V28.t(id)+' →')),languageCoverage());
+   item.append(body);
+  }else if(v==='1.28.1'){
+   const body=el('div','v26-release');
+   body.append(el('p','',L(z,j,'Plan your first arrival in eight stages, compare housing costs and pack for the season. Fixed the mobile navigation icon and added an occasional floral welcome.','8단계 입국 준비, 주거비 비교와 짐 목록을 추가했습니다. 모바일 아이콘을 수정하고 가끔 꽃 애니메이션을 표시합니다.','Chuẩn bị theo 8 giai đoạn, so sánh chi phí chỗ ở và soạn hành lý. Sửa biểu tượng di động và thêm màn hoa chào đón không thường xuyên.','ပြင်ဆင်မှု ၈ ဆင့်၊ နေစရိတ်နှိုင်းယှဉ်မှုနှင့် အထုပ်စာရင်း ထည့်ထားသည်။ ဖုန်းမီနူးပုံ ပြင်ပြီး ရံဖန်ရံခါ ပန်းအဖွင့်ပြသသည်။')),el('p','',L('新增 32 个日本汉字的普通话拟音（草案），首页增选中日英诗句各三组。','日本漢字32字の普通話の提案音（草案）と日中英の詩句各3編を追加。','Added draft Mandarin readings for 32 kanji and nine verses in Chinese, Japanese and English.','일본 한자 32자의 중국어 제안음(초안)과 중·일·영 시구 각 3편을 추가했습니다.','Thêm âm Quan thoại dự thảo cho 32 chữ và 9 câu thơ Trung, Nhật, Anh.','ခန်းဂျီး ၃၂ လုံးအတွက် တရုတ်အသံမူကြမ်းနှင့် တရုတ်၊ ဂျပန်၊ အင်္ဂလိပ် ကဗျာ ၉ ပုဒ် ထည့်ထားသည်။')),Arrival.link(),v15Tool('han',JapanReadings.title()+' →'));
    item.append(body);
   }else if(v==='1.28.0'){
    const body=el('div','v26-release');

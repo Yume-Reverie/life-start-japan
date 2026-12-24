@@ -18,9 +18,10 @@ function v25PoetryRows(){
  }));
 }
 const V25Data=(()=>{
- const files={city:'v2700-data.js',database:'v2600-data.js',books:'v2300-textbooks.js',poetry:'v2100-poems.js',lines:'v2500-verses.js',readings:'v2500-readings.js'};
+ const files={contrast:'v2820-vocabulary.js',city:'v2700-data.js',database:'v2600-data.js',books:'v2300-textbooks.js',poetry:'v2100-poems.js',lines:'v2500-verses.js',readings:'v2500-readings.js'};
  const pending=new Map();
  function loaded(k){
+  if(k==='contrast')return typeof V282Vocabulary!=='undefined';
   if(k==='city')return typeof V27Data!=='undefined';
   if(k==='database')return typeof V26DB!=='undefined';
   if(k==='readings')return !!globalThis.LSJ_READING_PHRASES;
@@ -50,10 +51,10 @@ const V25Data=(()=>{
  const previous=v15Render;
  v15Render=function(){
   const turn=++generation,route=page;
-  const key=['life-db','procedure-planner'].includes(route)?'database':route==='classical-poetry'?'poetry':route==='textbook-library'?'books':null;
+  const key=route==='word-contrast'?'contrast':['life-db','procedure-planner'].includes(route)?'database':route==='classical-poetry'?'poetry':route==='textbook-library'?'books':null;
   $('v15-page').removeAttribute('aria-busy');
   if(!key||loaded(key))return previous();
-  const root=$('v15-page'),label=route==='procedure-planner'?V28.t(route):key==='database'?v26Title():key==='books'?v172L(V2300_TITLE):v2100L('poetry');
+  const root=$('v15-page'),label=['word-contrast','procedure-planner'].includes(route)?V28.t(route):key==='database'?v26Title():key==='books'?v172L(V2300_TITLE):v2100L('poetry');
   const status=el('p','muted',v111T('加载资料中…','資料を読み込み中…','Loading materials…','자료 불러오는 중…','Đang tải…','တင်နေသည်…'));
   status.setAttribute('role','status');
   root.replaceChildren(el('h1','',label),status);root.setAttribute('aria-busy','true');
@@ -178,7 +179,7 @@ const V25Search=(()=>{
    if(r.id==='han'||r.id==='tools-han')extra.push('日本汉字 日制汉字 国字 日本漢字 普通话拟音 '+JapanReadings.title());
    if(r.id==='arrival-prep')extra.push('赴日留学 来日准备 首月预算 行李清单 清單 来日準備 持ち物リスト 渡航費用 arrival packing budget '+Arrival.t('pack')+' '+Arrival.t('money'));
    if(r.id==='word-contrast')extra.push(WordContrast.keywords);
-   if(r.id==='procedure-planner')extra.push('搬家 毕业 入职 离职 材料清单 引越し 手続き 書類 moving paperwork graduation checklist');
+   if(r.id==='procedure-planner')extra.push('搬家 毕业 入职 离职 材料清单 引越し 手続き 書類 moving paperwork graduation checklist',...Object.values(V27Plan.scenarios));
    if(r.kind==='task')extra.push(...names.map(a=>a[ML_IDS.indexOf(r.id)]),...(LOCAL_GUIDES.get(r.id)||[]));
    if(r.kind==='word')extra.push(...(WORD_TRANSLATIONS.get(r.id)||[]),...Object.values(B4_WORD_DEFS.get(r.id)||{}));
    if(r.kind==='app')extra.push(...(APP_TRANSLATIONS[LIFE_APPS.findIndex(a=>a[2]===r.id)]||[]));

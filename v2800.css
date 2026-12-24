@@ -185,3 +185,42 @@
  :root[data-theme] header #portal-nav{grid-area:2/1/3/-1!important}
  :root[data-theme] header .portal-utilities{grid-area:3/1/4/-1!important;padding:0!important}
 }
+/* Focused procedures and counter cards */
+#main .pp .pp-topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.35rem 1rem;align-items:start}
+#main #v15-page .pp .pp-topic{border-bottom:var(--edge);border-radius:0;margin:0;padding:0}
+#main .pp .pp-topic summary{font-weight:650;padding:.65rem .2rem;color:var(--ink)}
+#main .pp .pp-specific{display:grid;gap:.3rem;margin-bottom:.5rem}
+#main .pp .pp-specific .pp-option{padding:.5rem;min-height:44px;font-size:.94rem}
+#main .pp .pp-pack[hidden],#main .pp .pp-before[hidden]{display:none!important}
+#main .pp .pp-before{color:var(--ink);font-weight:600;display:block}
+#main #v15-page .pp .pp-counter,#main .pp .pp-material{background:var(--wash);padding:.75rem 1rem;border-radius:.85rem;margin:0}
+#main .pp .pp-counter blockquote{font-size:clamp(1.25rem,3vw,1.65rem);line-height:1.75;padding:.5rem 0 1rem}
+#main .pp .pp-material h3{font-size:1.05rem;margin-bottom:.4rem}
+#main #v15-page .pp .wc-controls{gap:.45rem;margin-top:.8rem}
+#main #v15-page .pp .wc-controls button,#main #v15-page .pp .wc-actions button{min-height:44px;font-size:.91rem;padding:.45rem .75rem}
+#main #v15-page .pp .wc-controls button[aria-pressed=true],#main #v15-page .pp .wc-actions button[aria-pressed=true]{background:var(--wash)!important;color:var(--ink)!important;border-color:var(--ink)!important}
+#main .pp .wc-actions{justify-content:space-between;padding:0 .4rem .85rem}
+#main .pp .wc-actions a{color:var(--ink);font-weight:650}
+#main .pp .wc-question{padding:clamp(.8rem,3vw,1.5rem);border-radius:1rem;background:var(--wash)}
+#main .pp .wc-question blockquote{font:600 1.35rem/1.7 var(--ds-heading);margin:1rem 0}
+#main .pp .wc-result:not(:empty){display:grid;gap:.6rem;border-top:var(--edge);padding-top:1rem;margin-top:1rem}
+#main .pp .wc-more{width:100%;margin-top:1rem}
+@media(max-width:640px){#main #v15-page .pp .wc-controls button:first-child{flex-basis:100%}#main .pp .wc-controls button{flex:1 1 auto}}
+#main #v15-page .pp .pp-drawer{border-block:var(--edge);border-radius:0;padding:0;margin:0}
+#main .pp .pp-drawer>summary{color:var(--ink);font-weight:650;line-height:1.6;min-height:48px}
+#main .pp .pp-drawer[open] .pp-topics{padding:.2rem .5rem .6rem}
+#main .pp .pp-body:has(.pp-choices){gap:.75rem}
+#main .pp .pp-body:has(.pp-choices) select{max-width:100%;width:100%;text-overflow:ellipsis}
+@media(min-width:365px) and (max-width:640px){
+  #main .pp:lang(zh) .pp-choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #main .pp:lang(zh) .pp-choices .pp-option{gap:.35rem;padding:.5rem;font-size:.9rem}
+  #main .pp:lang(zh) .pp-choices .v27-icon{width:1.05rem;height:1.05rem}
+}
+#main .pp.wc [hidden]{display:none!important}
+#main .pp.wc .pp-tabs{margin:.75rem 0}
+#main .pp.wc .wc-abbr{display:grid;grid-template-columns:minmax(7rem,28%) 1fr;padding:.85rem .4rem;gap:.3rem 1rem;border-top:var(--edge)}
+#main .pp.wc .wc-abbr strong{color:var(--ink);grid-row:span 2}
+#main #v15-page .pp.wc .wc-tip{margin:-.3rem 0 .7rem;font-size:.93rem;padding:0 .4rem;border:0}
+#main .pp.wc .wc-tip summary{min-height:44px;color:var(--ink)}
+#main .pp.wc .wc-tip p{padding:.25rem 0}
+@media(max-width:520px){#main .pp.wc .wc-abbr{grid-template-columns:1fr}}

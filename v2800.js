@@ -1,9 +1,31 @@
 'use strict';
 const V28=(()=>{
   const P=ProcedurePlan,L=v26L;
+  // Templates only suggest checkboxes. Never insert personal answers or deadlines.
+  const presets=[
+    ['arrival student','留学生初到日本|留学生の来日|Arriving as a student|유학생 입국|Du học sinh mới đến|ကျောင်းသားအဖြစ်ရောက်ခါစ'],
+    ['permission','开始兼职|アルバイトを始める|Starting part-time work|아르바이트 시작|Bắt đầu làm thêm|အချိန်ပိုင်းအလုပ်စတင်'],
+    ['schoolchange student','转学后核对手续|転校後の確認|Changing schools|전학 후 확인|Chuyển trường|ကျောင်းပြောင်း'],
+    ['graduation employment','毕业后就职|卒業後に就職|Graduating into work|졸업 후 취업|Đi làm sau tốt nghiệp|ဘွဲ့ရပြီးအလုပ်ဝင်'],
+    ['leaving employment','更换工作单位|転職する|Changing employers|이직|Chuyển việc|အလုပ်ပြောင်း'],
+    ['leaving relief','离职后暂时待业|退職後の求職期間|Between jobs|퇴사 후 구직|Tạm nghỉ giữa hai việc|အလုပ်ရှာနေစဉ်'],
+    ['moving deposit','跨区搬家与退房|転出と退去精算|Moving out and changing cities|퇴거 및 타지역 이사|Trả nhà và chuyển tỉnh thành|မြို့ပြောင်းပြီးအိမ်အပ်'],
+    ['within deposit','同区换租|同じ市区町村で転居・退去|Switching rentals locally|관내 임대 주택 변경|Đổi nhà thuê cùng địa phương|တစ်မြို့ထဲအိမ်ငှားပြောင်း'],
+    ['moving school child','带孩子跨区搬家|子どもと市区町村をまたぐ引越し|Moving cities with children|자녀와 타지역 이사|Chuyển thành phố cùng con|ကလေးနှင့်မြို့ပြောင်း'],
+    ['arrival school child','带孩子来日就学|子どもの来日と就学|Arriving with school-age children|학령기 자녀와 입국|Đến Nhật cùng con đi học|ကျောင်းနေကလေးနှင့်လာရောက်'],
+    ['employment leave','从国保转入单位医保|国保から勤務先の健康保険へ|Switching to employer insurance|직장 보험 전환|Chuyển sang bảo hiểm công ty|အလုပ်ရှင်အာမခံသို့ပြောင်း'],
+    ['medical deduction','整理大额医疗支出|医療費が高額になったら|Reviewing high medical expenses|고액 의료비 정리|Tổng hợp chi phí y tế lớn|ဆေးကုန်ကျစရိတ်များစစ်ရန်'],
+    ['assessment paid','准备住民税相关证明|住民税の証明を準備|Resident tax certificates|주민세 증명서 준비|Chứng nhận thuế cư trú|နေထိုင်ခွန်စာရွက်စာတမ်း'],
+    ['withholding filing','报税前缺少源泉征收票|確定申告前に源泉徴収票が届かない|Missing a withholding slip before filing|신고 전 원천징수표 미수령|Thiếu phiếu khấu trừ khi khai thuế|အခွန်မတင်မီဖြတ်ပိုင်းပျောက်']
+  ];
   const labels={
+    quick:'按常见情况勾选（可再调整）|状況に合わせて項目を追加|Add suggested topics by situation|상황별 추천 항목 추가|Thêm mục theo tình huống|အခြေအနေအလိုက် ထည့်ရန်',
     'procedure-planner':'智能手续办理助手|手続きナビ|Personal procedure planner|맞춤형 절차 도우미|Trợ lý thủ tục|လုပ်ငန်းစဉ် အကူအညီ',
     'word-contrast':'中日同形异义词|日中同形異義語|Chinese & Japanese false friends|중일 동형이의어|Từ đồng hình khác nghĩa Trung–Nhật|တရုတ်နှင့်ဂျပန် အရေးတူ အဓိပ္ပာယ်ကွဲ စကားလုံးများ',
+    reviewDate:'新增事项核对日（可逐项改期）|追加項目の確認日（個別に変更可）|Review date for extra topics (editable per step)|추가 항목 확인일(개별 변경 가능)|Ngày kiểm tra mục bổ sung (có thể đổi riêng)|ထပ်ထည့်သောအချက်များ စစ်မည့်ရက် (တစ်ခုချင်းပြင်နိုင်)',
+    together:'汇总未完成计划的材料|進行中の持ち物をまとめる|Materials across active plans|진행 중인 계획의 준비물|Hồ sơ các kế hoạch đang làm|လက်ရှိအစီအစဉ်များအတွက် စာရွက်စာတမ်း',
+    counter:'窗口日语卡片|窓口で見せる日本語|Show at the counter|창구용 일본어|Tiếng Nhật tại quầy|ကောင်တာပြရန် ဂျပန်စာ',
+    topic:'选择具体手续|手続きを追加|Add specific topics|개별 업무 추가|Thêm thủ tục cụ thể|အကြောင်းအရာထပ်ထည့်ရန်',
     omit:'不适用|対象外|Not applicable|해당 없음|Không áp dụng|မသက်ဆိုင်ပါ',
     omitted:'已排除|対象外にした項目|Excluded|제외됨|Đã loại|ဖယ်ထားသည်',
     confirm:'请先核对|要確認|Check first|확인 필요|Cần xác nhận|အရင်စစ်ရန်',
@@ -75,7 +97,8 @@ const V28=(()=>{
   const btn=(k,fn,cls)=>v15Btn(t(k),fn,cls);
   const link=(id,k)=>v15A(id,t(k)+' →');
   const row=(...children)=>{const box=el('div','pp-row');box.append(...children);return box;};
-  const name=p=>p.scenes.map(t).join(' · ');
+  const sceneName=k=>L(V27Plan.scenarios[k]);
+  const name=p=>p.scenes.map(sceneName).join(' · ');
   const summary=p=>[p.answers.oldCity,p.answers.city].filter(Boolean).join(' → ');
   let current='',seed=null;
   function open(scene,pref,city){
@@ -119,9 +142,11 @@ const V28=(()=>{
       if(!plans().length)return start();
       const archive=el('details','pp-fold');archive.append(el('summary','',t('archive')));
       begin(row(el('h2','',t('all')),btn('fresh',()=>start(),'primary')));
+      const active=plans().filter(p=>!p.archived);
+      if(active.length)content.append(btn('together',()=>shared(active)));
       for(const p of plans()){
         const item=el('div','pp-list'),title=v15Btn(name(p),()=>show(p),'pp-open');
-        const subtitle=[summary(p),...new Set(p.scenes.map(k=>p.answers[P.when[k]]).filter(Boolean))].filter(Boolean).join(' · ');
+        const subtitle=[summary(p),...new Set(p.scenes.map(k=>p.answers[P.when[k]||'reviewDate']).filter(Boolean))].filter(Boolean).join(' · ');
         if(subtitle)title.append(el('small','muted',subtitle));
         const actions=row(btn(p.archived?'restore':'archive',()=>{if(write({...p,archived:!p.archived}))list();}),
           btn('del',()=>{if(confirm(t('remove'))&&write(p,v15State.tasks.filter(task=>!task.id.startsWith(p.id+'-')),true))list();}));
@@ -129,6 +154,39 @@ const V28=(()=>{
         (p.archived?archive:content).append(item);
       }
       if(archive.children.length>1)content.append(archive);
+    }
+    function shared(active){
+      begin(row(el('h2','',t('together')),btn('all',list),btn('print',()=>window.print())),el('p','muted',t('count')));
+      const groups=new Map();
+      for(const p of active){
+        const steps=P.build(p).filter(s=>!p.omitted.includes(s.id)&&!P.complete(p,s.id));
+        for(const m of P.packing(steps)){
+          if(!groups.has(m.key))groups.set(m.key,[]);
+          groups.get(m.key).push({p,m});
+        }
+      }
+      const left=el('strong','');
+      content.append(left);
+      const checks=[];
+      function refresh(){left.textContent=checks.filter(c=>c.checked).length+' / '+checks.length;}
+      for(const uses of groups.values()){
+        const {row:r,i}=uses[0].m,box=el('section','pp-material');
+        const title=L(r.materials.map(items=>items[i]));
+        box.append(el('h3','',title));
+        for(const {p,m} of uses){
+          const c=el('input'),line=el('label','pp-pack'),text=el('span','',name(p));
+          text.append(el('small','muted',[summary(p),...m.uses.map(v26Name)].filter(Boolean).join(' · ')));
+          c.type='checkbox';c.checked=p.packed.includes(m.key);checks.push(c);
+          c.onchange=()=>{
+            const packed=c.checked?[...p.packed,m.key]:p.packed.filter(k=>k!==m.key);
+            if(write({...p,packed}))p.packed=packed;else c.checked=!c.checked;
+            refresh();
+          };
+          line.append(c,text);box.append(line);
+        }
+        content.append(box);
+      }
+      refresh();
     }
     function start(preset){
       if(plans().length>=50){notice.textContent=t('full');return;}
@@ -138,20 +196,55 @@ const V28=(()=>{
     function choose(draft,fresh=false){
       const title=el('h2','',t('pick')),grid=el('div','pp-choices'),boxes=new Map();
       const next=btn('next',()=>details(draft,fresh),'primary');
+      const topics=el('div','pp-topics'),groups=new Map();
+      const drawer=el('details','pp-drawer'),caption=el('summary','');
+      drawer.append(caption,topics);
+      const [wrap,pick]=v17Select(t('quick'),[['',L('如：留学生初到日本|例：留学生の来日|e.g. Arriving as a student|예: 유학생 입국|Ví dụ: Du học sinh mới đến|ဥပမာ ကျောင်းသားအဖြစ်ရောက်ခါစ')],...presets.map(([keys,title])=>[keys,L(title)])],'');
+      const selection=el('span','v111-sr');selection.setAttribute('role','status');wrap.append(selection);
+      pick.name='scenarioPreset';
+      pick.onchange=()=>{
+        if(!pick.value)return;
+        for(const k of pick.value.split(' ')){
+          const c=boxes.get(k);c.checked=true;c.onchange();
+        }
+        pick.value='';
+        selection.textContent=next.textContent+' · '+draft.scenes.map(sceneName).join(' / ');
+      };
+      const icons={address:'home',status:'card',work:'work',family:'family',pension:'wallet',tax:'wallet',proof:'book',health:'health'};
+      function mark(){
+        for(const [g,container] of groups){
+          const count=container.querySelectorAll('input:checked').length;
+          container.firstChild.textContent=v26Group(g)+(count?' · '+count:'');
+        }
+        selection.textContent='';
+        const selected=draft.scenes.filter(k=>P.extra[k]);
+        caption.textContent=t('topic')+' · '+(selected.length?selected.map(sceneName).join(' / '):Object.keys(P.extra).length);
+        next.disabled=!draft.scenes.length;
+        next.textContent=t('next')+(next.disabled?'':' · '+draft.scenes.length);
+      }
       for(const [i,k] of P.events.entries()){
         const label=el('label','pp-option'),box=el('input');
         box.type='checkbox';box.value=k;box.checked=draft.scenes.includes(k);
-        label.append(V27.icon(['city','exit','office','study','card','work'][i]),el('span','',t(k)),box);
-        boxes.set(k,box);grid.append(label);
+        const group=P.extra[k]&&V26Index.rows.find(r=>r.id===k).group;
+        label.append(V27.icon(group?icons[group]:['city','exit','office','study','card','work'][i]),el('span','',sceneName(k)),box);
+        boxes.set(k,box);
+        if(!group)grid.append(label);
+        else{
+          if(!groups.has(group)){
+            const d=el('details','pp-topic');d.append(el('summary',''),el('div','pp-specific'));
+            groups.set(group,d);topics.append(d);
+          }
+          const d=groups.get(group);d.lastChild.append(label);if(box.checked)d.open=true;
+        }
         box.onchange=()=>{
           if(box.checked&&P.exclusive.includes(k))for(const x of P.exclusive)if(x!==k)boxes.get(x).checked=false;
-          draft.scenes=P.events.filter(x=>boxes.get(x).checked);next.disabled=!draft.scenes.length;
+          draft.scenes=P.events.filter(x=>boxes.get(x).checked);mark();
         };
       }
-      next.disabled=!draft.scenes.length;
+      mark();
       const actions=row(next);
       if(plans().length)actions.prepend(btn('all',list));
-      begin(title,el('p','muted',t('multi')),grid,actions);
+      begin(title,el('p','muted',t('multi')),wrap,grid,drawer,actions);
     }
     function details(draft,fresh){
       const a=draft.answers,form=el('form','pp-form'),questions=P.questions(draft.scenes),fields=el('div','pp-fields');
@@ -206,7 +299,8 @@ const V28=(()=>{
     }
     function show(p,view='actions'){
       current=p.id;
-      const all=P.build(p),steps=all.filter(s=>!p.omitted.includes(s.id));
+      const day=s=>P.linked(p,s.id)?.date||s.date;
+      const all=P.build(p),steps=P.ordered(all.filter(s=>!p.omitted.includes(s.id)),day);
       const materials=P.packing(steps),body=el('div','pp-panel');
       function exclude(k,omit){
         const omitted=omit?[...p.omitted,k]:p.omitted.filter(id=>id!==k);
@@ -216,12 +310,12 @@ const V28=(()=>{
         const next={...p,omitted,packed:p.packed.filter(key=>keep.includes(key)),done:p.done.filter(id=>!omitted.includes(id))};
         if(write(next,tasks))show(next,view);
       }
-      const day=s=>P.linked(p,s.id)?.date||s.date;
-      steps.sort((x,y)=>(day(x)||'z').localeCompare(day(y)||'z'));
+      const hints=new Map();
       const score=el('strong',''),meter=el('progress'),stats=el('div','pp-stats');
       score.setAttribute('aria-live','polite');
       meter.max=steps.length||1;meter.setAttribute('aria-label',t('actions'));stats.append(score,meter);
       function refresh(){
+        for(const [h,id] of hints)h.hidden=P.complete(p,id);
         score.textContent=progress(p,steps);meter.value=steps.filter(s=>P.complete(p,s.id)).length;
       }
       refresh();
@@ -255,8 +349,11 @@ const V28=(()=>{
           info.firstChild.append(el('span','pp-check',t('confirm')));
         line.append(info,el('time','',day(s)||t('unknown')));
         const detail=el('div','pp-detail');
-        detail.append(el('small','muted',t('why')+' · '+s.events.map(t).join(' / ')));
-        if(s.before&&!p.omitted.includes(s.before))detail.append(el('p','',t('first')+' · '+v26Name(s.before)));
+        detail.append(el('small','muted',t('why')+' · '+s.events.map(sceneName).join(' / ')));
+        if(s.before&&!p.omitted.includes(s.before)){
+          const hint=el('small','pp-before',t('first')+' · '+v26Name(s.before));
+          hint.hidden=P.complete(p,s.before);hints.set(hint,s.before);info.append(hint);
+        }
         detail.append(el('p','',L(r.audience)),el('p','',L(r.timing)),el('p','',L(r.steps)));
         const phrase=el('blockquote','',r.phrase);phrase.lang='ja';
         const links=row(v26Link(r.id,t('more')+' →'));
@@ -290,17 +387,29 @@ const V28=(()=>{
       }
       if(view==='place'){
         for(const key of new Set(steps.map(office))){
-          body.append(el('h3','',key),...steps.filter(s=>office(s)===key).map(stepCard));
+          const here=steps.filter(s=>office(s)===key),card=el('details','pp-counter');
+          card.append(el('summary','',t('counter')));
+          for(const s of here){
+            const phrase=el('blockquote','notranslate',s.row.phrase);
+            phrase.lang='ja';phrase.translate=false;
+            card.append(el('small','muted',L(s.row.title)),phrase);
+          }
+          body.append(el('h3','',key),card,...here.map(stepCard));
         }
       }
       if(view==='pack'){
-        const n=el('strong',''),update=()=>n.textContent=p.packed.length+' / '+materials.length;
+        const n=el('strong',''),update=()=>n.textContent=materials.filter(m=>p.packed.includes(m.key)).length+' / '+materials.length;
         update();body.append(row(n,el('small','muted',t('count'))));
+        const offices=[...new Set(steps.map(office))];
+        const [wrap,filter]=v17Select(t('place'),[['', '—'],...offices.map(o=>[o,o])],'');
+        if(offices.length>1)body.append(wrap);
+        const lines=[];
+        filter.onchange=()=>{for(const {line,uses} of lines)line.hidden=!!filter.value&&!steps.some(s=>uses.includes(s.id)&&office(s)===filter.value);};
 
         for(const {key,row:r,i:index,uses} of materials){
           const line=el('label','pp-pack'),c=el('input'),copy=el('span','',L(r.materials.map(items=>items[index])));
           c.type='checkbox';c.checked=p.packed.includes(key);c.onchange=()=>{toggle(c,'packed',key);update();};
-          copy.append(el('small','muted',uses.map(v26Name).join(' · ')));line.append(c,copy);body.append(line);
+          copy.append(el('small','muted',uses.map(v26Name).join(' · ')));line.append(c,copy);lines.push({line,uses});body.append(line);
         }
       }
       if(view==='dates'){

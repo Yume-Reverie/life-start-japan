@@ -9,7 +9,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         path = self.path.partition('?')[0]
         if deny_bundles.is_set() and path in {
-            '/v2100-poems.js', '/v2300-textbooks.js', '/v2500-verses.js', '/v2500-readings.js'
+            '/v2100-poems.js', '/v2300-textbooks.js', '/v2500-verses.js', '/v2500-readings.js', '/v2820-vocabulary.js'
         }:
             denied.append(path)
             self.send_error(503, 'Dataset unavailable during offline test')
@@ -126,7 +126,7 @@ def offline(browser, errors):
     p.goto(base+'zh-CN#home')
     p.wait_for_function('!!navigator.serviceWorker.controller',timeout=60000)
     cached=r"""async()=> (await Promise.all((await caches.keys()).map(async n=>(await (await caches.open(n)).keys())
-        .filter(r=>/v(2100-poems|2300-textbooks|2500-verses|2500-readings)\.js/.test(r.url)).map(r=>r.url)))).flat()"""
+        .filter(r=>/v(2100-poems|2300-textbooks|2500-verses|2500-readings|2820-vocabulary)\.js/.test(r.url)).map(r=>r.url)))).flat()"""
     assert not p.evaluate(cached)
     # Browser offline emulation may leave the worker connected to localhost.
     # Fail the first request at the origin and verify the actual failure before retrying.
@@ -146,6 +146,18 @@ def offline(browser, errors):
         p.wait_for_function("V25Data.loaded('readings')")
         assert len(p.evaluate(cached))==4
         p.locator('#reading-mode').select_option('off')
+    assert p.evaluate("!V25Data.loaded('contrast') && searchResults('スマホ').some(x=>x.id==='word-contrast')")
+    deny_bundles.set()
+    p.evaluate("location.hash='word-contrast'")
+    retry.wait_for()
+    assert '/v2820-vocabulary.js' in denied
+    denied.clear()
+    deny_bundles.clear()
+    retry.click()
+    p.locator('.wc-entry').first.wait_for()
+    assert any('v2820-vocabulary.js?v=' in r for r in p.evaluate(cached))
+    p.evaluate("location.hash='classical-poetry'")
+    p.locator('.v2100-detail').wait_for()
     # Turn off the browser network and also refuse all origin bundle requests.
     deny_bundles.set()
     context.set_offline(True)
@@ -155,6 +167,10 @@ def offline(browser, errors):
     p.locator('[data-search-key="poem:quiet-night"]').wait_for()
     p.goto(base+'zh-CN#textbook-library')
     p.locator('.v2300-book').first.wait_for()
+    p.goto(base+'zh-CN#word-contrast')
+    p.locator('.wc-entry').first.wait_for()
+    p.locator('.wc .pp-tabs button').last.click()
+    assert p.locator('.wc-abbr').count()==100
     assert not denied, denied
     context.close()
     print('Deferred downloads, first-use retry and offline reopening passed',flush=True)

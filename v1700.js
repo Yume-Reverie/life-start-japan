@@ -121,7 +121,13 @@ function v1700Home(){const root=$('v1400-home'),hero=document.querySelector('.he
  document.querySelectorAll('#home-links .v15-hub,#home-links .v17-home,#home-links .v172-problems,#home-links .v18-unified').forEach(n=>n.remove());if(activeLocale()==='zh-Hant'){translateTraditionalDOM(hero);translateTraditionalDOM(root);}}
 v1401Home=v1700Home;
 function v1700Hub(root,lang){
- const h=el('div','v1700-head');h.append(el('span','v1700-kicker',lang?v111T('语言学习','語学','Language','언어','Ngôn ngữ','ဘာသာစကား'):v111T('生活阶段','暮らしの段階','Life stages','생활 단계','Giai đoạn sống','နေထိုင်မှုအဆင့်များ')),el('h1','',v1700L(lang?'language':'title')));if(!lang)h.append(el('p','muted',v1700L('desc')),Arrival.link('timeline',Arrival.t('title')+' · '+Arrival.t('start')));root.append(h);
+ const h=el('div','v1700-head');h.append(el('span','v1700-kicker',lang?v111T('语言学习','語学','Language','언어','Ngôn ngữ','ဘာသာစကား'):v111T('生活阶段','暮らしの段階','Life stages','생활 단계','Giai đoạn sống','နေထိုင်မှုအဆင့်များ')),el('h1','',v1700L(lang?'language':'title')));
+ if(!lang){
+   const entry=Arrival.link('timeline',Arrival.t('entry'));
+   entry.replaceChildren(V27.icon('plane'),el('span','',Arrival.t('entry')),el('span','','→'));
+   h.append(el('p','muted',v1700L('desc')),entry);
+ }
+ root.append(h);
  const grid=el('nav','v1700-hub '+(lang?'v1701-language-hub':'v1701-journey-hub'));
  grid.setAttribute('aria-label',v1700L(lang?'language':'journey'));
  if(!lang)grid.append(v1700Card('life-check','check',null,'planner','v1700-highlight'));

@@ -1,6 +1,7 @@
 'use strict';
 // Simplified Chinese, Japanese, English, Korean, Vietnamese and Burmese. Traditional uses ls13L.
 const ArrivalText={
+ entry:'来日准备|来日準備|Plan your arrival|입국 준비|Chuẩn bị đến Nhật|ဂျပန်ခရီးပြင်ဆင်ရန်',
  title:'第一次来日本|初めての来日|First time in Japan|첫 일본 생활|Lần đầu đến Nhật|ဂျပန်သို့ ပထမဆုံးလာခြင်း',
  start:'开始规划|準備を始める|Start planning|계획 시작|Bắt đầu lập kế hoạch|အစီအစဉ် စတင်ရန်',
  intro:'从选校到安顿下来，按抵达日期安排准备事项。|学校選びから生活が落ち着くまで、到着日に合わせて準備しましょう。|Plan around your arrival date, from choosing a school to settling in.|학교 선택부터 정착까지 도착일에 맞춰 준비하세요.|Từ chọn trường đến ổn định cuộc sống, lên kế hoạch theo ngày đến.|ကျောင်းရွေးချယ်ချိန်မှ အခြေကျချိန်အထိ ရောက်မည့်နေ့အလိုက် စီစဉ်ပါ။',

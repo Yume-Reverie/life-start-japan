@@ -45,7 +45,14 @@
 #main .ap-pack label[data-state=ready] span::before{content:'✓ ';color:var(--ds-action)}
 #main .ap-pack label[data-state=skip] span{text-decoration:line-through;color:var(--ds-muted)}
 #main .ap input:invalid{outline:2px solid var(--ds-action)}
-#main .v1700-head a[href="#arrival-prep"]{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:.32em}
+body[data-page=life-journey] #main #v15-page .v1700-head a[href="#arrival-prep"]{
+  display:inline-flex;align-items:center;justify-self:start;gap:.45rem;width:fit-content;max-width:100%;
+  min-height:44px;padding:0 .2rem!important;margin:0 0 -.35rem!important;background:transparent!important;
+  border:0!important;box-shadow:none!important;color:#ffe2ad!important;font-size:.92rem!important;
+  line-height:1.5;font-weight:650;text-decoration:none;overflow-wrap:anywhere
+}
+#main .v1700-head a[href="#arrival-prep"] svg{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;flex:none}
+#main .v1700-head a[href="#arrival-prep"]:is(:hover,:focus-visible) span:first-of-type{text-decoration:underline;text-underline-offset:.25em}
 #main .jp-list{display:grid;gap:.65rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
 #main .jp-reading{display:grid;grid-template-columns:auto 1fr auto;text-align:left;gap:.7rem;align-items:center;padding:.8rem;background:var(--ds-soft);color:var(--ds-text);border:1px solid var(--ds-line);border-radius:.7rem;white-space:normal}
 #main .jp-reading b{font-size:1.65rem}
