@@ -10,12 +10,6 @@ function v141Score(q,title,hay){const t=v141Norm(title),n=v141Norm(q),h=v141Norm
 const v141OldIndex=portalIndex;portalIndex=function(){const rows=v141OldIndex(),seen=new Set();return [...rows,...V141_TOOLS.map(([id,hay])=>({key:'tool:extra-'+id,id:'extra-'+id,kind:'tool',z:LS13_UI[id][0],j:LS13_UI[id][1],zdesc:LS13_UI[id][2],jdesc:LS13_UI[id][2],hay:[...LS13_UI[id],hay].join(' ')}))].filter(r=>!seen.has(r.key)&&seen.add(r.key));};
 const v141OldShow=showEntry;showEntry=function(r){if(r.kind==='tool'&&r.id.startsWith('extra-')){navigate('extra-tools-'+r.id.slice(6));return;}return v141OldShow(r);};
 searchResults=function(q,filter='all'){if(!v141Terms(q).length)return [];return portalIndex().map(r=>{const title=[r.z,r.j,cleanRuby(r.ruby||''),readingText(r.ruby||'')].join(' '),hay=[title,r.hay,cleanRuby(r.hay||''),readingText(r.hay||'')].join(' ');return {r,title,hay,score:Math.max(v141Score(q,r.z,hay),v141Score(q,r.j,hay),v141Score(q,title,hay))};}).filter(x=>(filter==='all'||x.r.kind===filter)&&v141Matches(q,x.hay)).sort((a,b)=>b.score-a.score).map(x=>x.r);};
-const v141OldSearch=renderSearch;
-renderSearch=function(){
- if(!siteQuery)return v141OldSearch();
- d2Topic=null;
- return v25SearchPage();
-};
 function v141DirectTool(id,label){const a=el('a','v141-tool-link',label||ls13T(id));a.href='#extra-tools-'+id;return a;}
 function v141ToolsBar(){const s=el('section','v141-tools-bar');const h=el('div','ls13-hub-title');h.append(el('h2','',ls13Label('生活小工具','生活便利ツール','Everyday tools')),ls13RouteLink('extra-tools',ls13Label('全部工具','すべてのツール','All tools')+' →'));const g=el('div','v141-tool-links');for(const [id] of V141_TOOLS)g.append(v141DirectTool(id));g.append(ls13ToolLink('han',ls13Label('汉字古今中外','漢字音比較','Han readings')),ls13ToolLink('name',ls13Label('中文姓名读音','中国語氏名の読み方','Name readings')),ls13ToolLink('work',ls13Label('兼职工时','バイト時間','Work hours')),ls13RouteLink('support-1',ls13T('emergency')));s.append(h,g);return s;}
 const V141_CORE=['visa','work','housing','study','bank','medical','transport','shopping','ai','online-tools','academic','language'];

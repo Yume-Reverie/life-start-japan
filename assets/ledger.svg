@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 64">
+ <circle fill="#a5ccc0" cx="52" cy="31" r="27"/>
+ <path d="M10 58h100" stroke="#47675b" opacity=".36" stroke-linecap="round" stroke-width="2"/>
+ <path fill="#42776c" d="M80 55Q82 19 93 16Q104 30 80 55M84 56Q92 30 110 32Q110 52 84 56"/>
+ <g transform="rotate(10 62 31)">
+ <rect x="42" y="6" width="39" height="50" rx="5" fill="#1c4050"/>
+ <rect x="45" y="6" width="37" height="48" rx="4" fill="#337271"/>
+ <rect x="50" y="12" width="27" height="11" rx="2" fill="#fff4d9"/>
+ <path d="M59 19h15" stroke="#284960" stroke-width="2" stroke-dasharray="3 2"/>
+ <path stroke="#ffefd6" d="M50 29h27M50 37h18M50 45h18" stroke-width="5" stroke-dasharray="7 3"/>
+ <rect x="70" y="34" width="7" height="14" rx="2" fill="#ef804e"/>
+ </g>
+ <circle cx="34" cy="42" r="16" fill="#ad622c"/><circle cx="36" cy="41" r="16" fill="#f5b947"/>
+ <circle cx="36" cy="41" r="12" fill="none" stroke="#ffe6a5" stroke-width="2"/>
+ <path d="M31 34l5 7 5-7m-5 7v7m-5-7h10m-10 4h10" stroke="#95472c" stroke-width="2" fill="none"/>
+</svg>

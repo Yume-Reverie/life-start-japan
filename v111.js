@@ -5,12 +5,13 @@ const V111_LABEL={tools:()=>v111T('全部生活工具','生活ツール一覧','
 function v111Fold(nodes,title,open=false,kind=''){const items=Array.from(nodes).filter(Boolean);if(!items.length||!items[0].parentNode)return null;const d=el('details','v111-fold '+kind),s=el('summary','',title),b=el('div','v111-fold-body');d.open=open;d.append(s,b);items[0].before(d);for(const n of items)b.append(n);return d;}
 // Reveal targets inside disclosures before applying the existing focus/scroll routine.
 const v111RevealOld=ls163Reveal;ls163Reveal=function(target){const n=typeof target==='string'?document.getElementById(target):target;if(n){for(let p=n.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;if(n.matches('.v161-tool-nav')){const d=n.querySelector(':scope > details');if(d)d.open=true;}}v111RevealOld(target);};
-const v111ToolNavOld=v161ToolNav;v161ToolNav=function(){const nav=v111ToolNavOld();const groups=[...nav.querySelectorAll('.v161-tool-grid')];const move=(id,i)=>{const a=nav.querySelector(`a[href="#${id}"]`);if(a&&groups[i])groups[i].append(a);};move('address-tools',1);move('date-tools',1);move('width-tools',1);move('tax-tools',0);move('money-tools',0);move('document-tools',2);move('waste-tools',2);
- // These destinations belong to the service hub, not the calculator directory.
- for(const id of ['life-events','local-life','life-rights','smart-life'])nav.querySelector(`a[href="#${id}"]`)?.remove();
- const sections=[...nav.children];const raw=location.hash.slice(1);v111Fold(sections,V111_LABEL.tools(),raw==='tools'||raw==='extra-tools','v111-tool-fold');return nav;};
 const v111ResourceOld=ls13Directory;ls13Directory=function(){v111ResourceOld();if(page!=='apps')return;const grid=document.querySelector('#ls13-directory .ls13-category-grid');if(grid&&!grid.closest('.v111-fold'))v111Fold([grid],V111_LABEL.categories(),false,'v111-category-fold');};
-function v111Jumps(root,items,anchor){const rows=items.filter(x=>x[0]&&x[1]);if(rows.length<2||!anchor)return;const nav=el('nav','v111-section-nav');nav.setAttribute('aria-label',V111_LABEL.sections());nav.append(el('span','v111-nav-label',V111_LABEL.sections()));const grid=el('div','v111-section-links');for(const [node,label] of rows){const b=el('button','v111-jump',label);b.type='button';b.sectionTarget=node;b.onclick=()=>ls163Reveal(node);grid.append(b);}nav.append(grid);anchor.before(nav);
+function v111Jumps(root,items,anchor){const rows=items.filter(x=>x[0]&&x[1]);if(rows.length<2||!anchor)return;const nav=el('nav','v111-section-nav');nav.setAttribute('aria-label',V111_LABEL.sections());nav.append(el('span','v111-nav-label',V111_LABEL.sections()));const grid=el('div','v111-section-links');for(const [node,label] of rows){const b=el('button','v111-jump',label);b.type='button';b.sectionTarget=node;b.onclick=()=>{
+  ls163Reveal(node);
+  const target=node.querySelector('h2,h3')||node;
+  if(!target.hasAttribute('tabindex'))target.tabIndex=-1;
+  target.focus({preventScroll:true});
+ };grid.append(b);}nav.append(grid);anchor.before(nav);
  const sectionCount=Array.from(root.children).slice(Array.from(root.children).indexOf(nav)+1).length;
  nav.style.setProperty('--section-count',String(Math.max(1,sectionCount)));
  const label=nav.querySelector('.v111-nav-label');
@@ -22,6 +23,11 @@ function v111Jumps(root,items,anchor){const rows=items.filter(x=>x[0]&&x[1]);if(
  };
  expand(false);
  button.onclick=()=>expand(!nav.classList.contains('chapter-open'));
+ nav.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&button.offsetWidth&&nav.classList.contains('chapter-open')){
+   e.preventDefault();expand(false);button.focus();
+  }
+ });
  nav.insertBefore(button,grid);
  grid.addEventListener('click',e=>{
   if(e.target.closest('.v111-jump')&&button.offsetWidth)expand(false);
@@ -71,23 +77,3 @@ const v111ShowOld=showEntry;showEntry=function(r){if(r.kind==='scene'){sceneQuer
 
 const v111RenderOld=v15Render;v15Render=function(){v111RenderOld();v111Enhance();};
 const v111ChromeOld=renderReleaseChrome;renderReleaseChrome=function(){v111ChromeOld();v111Enhance();v111LongPages();};
-
-// v1.12.1: relocate the existing reading control; preserve its ID, listener and saved value.
-function v1121ArrangeReading(){
-  if(typeof window==='undefined'||typeof window.matchMedia!=='function')return;
-  const select=$('reading-mode'),reading=select?.closest('.reading-controls');
-  const controls=document.querySelector('header .languages'),utilities=document.querySelector('header .portal-utilities'),locale=$('locale-select');
-  if(!reading||!controls||!utilities||!locale)return;
-  // The narrow header owns placement below 761px, including direct desktop-to-phone resizes.
-  if(controls.closest('header')?.classList.contains('v2020-mobile-header'))return;
-  if(window.matchMedia('(min-width: 1000px)').matches){
-    if(reading.parentElement!==controls||reading.nextElementSibling!==locale)controls.insertBefore(reading,locale);
-  }else if(reading.parentElement!==utilities)utilities.prepend(reading);
-}
-const v1121OldChrome=renderReleaseChrome;
-renderReleaseChrome=function(){v1121OldChrome();v1121ArrangeReading();};
-if(typeof window!=='undefined'&&typeof window.matchMedia==='function'){
-  const v1121Wide=window.matchMedia('(min-width: 1000px)');
-  if(v1121Wide.addEventListener)v1121Wide.addEventListener('change',v1121ArrangeReading);
-  else if(v1121Wide.addListener)v1121Wide.addListener(v1121ArrangeReading);
-}

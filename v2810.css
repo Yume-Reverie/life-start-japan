@@ -2,10 +2,10 @@
 #main .ap{color:var(--ds-text);line-height:1.65;overflow-wrap:anywhere;margin-block:1rem}
 #main .ap *,.jp-readings *{box-sizing:border-box;min-width:0}
 #main .ap-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:var(--ds-soft);padding:0 4%;border-radius:1.1rem;overflow:hidden}
-#main .ap-head>div{padding-block:1.4rem}
-#main .ap-head h1{font-size:clamp(1.6rem,3vw,2.6rem);line-height:1.24;margin:0}
+#main .ap-head>div{padding-block:1rem}
+#main .ap-head h1{font-size:var(--ui-title);line-height:1.24;margin:0}
 #main .ap-head p{margin:.55rem 0 0}
-#main .ap-head img{width:29%;max-height:11rem;object-fit:contain;object-position:right bottom;align-self:flex-end;margin-right:-4.35%;mask-image:linear-gradient(90deg,transparent,#000 23%)}
+#main .ap-head img{width:29%;max-height:var(--ui-heading-h);object-fit:contain;object-position:right bottom;align-self:flex-end;margin-right:-4.35%;mask-image:linear-gradient(90deg,transparent,#000 23%)}
 #main .ap-tabs{display:flex;gap:1rem;border-bottom:1px solid var(--ds-line);margin:1rem 0}
 #main .ap .ap-switch{border:0;border-bottom:3px solid transparent;border-radius:0;margin:0;background:transparent;color:var(--ds-text);min-height:48px;padding:.55rem .85rem;display:flex;gap:.5rem;align-items:center;justify-content:center;line-height:1.45;font-weight:650}
 #main .ap .ap-switch[aria-pressed=true]{border-color:currentColor;color:var(--ds-action)}
@@ -61,10 +61,6 @@ body[data-page=life-journey] #main #v15-page .v1700-head a[href="#arrival-prep"]
 #main .jp-reading:hover{border-color:var(--ds-action)}
 #main .jp-readings>small{display:block;margin:.75rem 0}
 #main .jp-note{background:var(--ds-soft);flex-wrap:wrap;padding:.65rem 1rem;border-inline-start:3px solid var(--ds-action)}
-@media(min-width:1200px) and (max-width:1440px){
- #main .v1700-subnav:has([data-destination=arrival-prep]) .v1700-tab{padding-inline:.32rem!important;gap:.26rem}
- #main .v1700-subnav:has([data-destination=arrival-prep]) .v1700-tab:not([aria-current]) .d2-icon{display:none}
-}
 @media(max-width:850px){
  #main .ap-budget,#main .ap-pack,#main .ap-date{grid-template-columns:minmax(0,1fr);gap:.8rem}
  #main .ap-totals{position:static}

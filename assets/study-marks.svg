@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 64">
+  <defs>
+    <circle id="paper" r="30" cx="32" cy="32" stroke="none"/>
+    <path id="page" fill="#fff8df" d="M12 10h40v44H12z"/>
+  </defs>
+  <g stroke="#1a4150" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#paper" fill="#f4dfc5"/>
+    <path fill="#38847f" d="M18 7H52V48H19Q12 48 12 53V13Q12 7 18 7Z"/>
+    <path fill="#fff7df" d="M18 48H52V56H18C10 56 10 48 18 48Z"/>
+    <path d="M20 9V45M28 16H44V35H28Z" fill="#ffe5b6"/>
+    <path d="M33 21h6m-6 6h6" stroke="#ae502e"/>
+    <path fill="#d75735" d="M36 49v11l5-4 5 4V49"/>
+    <g transform="translate(64)">
+      <use href="#paper" fill="#dcebe6"/>
+      <path fill="#ee9b53" d="M33 19Q60 19 60 36Q60 47 50 48L53 57 41 51H31Q16 51 16 36Z"/>
+      <path fill="#fff7df" d="M16 9H36Q48 9 48 24T35 39H23L9 47 12 38Q4 36 4 24T16 9Z"/>
+      <path d="M16 20H37M16 28H30" stroke="#347772" stroke-width="4"/>
+    </g>
+    <g transform="translate(128)">
+      <use href="#paper" fill="#fae1d3"/>
+      <path d="M10 16Q22 14 31 20Q42 14 55 16V50Q42 48 31 54Q22 48 10 50Z" fill="#fff7df"/>
+      <path d="M17 23V39M23 26V42M31 21V53" stroke="#a26344"/>
+      <path fill="#d75537" d="M37 33L52 7Q55 3 59 7T58 14L42 36Z"/>
+      <path fill="#173849" d="M37 33L42 36Q41 43 32 44Q36 39 37 33Z"/>
+    </g>
+    <g transform="translate(192)">
+      <use href="#paper" fill="#dcebe6"/>
+      <path fill="#fff5d9" d="M11 12H50V53H11Z"/>
+      <path fill="#df6747" d="M10 12H48V25H10Z"/>
+      <path fill="#458683" d="M15 26H54V39H15Z"/>
+      <path fill="#f5c574" d="M7 40H49V53H7Z"/>
+      <path d="M15 18h26m-8 14h16M13 47h20" stroke="#fff2d8" stroke-width="4"/>
+    </g>
+    <g transform="translate(256)">
+      <use href="#paper" fill="#f8e2c3"/>
+      <path d="M7 13H32V50H7Z" fill="#458683"/>
+      <path d="M32 13H57V50H32Z" fill="#fff4dd"/>
+      <path d="M12 25H26L21 20M51 38H37L42 43" stroke-width="3" stroke="#cc603b" fill="none"/>
+      <path d="M12 25H26L21 20" stroke-width="3" stroke="#fff2dc" fill="none"/>
+    </g>
+    <g transform="translate(320)">
+      <use href="#paper" fill="#f9dfcf"/>
+      <use href="#page"/>
+      <path d="M12 32H52M32 10V54" stroke-dasharray="2 4" stroke="#dd916b" stroke-width="1.5"/>
+      <path d="M20 24H42M31 18V44M30 24Q26 34 19 39M32 25Q37 35 44 39" stroke-width="3" fill="none"/>
+    </g>
+    <g transform="translate(384)">
+      <use href="#paper" fill="#dcebe6"/>
+      <path fill="#e46b41" d="M9 9H50V50H9Z"/>
+      <path fill="#fff4dc" d="M14 14H55V55H14Z"/>
+      <circle cx="26" cy="27" r="5" fill="#e69a61"/>
+      <path fill="#367876" d="M18 44Q19 35 26 35T34 44Z"/>
+      <path d="M39 26h10m-10 7h10m-10 7h6"/>
+    </g>
+  </g>
+</svg>

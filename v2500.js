@@ -240,7 +240,7 @@ const V25Search=(()=>{
   }
   return {rows:hits,related:related.slice(0,3)};
  }
- return {query,labels};
+ return {query,labels,category};
 })();
 const v25Show=showEntry;
 showEntry=function(r){
@@ -260,16 +260,33 @@ searchResults=function(q,filter='all'){
 };
 function v25SearchPage(){
  const root=$('search-page'),L=v111T,q=siteQuery;
- const title=el('h1','',v1401L('search')),form=el('form','v141-search-refine'),input=el('input','v141-search-input');
- input.type='search';input.maxLength=120;input.value=q;input.setAttribute('aria-label',v1401L('search'));
+ const form=el('form','v141-search-refine'),input=el('input','v141-search-input');
+ input.placeholder=v1401L('search');input.type='search';input.maxLength=120;input.value=q;input.setAttribute('aria-label',v1401L('search'));
  const submit=el('button','primary',v1401L('submit'));submit.type='submit';form.append(input,submit);
- form.onsubmit=e=>{e.preventDefault();if(!input.value.trim()){input.focus();return;}siteQuery=input.value.trim();$('site-search').value=siteQuery;siteFilter='all';renderSearch();};
+ form.onsubmit=e=>{e.preventDefault();if(!input.value.trim()){input.focus();return;}siteQuery=input.value.trim();$('site-search').value=siteQuery;siteFilter='all';renderSearch();root.querySelector('.v141-search-input')?.focus({preventScroll:true});};
+ const reset=v15Btn(SiteUI.t('reset'),()=>{
+  siteQuery='';siteFilter='all';$('site-search').value='';renderSearch();root.querySelector('input').focus();
+ },'secondary search-clear');
+ root.dataset.query=q;root.onfavoriteschange=null;
+ if(!q){
+  const start=el('div','ui-empty'),examples=el('div','ui-actions');
+  start.append(el('h3','',v1700L('questions')),examples);
+  for(const x of V172_PROBLEMS.filter(x=>['renew','deposit','move','wages'].includes(x[0]))){
+   const label=v172L(x[2]);
+   examples.append(v15Btn(label,()=>{input.value=label;form.requestSubmit();}));
+  }
+  root.replaceChildren(form,start);return;
+ }
  const tabs=el('div','v25-tabs'),status=el('div','v25-status'),count=el('span',''),progress=el('span','muted');
  status.setAttribute('role','status');status.append(count,progress);
  const related=el('section','v25-related'),grid=el('div','result-grid'),more=el('button','secondary v25-more');
  more.type='button';const problems=v172ProblemMatches(q).length?v172ProblemPanel(q):null;
- root.replaceChildren(title,form,tabs,status,...(problems?[problems]:[]),related,grid,more);
- let limit=18,results=V25Search.query(q);
+ const previous=SiteUI.searchState();
+ let only=previous?.[2]||false;
+ const toggle=v15Btn(SiteUI.t('only'),()=>{only=!only;limit=18;paint();},'secondary saved-only');
+ status.append(toggle,reset);
+ root.replaceChildren(form,tabs,status,...(problems?[problems]:[]),related,grid,more);
+ let limit=previous?.[3]||18,results=V25Search.query(q);
  let postalAddress='';
  function showAddress(){
   const target=grid.querySelector('[data-search-key="lookup:postal"] h3');
@@ -281,8 +298,10 @@ function v25SearchPage(){
   results=updated;paint();
  };
  function paint(){
-  const {rows,related:links}=results;
-  if(problems)problems.hidden=siteFilter!=='all';
+  const links=results.related,rows=only?results.rows.filter(x=>state.favorites.includes(x.r.key)):results.rows;
+  toggle.setAttribute('aria-pressed',String(only));
+  Object.assign(root.dataset,{only,limit,scope:siteFilter});
+  if(problems)problems.hidden=only||siteFilter!=='all';
   const focused=document.activeElement;
   const card=focused?.closest('[data-search-key]');
   const buttonIndex=card?[...card.querySelectorAll('button,a')].indexOf(focused):-1;
@@ -297,7 +316,7 @@ function v25SearchPage(){
    b.dataset.scope=key;b.setAttribute('aria-pressed',String(siteFilter===key));tabs.append(b);
   }
   if(active)tabs.querySelector('[data-scope="'+active+'"]')?.focus({preventScroll:true});
-  related.hidden=!links.length||siteFilter!=='all';
+  related.hidden=only||!links.length||siteFilter!=='all';
   related.replaceChildren(el('strong','',L('关联内容','関連項目','Related','관련 항목','Liên quan','ဆက်စပ်မှု')));
   for(const r of links)related.append(v15Btn(v25Title(r),()=>showEntry(r)));
   grid.replaceChildren();
@@ -314,8 +333,12 @@ function v25SearchPage(){
   }
   showAddress();
   if(!items.length&&(!progress.textContent||siteFilter!=='all'))grid.append(el('p','muted',L('没有找到匹配内容。试试更短的词或其他语言。','一致する項目がありません。短い語や他の言語をお試しください。','No matches. Try fewer words or another language.','검색어를 줄이거나 다른 언어를 사용해 보세요.','Hãy thử từ ngắn hơn hoặc ngôn ngữ khác.','စကားလုံးတို သို့မဟုတ် အခြားဘာသာဖြင့် ရှာပါ။')));
+  if(!items.length&&(only||siteFilter!=='all')){
+   grid.replaceChildren(v15Btn(SiteUI.t('clear'),()=>{siteFilter='all';only=false;limit=18;paint();toggle.focus();}));
+  }
+  grid.querySelectorAll('[data-bookmark]').forEach(SiteUI.syncStar);
   more.hidden=limit>=items.length;more.textContent=ls13T('next')+' · '+Math.min(limit,items.length)+' / '+items.length;
-  more.onclick=()=>{const n=limit;limit+=18;paint();if(grid.children[n])ls163Reveal(grid.children[n]);};
+  more.onclick=()=>{const n=limit;limit+=18;paint();if(grid.children[n]){grid.children[n].querySelector('button,a')?.focus({preventScroll:true});ls163Reveal(grid.children[n]);}};
   if(card&&buttonIndex>=0){
    const next=[...grid.children].find(c=>c.dataset.searchKey===card.dataset.searchKey);
    (next?.querySelectorAll('button,a')[buttonIndex]||input).focus({preventScroll:true});
@@ -332,6 +355,7 @@ function v25SearchPage(){
    progress.replaceChildren(v15Btn(L('诗文正文未载入，点击重试','本文の読み込みを再試行','Retry literary text search','본문 검색 재시도','Tìm lại trong thơ văn','စာသားများကို ထပ်ရှာပါ'),lines));
   });
  }
+ root.onfavoriteschange=()=>{if(only){paint();toggle.focus({preventScroll:true});}};
  if(!V25Data.loaded('lines')&&v25NeedsVerses(q))lines();
  const postal=results.rows.find(x=>x.r.key==='lookup:postal')?.r;
  if(postal){

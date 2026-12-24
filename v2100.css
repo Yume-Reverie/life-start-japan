@@ -2,7 +2,7 @@
 body[data-page=home] #home-links .d2-quick-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;align-items:stretch}
 body[data-page=home] #ds-quick-slot .v2100-quick-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-auto-rows:1fr;align-items:stretch;gap:8px}
 body[data-page=home] #ds-quick-slot .ds-quick-tile{min-height:76px!important;min-width:0;overflow-wrap:anywhere;line-height:1.35;justify-content:center;text-align:center}
-#v15-page .v1701-language-hub{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+
 .v2100-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0;min-width:0}
 .v2100-controls input[type=search]{flex:1 1 210px;min-width:0;width:auto}
 .v2100-controls :is(input[type=search],select,button){min-height:44px;max-width:100%;font:inherit;color:var(--ds-text);background:var(--ds-surface);border:1px solid var(--ds-line);border-radius:var(--ds-radius);padding:7px 10px}
@@ -25,8 +25,8 @@ body[data-page=home] #ds-quick-slot .ds-quick-tile{min-height:76px!important;min
 .v2100-reading p{margin:5px 0;line-height:1.9}
 .v2100-reading ruby rt{font-size:.53em}
 .v2100-sources{margin:14px 0;display:grid;gap:6px;overflow-wrap:anywhere}
-@media(max-width:1000px){#v15-page .v1701-language-hub{grid-template-columns:repeat(3,minmax(0,1fr))!important}body[data-page=home] #ds-quick-slot .v2100-quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
-@media(max-width:760px){body[data-page=home] #home-links .d2-quick-grid,body[data-page=home] #ds-quick-slot .v2100-quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}#v15-page .v1701-language-hub{grid-template-columns:repeat(2,minmax(0,1fr))!important}.v2100-layout{grid-template-columns:minmax(0,1fr)}.v2100-catalog{grid-template-columns:repeat(2,minmax(0,1fr))}.v2100-catalog>p{grid-column:1/-1}.v2100-readings{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){body[data-page=home] #ds-quick-slot .v2100-quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:760px){body[data-page=home] #home-links .d2-quick-grid,body[data-page=home] #ds-quick-slot .v2100-quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.v2100-layout{grid-template-columns:minmax(0,1fr)}.v2100-catalog{grid-template-columns:repeat(2,minmax(0,1fr))}.v2100-catalog>p{grid-column:1/-1}.v2100-readings{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:359px){body[data-page=home] #ds-quick-slot .v2100-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media print{body[data-page=classical-poetry] header,body[data-page=classical-poetry] #mobile-dock,body[data-page=classical-poetry] .project-footer,body[data-page=classical-poetry] .v1700-subnav,body[data-page=classical-poetry] .v1700-head,body[data-page=classical-poetry] .v2100-controls,body[data-page=classical-poetry] .v2100-catalog{display:none!important}body[data-page=classical-poetry] .v2100-layout{display:block}body[data-page=classical-poetry] .v2100-detail{background:white!important;color:black!important;box-shadow:none!important}body[data-page=classical-poetry] .v2100-reading{break-inside:avoid;background:white!important;color:black!important}body[data-page=classical-poetry] .v2100-char{color:black!important}}
 

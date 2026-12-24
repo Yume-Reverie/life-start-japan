@@ -95,10 +95,6 @@
 #main #v15-page .pp :is(.pp-step,.wc-entry) details,#main #v15-page .pp .wc-entry{margin:0!important;padding:0!important}
 #main #v15-page .pp :is(.pp-step,.wc-entry) summary{padding-block:.7rem!important;margin:0!important}
 #main #v15-page .wc input[type=search]{border:var(--edge);border-radius:.6rem;background:var(--ds-surface);padding:.6rem .8rem;color:var(--ds-text)}
-@media(min-width:1200px){
- #main #v15-page .v1700-subnav:has([data-destination=procedure-planner]){column-gap:3px}
- #main #v15-page .v1700-subnav:has([data-destination=procedure-planner]) .v1700-tab{padding-inline:.5rem}
-}
 
 #main .pp .pp-check{display:inline-block;margin-left:.6rem;font-size:.78rem;font-weight:550;color:var(--ds-muted);line-height:1.65}
 #main .pp .pp-fold .pp-row{justify-content:space-between;margin-block:.5rem}

@@ -9,10 +9,15 @@ function v161ToolNav(){
  const group=(i,items)=>{const box=el('div','v161-tool-group'),h=el('h3','',v161Text(...V161_GROUPS[i])),g=el('div','v161-tool-grid');for(const [id,a] of items){a.className='v161-tool-entry';if(id===active)a.setAttribute('aria-current','page');g.append(a);}box.append(h,g);nav.append(box);};
  const p=V161_PRIMARY.map(([id,z,j,e])=>[id,ls13ToolLink(id,v161Text(z,j,e))]);
  const extra=V141_TOOLS.map(([id])=>['extra-tools-'+id,v141DirectTool(id)]);
- const routeLinks=V15_ROUTES.filter(([id])=>['money-tools','date-tools','address-tools','document-tools','waste-tools','width-tools','tax-tools'].includes(id)).map(([id,z,j,e])=>[id,v15A(id,v161Text(z,j,e))]);
- group(0,[...p.slice(0,4),...routeLinks.slice(0,2)]);
- group(1,[...p.slice(4),...extra,routeLinks[2]]);
- group(2,[...routeLinks.slice(3),['support-1',ls13RouteLink('support-1',ls13T('emergency'))]]);
+ const destinations=(...ids)=>ids.map(id=>{
+  const [,z,j,e]=V15_ROUTES.find(r=>r[0]===id);
+  return [id,v15A(id,v161Text(z,j,e))];
+ });
+ group(0,[...p.slice(0,4),...destinations('tax-tools','money-tools')]);
+ group(1,[...p.slice(4),...extra,...destinations('address-tools','date-tools','width-tools')]);
+ group(2,[...destinations('document-tools','waste-tools'),['support-1',ls13RouteLink('support-1',ls13T('emergency'))]]);
+ const fold=v111Fold(nav.children,V111_LABEL.tools(),['tools','extra-tools'].includes(route),'v111-tool-fold');
+ SiteUI.toolFilter(fold);
  return nav;
 }
 // Replace old double row of links with a common directory. Existing hashes and tool tab handlers stay valid.

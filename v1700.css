@@ -40,10 +40,6 @@ body[data-page=home] .hero{margin-inline:0!important;box-sizing:border-box}
 :root[data-theme=modern] .v1700-card{border:0;box-shadow:none;border-radius:14px;padding:23px;flex-direction:row;align-items:center;gap:14px}
 :root[data-theme=modern] .v1700-personal{background:#e1ede7}
 :root[data-theme=modern] .v1700-tools{background:#fff}
-.v1700-subnav{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px;padding:10px 0;border-bottom:1px solid var(--ds-line)}
-.v1700-tab{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;min-height:40px;border:1px solid transparent;border-radius:8px;color:var(--ds-text);text-decoration:none;font-size:.86rem;box-sizing:border-box}
-.v1700-tab .d2-icon{width:19px;height:19px;padding:0}
-.v1700-tab[aria-current=page]{background:var(--ds-soft);color:var(--ds-accent);border-color:var(--ds-line);font-weight:650}
 .v1700-head{margin:12px 0 24px}.v1700-head h1{font-size:clamp(1.8rem,3.3vw,2.8rem);margin:0 0 8px}
 .v1700-hub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
 .v1700-highlight{background:var(--ds-soft);flex-direction:row;align-items:center}
@@ -76,7 +72,6 @@ body:not([data-page=home]) :is(#v15-page,#career-page,#housing-page,#project-pag
  :root[data-theme=editorial] .v1700-core{gap:10px;border:0;padding:0}
  :root[data-theme=editorial] .v1700-core>*{border:1px solid var(--ds-line);background:var(--ds-surface)}
  :root[data-theme=editorial] .v1700-core>*+*{border-inline-start:1px solid var(--ds-line)}
- .v1700-subnav{gap:4px;margin-bottom:12px}.v1700-tab{font-size:.77rem;padding:6px;min-height:44px}
  body[data-page=my-life] .v15-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  .v1700-hub{gap:8px}.v1700-cat{min-height:64px;font-size:.74rem}#v1401-search-dialog{padding:14px}
  :root[data-theme=modern] body[data-page=home] .hero{padding:20px 0!important}

@@ -97,10 +97,10 @@ body:is([data-page=my-life],[data-page=life-events],[data-page=favorites],[data-
 #main :is(#page-heading.inner-hero,.inner-hero.career-hero,.inner-hero.housing-hero,.inner-hero.support-hero,.project-heading,.v1900-head,.v1400-page-head),
 #main #v15-page>h1:not(.v111-sr),#main :is(#family-school-page,#extra-tools-page)>h1{
   position:relative;overflow:hidden;isolation:isolate;
-  background:var(--scene) no-repeat right 3% bottom 45% / min(36%,368px) auto,
+  background:var(--scene) no-repeat right 3% bottom 45% / min(30%,300px) auto,
    linear-gradient(115deg,var(--paper-mix),var(--ds-surface) 55%,var(--paper-mix))!important;
   border:0!important;border-radius:var(--edge)!important;box-shadow:none!important;
-  min-height:132px;box-sizing:border-box;padding:22px min(39%,405px) 22px var(--pad)!important;
+  min-height:var(--ui-heading-h);box-sizing:border-box;padding:16px min(35%,345px) 16px var(--ui-pad)!important;
   margin:0 0 var(--gap)!important;color:var(--ds-text)!important
 }
 #main :is(#page-heading,.inner-hero,.project-heading,.v1900-head,.v1400-page-head):is(section,div,header)::after,
@@ -109,7 +109,7 @@ body:is([data-page=my-life],[data-page=life-events],[data-page=favorites],[data-
   color:var(--ds-text)!important;text-shadow:none!important;margin:0!important;line-height:1.55;max-width:68ch}
 #main :is(.inner-hero,.project-heading,.v1400-page-head,.v1900-head) :is(p,.muted,.project-intro){margin-top:7px!important;font-weight:420}
 #main :is(.inner-hero,.project-heading,.v1400-page-head,.v1900-head) h1,#main #v15-page>h1:not(.v111-sr){
-  font:700 clamp(1.5rem,2.4vw,2.35rem)/1.35 var(--ds-heading)!important;letter-spacing:.012em;text-wrap:pretty}
+  font:700 var(--ui-title)/1.4 var(--ds-heading)!important;letter-spacing:.012em;text-wrap:pretty}
 #main :is(.inner-hero,.project-heading,.v1400-page-head,.v1900-head) :is(.eyebrow,.project-status,.v1400-kicker){color:var(--ink-mix)!important}
 #main :is(#page-heading,.inner-hero)>.d2-icon{width:48px;height:48px;box-shadow:none!important;border:0!important;color:var(--tone)!important;background:var(--ds-surface)!important}
 #main .inner-hero>.bookmark-btn{position:absolute!important;top:12px;right:12px;z-index:2;background:var(--ds-surface)!important}
@@ -117,8 +117,8 @@ body:is([data-page=my-life],[data-page=life-events],[data-page=favorites],[data-
 #main #v15-page>.eyebrow{letter-spacing:.08em;color:var(--ink-mix);font-weight:600}
 #main :is(.v1900-head,.project-heading,.v1400-page-head){display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
 #main #v15-page .v1700-head:not(.v213-head){
-  background:var(--scene) right 2% center / min(34%,354px) auto no-repeat,linear-gradient(120deg,#163746,#236161)!important;
-  min-height:146px;padding-right:min(39%,400px)!important;display:flex;flex-direction:column;justify-content:center}
+  background:var(--scene) right 2% center / min(30%,300px) auto no-repeat,linear-gradient(120deg,#163746,#236161)!important;
+  min-height:var(--ui-heading-h);padding:16px min(35%,345px) 16px var(--ui-pad)!important;display:flex;flex-direction:column;justify-content:center}
 #main #v15-page .v1700-head:not(.v213-head):after{opacity:.09}
 #main #v15-page .v1700-head .v1700-kicker{font-size:.78rem!important}
 #main #v15-page .v1700-head h1{margin:4px 0!important;line-height:1.35}
@@ -128,14 +128,13 @@ body:is([data-page=my-life],[data-page=life-events],[data-page=favorites],[data-
   color:var(--ds-text);min-width:0}
 #main :is(#ls163-v15-content,.ls163-tool-head,.lsj-tool-heading) h2{margin:0!important;color:var(--ink-mix)}
 /* Shared control states and navigation. */
-#main :is(.v1700-subnav,.v111-section-nav,.v1900-links,.support-nav,.lsj-library-jumps){
+#main :is(.v111-section-nav,.v1900-links,.support-nav,.lsj-library-jumps){
   gap:6px;min-width:0;scrollbar-width:thin;scrollbar-color:var(--ds-line) transparent}
-#main .v1700-subnav .v1700-tab,#main :is(.v111-jump,.support-nav a,.lsj-library-jumps button,.v161-tool-entry){
+#main :is(.v111-jump,.support-nav a,.lsj-library-jumps button,.v161-tool-entry){
   border:1px solid transparent!important;border-radius:10px!important;box-shadow:none!important;background:none!important;
   font:550 .89rem/1.45 var(--ds-font)!important;min-height:44px;text-decoration:none;box-sizing:border-box}
-#main .v1700-subnav .v1700-tab[aria-current],#main :is(.v111-jump[aria-current],.support-nav a.active,.v161-tool-entry[aria-current]){
+#main :is(.v111-jump[aria-current],.support-nav a.active,.v161-tool-entry[aria-current]){
   background:var(--paper-mix)!important;color:var(--ink-mix)!important;font-weight:720!important}
-#main .v1700-subnav .v1700-tab[aria-current] .d2-icon{color:inherit!important}
 #main .v111-section-nav{padding:10px 12px!important;border:none!important;border-radius:var(--ds-radius);background:var(--wash)!important;margin:12px 0 18px}
 #main .v111-nav-label{font-weight:700!important;color:var(--ink-mix)!important}
 #main :is(.v111-jump,.lsj-library-jumps button,.support-nav a){padding:9px 12px!important}
@@ -350,16 +349,16 @@ body:is([data-page=my-life],[data-page=life-events],[data-page=favorites],[data-
  #main{--pad:15px;--gap:12px}
  #main :is(#page-heading.inner-hero,.inner-hero.career-hero,.inner-hero.housing-hero,.inner-hero.support-hero,.project-heading,.v1900-head,.v1400-page-head),
  #main #v15-page>h1:not(.v111-sr),#main :is(#family-school-page,#extra-tools-page)>h1,#main #v15-page .v1700-head:not(.v213-head){
-  background-size:145px auto,cover!important;background-position:right -4px top 6px,center!important;
-  min-height:80px!important;padding:14px!important;margin:0 0 12px!important}
+  background-size:var(--ui-art) auto,cover!important;background-position:right 6px top 12px,center!important;
+  min-height:var(--ui-heading-h)!important;padding:12px 14px!important;margin:0 0 12px!important}
  #main :is(#page-heading,.inner-hero)>.d2-icon{display:none!important}
  #main .inner-hero>.bookmark-btn{top:auto!important;right:10px;bottom:10px}
  #main .inner-hero:has(>.bookmark-btn) .inner-hero-copy{padding-bottom:45px!important}
  #main .inner-hero .inner-hero-copy{width:100%;padding:0;max-width:none}
  #main :is(.inner-hero,.project-heading,.v1900-head,.v1400-page-head,.v1700-head) h1,
  #main #v15-page .v1700-head .v2310-library-title,#main #v15-page>h1:not(.v111-sr),#main :is(#family-school-page,#extra-tools-page)>h1{
-  font-size:clamp(1.18rem,4.65vw,1.5rem)!important;line-height:1.42!important;min-height:48px;box-sizing:border-box;
-  padding-inline-end:114px!important;overflow-wrap:anywhere;text-wrap:pretty}
+  font-size:var(--ui-title)!important;line-height:1.42!important;min-height:0;box-sizing:border-box;
+  padding-inline-end:calc(var(--ui-art) + 4px)!important;overflow-wrap:anywhere;text-wrap:pretty}
  #main :is(.inner-hero,.v1900-head) h1{display:flex;align-items:center}
  #main :is(.inner-hero,.project-heading,.v1400-page-head,.v1900-head) :is(.muted,p,.project-intro){font-size:.89rem!important;margin-top:8px!important}
  #main .v1700-head :is(.v1700-kicker,.v1400-kicker),#main .project-heading .project-status,#main .inner-hero .eyebrow{max-width:calc(100% - 112px);font-size:.68rem!important}
@@ -413,13 +412,6 @@ body[data-page=knowledge] #main #v15-page>a.v15-link:has(+h1){justify-self:start
  :root[data-theme] body header .languages #v1401-global-search:after{content:attr(aria-label);font:600 .83rem/1.3 var(--ds-font);text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
 }
 @media(max-width:760px){
- :root[data-theme] header .reading-controls #reading-label[data-short]{font-size:0!important;max-width:100%}
- :root[data-theme] header .reading-controls #reading-label[data-short]:after{content:attr(data-short);font:550 .74rem/1.45 var(--ds-font);color:var(--ds-text)}
- #main .v1700-subnav{
-  display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;
-  overflow-x:auto!important;scroll-snap-type:x proximity;scrollbar-width:thin;max-width:100%;min-width:0;
-  gap:5px;padding:4px 0 8px!important;margin:0 0 12px!important}
- #main .v1700-subnav a.v1700-tab{flex:none;min-width:max-content;scroll-snap-align:start;white-space:nowrap;font-size:.84rem!important}
  #main .v111-section-nav{display:block!important;box-sizing:border-box;padding:4px 8px!important}
  #main .v111-section-nav .v111-nav-label,#main .v111-section-nav:not(.chapter-open) .v111-section-links{display:none!important}
  #main .v111-section-nav .chapter-switch{
@@ -451,7 +443,6 @@ body[data-page=knowledge] #main #v15-page>a.v15-link:has(+h1){justify-self:start
 #main #life-apps .ls13-category[aria-pressed=true] small{color:inherit!important;opacity:1}
 :root[data-theme=aurora]{--lc-focus:var(--ds-accent)}
 :root[data-theme=aurora] body #main :is(input,select,textarea):focus-visible{outline-color:var(--ds-accent)!important}
-:root[data-theme=aurora] body #main #v15-page .v1700-subnav .v1700-tab[aria-current],
 :root[data-theme=aurora] #main #v15-page .v15-hero .eyebrow,
 :root[data-theme=aurora] #main #home-links :is(.ls13-hub-title,.d2-section-head) :is(.ls13-pill,.d2-all),
 :root[data-theme=aurora] #main #home-links .v141-hub :is(.v141-category-title,.v141-small-category,.v141-preview-link):hover,
@@ -464,10 +455,6 @@ body[data-page=knowledge] #main #v15-page>a.v15-link:has(+h1){justify-self:start
 :root[data-theme=aurora] #main #ds-quick-slot .ds-quick-grid .ds-quick-tile:nth-child(4n+2){--tone:#ffaf94}
 :root[data-theme=aurora] #main #ds-quick-slot .ds-quick-grid .ds-quick-tile:nth-child(4n+3){--tone:#cbb5ff}
 :root[data-theme=aurora] #main #ds-quick-slot .ds-quick-grid .ds-quick-tile:nth-child(4n){--tone:#9de2c5}
-:root[data-theme=aurora] #main #v15-page #v2330-overview .v15-metrics .v15-metric:nth-child(3n+2){background:#183e42!important}
-:root[data-theme=aurora] #main #v15-page #v2330-overview .v15-metrics .v15-metric:nth-child(3n+2) strong{color:#a3ead4!important}
-:root[data-theme=aurora] #main #v15-page #v2330-overview .v15-metrics .v15-metric:nth-child(3n+3){background:#233953!important}
-:root[data-theme=aurora] #main #v15-page #v2330-overview .v15-metrics .v15-metric:nth-child(3n+3) strong{color:#abd6ff!important}
 :root[data-theme=aurora] #main .v15-metric .muted{color:#d9e4f2!important}
 :root[data-theme=aurora] #main :is(.lc-block,.v15-panel) .v15-link:not(.primary){color:var(--ds-accent)!important}
 @media(forced-colors:active){

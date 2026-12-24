@@ -48,8 +48,13 @@ const V1900_COMPARE=[
 function v1900Compare(root){
  v1900Head(root,'service-compare','先按生活需求比较，再到服务商官网确认价格和条件。无付费排名或保证开户／签约。','用途で比較し、料金・条件は事業者の公式サイトで確認。広告順位や契約保証はありません。','Compare by need, then confirm current terms and prices with providers. No paid ranking or guaranteed approval.');
  const tabs=el('nav','v1900-links lsj-service-tabs'),out=el('div','v1900-panel lsj-service-workspace');root.append(tabs,out);
- function draw(id){const x=V1900_COMPARE.find(r=>r[0]===id);out.replaceChildren(el('h2','',v1900T(...x[1])),el('p','',v1900T(...x[2])));v2020ServiceDetails(out,id,x[3]);for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.category===id));}
- for(const x of V1900_COMPARE){const b=el('button','secondary',v1900T(...x[1]));b.type='button';b.dataset.category=x[0];b.onclick=()=>draw(x[0]);tabs.append(b);}draw('sim');
+ const prior=SiteUI.panelState(out,()=>({
+  category:tabs.querySelector('[aria-pressed=true]')?.dataset.category,
+  filter:out.querySelector('.v2020-tags [aria-pressed=true]')?.dataset.filter
+ }));
+ tabs.setAttribute('aria-label',v1900L('category'));
+ function draw(id,filter){const x=V1900_COMPARE.find(r=>r[0]===id);out.replaceChildren(el('h2','',v1900T(...x[1])),el('p','',v1900T(...x[2])));v2020ServiceDetails(out,id,x[3],filter);for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.category===id));}
+ for(const x of V1900_COMPARE){const b=el('button','secondary',v1900T(...x[1]));b.type='button';b.dataset.category=x[0];b.onclick=()=>draw(x[0]);tabs.append(b);}draw(prior?.category||'sim',prior?.filter);
  const calc=v1900Section(root,['自定义总费用比较（两方案）','総費用の比較（2案）','Compare total cost (two options)'],[['输入实际报价；总费用＝一次性费用＋每月费用×月数＋其他费用。返现、折扣及变量费用请按自己的保守估计填写。','見積額を入力。総額＝初期費用＋月額×月数＋その他。割引や変動費は条件を確認して入力。','Enter actual quotes: total = upfront + monthly × months + other charges. Use conservative estimates for discounts and variable costs.']]);
  const [mw,m]=v15Field(v1900T('使用月数','利用月数','Months'),'number','12');m.min=1;m.max=120;calc.append(mw);
  const g=el('div','v1900-compare-grid'),plans=[];for(const label of ['A','B']){const p=el('div','v1900-plan');p.append(el('h3','','Plan '+label));const fields=[['一次性费用（円）','初期費用（円）','Upfront (JPY)'],['每月费用（円）','月額（円）','Monthly (JPY)'],['其他费用（円）','その他（円）','Other (JPY)']].map(x=>v15Field(v1900T(...x),'number',''));for(const [w,i] of fields){i.min=0;i.max=1000000000;i.step=1;p.append(w);}const result=el('strong','v1900-total','—');result.setAttribute('aria-live','polite');p.append(result);g.append(p);plans.push({fields,result});}

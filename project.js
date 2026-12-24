@@ -1,9 +1,10 @@
 'use strict';
 // Project information is separate from the study guides. Optional aggregate web analytics is configured only at publication.
 const PROJECT_PAGES=[['about','关于项目','プロジェクトについて'],['schools','学校及教育机构','学校関係者の方へ'],['privacy-policy','隐私说明','プライバシーについて'],['how-to-use','功能使用说明','使い方'],['disclaimer','免责声明','免責事項'],['feedback','意见反馈','ご意見・情報提供'],['releases','版本记录','更新履歴'],['install-app','安装应用与离线','アプリ・オフライン'],['site-health','网站状态','サイト・データ状況']];
-const LSJ_VERSION='1.28.2';
+const LSJ_VERSION='1.28.4';
 const RELEASES=[
-[LSJ_VERSION,'手续助手增加 26 个可选事项，支持跨计划核对材料、按窗口筛选和出示日语卡片。中日对照扩至 100 组，另收录 100 条日语缩略语，新增每日一词、生词本与例句练习。手机生活导航简化为「来日准备」入口。','手続きナビに26項目を追加。持ち物の一括確認、窓口別の絞り込み、日本語カードに対応しました。日中比較100組と日本語の略語100件を収録し、今日の一語・単語帳・例文クイズを追加。スマホの来日準備リンクも整理しました。'],
+[LSJ_VERSION,'重绘和纸物语首页，更新生活导航与语言学习的 15 个分类图标，精简个人总览。统一栏目导航与页面标题。手机可展开栏目目录，搜索支持只看收藏，收藏可筛选、排序和撤销移除。返回时恢复阅读位置和常用筛选。','和紙テーマのトップ画と、生活ナビ・語学のアイコン15点を一新し、マイ生活の概要を整理しました。メニューと見出しを統一しました。スマホの一覧表示、お気に入りの絞り込みと並べ替え、削除の取り消しに対応。戻ると閲覧位置や主な検索条件が復元されます。'],
+['1.28.2','手续助手增加 26 个可选事项，支持跨计划核对材料、按窗口筛选和出示日语卡片。中日对照扩至 100 组，另收录 100 条日语缩略语，新增每日一词、生词本与例句练习。手机生活导航简化为「来日准备」入口。','手続きナビに26項目を追加。持ち物の一括確認、窓口別の絞り込み、日本語カードに対応しました。日中比較100組と日本語の略語100件を収録し、今日の一語・単語帳・例文クイズを追加。スマホの来日準備リンクも整理しました。'],
 ['1.28.1','第一次来日本新增八阶段时间线、住宿费用对比和行李清单。修复手机生活导航图标，首页新增低频花雨开屏。','初来日の準備を8段階で案内。住居費の比較と持ち物リストを追加。スマホのナビアイコンを修正し、ホームに花のアニメーションを追加しました。'],
 ['1.28.0','智能手续办理助手支持初到日本、跨区搬家、区内搬家、毕业、入职与离职。可合并事项、核对材料并选择准备日。语言学习新增中日同形异义词和四字成语对照。','来日・転入・転居・卒業・就職・退職の手続きをまとめ、持ち物と準備日を管理できます。日中同形異義語と四字熟語の比較も追加しました。'],
 ['1.27.2','首页轮换五句标语和 45 组古典、近现代诗句。按四季、节气和节日选诗，标明作者和篇名，译文可切换到原文。快速生活诊断和日程中心已移至日本生活导航。','ホームに5つの見出しと古典・近現代の詩句45組を用意しました。季節・二十四節気・行事に合わせて選び、作者と作品名を表示します。訳文は原文と切り替えられます。3問の生活ナビとカレンダーは日本の生活ナビへ移動しました。'],
@@ -173,14 +174,23 @@ function renderReleaseArchive(root){
  }
  const entries=RELEASES.map(([v,z,j,year=2026],i)=>{
   const item=el('section','release-entry');item.append(el('h2','','v'+v));
-  if(v==='1.28.2'){
+  if(v==='1.28.4'){
+   const body=el('div','v26-release');
+   body.append(el('p','',L(z,j,
+    'A new landscape for the Washi home page, 15 illustrations for life and language topics, and a simpler personal overview. Consistent navigation and headings, a mobile section menu, filters and sorting for favorites, and undo after removal. Going back restores the reading position and common filters.',
+    '와시 테마의 홈 그림과 생활 안내 및 언어 학습 아이콘 15개를 새로 그렸고, 내 생활 요약을 정리했습니다. 탐색 메뉴와 제목을 통일했습니다. 모바일에서 메뉴를 펼치고 즐겨찾기를 검색하거나 정렬할 수 있습니다. 삭제 취소와 뒤로 가기 시 위치 및 주요 필터 복원을 지원합니다.',
+    'Trang chủ chủ đề Washi có tranh phong cảnh mới, 15 biểu tượng mới cho các mục đời sống và ngôn ngữ, cùng trang tổng quan cá nhân gọn hơn. Thống nhất menu và tiêu đề. Mở danh mục trên điện thoại, lọc và sắp xếp mục yêu thích, hoàn tác khi xóa. Quay lại để khôi phục vị trí đọc và các bộ lọc chính.',
+    'Washi ပင်မစာမျက်နှာရှိ ရှုခင်းပုံနှင့် နေထိုင်မှု၊ ဘာသာစကား ကဏ္ဍများရှိ အိုင်ကွန် ၁၅ ခုကို အသစ်ရေးဆွဲပြီး ကိုယ်ပိုင်အနှစ်ချုပ်ကို ရှင်းလင်းအောင် ပြင်ထားသည်။ မီနူးနှင့် ခေါင်းစဉ်ပုံစံကို ညှိထားသည်။ ဖုန်းတွင် မီနူးဖွင့်နိုင်ပြီး အကြိုက်များကို စစ်ထုတ်ခြင်း၊ စီခြင်း၊ ဖယ်ရှားမှု ပြန်လုပ်ခြင်းတို့ ပြုနိုင်သည်။ နောက်သို့ပြန်လျှင် ဖတ်နေရာနှင့် စစ်ထုတ်မှုများကို ပြန်ရသည်။')),
+    v15A('favorites',v1700L('favorites')+' →'),v15A('search',v1401L('search')+' →'),languageCoverage());
+   item.append(body);
+  }else if(v==='1.28.2'){
    const body=el('div','v26-release');
    body.append(el('p','',L(z,j,
     'Added 26 procedure topics, shared checklists, office filters and Japanese counter cards. Look up 100 Japanese abbreviations, compare 100 word pairs, save words and practice with examples. Simplified the mobile arrival link.',
     '절차 26개, 준비물 통합 보기, 창구 필터와 일본어 카드를 추가했습니다. 일본어 약어 100개와 중일 단어 100쌍, 오늘의 단어, 단어장, 예문 연습을 제공하고 모바일 입국 준비 링크를 간소화했습니다.',
     'Thêm 26 mục thủ tục, danh sách hồ sơ chung, bộ lọc theo quầy và thẻ tiếng Nhật. Tra 100 từ viết tắt tiếng Nhật, so sánh 100 cặp từ, lưu từ và luyện ví dụ. Rút gọn liên kết chuẩn bị đến Nhật trên điện thoại.',
     'လုပ်ငန်းစဉ် ၂၆ ခု၊ ပေါင်းစည်းစာရင်း၊ ကောင်တာအလိုက် စစ်ထုတ်မှုနှင့် ဂျပန်စာကတ် ထည့်ထားသည်။ ဂျပန်အတိုကောက် ၁၀၀ ရှာနိုင်သည်။ စကားလုံးအတွဲ ၁၀၀ ကို နှိုင်းယှဉ်၊ သိမ်းပြီး လေ့ကျင့်နိုင်သည်။ ဖုန်းပေါ်ရှိ ခရီးပြင်ဆင်ရန် လင့်ခ်ကို တိုစေသည်။')),
-    ...['procedure-planner','word-contrast'].map(id=>v15A(id,V28.t(id)+' →')),languageCoverage());
+    ...['procedure-planner','word-contrast'].map(id=>v15A(id,V28.t(id)+' →')));
    item.append(body);
   }else if(v==='1.28.1'){
    const body=el('div','v26-release');

@@ -39,11 +39,16 @@ try:
         page.locator('#locale-select').evaluate('(n)=>n.dataset.testIdentity="original"')
         page.locator('#reading-mode').select_option('hira')
         assert page.locator('#reading-mode').input_value()=='hira'
-        for width in [390,800,1024,320,1440,390,1440]:
+        for width in [390,761,800,999,1024,320,1440,390,1440]:
             page.set_viewport_size({'width':width,'height':900})
-            if width>=1000:desktop()
-            elif width<=760:mobile()
-            else:page.locator('.portal-utilities .reading-controls #reading-mode').wait_for()
+            if width>760:desktop()
+            else:mobile()
+            if 760<width<1000:
+                assert page.evaluate("""()=> {
+                  const controls=[...document.querySelectorAll('header .languages select,#v1401-global-search')].map(n=>n.getBoundingClientRect())
+                  return controls.length===5 && controls.every((r,i)=>r.width>=32 &&
+                    (!i || r.left>=controls[i-1].right) && Math.abs(r.top-controls[0].top)<5)
+                }"""), width
             assert page.locator('#reading-mode').get_attribute('data-test-identity')=='original'
             assert page.locator('#locale-select').get_attribute('data-test-identity')=='original'
             if width>760:assert page.locator('header .languages > #locale-select').count()==1

@@ -12,7 +12,7 @@ function v2020Header(){
  }else{
   if(locale.parentElement!==row)row.prepend(locale);
   header.classList.remove('v2020-mobile-header');if(search.parentElement!==row)row.append(search);
-  if(typeof v1121ArrangeReading==='function')v1121ArrangeReading();
+  if(reading.parentElement!==row||reading.nextElementSibling!==locale)row.insertBefore(reading,locale);
  }
 }
 if(v2020Narrow?.addEventListener)v2020Narrow.addEventListener('change',v2020Header);

@@ -233,4 +233,3 @@ const ls13OldChrome=renderReleaseChrome;renderReleaseChrome=function(){ls13OldCh
 
 function ls13ToolTab(){const tabs=$('tools-tabs');if(tabs&&!tabs.querySelector('.ls13-more-tools')){const a=ls13RouteLink('extra-tools');a.classList.add('ls13-more-tools');tabs.append(a);}}
 const ls13OriginalTools=renderTools;renderTools=function(){ls13OriginalTools();ls13ToolTab();};
-const ls13OriginalNav=renderNav;renderNav=function(){ls13OriginalNav();for(const node of document.querySelectorAll('#portal-nav a[href="#apps"] .nav-label-full,#portal-nav a[href="#apps"] .nav-label-short'))node.textContent=ls13T('title');document.querySelector('#portal-nav a[href="#apps"]')?.setAttribute('aria-label',ls13T('title'));};

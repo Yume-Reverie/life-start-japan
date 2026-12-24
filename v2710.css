@@ -15,11 +15,11 @@ body:is([data-page=life-start],[data-page=life-check],[data-page=life-journey],[
 :is(#extra-tools-page>h1,#v15-page>h1:not(.v111-sr),#v15-page>.v1400-page-head,#v15-page>.v1700-head,#page-heading.inner-hero) {
   --art-w:clamp(182px,22vw,300px);
   background:var(--jr-art) right 2% bottom 40% / var(--art-w) auto no-repeat,
-    repeating-radial-gradient(ellipse at 100% 300%,transparent 0 21px,#fff1 22px,transparent 23px 37px),
+    url("assets/foothills.svg") right bottom / min(90%,760px) 100% no-repeat,
     linear-gradient(115deg,color-mix(in srgb,var(--jr-ink) 75%,#0e2133),var(--jr-ink) 64%,color-mix(in srgb,var(--jr-ink) 84%,#ffeab9))!important;
   margin-block:0 16px!important;border:none!important;border-radius:16px!important;
   padding:18px calc(var(--art-w) + 5%) 18px clamp(18px,2.3vw,36px)!important;
-  min-height:108px!important;height:auto!important;box-sizing:border-box;
+  min-height:var(--ui-heading-h)!important;height:auto!important;box-sizing:border-box;
   color:#fffdf7!important;line-height:1.4;overflow-wrap:anywhere;
 }
 body:is([data-page=guide],[data-page=planner],[data-page=tools]) #main #page-heading>.d2-icon,
@@ -27,15 +27,9 @@ body:is([data-page=life-start],[data-page=life-check]) #main .v1400-kicker{displ
 body:is([data-page=life-start],[data-page=life-check],[data-page=life-journey],[data-page=guide],[data-page=planner],[data-page=tools]) #main :is(.v1400-page-head,.v1700-head,#page-heading.inner-hero) :is(h1,p,.v1700-kicker){
   color:#fffdf7!important;max-width:100%!important;margin:0!important;width:auto;opacity:1;
 }
-body:is([data-page=life-start],[data-page=life-check],[data-page=life-journey],[data-page=guide],[data-page=planner],[data-page=tools]) #main :is(.v1400-page-head,.v1700-head,#page-heading.inner-hero) h1{font-size:clamp(1.4rem,2.3vw,2rem)!important;padding:0!important;display:block!important;line-height:1.42}
+body:is([data-page=life-start],[data-page=life-check],[data-page=life-journey],[data-page=guide],[data-page=planner],[data-page=tools]) #main :is(.v1400-page-head,.v1700-head,#page-heading.inner-hero) h1{font-size:var(--ui-title)!important;padding:0!important;display:block!important;line-height:1.42}
 body:is([data-page=life-start],[data-page=life-check],[data-page=life-journey]) #main :is(.v1400-page-head,.v1700-head){display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-content:center;gap:4px}
 body:is([data-page=life-rights],[data-page=knowledge],[data-page=life-events]) #main #v15-page>p.muted{max-width:100%;line-height:1.75;font-size:.94rem;margin:10px 0 15px}
-body:is([data-page^=life-],[data-page=knowledge],[data-page=guide],[data-page=planner],[data-page=local-life]) #main .v1700-subnav{
-  gap:3px 6px;margin-block:0 14px;padding-block:0 10px;align-items:center;scroll-padding-inline:6px;
-}
-body:is([data-page^=life-],[data-page=knowledge],[data-page=guide],[data-page=planner],[data-page=local-life]) #main .v1700-tab[aria-current=page]{
-  background:var(--jr-tint)!important;color:var(--jr-color)!important;box-shadow:inset 0 -2px var(--jr-color);border-radius:8px;
-}
 #main #v15-page .v26-gateway{
   display:flex;align-items:center;flex-wrap:wrap;gap:0 18px;padding:0 0 6px!important;margin:0 0 10px!important;
   border:0!important;border-bottom:var(--jr-stroke)!important;border-radius:0!important;background:none!important;
@@ -55,18 +49,11 @@ body:is([data-page^=life-],[data-page=knowledge],[data-page=guide],[data-page=pl
 #main :is([data-category=health],[data-event=illness],[data-topic=insurance],[data-event=lost],[data-topic=consumer]){--tone:#ae432a}
 /* Japanese readings inherit the ink of the selected control and hero. */
 body:is([data-page^=life-],[data-page=knowledge],[data-page=guide],[data-page=planner],[data-page=tools],[data-page=extra-tools]) #main
-:is(#v15-page>h1,.v1400-page-head,.v1700-head,#page-heading,.v1700-highlight,.v17-event[aria-pressed=true],.journey-filters [aria-pressed=true],.stage.active,.v1400-stage[aria-pressed=true]) rt{
+:is(#v15-page>h1,.v1400-page-head,.v1700-head,#page-heading,.v17-event[aria-pressed=true],.journey-filters [aria-pressed=true],.stage.active,.v1400-stage[aria-pressed=true]) rt{
   color:#fff8e8!important;opacity:1!important;
 }
 body:is([data-page=guide],[data-page=planner],[data-page=tools]) #main #page-heading .inner-hero-copy{align-self:center;min-height:0!important;padding:0!important;display:flex;align-items:center}
 #main :is(.v1701-journey-hub,.v1700-subnav) .d2-icon .v27-icon{display:block;flex:none;width:100%;height:100%}
-#main .v1700-subnav:has([data-destination=life-journey]){
-  mask-image:linear-gradient(to right,transparent,#000 14px,#000 calc(100% - 14px),transparent);
-  padding-inline:10px;
-}
-@media(min-width:1200px){
-  #main .v1700-subnav:has([data-destination=life-journey]){mask-image:none;padding-inline:0}
-}
 /* Rights and documents */
 body[data-page=life-rights] #main #v15-page .v111-section-nav{background:var(--jr-tint);margin:10px 0 18px;padding:7px 12px}
 #main #v15-page .v17-rights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin:0 0 24px;align-items:start}
@@ -190,8 +177,6 @@ body[data-page=planner] #main .progress-card strong{color:var(--jr-color)}
 #main #v15-page .v1701-journey-hub .v1700-card{box-shadow:none;padding:18px 14px;border-radius:13px;min-height:90px;border:var(--jr-stroke);background:var(--ds-surface)!important}
 #main #v15-page .v1701-journey-hub .v1700-card .d2-icon{background:var(--jr-tint);color:var(--jr-color);border-radius:12px;padding:8px;width:40px;height:40px;box-sizing:border-box}
 #main #v15-page .v1701-journey-hub .v1700-card:nth-child(3n+2) .d2-icon{background:color-mix(in srgb,var(--ds-action) 9%,var(--ds-surface));color:var(--ds-action)}
-#main #v15-page .v1701-journey-hub .v1700-card.v1700-highlight{background:var(--jr-ink)!important;color:#fff!important;border-color:var(--jr-ink)!important}
-#main #v15-page .v1701-journey-hub .v1700-highlight :is(h2,.v1700-arrow){color:#fff!important}
 #main #v15-page .v1701-journey-hub .v1700-card:hover{border-color:var(--jr-color)}
 #main #v15-page .v1400-note{margin:10px 0 18px;max-width:100%;padding:0;border:0;background:none;font-size:.94rem;line-height:1.75;color:var(--ds-muted)}
 #main #v15-page .v1400-form{background:var(--jr-tint);padding:18px;gap:14px 18px;border:none;box-shadow:none;border-radius:14px}
@@ -230,9 +215,9 @@ body[data-page=planner] #main .progress-card strong{color:var(--jr-color)}
 @media(max-width:700px){
   body:is([data-page=life-start],[data-page=life-check],[data-page=life-journey],[data-page=life-rights],[data-page=life-events],[data-page=knowledge],[data-page=guide],[data-page=planner],[data-page=tools],[data-page=extra-tools]) #main
   :is(#extra-tools-page>h1,#v15-page>h1:not(.v111-sr),#v15-page>.v1400-page-head,#v15-page>.v1700-head,#page-heading.inner-hero){
-    --art-w:min(28vw,135px);min-height:80px!important;padding:12px calc(var(--art-w) + 4%) 12px 14px!important;font-size:1.24rem!important;background-position:right 1% center,center,center!important;
+    --art-w:var(--ui-art);min-height:var(--ui-heading-h)!important;padding:12px calc(var(--art-w) + 4%) 12px 14px!important;font-size:var(--ui-title)!important;background-position:right 1% center,center,center!important;
   }
-  body:is([data-page=life-start],[data-page=life-check],[data-page=life-journey],[data-page=guide],[data-page=planner],[data-page=tools]) #main :is(.v1400-page-head,.v1700-head,#page-heading.inner-hero) h1{font-size:1.24rem!important}
+  body:is([data-page=life-start],[data-page=life-check],[data-page=life-journey],[data-page=guide],[data-page=planner],[data-page=tools]) #main :is(.v1400-page-head,.v1700-head,#page-heading.inner-hero) h1{font-size:var(--ui-title)!important}
   body:is([data-page=life-start],[data-page=life-check],[data-page=life-journey]) #main :is(.v1400-page-head,.v1700-head) p{font-size:.84rem!important;line-height:1.6}
   #main #v15-page .v26-gateway{gap:0 12px;align-items:center}
   #main #v15-page .v26-gateway a.v15-link{font-size:.87rem;min-height:38px}
@@ -327,8 +312,8 @@ body:is([data-page=tools],[data-page=extra-tools]) #main{--jr-ink:#235554;--jr-a
 #main .v161-tool-nav .v111-tool-fold>summary{background:var(--ds-soft);font-size:.98rem;padding:12px 14px}
 #main .v161-tool-nav .v161-tool-group h3{color:var(--ds-muted);font:700 .86rem/1.55 var(--ds-font);margin:0;padding:4px 8px}
 #main .v161-tool-nav .v161-tool-entry{font-size:.94rem;line-height:1.55;padding:9px 11px;overflow-wrap:anywhere;min-height:41px}
-#main .v161-tool-nav .v161-tool-entry[aria-current=page]{border-radius:8px;color:#fff!important;background:#235554!important}
-#main .v161-tool-nav .v161-tool-entry[aria-current=page] rt{color:#fff!important}
+#main .v161-tool-nav .v161-tool-entry[aria-current=page]{border-radius:var(--ui-radius);color:var(--ui-ink)!important;background:var(--ui-tint)!important;box-shadow:inset 3px 0 currentColor!important}
+#main .v161-tool-nav .v161-tool-entry[aria-current=page] rt{color:inherit!important}
 #main #life-tools>.v1900-related{margin-block:0;gap:5px 12px;flex-wrap:wrap}
 #main #life-tools>.v1900-related a.v15-link{padding:6px 3px;font-weight:600;background:none!important;text-decoration:underline;text-underline-offset:5px}
 #main #life-tools #tools-intro{margin:0 0 5px;font-size:.9rem;max-width:none}
@@ -426,7 +411,7 @@ body:is([data-page=tools],[data-page=extra-tools]) #main{--jr-ink:#235554;--jr-a
 :root[data-theme] body[data-page=home] main#main>.hero #hero-description{
   margin:7px 0 0!important;padding:0!important;min-width:0;max-width:100%!important;text-align:start
 }
-:root[data-theme=washi] body[data-page=home] main#main>.hero{min-height:clamp(225px,18.6vw,290px)!important}
+:root[data-theme=washi] body[data-page=home] main#main>.hero{min-height:clamp(218px,20vw,312px)!important}
 :root[data-theme] body[data-page=home] main#main>.hero #hero-title{overflow-wrap:anywhere}
 :root[data-theme] body[data-page=home] main#main>.hero #hero-title .hero-title-part{font-family:inherit!important;font-weight:inherit!important;max-width:100%;white-space:normal}
 :root[data-theme]:lang(my) body[data-page=home] main#main>.hero #hero-title{line-height:1.85!important;padding-block:.08em!important}

@@ -111,6 +111,7 @@ jobs:
           python3 tests/v2500-browser.py
           python3 tests/v2600-browser.py
           python3 tests/v2700-browser.py
+          python3 tests/v2840-browser.py
       - name: Interior route screenshot audit
         if: ${{ !cancelled() && (steps.browser_smoke.outcome == 'success' || steps.browser_smoke.outcome == 'failure') }}
         run: python3 tests/v2300-ui-audit.py

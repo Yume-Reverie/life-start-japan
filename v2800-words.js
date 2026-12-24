@@ -168,7 +168,14 @@ const WordContrast=(()=>{
       }
       appendBatch(0);
     }
-    search.oninput=kind.onchange=reset;mode(false);
+    search.oninput=kind.onchange=reset;
+    const previous=SiteUI.panelState(box,()=>({shorts,onlySaved,query:search.value,kind:kind.value,limit}));
+    mode(previous?.shorts||false);
+    if(previous){
+      search.value=previous.query;kind.value=previous.kind;
+      onlySaved=previous.onlySaved;limit=previous.limit;
+      draw();
+    }
     const refs=el('details','pp-fold');
     refs.append(el('summary','',L('参考资料|参考資料|References|참고 자료|Tài liệu|ကိုးကားချက်များ')));
     for(const [label,url] of [['日本年金機構 · 年金記録','https://www.nenkin.go.jp/service/nenkinkiroku/torikumi/teikibin/kako/2020/2020040302.files/0701.pdf'],['文部科学省 · 日本留学試験','https://www.mext.go.jp/a_menu/koutou/ryugaku/1368417.htm'],['鳥取大学 · 日中同形語','https://repository.lib.tottori-u.ac.jp/record/2461/files/jestu3_59.pdf'],['山口大学 · 日中同形語','https://petit.lib.yamaguchi-u.ac.jp/18339/files/151942'],['インターブックス · 朝三暮四','https://www.interbooks.co.jp/column/chinese/20141224/'],['日中辞典 · 一刀両断','https://kotobank.jp/jazhword/一刀両断'],['中日辞典 · 一刀两断','https://kotobank.jp/zhjaword/一刀两断'],['デジタル大辞泉 · 天衣無縫','https://kotobank.jp/word/天衣無縫-577483'],['中日辞典 · 天衣无缝','https://kotobank.jp/zhjaword/天衣无缝'],['成語典 · 行雲流水','https://dict.idioms.moe.edu.tw/idiomView.jsp?ID=1375&webMd=1'],['日本国語大辞典 · 行雲流水','https://kotobank.jp/word/行雲流水-494056']])refs.append(v17External(url,label));
