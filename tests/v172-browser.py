@@ -17,7 +17,16 @@ def exercise(page,url):
     assert page.locator('#v15-page ol[lang=en]').count()==0
     assert page.locator('#v15-page p[lang=ja]').count()>0
     go('life-events');page.locator('[data-event=moving]').click();page.locator('.v17-plan-list input').first.uncheck();page.locator('#v15-page input[type=date]').fill('2027-02-01');assert not page.locator('.v17-plan-list input').first.is_checked()
-    go('smart-life');page.locator('#v15-page input[type=number]').nth(0).fill('180000');page.get_by_role('button',name='保存预算').click();assert '—' in page.locator('.v17-number').inner_text();page.locator('#v15-page input[type=number]').nth(1).fill('0');page.get_by_role('button',name='保存预算').click();assert '180,000' in page.locator('.v17-number').inner_text()
+    go('smart-life')
+    fields=page.locator('.v2310-budget-fields input')
+    balance=page.locator('.v2310-budget-stat[data-kind=balance] strong')
+    fields.first.fill('180000')
+    page.get_by_role('button',name='保存预算').click()
+    assert page.locator('.v2310-budget-stat[data-kind=variable] strong').inner_text()=='未填写'
+    assert balance.inner_text()=='待计算'
+    fields.nth(1).fill('0')
+    page.get_by_role('button',name='保存预算').click()
+    assert balance.inner_text()=='¥180,000'
     go('site-health');assert not page.locator('.v17-health a[href*="/actions"]').count();assert page.locator('.v17-health .tool-note').is_hidden();page.wait_for_selector('.v172-quality')
     go('home');page.locator('.v172-access summary').click();page.locator('.v172-access input').first.check();assert page.evaluate('document.documentElement.classList.contains("v172-large")');page.reload(wait_until='load');assert page.evaluate('document.documentElement.classList.contains("v172-large")');page.locator('.v172-access summary').click();page.locator('.v172-access input').first.uncheck()
     for theme in ['editorial','washi','liquid','frost','aurora']:

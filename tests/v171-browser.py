@@ -45,9 +45,9 @@ def exercise(page,url):
     page.locator('#ds-theme-select').select_option('editorial')
     check_category_readings(page)
     page.locator('.v141-category-title[href="#apps-ai"]').click();page.wait_for_selector('#ls163-resource-results')
-    assert page.locator('.ls13-res-grid .ls13-card').count()==15
-    assert page.locator('.ls13-res-grid .v171-resource-note').count()==15
-    assert page.locator('.ls13-res-grid .ls13-card p[lang=ja]').count()>=15
+    assert page.locator('.ls13-res-grid .ls13-card').count()==16
+    assert page.locator('.ls13-res-grid .v171-resource-note').count()==16
+    assert page.locator('.ls13-res-grid .ls13-card p[lang=ja]').count()>=16
     page.locator('#reading-mode').select_option('hira');page.wait_for_function('document.querySelectorAll(".ls13-res-grid ruby").length>10')
     assert page.locator('.ls13-card').evaluate_all("""cards=>cards.every(card=>
         card.querySelector('.bookmark-btn').getBoundingClientRect().right<=card.getBoundingClientRect().right+1)""")
