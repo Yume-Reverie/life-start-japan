@@ -23,9 +23,12 @@ function v141DirectoryOverview(){
  const moreLabel=v172L(['其他分类','その他の分類','Other categories','기타 분류','Danh mục khác','အခြားအမျိုးအစားများ']);
  const counts=new Map();
  for(const row of rows)counts.set(row.cat,(counts.get(row.cat)||0)+1);
+ const symbols={visa:'card',work:'work',housing:'home',study:'study',bank:'wallet',medical:'health',
+  transport:'train',shopping:'bag',ai:'spark','online-tools':'screen',academic:'book',language:'support'};
  for(const id of V141_CORE){
   const card=el('article','v141-core-card'),name=ls13GroupName(id);
-  const title=el('a','v141-category-title',name);
+  const title=el('a','v141-category-title');
+  title.append(V27.icon(symbols[id]),el('span','category-label',name));
   title.href='#apps-'+id;
   title.append(el('small','',String(counts.get(id)||0)));
   const toggle=el('button','front-toggle');
@@ -46,7 +49,8 @@ function v141DirectoryOverview(){
  const more=el('details','front-other'),tiles=el('div','v141-other-grid');
  const groups=LS13_GROUPS.filter(g=>!V141_CORE.includes(g[0]));
  for(const [id] of groups){
-  const a=el('a','v141-small-category',ls13GroupName(id));
+  const a=el('a','v141-small-category');
+  a.append(el('span','category-label',ls13GroupName(id)));
   a.href='#apps-'+id;
   a.append(el('small','',String(counts.get(id)||0)));tiles.append(a);
  }
@@ -56,7 +60,7 @@ function v141DirectoryOverview(){
   ?v172L(['收起','閉じる','Collapse','접기','Thu gọn','ခေါက်ရန်'])
   :v172L(['展开','開く','Expand','펼치기','Mở rộng','ချဲ့ရန်']);};
  sync();more.addEventListener('toggle',sync);
- summary.append(document.createTextNode(moreLabel),el('span','category-count',String(groups.length)),action);
+ summary.append(el('span','category-label',moreLabel),el('span','category-count',String(groups.length)),action);
  more.append(summary,tiles);
  hub.append(head,grid,more);return hub;
 }

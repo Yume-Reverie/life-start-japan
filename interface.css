@@ -529,3 +529,51 @@ body header .brand small{letter-spacing:.065em}
 :root[data-theme=aurora] #main .v27-shortcut :is(.v27-icon,.v27-chevron){color:var(--ds-accent)!important}
 :root[data-theme=aurora] #main .lc-next .v15-link rt{color:inherit!important}
 #main #v15-page .overview-services .pp-mini{border-radius:0!important}
+/* Compact labels stay in a single text flow when furigana splits a word. */
+#main #home-links .v141-hub .category-label{flex:1;min-width:0;text-align:start}
+#main #home-links .v141-hub .v141-other-title .category-label{flex:0 1 auto}
+#main #home-links .v141-category-title .v27-icon,
+#main #v15-page #v2330-overview .v15-metric .v27-icon{
+  width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;
+  stroke-linejoin:round;stroke-linecap:round;flex:none;color:var(--ui-ink)
+}
+#main #home-links .v141-core-card .v141-category-title{gap:10px}
+#main #home-links .v141-hub a small{
+  min-width:2em;padding:2px 4px;text-align:center;background:var(--ds-soft);
+  color:var(--ds-muted);border-radius:6px;line-height:1.5
+}
+#main #home-links .v141-hub .front-toggle:hover,
+#main #home-links .v141-hub .front-toggle[aria-expanded=true]{background:var(--ui-tint)!important;color:var(--ui-ink)!important}
+#main #v15-page:not(.lc-compact) #v2330-overview .v15-metrics a.v15-metric{
+  display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;justify-items:start;gap:0 9px
+}
+#main #v15-page #v2330-overview .v15-metric :is(span,strong){margin:0;line-height:1.55;min-width:0}
+#main #v15-page #v2330-overview .v15-metric strong{grid-column:1/-1;font-variant-numeric:tabular-nums}
+#main #v15-page.lc-compact #v2330-overview .v15-metric .v27-icon{display:none}
+#main #tools-content .tool-input-wrap:has(>input[type=number]+small){
+  display:flex;align-items:center;border:var(--ui-border);border-radius:var(--ui-radius);
+  background:var(--ds-surface);overflow:clip;gap:0
+}
+#main #tools-content .tool-input-wrap:has(>input[type=number]+small):focus-within{
+  outline:2px solid var(--ui-ink);outline-offset:2px
+}
+#main #tools-content .tool-input-wrap input[type=number]:has(+small){
+  flex:1;min-width:0;width:100%;border:none!important;border-radius:0;
+  outline:none!important;box-shadow:none!important;padding-inline:12px
+}
+#main #tools-content .tool-input-wrap:has([aria-invalid=true]){border-color:var(--ui-ink)}
+#main #tools-content .tool-input-wrap input[type=number]+small{
+  align-self:stretch;display:flex;align-items:center;justify-content:center;
+  color:var(--ds-muted);background:var(--ds-soft);min-width:3em;padding:4px 10px;
+  max-width:48%;overflow-wrap:anywhere;white-space:normal;line-height:1.5;font-weight:550
+}
+@media(max-width:600px){
+  #main #home-links .v141-hub .v141-core-card .v141-category-title{gap:5px}
+  #main #home-links .v141-category-title .v27-icon{width:16px;height:16px}
+  #main #v15-page #v2330-overview .v15-metric .v27-icon{width:16px;height:16px}
+  #main #tools-content .tool-fields{gap:12px;padding:10px}
+  #main #tools-content .tool-input-wrap input[type=number]+small{min-width:2em;padding-inline:5px}
+}
+@media(max-width:380px){
+  #main #home-links .v141-category-title .v27-icon{display:none}
+}

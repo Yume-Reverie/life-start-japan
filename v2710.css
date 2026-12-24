@@ -332,9 +332,9 @@ body:is([data-page=tools],[data-page=extra-tools]) #main{--jr-ink:#235554;--jr-a
 #main #tools-content .ls163-tool-head .ls163-directory-back{margin:0;padding:7px 10px;font-size:.88rem;color:var(--ds-action);background:var(--ds-soft);border:0}
 #main #life-tools #tools-content>.tool-note,#main #tools-content .han-person>.tool-note{margin:8px 0 14px;line-height:1.65;padding:0;color:var(--ds-muted);font-size:.91rem;background:none!important;border:0!important}
 #main #life-tools #tools-content>h3{font-size:1.1rem;margin:0}
-#main #tools-content .tool-fields{background:var(--ds-soft);padding:16px;border-radius:14px;gap:14px;margin-block:12px;align-items:end}
+#main #tools-content .tool-fields{background:var(--ds-surface);padding:var(--ui-pad);border-radius:var(--ui-radius);border:var(--ui-border);gap:18px;margin-block:12px;align-items:end}
 #main #tools-content .tool-field input{background:var(--ds-surface);font-variant-numeric:tabular-nums}
-#main #life-tools #tools-content .tool-results{border:0!important;background:#1b494a!important;border-radius:14px;gap:0}
+#main #life-tools #tools-content .tool-results{border:0!important;background:var(--folio-ink)!important;border-radius:var(--ui-radius);gap:0}
 #main #life-tools #tools-content .tool-results .tool-stat{border:none;background:none!important;padding:16px}
 #main #life-tools #tools-content .tool-results .tool-stat :is(small,strong,rt){color:#fffdf7!important}
 #main #life-tools #tools-content .tool-results .tool-stat:last-child strong{color:#ffda9d!important}

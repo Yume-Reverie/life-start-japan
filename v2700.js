@@ -95,6 +95,13 @@ const V27=(()=>{
   }
   const name=r=>r.pref+' · '+r.city;
   const paths={
+    clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
+    saved:'M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5Z',
+    checklist:'M4 6l2 2 3-4m3 2h8M4 13l2 2 3-4m3 2h8M4 20h5m3 0h8',
+    train:'M5 5q0-3 7-3t7 3v10q0 3-3 3H8q-3 0-3-3ZM5 11h14M12 4v7M8 14h1m6 0h1M9 18l-3 4m9-4 3 4',
+    bag:'M5 7h14l2 14H3ZM9 9V6q0-4 3-4t3 4v3',
+    spark:'M10 4q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9ZM19 2v6m-3-3h6',
+    screen:'M3 4h18v13H3ZM12 17v4m-5 0h10M9 8l-3 3 3 3m6-6 3 3-3 3',
     plane:'M2 10 22 3 15 22 11 14 2 10Zm9 4L22 3',
     home:'M3 10 12 3l9 7v11h-7v-7h-4v7H3Z',
     work:'M3 7h18v13H3ZM9 7V4h6v3M3 11q9 5 18 0M12 12v3',

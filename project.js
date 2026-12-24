@@ -1,7 +1,7 @@
 'use strict';
 // Project information is separate from the study guides. Optional aggregate web analytics is configured only at publication.
 const PROJECT_PAGES=[['about','关于项目','プロジェクトについて'],['schools','学校及教育机构','学校関係者の方へ'],['privacy-policy','隐私说明','プライバシーについて'],['how-to-use','功能使用说明','使い方'],['disclaimer','免责声明','免責事項'],['feedback','意见反馈','ご意見・情報提供'],['releases','版本记录','更新履歴'],['install-app','安装应用与离线','アプリ・オフライン'],['site-health','网站状态','サイト・データ状況']];
-const LSJ_VERSION='1.28.4';
+const LSJ_VERSION='1.28.3';
 const RELEASES=[
 [LSJ_VERSION,'重绘和纸物语首页，更新生活导航与语言学习的 15 个分类图标，精简个人总览。统一栏目导航与页面标题。手机可展开栏目目录，搜索支持只看收藏，收藏可筛选、排序和撤销移除。返回时恢复阅读位置和常用筛选。','和紙テーマのトップ画と、生活ナビ・語学のアイコン15点を一新し、マイ生活の概要を整理しました。メニューと見出しを統一しました。スマホの一覧表示、お気に入りの絞り込みと並べ替え、削除の取り消しに対応。戻ると閲覧位置や主な検索条件が復元されます。'],
 ['1.28.2','手续助手增加 26 个可选事项，支持跨计划核对材料、按窗口筛选和出示日语卡片。中日对照扩至 100 组，另收录 100 条日语缩略语，新增每日一词、生词本与例句练习。手机生活导航简化为「来日准备」入口。','手続きナビに26項目を追加。持ち物の一括確認、窓口別の絞り込み、日本語カードに対応しました。日中比較100組と日本語の略語100件を収録し、今日の一語・単語帳・例文クイズを追加。スマホの来日準備リンクも整理しました。'],
@@ -174,7 +174,7 @@ function renderReleaseArchive(root){
  }
  const entries=RELEASES.map(([v,z,j,year=2026],i)=>{
   const item=el('section','release-entry');item.append(el('h2','','v'+v));
-  if(v==='1.28.4'){
+  if(v==='1.28.3'){
    const body=el('div','v26-release');
    body.append(el('p','',L(z,j,
     'A new landscape for the Washi home page, 15 illustrations for life and language topics, and a simpler personal overview. Consistent navigation and headings, a mobile section menu, filters and sorting for favorites, and undo after removal. Going back restores the reading position and common filters.',

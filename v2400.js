@@ -230,7 +230,14 @@ const LifeCenter=(()=>{
     pins.append(row(...v15State.pins.filter(v15KnownKey).map(v15ItemLink),link('my-life-tools',v1700L('tools24'))));
     const recent=recentTools().slice(0,4);
     if(recent.length)pins.append(el('h3','',L('最近使用','最近使った項目','Recently used','최근 사용','Gần đây','မကြာသေးမီ')),row(...recent.map(v15ItemLink)));
-    const modules={metrics:root.querySelector('.v15-metrics'),agenda,shortcuts,library:$('lsj-personal-library-summary'),pins};
+    const metrics=root.querySelector('.v15-metrics');
+    const symbols={'my-life-expiry':'card','my-life-hours':'clock',planner:'plane',favorites:'saved',
+      'my-life-tasks':'checklist','smart-life':'wallet'};
+    for(const a of metrics.querySelectorAll('a.v15-metric')){
+      const key=symbols[a.hash.slice(1)];
+      if(key&&!a.querySelector('svg'))a.prepend(V27.icon(key));
+    }
+    const modules={metrics,agenda,shortcuts,library:$('lsj-personal-library-summary'),pins};
     const nodes=c.layout.map(k=>modules[k]);for(const n of Object.values(modules))n.remove();
     box.replaceChildren(...nodes);
     for(const n of [...root.children])if(!n.matches('.v1700-subnav,.v15-hero,#v15-storage,#v2330-overview'))n.remove();

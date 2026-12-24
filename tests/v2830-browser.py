@@ -115,7 +115,9 @@ def check(p):
     tools.press("ArrowDown")
     expect(matches).to_be_focused()
     matches.press("Enter")
-    p.wait_for_url("**#tools-han")
+    # This is a same-document navigation. Match the hash, not a version-specific URL glob.
+    p.wait_for_function("location.hash === '#tools-han' && toolState.tab === 'han'")
+    expect(q("#tools-content .jp-readings summary")).to_be_visible()
     p.go_back()
     expect(tools).to_have_value("汉字")
     tools.press("Escape")
