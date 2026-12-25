@@ -124,14 +124,67 @@
 #main .v27-shortcut a.v15-link{background:none!important;border:0!important;display:flex;align-items:center;text-align:start;gap:10px;min-height:44px;line-height:1.5;color:var(--ds-text)!important;white-space:normal;padding:4px 0;text-decoration:none}
 #main .v27-shortcut a:first-child{margin-inline-end:auto}
 #main .v27-shortcut .v27-icon,#main .v27-chevron{color:var(--ui-ink)}
-#main #v27-home{border-radius:var(--ed-radius,var(--ui-radius));background:var(--ui-tint);border-color:transparent}
-#main #v27-home>a:first-child{flex:1 1 14rem;min-width:0;overflow-wrap:anywhere}
-#main #v27-home>a:first-child>.v27-chevron{margin-inline-start:auto}
-#main #v27-home .v27-jumps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:1 1 32rem}
-#main #v27-home .v27-jump{overflow-wrap:anywhere;text-wrap:balance}
-@media(max-width:640px){
-  #main #v27-home .v27-jumps{grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--ds-line);padding-block-start:4px}
-  #main #v27-home .v27-jump{justify-content:start;text-align:start;padding:6px 2px;font-size:.84rem;gap:7px}
+/* Home uses the same paper, alignment and icon scale as the two utility cards. */
+#main #v27-home{
+  --city-ink:color-mix(in srgb,#367492 62%,var(--ds-text));
+  --city-line:color-mix(in srgb,var(--ds-text) 12%,transparent);
+  border-radius:var(--ds-large);border-color:var(--city-line);
+  background:linear-gradient(115deg,color-mix(in srgb,var(--city-ink) 6%,var(--ds-surface)),var(--ds-surface) 72%);
+  padding:9px 21px;gap:0;display:grid;grid-template-columns:minmax(0,1fr)
+}
+#main #v27-home>a:first-child{
+  margin:0;gap:8px;min-width:0;overflow-wrap:anywhere;
+  display:grid;grid-template-columns:auto minmax(0,max-content) auto minmax(0,1fr)
+}
+#main #v27-home>a:first-child strong{font-size:1.12rem}
+#main #v27-home>a:first-child>.v27-chevron{margin:0;grid-column:3;grid-row:1}
+#main #v27-home>a:first-child>span:not(.v27-chevron){grid-column:2/-1;grid-row:2;margin-top:-6px}
+#main #v27-home>a:first-child::after{
+  content:"";grid-column:4;grid-row:1;justify-self:end;
+  width:min(100%,88px);height:36px;background:url("assets/scene-town.svg") right center/contain no-repeat
+}
+#main #v27-home :is(.v27-icon,.v27-chevron){color:var(--city-ink)}
+#main #v27-home .v27-jumps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 12px}
+#main #v27-home .v27-jump{
+  flex-direction:row;justify-content:start;text-align:start;gap:10px;padding:6px 0;
+  overflow-wrap:anywhere;text-wrap:balance;font-weight:550
+}
+#main #v27-home .v27-jump .v27-icon{
+  width:36px;height:36px;padding:7px;border-radius:50%;
+  background:var(--ds-surface);border:1px solid var(--city-line)
+}
+@media(min-width:961px){
+  /* Mirror the three cards above, with the shortcuts spanning the last two. */
+  #main #v27-home{
+    --card-gap:clamp(12px,1.6vw,27px);--inset:22px;
+    padding-inline:0;border:0;box-shadow:inset 0 0 0 1px var(--city-line)
+  }
+  #main #v27-home:has(.v27-jumps){grid-template-columns:1.06fr 1fr 1fr;gap:var(--card-gap)}
+  #main #v27-home>a:first-child{padding-inline:var(--inset)}
+  #main #v27-home .v27-jumps{
+    grid-column:2/-1;position:relative;column-gap:var(--card-gap)
+  }
+  #main #v27-home .v27-jumps::before{
+    content:"";position:absolute;inset-block:4px;inset-inline-start:calc(var(--card-gap) / -2);
+    border-inline-start:1px solid var(--city-line)
+  }
+  #main #v27-home .v27-jump:nth-child(odd){padding-inline-start:var(--inset)}
+  #main #v27-home .v27-jump:nth-child(even){margin-inline-start:calc(6px - var(--card-gap) / 2);padding-inline-end:6px}
+}
+@media(min-width:961px) and (max-width:1100px){
+  #main #v27-home{--inset:16px}
+  #main #v27-home .v27-jump{font-size:.84rem;gap:6px}
+}
+@media(max-width:960px){
+  #main #v27-home{padding:5px 15px 9px;gap:4px}
+  #main #v27-home .v27-jumps{border-top:1px solid var(--city-line);padding-block-start:5px}
+  #main #v27-home .v27-jump{font-size:.84rem;gap:6px}
+}
+@media(max-width:600px){
+  #main #v27-home{padding-inline:10px}
+  #main #v27-home .v27-jumps{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+  #main #v27-home .v27-jump .v27-icon{width:30px;height:30px;padding:5.5px}
+  #main #v27-home>a:first-child strong{font-size:1.07rem}
 }
 #main .v27-chevron{font-size:1.5rem;line-height:1}
 #main .v27-shortcut strong{font-size:1.02rem}

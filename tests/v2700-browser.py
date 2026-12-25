@@ -147,7 +147,22 @@ def check(p):
           .map(n=>n.outerHTML.slice(0,120))""")
         assert not over,(lang,over)
         assert ev('document.documentElement.scrollWidth<=innerWidth+2'),lang
-    print('7 locale and theme pairs at 320px passed',flush=True)
+        q('.v27-save').click()
+        go(p,'home')
+        q('#v27-home .v27-jump').first.wait_for()
+        assert ev('''()=>{
+          const items=[...document.querySelectorAll('#v27-home .v27-jump')];
+          return items.length===4 && items[0].offsetTop===items[1].offsetTop &&
+            items[2].offsetTop>items[0].offsetTop && items.every(el=>
+              el.offsetHeight>=44 && el.scrollWidth<=el.clientWidth+1 &&
+              el.getBoundingClientRect().right<=innerWidth &&
+              el.querySelector('svg').getBoundingClientRect().right<=el.querySelector('span').getBoundingClientRect().left);
+        }'''),lang
+        q('#v27-home a').click()
+        q('.v27-edit').click()
+        q('.v27-clear').click()
+        assert not ev('v15State.smart.city'),lang
+    print('7 locale and theme pairs, local pages and home shortcuts at 320px passed',flush=True)
 
 def check_navigation(p):
     q = p.locator

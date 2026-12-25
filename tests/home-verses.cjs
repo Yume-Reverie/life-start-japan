@@ -38,8 +38,8 @@ for(let i=0;i<150;i++){
     assert.equal(line(),first);
     if(!i){
       const seen=new Set([first]);
-      for(let n=1;n<40;n++){ next(); assert(line()); seen.add(line()); }
-      assert.equal(seen.size,40,locale);
+      for(let n=1;n<48;n++){ next(); assert(line()?.trim(),locale); seen.add(line()); }
+      assert.equal(seen.size,48,locale);
     }
   }
 }

@@ -28,7 +28,7 @@
 :root:is([data-theme=modern],[data-theme=seiran]) #v1400-home .v1701-info-head h2{font-family:var(--ds-font)!important;font-size:1.15rem;font-weight:720}
 :root:is([data-theme=modern],[data-theme=seiran]) #v1400-home .v1701-info-head>.d2-icon{width:32px;height:32px;background:var(--ds-soft);border-radius:10px;padding:5px}
 :root:is([data-theme=modern],[data-theme=seiran]) #v1400-home .v1701-info-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;grid-auto-rows:minmax(0,auto)}
-:root:is([data-theme=modern],[data-theme=seiran]) #v1400-home .v1701-info-link{display:flex;flex-direction:column;justify-content:center;text-align:center;gap:5px;border:1px solid var(--ds-line)!important;border-radius:10px;background:var(--ds-soft);padding:9px 4px;min-height:56px;font-size:.79rem;line-height:1.35}
+:root:is([data-theme=modern],[data-theme=seiran]) #v1400-home .v1701-info-link{display:flex;flex-direction:row;justify-content:flex-start;text-align:start;gap:5px;border:1px solid var(--ds-line)!important;border-radius:10px;background:var(--ds-soft);padding:9px 4px;min-height:56px;font-size:.79rem;line-height:1.35}
 :root:is([data-theme=modern],[data-theme=seiran]) #v1400-home .v1701-info-link>.d2-icon{width:24px;height:24px}
 :root:is([data-theme=modern],[data-theme=seiran]) #v1400-home .v1701-info-link:hover{border-color:var(--ds-accent)!important;background:var(--ds-surface)}
 :root[data-theme=modern] #v1400-home .v1701-info-link[data-info=expiry],:root[data-theme=modern] #v1400-home .v1701-info-link[data-info=dates]{background:#f0edff}
@@ -47,7 +47,7 @@
  :root:is([data-theme=modern],[data-theme=seiran]) .v2000-cta{animation:v2000-reveal .28s ease-out both}
  @keyframes v2000-reveal{from{opacity:.7}to{opacity:1}}
 }
-@media(max-width:1050px){
+@media(max-width:960px){
  :root:is([data-theme=modern],[data-theme=seiran]) #v1400-home .v1700-core{grid-template-columns:repeat(2,minmax(0,1fr))}
  :root:is([data-theme=modern],[data-theme=seiran]) #v1400-home .v1700-journey{grid-column:1/-1;grid-row:auto}
 }
@@ -120,7 +120,7 @@
  :root:is([data-theme=modern],[data-theme=seiran]) body[data-page=home] main#main>.hero .v1400-brandline{font-size:.74rem!important}
 }
 /* Prevent legacy modern grid placements from creating an implicit extra row. */
-@media(min-width:1051px){
+@media(min-width:961px){
  :root:is([data-theme=modern],[data-theme=seiran]) #v1400-home .v1700-core>.v1700-journey{grid-area:1/1!important}
  :root:is([data-theme=modern],[data-theme=seiran]) #v1400-home .v1700-core>.v1700-personal{grid-area:1/2!important}
  :root:is([data-theme=modern],[data-theme=seiran]) #v1400-home .v1700-core>.v1700-tools{grid-area:1/3!important}

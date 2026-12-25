@@ -1,9 +1,10 @@
 'use strict';
 // Project information is separate from the study guides. Optional aggregate web analytics is configured only at publication.
 const PROJECT_PAGES=[['about','关于项目','プロジェクトについて'],['schools','学校及教育机构','学校関係者の方へ'],['privacy-policy','隐私说明','プライバシーについて'],['how-to-use','功能使用说明','使い方'],['disclaimer','免责声明','免責事項'],['feedback','意见反馈','ご意見・情報提供'],['releases','版本记录','更新履歴'],['install-app','安装应用与离线','アプリ・オフライン'],['site-health','网站状态','サイト・データ状況']];
-const LSJ_VERSION='1.29.1';
+const LSJ_VERSION='1.29.2';
 const RELEASES=[
-[LSJ_VERSION,'手机端生活支援入口按行排列，修复配色切换，新增中日英诗句 12 条，优先显示当前语言的原作。','スマホの生活サポートを行ごとに整理し、配色の反映を修正。日中英の詩を12編追加し、表示言語の原詩を優先します。'],
+[LSJ_VERSION,'首页「我的城市」与日常管理、实用计算对齐。更新中日英诗句 9 则。','「わたしのまち」の配置を見直し、日中英の詩句を9つ入れ替え・追加しました。'],
+['1.29.1','手机端生活支援入口按行排列，修复配色切换，新增中日英诗句 12 条，优先显示当前语言的原作。','スマホの生活サポートを行ごとに整理し、配色の反映を修正。日中英の詩を12編追加し、表示言語の原詩を優先します。'],
 ['1.29.0','和纸物语新增四季昼夜景色，按日本时间自动切换，也可手动选择。更新七种主题、专题插画和手机设置栏。教材馆增加学科快选与上次阅读记录入口，古诗文、教材文字和指南可调字号与阅读底色。','和紙テーマに四季と昼夜の風景を追加。日本時間で自動切り替え、手動選択も可能です。7つのテーマ、挿絵、スマホの設定欄を刷新。教科書の教科別検索と前回の記録、古典・教材・ガイド本文の文字サイズと背景色の調整に対応しました。'],
 ['1.28.3','重绘和纸物语首页，更新生活导航与语言学习的 15 个分类图标，精简个人总览。统一栏目导航与页面标题。手机可展开栏目目录，搜索支持只看收藏，收藏可筛选、排序和撤销移除。返回时恢复阅读位置和常用筛选。','和紙テーマのトップ画と、生活ナビ・語学のアイコン15点を一新し、マイ生活の概要を整理しました。メニューと見出しを統一しました。スマホの一覧表示、お気に入りの絞り込みと並べ替え、削除の取り消しに対応。戻ると閲覧位置や主な検索条件が復元されます。'],
 ['1.28.2','手续助手增加 26 个可选事项，支持跨计划核对材料、按窗口筛选和出示日语卡片。中日对照扩至 100 组，另收录 100 条日语缩略语，新增每日一词、生词本与例句练习。手机生活导航简化为「来日准备」入口。','手続きナビに26項目を追加。持ち物の一括確認、窓口別の絞り込み、日本語カードに対応しました。日中比較100組と日本語の略語100件を収録し、今日の一語・単語帳・例文クイズを追加。スマホの来日準備リンクも整理しました。'],
@@ -176,7 +177,27 @@ function renderReleaseArchive(root){
  }
  const entries=RELEASES.map(([v,z,j,year=2026],i)=>{
   const item=el('section','release-entry');item.append(el('h2','','v'+v));
-  if(v==='1.29.1'){
+  if(v==='1.29.2'){
+   const body=el('div','v26-release release-notes');
+   body.append(
+    el('h3','',L('我的城市','わたしのまち','My city','내 도시','Thành phố của tôi','ကျွန်ုပ်၏မြို့')),
+    el('p','',L(
+      '首页的城市入口换上街景插画，箭头移到标题旁。垃圾回收、医疗、办手续和地区日程在手机上分成两列，电脑上和上方的常用工具对齐。修复部分主题在平板横屏时右侧留空的问题。',
+      '見出しに街並みの挿絵を添え、矢印をタイトルの横に移しました。ごみ収集、医療、手続き、地域の予定をスマホでは2列に、パソコンでは上のツールに揃えて配置。タブレットを横向きにした際の余白も修正しました。',
+      'The arrow now sits beside the city heading, with a small street scene on the right. Waste, healthcare, procedures and the local calendar line up in two columns on phones and with the tools above on desktop. We also fixed a blank column on landscape tablets.',
+      '제목 옆에 화살표를 두고 오른쪽에 거리 그림을 넣었습니다. 쓰레기 수거, 의료, 행정 절차, 지역 일정을 휴대폰에서는 두 열로, PC에서는 위쪽 도구와 나란히 배치했습니다. 태블릿 가로 화면의 빈 공간도 줄였습니다.',
+      'Mũi tên nằm cạnh tiêu đề, bên phải có hình phố nhỏ. Các mục thu gom rác, y tế, thủ tục và lịch địa phương xếp thành hai cột trên điện thoại, thẳng hàng với công cụ phía trên ở máy tính. Đã sửa cột trống trên máy tính bảng nằm ngang.',
+      'မြို့အမည်ဘေးတွင် မြှားနှင့် ညာဘက်တွင် လမ်းပုံ ထည့်ထားသည်။ အမှိုက်သိမ်း၊ ဆေးရုံ၊ လုပ်ထုံးလုပ်နည်းနှင့် ဒေသပြက္ခဒိန်ကို ဖုန်းတွင် နှစ်ကော်လံ၊ ကွန်ပျူတာတွင် အပေါ်ရှိ ကိရိယာများနှင့် တန်းညှိထားသည်။ တက်ဘလက်ရှိ ကော်လံလွတ်ကိုလည်း ပြင်ထားသည်။')),
+    el('h3','',L('头图诗选','トップの詩','Homepage poetry','첫 화면의 시','Thơ trên trang chủ','ပင်မစာမျက်နှာ ကဗျာများ')),
+    el('p','',L(
+      '新选中文、日语、英语诗句各 3 则，其中一则替换了原先截在半句的选段。从陆游笔下的春雨，到种田山头火的青山和蒂斯代尔的雨中松香，点诗句旁的换句按钮就能继续读。遇到译文时，可切回原文。',
+      '日本語、中国語、英語から各3句を新たに選び、うち1句は途中で切れていた一節と差し替えました。種田山頭火の青い山や陸游の春雨など、詩の横のボタンで次の一節へ。翻訳は原文に切り替えられます。',
+      'We chose three excerpts each in Chinese, Japanese and English, replacing one fragment. From Lu You’s spring rain to Santōka’s green mountains and Teasdale’s scent of pine, use the button beside the verse to keep reading. Tap Translation to see the original.',
+      '중국어, 일본어, 영어 시구를 세 편씩 새로 골라 그중 하나로 중간에 끊긴 구절을 교체했습니다. 시 옆 버튼으로 다음 구절을 읽거나 번역을 원문으로 바꿀 수 있습니다.',
+      'Mỗi ngôn ngữ Trung, Nhật và Anh có ba đoạn thơ mới, trong đó một đoạn thay cho câu bị ngắt giữa chừng. Nhấn nút bên cạnh để đổi câu hoặc chuyển từ bản dịch sang nguyên tác.',
+      'တရုတ်၊ ဂျပန်နှင့် အင်္ဂလိပ် ကဗျာ ကောက်နုတ်ချက် သုံးခုစီ ရွေးထားပြီး တစ်ခုက ယခင် မပြည့်စုံသော စာကြောင်းကို အစားထိုးထားသည်။ ဘေးခလုတ်ဖြင့် နောက်တစ်ပုဒ် ဖတ်နိုင်ပြီး ဘာသာပြန်မှ မူရင်းသို့လည်း ပြောင်းနိုင်သည်။')));
+   item.append(body);
+  }else if(v==='1.29.1'){
    const body=el('div','v26-release release-notes');
    const note=(heading,text)=>body.append(el('h3','',heading),el('p','',text));
    note(L('手机端生活支援','スマホの生活サポート','Mobile shortcuts','모바일 생활 지원','Lối tắt trên điện thoại','ဖုန်းပေါ်ရှိ အမြန်လင့်ခ်များ'),
