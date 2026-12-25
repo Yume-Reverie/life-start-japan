@@ -417,20 +417,20 @@ body:is([data-page=tools],[data-page=extra-tools]) #main{--jr-ink:#235554;--jr-a
 :root[data-theme]:lang(my) body[data-page=home] main#main>.hero #hero-title{line-height:1.85!important;padding-block:.08em!important}
 
 :root[data-theme] body[data-page=home] #main .hero #home-verse{
-  display:grid;grid-template-columns:minmax(0,1fr) 40px;align-items:center;gap:0 5px;text-align:start;min-width:0;max-width:100%;width:fit-content;
+  display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:0 5px;text-align:start;min-width:0;max-width:100%;width:fit-content;
   margin:2px 0 0;padding:0;background:transparent;border:0;
   font:500 clamp(.94rem,1.26vw,1.16rem)/1.65 var(--ds-heading);color:var(--ds-text)
 }
 #main .hero #home-verse>span{min-width:0;overflow-wrap:anywhere;text-wrap:pretty}
 :root[data-theme] body[data-page=home] #main .hero #home-verse .verse-next{
-  display:inline-grid;place-items:center;flex:none;min-width:40px;min-height:40px;width:40px;height:40px;
+  display:inline-grid;place-items:center;flex:none;min-width:44px;min-height:44px;width:44px;height:44px;
   border:0!important;background:transparent!important;border-radius:50%!important;box-shadow:none!important;
   padding:0;margin:0;color:inherit!important;cursor:pointer
 }
 :root[data-theme] body[data-page=home] #main .hero #home-verse .verse-next:is(:hover,:focus-visible){
   background:color-mix(in srgb,currentColor 9%,transparent)!important
 }
-:root[data-theme=washi] body[data-page=home] #main .hero #home-verse{color:#7d4029}
+:root[data-theme=washi] body[data-page=home] #main .hero #home-verse{color:var(--ui-ink)}
 :root[data-theme] body[data-page=home] #main .hero #home-verse .verse-line{align-self:center}
 @media(max-width:760px){
   :root[data-theme] body[data-page=home] #main .hero #home-verse{font-size:.9rem;gap:2px;margin-block:0}
@@ -453,7 +453,7 @@ body:is([data-page=tools],[data-page=extra-tools]) #main{--jr-ink:#235554;--jr-a
 #home-verse .verse-occasion{font-weight:700;color:var(--ds-action)}
 #home-verse .verse-occasion:after{content:"  ·"}
 :root[data-theme] body[data-page=home] #main .hero #home-verse .verse-original{
-  display:inline-flex;justify-content:center;align-items:center;min-width:38px;min-height:32px;padding:1px 4px;
+  display:inline-flex;justify-content:center;align-items:center;min-width:44px;min-height:44px;padding:1px 4px;
   font:inherit;line-height:1.4;color:inherit!important;background:none!important;box-shadow:none!important;
   text-decoration:underline;text-underline-offset:3px;border:none!important;cursor:pointer
 }
@@ -466,19 +466,19 @@ body:is([data-page=tools],[data-page=extra-tools]) #main{--jr-ink:#235554;--jr-a
 #main #v1400-home .v1700-journey .v2000-cta a{
   display:flex!important;align-items:center;justify-content:center;gap:6px;text-align:center;line-height:1.4;
   font-size:.91rem!important;font-weight:650;min-height:44px;padding:8px 5px!important;min-width:0;overflow-wrap:anywhere;
-  background:#ffffff13!important;border:1px solid #ffffff6b!important;border-radius:9px!important;
+  background:color-mix(in srgb,var(--folio-ink) 88%,white)!important;border:1px solid #ffffff5c!important;border-radius:var(--ui-radius)!important;
   color:#fff!important;text-decoration:none
 }
 #main #v1400-home .v2000-cta :is(svg,.d2-icon){flex:none;width:17px;height:17px;color:inherit!important;padding:0;background:none!important}
 #main #v1400-home .v1700-journey .lc-guides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
 #main #v1400-home .v1700-journey .lc-guides a{
   position:relative;min-width:0;min-height:44px;padding:5px!important;border:0!important;
-  background:transparent!important;overflow-wrap:anywhere;text-align:center;font-weight:500
+  background:transparent!important;overflow-wrap:anywhere;text-align:center;font-weight:600;text-wrap:balance;line-height:1.55
 }
 #main #v1400-home .v1700-journey .lc-guides a+a:before{
   position:absolute;content:"";inset-inline-start:0;top:30%;height:40%;border-left:1px solid #ffffff48
 }
-#main #v1400-home .v1700-journey :is(.v2000-cta,.lc-guides) a:hover{text-decoration:underline;text-underline-offset:4px}
+#main #v1400-home .v1700-journey :is(.v2000-cta,.lc-guides) a:is(:hover,:focus-visible,:active){background:color-mix(in srgb,var(--folio-ink) 76%,white)!important;text-decoration:underline;text-underline-offset:4px}
 #main #v1400-home .v1700-journey :is(.v2000-cta,.lc-guides) a rt{color:inherit!important}
 #main #v1400-home .v1700-journey .v1701-journey-head :is(ruby,rt){color:#fffdf3!important}
 @media(max-width:369px),(min-width:961px) and (max-width:1160px){

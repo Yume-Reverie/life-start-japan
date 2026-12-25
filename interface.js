@@ -86,6 +86,19 @@ const SiteUI=(()=>{
       if(nav.scrollHeight>nav.clientHeight)nav.scrollTop+=Math.max(0,rect.bottom-bounds.bottom+4);
     });
   }
+  // Only group destination links. Keep their original click handlers and ruby runs intact.
+  function jumpList(group,fallback='guides'){
+    const marks={'life-check':'search',planner:'plane','policy-updates':'schedule','content-directory':'book',
+      'support-2':'health',apps:'screen','support-0':'city','support-1':'support',guide:'safety','my-life-calendar':'schedule','my-life-tasks':'checklist',
+      'my-life-settings':'card','local-life':'city','install-app':'screen','tools-budget':'wallet','my-life':'home','tax-tools':'wallet','my-life-finance':'wallet','money-tools':'card'};
+    group.classList.add('desk-jumps');
+    for(const a of group.children){
+      const label=el('span','jump-name');
+      label.append(...a.childNodes);
+      a.append(V27.icon(marks[a.hash.slice(1)]||(a.target==='_blank'?'link':fallback)),label);
+    }
+    return group;
+  }
   function finish(){
     Seasons.mount();
     for(const star of document.querySelectorAll('#main [data-pages]:not([hidden]) [data-bookmark]'))syncStar(star);
@@ -318,5 +331,5 @@ const SiteUI=(()=>{
     input.oninput=scope.onchange=sort.onchange=draw;
     bar.append(input,scope,sort);root.append(bar,status,grid);draw();
   }
-  return {sectionNav,t,finish,arrows,toolFilter,panelState,syncStar,bookmark,saved,leave,prepare,restore,searchState:()=>restoring?.search};
+  return {sectionNav,t,jumpList,finish,arrows,toolFilter,panelState,syncStar,bookmark,saved,leave,prepare,restore,searchState:()=>restoring?.search};
 })();

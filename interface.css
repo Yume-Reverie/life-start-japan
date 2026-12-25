@@ -275,9 +275,21 @@ body #main .v111-nav-label{margin-inline-end:8px;color:var(--ds-muted);font-size
 :root[data-theme=editorial]{--folio-ink:#383736}
 :root[data-theme=modern]{--folio-ink:#1b3658}
 :root[data-theme=liquid]{--folio-ink:#30416e}
-:root[data-theme=frost]{--folio-ink:#27566a}
+:root[data-theme=frost]{--folio-ink:#51466e}
 :root[data-theme=seiran]{--folio-ink:#1b3460}
 :root[data-theme=aurora]{--folio-ink:#192e46}
+/* Explicit accents carry through to navigation without tinting the illustrations. */
+:root[data-theme][data-palette]:not([data-palette=auto]){
+  --folio-ink:color-mix(in srgb,var(--ds-action) 83%,#0a1e33);
+  --ui-tint:color-mix(in srgb,var(--ds-accent) 14%,var(--ds-surface))
+}
+:root[data-theme][data-palette]:not([data-palette=auto]) body #mobile-dock .dock-link[aria-current=page],
+:root[data-theme][data-palette]:not([data-palette=auto]) body header #portal-nav a:is(.active,[aria-current=page]){
+  color:var(--ui-ink)!important;background:var(--ui-tint)!important;box-shadow:inset 0 -3px var(--ds-accent)!important
+}
+:root[data-theme] body header .languages #ds-palette-select{
+  border-bottom:3px solid var(--ds-accent)!important;color:var(--ui-ink)!important;font-weight:650
+}
 :root[data-theme] body>header{
   border-bottom:1px solid var(--folio-edge)!important;box-shadow:0 2px 12px #132e3705!important
 }

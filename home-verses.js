@@ -1,5 +1,5 @@
 'use strict';
-// Each line is one scene in the same order, so changing language keeps the scene.
+// Keep the headline across locale changes. Give the new locale its own verse draw.
 // UI copy and quotations. Order: zh, zh-Hant, ja, en, ko, vi, my.
 const HomeVerses=(()=>{
  const locales=['zh','zh-Hant','ja','en','ko','vi','my'];
@@ -15,6 +15,18 @@ const HomeVerses=(()=>{
  // Source locale, author, work, then localized excerpts. See docs/home-poetry.md.
  // Do not load the complete literature database to display one line.
  const quotes={
+  "farMoon": ["zh","张九龄","望月怀远","海上生明月，天涯共此时。","海上生明月，天涯共此時。","海に明月が昇り、遠く離れた私たちもこの時を分かち合う。","A bright moon rises over the sea. Far apart, we share this hour.","바다 위로 밝은 달이 떠오르니, 멀리 떨어져도 이 순간을 함께하네.","Trăng sáng mọc trên biển, đôi bờ xa cùng chung giờ phút này.","ပင်လယ်ပေါ် လရောင်သာတော့ ဝေးကွာနေလည်း ဒီအခိုက်အတန့်ကို အတူမျှဝေကြတယ်။"],
+  "fineRain": ["zh","韩愈","早春呈水部张十八员外","天街小雨润如酥，草色遥看近却无。","天街小雨潤如酥，草色遙看近卻無。","都を潤すやわらかな雨。遠くに見えた草の緑も、近づくと消える。","Soft rain on the city streets. A haze of green grass vanishes up close.","도성 거리를 적시는 가랑비, 멀리 보이던 풀빛은 다가서면 사라지네.","Mưa bụi dịu êm trên phố kinh thành, cỏ xanh nhìn xa mà lại gần chẳng thấy.","မြို့လမ်းပေါ် မိုးဖွဲဖွဲ၊ အဝေးက မြင်ရတဲ့ မြက်စိမ်းရောင် အနီးကပ်တော့ ပျောက်သွားတယ်။"],
+  "hedge": ["zh","陶渊明","饮酒·其五","采菊东篱下，悠然见南山。","採菊東籬下，悠然見南山。","東の垣根で菊を摘むと、ふと南の山が目に入る。","Picking chrysanthemums by the eastern fence, I look up to see the southern hills.","동쪽 울타리 아래 국화를 따다 문득 남산을 바라보네.","Hái cúc bên giậu đông, thảnh thơi trông thấy núi Nam.","အရှေ့ဘက် ခြံစည်းရိုးနား ဂန္ဓမာခူးရင်း တောင်ဘက်တောင်တန်းကို အေးအေးဆေးဆေး လှမ်းမြင်တယ်။"],
+  "openRiver": ["zh","李白","渡荆门送别","山随平野尽，江入大荒流。","山隨平野盡，江入大荒流。","平野が開けて山は尽き、川は広大な野を流れゆく。","Mountains give way to plains. The river flows into the great open land.","들판이 펼쳐지자 산이 다하고, 강은 광야로 흘러가네.","Núi dần khuất nhường chỗ cho đồng bằng, sông chảy vào miền đất mênh mông.","လွင်ပြင်ဆီမှာ တောင်တန်းဆုံးပြီး မြစ်က ကျယ်ပြောတဲ့ မြေပြင်ထဲ စီးဝင်သွားတယ်။"],
+  "rapeseed": ["ja","与謝蕪村","菜の花や","油菜花开，月在东，日在西。","油菜花開，月在東，日在西。","菜の花や　月は東に　日は西に","Fields of yellow rape blossoms. The moon in the east, the sun in the west.","유채꽃이여, 달은 동쪽에 해는 서쪽에.","Hoa cải vàng, trăng phía đông, mặt trời phía tây.","မုန်ညင်းပန်းတွေကြား အရှေ့မှာ လ၊ အနောက်မှာ နေ။"],
+  "cicada": ["ja","松尾芭蕉","おくのほそ道","万籁俱寂，蝉声渗入岩石。","萬籟俱寂，蟬聲滲入岩石。","閑さや　岩にしみ入る　蝉の声","Stillness. The voices of cicadas seep into the rock.","고요하여라, 바위에 스며드는 매미 소리.","Tĩnh lặng thay, tiếng ve thấm vào đá.","တိတ်ဆိတ်လိုက်တာ၊ ကျောက်သားထဲ စိမ့်ဝင်နေတဲ့ ပုစဉ်းရင်ကွဲသံ။"],
+  "persimmon": ["ja","正岡子規","柿くへば","咬一口柿子，法隆寺的钟响了。","咬一口柿子，法隆寺的鐘響了。","柿くへば　鐘が鳴るなり　法隆寺","I bite into a persimmon. The bell of Hōryūji rings.","감을 한 입 베어 무니 종이 울리네, 호류지.","Cắn một miếng hồng, chuông chùa Hōryūji ngân vang.","တည်သီးတစ်ကိုက် ကိုက်လိုက်တော့ ဟိုးရူးဂျိကျောင်းက ခေါင်းလောင်းသံ မြည်လာတယ်။"],
+  "thaw": ["ja","小林一茶","雪とけて","雪一化，满村都是孩子。","雪一化，滿村都是孩子。","雪とけて　村一ぱいの　子どもかな","The snow melts. The whole village is full of children.","눈이 녹으니 온 마을에 아이들이 가득하구나.","Tuyết tan, khắp làng đầy trẻ nhỏ.","နှင်းပျော်တော့ တစ်ရွာလုံး ကလေးတွေနဲ့ ပြည့်နေပြီ။"],
+  "rainbow": ["en","William Wordsworth","My Heart Leaps Up","望见天边一道彩虹，我的心便雀跃。","望見天邊一道彩虹，我的心便雀躍。","空に虹を見つけると、心が弾む。","My heart leaps up when I behold a rainbow in the sky:","하늘에 무지개를 보면 가슴이 뛰네.","Lòng tôi rộn ràng khi thấy cầu vồng trên trời.","ကောင်းကင်မှာ သက်တံကို မြင်ရင် ရင်ထဲ မြူးကြွလာတယ်။"],
+  "summerDay": ["en","William Shakespeare","Sonnet 18","我能否将你比作夏日？","我能否將你比作夏日？","君を夏の一日にたとえようか。","Shall I compare thee to a summer’s day?","그대를 여름날에 비유해 볼까요?","Tôi có nên ví em với một ngày hè?","မင်းကို နွေရက်တစ်ရက်နဲ့ နှိုင်းရမလား။"],
+  "joy": ["en","John Keats","Endymion","美的事物，给人长久的欢喜。","美的事物，給人長久的歡喜。","美しいものは、いつまでも喜びをくれる。","A thing of beauty is a joy for ever:","아름다운 것은 영원한 기쁨이어라.","Một điều đẹp đẽ là niềm vui mãi mãi.","လှပတဲ့အရာတစ်ခုဟာ ထာဝရပျော်ရွှင်မှုပါ။"],
+  "now": ["en","Emily Dickinson","Forever – is composed of Nows –","永恒，由无数个此刻组成。","永恆，由無數個此刻組成。","永遠は、いくつもの今からできている。","Forever – is composed of Nows –","영원은 수많은 지금으로 이루어져 있다.","Vĩnh hằng được tạo nên từ những phút giây hiện tại.","ထာဝရဆိုတာ အခုအခိုက်အတန့်လေးတွေနဲ့ ဖွဲ့ထားတာပါ။"],
   "cloud": ["zh", "王维", "终南别业", "行到水穷处，坐看云起时。", "行到水窮處，坐看雲起時。", "水の尽きるまで歩き、座って雲の湧くのを見る。", "I walk to the water’s end, then sit and watch clouds rise.", "물길 끝까지 걸어가 앉아서 구름이 이는 걸 본다.", "Đi đến tận nguồn nước, ngồi ngắm mây lên.", "ရေဆုံးရာအထိ လမ်းလျှောက်ပြီး တိမ်တက်သည်ကို ထိုင်ကြည့်သည်။"],
   "sail": ["zh", "王湾", "次北固山下", "潮平两岸阔，风正一帆悬。", "潮平兩岸闊，風正一帆懸。", "潮は満ちて両岸は広く、順風に一つの帆が張る。", "Full tide widens the banks. A fair wind fills one sail.", "밀물이 차니 양안이 넓고 순풍에 돛 하나가 걸렸다.", "Triều lên đôi bờ rộng, gió thuận một buồm căng.", "ဒီရေပြည့်လျှင် ကမ်းနှစ်ဖက်ကျယ်ကာ လေသင့်၍ ရွက်တစ်စင်း ဖွင့်ထားသည်။"],
   "birds": ["zh", "李白", "独坐敬亭山", "众鸟高飞尽，孤云独去闲。", "眾鳥高飛盡，孤雲獨去閒。", "鳥たちは高く飛び去り、雲ひとつ悠々と流れる。", "The birds have all flown high away. A cloud drifts on alone.", "새들은 높이 날아 사라지고 외로운 구름만 한가로이 간다.", "Chim bay cao khuất cả, mây lẻ trôi thong dong.", "ငှက်များ အမြင့်သို့ ပျံပျောက်ပြီး တိမ်တစ်စသာ အေးအေးလွင့်သွားသည်။"],
@@ -158,29 +170,45 @@ const HomeVerses=(()=>{
   }
   return a;
  }
- function begin(){
+ function begin(locale, priorTitle){
   const {season,term,featured}=calendar(new Date());
   // Lines naming Qingming or the winter solstice only appear on the date itself.
   const local=Array.from({length:6},(_,i)=>'term'+((2+season*6+i)%24))
    .filter(k=>k!=='term6'&&k!=='term23');
-  const classics=['cloud','sail','birds','pond','snail','sea','wander','sand','wind','stork-tower','baidi','hard-road','shanxi-village','mountain-evening','spring-river'];
+  const classics=['farMoon','fineRain','hedge','openRiver','rapeseed','cicada','persimmon','thaw','rainbow','summerDay','joy','now','cloud','sail','birds','pond','snail','sea','wander','sand','wind','stork-tower','baidi','hard-road','shanxi-village','mountain-evening','spring-river'];
   const modern=['chance','cambridge','sayonara','rain','firstLove','hope','road','innisfree'];
   const all=[...new Set([...featured,...local,...classics,...modern])];
   let previous=-1;
   try{previous=Number(sessionStorage.getItem('lsj-headline')??-1);}catch{}
-  const headline=headlineIndex(previous,Math.random());
+  const headline=priorTitle??headlineIndex(previous,Math.random());
   try{sessionStorage.setItem('lsj-headline',String(headline));}catch{}
-  const r=Math.random(),group=r<.45?local:r<.8?modern:classics;
-  let current=featured[0]||shuffle(group)[0];
-  let remaining=[...featured.slice(1),...shuffle(all.filter(key=>key!==current&&!featured.includes(key)))];
-  return {headline,term,get key(){return current;},advance(){
+  const source=locale==='zh-Hant'?'zh':locale;
+  const same=all.filter(key=>quotes[key][0]===source);
+  // Keep the date-specific verse within one tap, even on a translated visit.
+  let pool;
+  if(same.length){
+   pool=Math.random()<.8?same:all.filter(key=>quotes[key][0]!==source);
+  }else{
+   const r=Math.random();
+   pool=featured.length?all:r<.45?local:r<.8?modern:classics;
+  }
+  const slot='lsj-verse-'+source;
+  let last;
+  try{last=sessionStorage.getItem(slot);}catch{}
+  const choices=pool.filter(key=>key!==last);
+  const special=featured.find(key=>choices.includes(key));
+  let current=special&&Math.random()<.65?special:shuffle(choices.length?choices:pool)[0];
+  try{sessionStorage.setItem(slot,current);}catch{}
+  let remaining=[...featured.filter(key=>key!==current),...shuffle(all.filter(key=>key!==current&&!featured.includes(key)))];
+  return {locale,headline,term,get key(){return current;},advance(){
    if(!remaining.length)remaining=shuffle(all.filter(key=>key!==current));
    current=remaining.shift();
+   try{sessionStorage.setItem(slot,current);}catch{}
   }};
  }
  let visit;
  function render(locale){
-  visit??=begin();
+  if(visit?.locale!==locale)visit=begin(locale,visit?.headline);
   const i=locales.includes(locale)?locales.indexOf(locale):3;
   const title=$('hero-title');
   title.textContent=titles[visit.headline][i];

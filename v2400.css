@@ -279,7 +279,8 @@ body main .v1400-dashboard.lc-row{margin:18px 0 0;padding-top:12px;gap:8px;borde
  background:color-mix(in srgb,var(--tone) 10%,var(--ds-surface))!important;color:var(--tone)!important;border-radius:12px!important;border:0!important;box-shadow:none!important}
 #main #v1400-home .v1701-info-link svg,#main #ds-quick-slot .ds-quick-tile .ds-tool-icon svg{width:20px!important;height:20px!important;color:inherit!important}
 #main #v1400-home .v1700-core>.v1700-journey{
- background:url("assets/foothills.svg") right bottom/cover no-repeat,var(--folio-ink)!important;color:#fffdf0!important;overflow:hidden;justify-content:space-between
+ background:linear-gradient(90deg,var(--folio-ink),transparent 90%) top/100% 76px no-repeat,
+ url("assets/foothills.svg") right top/auto 76px no-repeat,var(--folio-ink)!important;color:#fffdf0!important;overflow:hidden;justify-content:space-between
 }
 #main #v1400-home .v1700-journey:after{
  content:"";position:absolute;z-index:-1;right:-16px;bottom:-12px;width:57%;height:100%;opacity:.23;pointer-events:none;

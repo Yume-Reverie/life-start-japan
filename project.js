@@ -1,9 +1,10 @@
 'use strict';
 // Project information is separate from the study guides. Optional aggregate web analytics is configured only at publication.
 const PROJECT_PAGES=[['about','关于项目','プロジェクトについて'],['schools','学校及教育机构','学校関係者の方へ'],['privacy-policy','隐私说明','プライバシーについて'],['how-to-use','功能使用说明','使い方'],['disclaimer','免责声明','免責事項'],['feedback','意见反馈','ご意見・情報提供'],['releases','版本记录','更新履歴'],['install-app','安装应用与离线','アプリ・オフライン'],['site-health','网站状态','サイト・データ状況']];
-const LSJ_VERSION='1.29.0';
+const LSJ_VERSION='1.29.1';
 const RELEASES=[
-[LSJ_VERSION,'和纸物语新增四季昼夜景色，按日本时间自动切换，也可手动选择。更新七种主题、专题插画和手机设置栏。教材馆增加学科快选与上次阅读记录入口，古诗文、教材文字和指南可调字号与阅读底色。','和紙テーマに四季と昼夜の風景を追加。日本時間で自動切り替え、手動選択も可能です。7つのテーマ、挿絵、スマホの設定欄を刷新。教科書の教科別検索と前回の記録、古典・教材・ガイド本文の文字サイズと背景色の調整に対応しました。'],
+[LSJ_VERSION,'手机端生活支援入口按行排列，修复配色切换，新增中日英诗句 12 条，优先显示当前语言的原作。','スマホの生活サポートを行ごとに整理し、配色の反映を修正。日中英の詩を12編追加し、表示言語の原詩を優先します。'],
+['1.29.0','和纸物语新增四季昼夜景色，按日本时间自动切换，也可手动选择。更新七种主题、专题插画和手机设置栏。教材馆增加学科快选与上次阅读记录入口，古诗文、教材文字和指南可调字号与阅读底色。','和紙テーマに四季と昼夜の風景を追加。日本時間で自動切り替え、手動選択も可能です。7つのテーマ、挿絵、スマホの設定欄を刷新。教科書の教科別検索と前回の記録、古典・教材・ガイド本文の文字サイズと背景色の調整に対応しました。'],
 ['1.28.3','重绘和纸物语首页，更新生活导航与语言学习的 15 个分类图标，精简个人总览。统一栏目导航与页面标题。手机可展开栏目目录，搜索支持只看收藏，收藏可筛选、排序和撤销移除。返回时恢复阅读位置和常用筛选。','和紙テーマのトップ画と、生活ナビ・語学のアイコン15点を一新し、マイ生活の概要を整理しました。メニューと見出しを統一しました。スマホの一覧表示、お気に入りの絞り込みと並べ替え、削除の取り消しに対応。戻ると閲覧位置や主な検索条件が復元されます。'],
 ['1.28.2','手续助手增加 26 个可选事项，支持跨计划核对材料、按窗口筛选和出示日语卡片。中日对照扩至 100 组，另收录 100 条日语缩略语，新增每日一词、生词本与例句练习。手机生活导航简化为「来日准备」入口。','手続きナビに26項目を追加。持ち物の一括確認、窓口別の絞り込み、日本語カードに対応しました。日中比較100組と日本語の略語100件を収録し、今日の一語・単語帳・例文クイズを追加。スマホの来日準備リンクも整理しました。'],
 ['1.28.1','第一次来日本新增八阶段时间线、住宿费用对比和行李清单。修复手机生活导航图标，首页新增低频花雨开屏。','初来日の準備を8段階で案内。住居費の比較と持ち物リストを追加。スマホのナビアイコンを修正し、ホームに花のアニメーションを追加しました。'],
@@ -175,7 +176,32 @@ function renderReleaseArchive(root){
  }
  const entries=RELEASES.map(([v,z,j,year=2026],i)=>{
   const item=el('section','release-entry');item.append(el('h2','','v'+v));
-  if(v==='1.29.0'){
+  if(v==='1.29.1'){
+   const body=el('div','v26-release release-notes');
+   const note=(heading,text)=>body.append(el('h3','',heading),el('p','',text));
+   note(L('手机端生活支援','スマホの生活サポート','Mobile shortcuts','모바일 생활 지원','Lối tắt trên điện thoại','ဖုန်းပေါ်ရှိ အမြန်လင့်ခ်များ'),
+    L('「我的生活」里的相关支援在手机上每行一项，点整行即可打开。最近使用会过滤下方已有的常用入口。在「预算与防灾」底部可分别直达待办、日程和设置与备份。紧急卡上的 119 和 110 分行显示。',
+      '関連する生活サポートはスマホで1行ずつ表示し、行全体をタップできます。最近使った項目の重複を減らし、予算・防災の下部から予定、カレンダー、設定・バックアップへ直接移動できます。緊急カードの119と110も行を分けました。',
+      'Tap anywhere on a support row in My Life. Recent items repeat fewer shortcuts. Open tasks, calendar or backup settings directly from Budget and preparedness. The emergency card gives 119 and 110 separate lines.',
+      '내 생활의 관련 지원은 한 줄 전체를 눌러 열 수 있습니다. 최근 사용 항목의 중복을 줄였습니다. 예산과 방재 하단에서 할 일, 일정, 백업 설정을 바로 열 수 있고 긴급 카드의 119와 110을 줄별로 표시합니다.',
+      'Chạm vào cả dòng để mở mục hỗ trợ. Danh sách gần đây ít trùng lặp hơn. Cuối trang ngân sách và phòng chống thiên tai có lối tắt đến việc cần làm, lịch và cài đặt sao lưu. Thẻ khẩn cấp tách riêng 119 và 110.',
+      'အကူအညီလင့်ခ်ကို တစ်ကြောင်းလုံး နှိပ်နိုင်ပြီး မကြာမီက သုံးထားသည့်စာရင်းတွင် ထပ်နေမှု လျှော့ထားသည်။ ဘတ်ဂျက်နှင့် ဘေးကြိုပြင်ဆင်မှုမှ လုပ်စရာ၊ ပြက္ခဒိန်နှင့် အရန်သိမ်း ဆက်တင်များသို့ တိုက်ရိုက် သွားနိုင်သည်။ အရေးပေါ်ကတ်တွင် 119 နှင့် 110 ကို တစ်ကြောင်းစီ ပြထားသည်။'));
+   note(L('主题与配色','テーマと配色','Themes and colors','테마와 색상','Chủ đề và màu sắc','အပြင်အဆင်နှင့် အရောင်'),
+    L('右上角选定的配色会同步到首页生活导航卡和当前导航项。七种主题均可切换，选择默认配色可恢复主题原色。调整了山景装饰，让按钮文字更清楚。',
+      '画面上部で選んだ色がトップの生活ナビと選択中のメニューに反映されます。全7テーマで標準配色に戻せます。山の絵も文字に重ならないよう調整しました。',
+      'Your color choice now carries through to the home navigation card and selected menu item in all seven themes. Choose Default to restore the theme colors. The mountain artwork leaves the buttons clearer.',
+      '일곱 가지 테마에서 선택한 색상이 홈 생활 안내와 선택한 메뉴에 반영됩니다. 기본값으로 원래 색상을 복원할 수 있습니다. 산 그림 위치도 조정했습니다.',
+      'Màu đã chọn nay áp dụng cho thẻ hướng dẫn trên trang chủ và mục đang chọn trong cả 7 chủ đề. Chọn mặc định để khôi phục màu gốc. Hình núi được dời để dễ đọc nút hơn.',
+      'အပြင်အဆင် ၇ မျိုးလုံးတွင် ရွေးထားသောအရောင်ကို ပင်မလမ်းညွှန်နှင့် လက်ရှိမီနူး၌ မြင်ရမည်။ မူလအရောင်ကို ပြန်ရွေးနိုင်သည်။ ခလုတ်စာသား ရှင်းစေရန် တောင်ပုံကို ရွှေ့ထားသည်။'));
+   note(L('首页诗句','トップの詩','Homepage poetry','홈 화면의 시','Thơ trên trang chủ','ပင်မစာမျက်နှာရှိ ကဗျာများ'),
+    L('新增中文、日语、英语诗句各 4 条。使用这三种语言时，刷新首页约有八成机会读到对应语言的原作。点换句可继续随机阅读，节日和节气当天的限定诗句会优先出现。',
+      '日本語、中国語、英語の詩を各4編追加。これらの言語では、再読み込み時に約8割の確率でその言語の原詩が表示されます。ボタンで別の詩も読めます。行事や節気の詩は当日に優先します。',
+      'Added four selections each in Chinese, Japanese and English. In these languages, about 80% of first picks are originals in your language. Refresh for a new draw or tap to cycle through poems, including special selections on festival and solar term dates.',
+      '중국어, 일본어, 영어 시구를 각 4개 추가했습니다. 이 언어로 새로고침하면 약 80% 확률로 해당 언어의 원시가 나옵니다. 버튼으로 다른 시를 읽고 명절과 절기에는 특별 시구를 만나 보세요.',
+      'Thêm 4 câu thơ cho mỗi ngôn ngữ Trung, Nhật và Anh. Với ba ngôn ngữ này, khoảng 80% lượt tải lại sẽ hiện thơ gốc cùng ngôn ngữ. Nhấn nút để đổi bài. Thơ theo lễ và tiết khí được ưu tiên vào đúng ngày.',
+      'တရုတ်၊ ဂျပန်၊ အင်္ဂလိပ် ကဗျာစာကြောင်း ၄ ခုစီ ထည့်ထားသည်။ ဤဘာသာများဖြင့် စာမျက်နှာပြန်ဖွင့်လျှင် ၈၀% ခန့်တွင် သက်ဆိုင်ရာ မူရင်းကဗျာကို မြင်ရမည်။ ကဗျာပြောင်းရန် ခလုတ်ကိုနှိပ်ပါ။ ပွဲတော်နှင့် ရာသီအထူးကဗျာများကို သက်ဆိုင်ရာနေ့တွင် ဦးစားပေးသည်။'));
+   item.append(body);
+  }else if(v==='1.29.0'){
    const body=el('div','v26-release release-notes');
    const note=(heading,text)=>body.append(el('h3','',heading),el('p','',text));
    note(L('四季与昼夜','四季と昼夜','Seasons and lighting','계절과 낮밤','Bốn mùa và ngày đêm','ရာသီနှင့် နေ့ည'),

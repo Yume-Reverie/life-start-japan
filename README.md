@@ -2,7 +2,7 @@
 
 ![LifeStart Japan — 日本生活スタートナビ](assets/github-cover.png)
 
-**v1.29.0 · Seasonal landscapes, My Life and the reading library**
+**v1.29.1 · Mobile navigation, color palettes and homepage poetry**
 
 [项目介绍](https://lifestartjapan.com/about/zh-CN.html) · [プロジェクトについて](https://lifestartjapan.com/about/ja.html) · [About LifeStart Japan](https://lifestartjapan.com/about/en.html) · [7 languages](https://lifestartjapan.com/about/)
 

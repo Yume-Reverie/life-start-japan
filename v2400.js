@@ -226,10 +226,14 @@ const LifeCenter=(()=>{
       ...items.slice(0,5).map(e=>eventRow(e)));
     if(!items.length)agenda.append(el('p','lc-empty',L('还没有日程。添加一件要做的事，或从日历选择日期。','最初の予定を追加するか、カレンダーで日付を選んでください。','Add your first task or select a day on the calendar.')));
     agenda.append(row(btn(T('newTask'),()=>{selected=today();editTask();},'primary'),link('my-life-tasks',T('task')+' · '+v15State.tasks.filter(t=>!t.date&&!t.done).length+L(' 未定日期',' 日付未定',' undated'))));
-    const pins=section(T('pins'));pins.classList.add('v15-panel');
-    pins.append(row(...v15State.pins.filter(v15KnownKey).map(v15ItemLink),link('my-life-tools',v1700L('tools24'))));
-    const recent=recentTools().slice(0,4);
-    if(recent.length)pins.append(el('h3','',L('最近使用','最近使った項目','Recently used','최근 사용','Gần đây','မကြာသေးမီ')),row(...recent.map(v15ItemLink)));
+    const pins=section(T('pins'));pins.classList.add('v15-panel','desk-pins');
+    const manage=link('my-life-tools',v1700L('tools24'));
+    const head=row(pins.firstChild,manage);head.classList.add('desk-pin-head');pins.append(head);
+    const pinned=v15State.pins.filter(k=>v15KnownKey(k)&&k!=='my-life-tools');
+    if(pinned.length)pins.append(SiteUI.jumpList(row(...pinned.map(v15ItemLink)),'saved'));
+    const permanent=new Set(['life-journey','life-check','planner','policy-updates','content-directory','support-0','support-1']);
+    const recent=recentTools().filter(k=>!permanent.has(k)).slice(0,4);
+    if(recent.length)pins.append(el('h3','',L('最近使用','最近使った項目','Recently used','최근 사용','Gần đây','မကြာသေးမီ')),SiteUI.jumpList(row(...recent.map(v15ItemLink)),'clock'));
     const metrics=root.querySelector('.v15-metrics');
     const symbols={'my-life-expiry':'card','my-life-hours':'clock',planner:'plane',favorites:'saved',
       'my-life-tasks':'checklist','smart-life':'wallet'};
@@ -241,12 +245,17 @@ const LifeCenter=(()=>{
     const nodes=c.layout.map(k=>modules[k]);for(const n of Object.values(modules))n.remove();
     box.replaceChildren(...nodes);
     for(const n of [...root.children])if(!n.matches('.v1700-subnav,.v15-hero,#v15-storage,#v2330-overview'))n.remove();
-    const journey=row(link('life-journey',v1700L('journey')),link('life-check',v1700L('check')),link('planner',v1700L('roadmap')));
-    journey.classList.add('v1400-dashboard');
+    const journey=el('section','v1400-dashboard desk-directory');
+    const heading=el('h2','');
+    heading.append(link('life-journey',v1700L('journey')));
+    const links=v1900LinkStrip(['policy-updates','content-directory']);
+    links.prepend(link('life-check',v1700L('check')),link('planner',v1700L('roadmap')));
+    links.setAttribute('aria-label',v1700L('journey'));
+    journey.append(heading,SiteUI.jumpList(links));
     const services=el('div','overview-services');
     services.append(V27.shortcut(),V28.dashboard());
     box.before(services);
-    root.append(journey,v1900LinkStrip(['policy-updates','content-directory']));
+    root.append(journey);
     if(c.layout.includes('agenda')&&!c.compact){
       const next=el('div','lc-next'),text=el('span','');
       const todo=items.find(e=>e.date===d)||items[0];
@@ -357,7 +366,7 @@ const LifeCenter=(()=>{
       rate.input.oninput=update;update();
       const saveRate=btn(T('save'),()=>{if(rate.input.reportValidity()){S().rate=+rate.input.value;save(false);}});
       body.replaceChildren(monthBar(draw),stats([[L('本周（周一起）','今週（月曜から）','This week (Mon–Sun)'),v15Clock(D.minutes(h,start,v15Shift(start,6)))],[dateLabel(month,{year:'numeric',month:'long'}),v15Clock(min)]]),
-        row(rate.label,saveRate),row(result,transfer),row(link('my-life-finance',v1700L('finance24')),link('money-tools',v15ItemLabel('money-tools'))));
+        row(rate.label,saveRate),row(result,transfer),SiteUI.jumpList(row(link('my-life-finance',v1700L('finance24')),link('money-tools',v15ItemLabel('money-tools')))));
     }
     draw();panel.classList.add('desk-estimate');panel.append(body);box.append(panel);
   }
@@ -471,6 +480,7 @@ const LifeCenter=(()=>{
       files.append(...Array.from(box.children).filter(n=>!n.matches('.lc-block')));
       box.append(files);
     }
+    v161Connect();
     reminder();
   }
   function reminder(){
