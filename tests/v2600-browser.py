@@ -134,13 +134,14 @@ def run(p):
         assert q('.release-entry .lsj-languages').count()==0
         assert by_version('1.29.2').locator('.release-notes h3').count()==2
         assert by_version('1.29.1').locator('.release-notes h3').count()==3
-        notes=by_version('1.29.0').locator('.release-notes')
-        assert notes.locator('h3').count()==5 and notes.locator('p').count()==5
-        assert 'Kling 4.5 Preview' in notes.inner_text()
+        assert by_version('1.30.0').locator('.release-notes h3').count()==3
         # Inspect earlier releases after opening their year groups.
         assert q('.release-entry:visible').count()==3
         q('.archive-controls button').click()
         assert q('.release-entry:visible').count()==p.evaluate('RELEASES.length')
+        notes=by_version('1.29.0').locator('.release-notes')
+        assert notes.locator('h3').count()==5 and notes.locator('p').count()==5
+        assert 'Kling 4.5 Preview' in notes.inner_text()
         assert by_version('1.26.4').locator('.v26-release>p').first.inner_text().strip()
         assert by_version('1.26.3').locator('a[href^="discover/"]').count()==1
         latest=by_version('1.26.2')

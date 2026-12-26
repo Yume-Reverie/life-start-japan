@@ -51,3 +51,22 @@
 :root[data-theme=modern] #v1400-home .v1700-journey{min-height:0}
 :root[data-theme=modern] #v1400-home .v1701-info-head h2{font-weight:650;letter-spacing:-.015em}
 :root[data-theme=modern] #v1400-home .v1701-info-link:hover{background:var(--ds-soft)}
+
+/* Surname directory: allow long historical names and localised source labels. */
+.surname-tabs,.surname-sources{display:flex;gap:7px;flex-wrap:wrap}
+.surname-tabs button[aria-pressed=true]{background:var(--ds-action)!important;color:var(--ds-surface)!important}
+.surname-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,264px),1fr));gap:14px;align-items:end;padding:16px;background:var(--ds-soft);border-radius:var(--ds-radius);margin-top:15px}
+.surname-controls label{display:grid;min-width:0;gap:5px;font-weight:600}
+.surname-controls :is(select,input){width:100%;max-width:100%;min-width:0}
+.surname-note,.surname-status{margin:12px 0;font-size:.92rem}
+.surname-status{font-variant-numeric:tabular-nums;font-weight:650}
+.surname-match{padding:12px 16px;border-inline-start:3px solid var(--ds-accent);background:var(--ds-soft);margin-bottom:15px;overflow-wrap:anywhere}
+.surname-match p{margin:8px 0;font-size:.9rem}
+.surname-sources{display:block;margin-top:20px}
+.surname-sources a{display:inline-flex;align-items:center;min-height:44px;margin-right:1rem}
+.v1900-surname-table th:first-child{width:19%}
+.v1900-surname-table td{line-height:1.55;word-break:normal}
+.v1900-surname-table tr:nth-child(even){background:color-mix(in srgb,var(--ds-soft) 54%,transparent)}
+.v1900-surname-table thead{background:var(--ds-soft)}
+.v1900-surname-table th{font-size:.87rem}
+@media(max-width:520px){.v1900-surname-table table{font-size:.88rem}.surname-tabs button{font-size:.84rem;padding-inline:10px}}

@@ -4,7 +4,7 @@ from html.parser import HTMLParser
 ROOT=pathlib.Path(__file__).resolve().parent.parent
 BASES=['https://lifestartjapan.com/','https://yume-reverie.github.io/life-start-japan/']
 LANGS=['ja','zh-CN','zh-Hant','en','ko','vi','my']
-INPUTS=['index.html','hant.js','v263-locales.js','support.js','v17.js','v15-guides.js','v18-data.js','v19-data.js','v110-data.js','v19-regions.js','scripts/surnames-data.json']
+INPUTS=['index.html','hant.js','v263-locales.js','support.js','v17.js','v15-guides.js','v18-data.js','v19-data.js','v110-data.js','v19-regions.js','scripts/surnames-data.json','surnames-index.js']
 NS='{http://www.sitemaps.org/schemas/sitemap/0.9}'
 class Tags(HTMLParser):
     def __init__(self):super().__init__();self.canon=[];self.alt={};self.og=[];self.links=[];self.h1=0;self.lang='';self.ld=[];self.in_ld=False;self.text=[]

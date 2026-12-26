@@ -4,6 +4,9 @@
 
 ## 摘录依据
 
+v1.30.0 新增九则。中文选王勃《滕王阁序》、王维《鸟鸣涧》、孟浩然《宿建德江》。日文选松尾芭蕉《奥の細道》的「荒海や」「五月雨を」和正冈子规的「春や昔」。英文选 Emily Dickinson 的 The Brain—is wider than the Sky、Sara Teasdale 的 There Will Come Soft Rains 与 Byron 的 She Walks in Beauty。
+
+
 - v1.28.1 增选王维《终南别业》、王湾《次北固山下》、李白《独坐敬亭山》，松尾芭蕉「古池や」、小林一茶「かたつぶり」、与謝蕪村「春の海」，William Wordsworth《I Wandered Lonely as a Cloud》、William Blake《Auguries of Innocence》及 P. B. Shelley《Ode to the West Wind》。俳句用首句标识，短句的标点与假名按本站排版。
 
 - 古典作品优先使用站内 [中日古诗文底本](../v2100-poems.js)，例如《春夜喜雨》《蒹葭》《山行》《江雪》《元日》和《鹊桥仙》。首页只保存需要的诗句，不预载全库。

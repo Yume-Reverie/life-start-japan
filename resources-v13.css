@@ -38,3 +38,8 @@
 .lsj-furigana-unknown{text-decoration:underline dotted;text-underline-offset:4px}
 .lsj-furigana .ls13-link-row{display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:480px){.lsj-furigana-preview{padding:10px;font-size:1.02rem;line-height:2.6}.lsj-furigana .ls13-link-row button{flex:1 1 auto;min-height:44px}}
+
+.ls13-card details.resource-example{padding:0;border:0;border-top:1px solid var(--ds-line);background:transparent;box-shadow:none;border-radius:0}
+.ls13-card .resource-example summary{display:flex;align-items:center;min-height:44px;color:var(--ds-action);font-size:.9rem}
+.ls13-card .resource-example p{line-height:1.7;margin:0 0 6px}
+.ls13-card .resource-example small{color:var(--ds-muted);overflow-wrap:anywhere}

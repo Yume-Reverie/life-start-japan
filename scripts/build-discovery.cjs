@@ -70,17 +70,21 @@ Object.assign(labels,sections);
 for(const l of lang){const S=surnameCopy[l],cf=site(l,'data/surnames-china.html'),jf=site(l,'data/surnames-japan.html');
  const c19=surnames.china[0],c20=surnames.china[1];
  const cnBody=p(S.cnNote)+sec('2019 / 2020 · TOP 100',table([S.rank,'2019','2020'],c20.ranks.map((n,i)=>[i+1,c19.ranks[i],n])))+sec(S.source,list(surnames.china.flatMap(d=>[ext(d.source,`公安部户政管理研究中心 · ${d.year} (${d.published})`),ext(d.table,`${d.year} · ${ui[l][11]}`)])))+p(S.gap)+list([ext(surnames.china2021,'公安部 · 2021年全国姓名报告')])+p(S.review+': '+surnames.reviewed)+sec(S.related,list([a(rel(cf,site(l,'data/surnames.html')),ui[l][9]),a(rel(cf,jf),S.japan)]));
- page({f:cf,l,title:S.china,desc:S.cnDesc,body:cnBody,route:'tools',variants:variants('data/surnames-china.html'),family:'surname'});
+ page({f:cf,l,title:S.china,desc:S.cnDesc,body:cnBody,route:'surname-rankings',variants:variants('data/surnames-china.html'),family:'surname'});
  const jpBody=p(S.jpNote)+surnames.japan.slice().reverse().map(d=>sec(d.snapshot+' · TOP '+d.rows.length,table([S.rank,S.name,S.read,S.people],d.rows.map(r=>[r.rank,r.surname,r.readingExample,r.estimatedPeople.toLocaleString('en-US')]))+list([ext(d.source,'名字由来net / MNKニュース · '+d.snapshot),...(d.table?[ext(d.table,S.source)]:[])]))).join('')+p(S.review+': '+surnames.reviewed)+sec(S.related,list([a(rel(jf,site(l,'data/surnames.html')),ui[l][9]),a(rel(jf,cf),S.china)]));
- page({f:jf,l,title:S.japan,desc:S.jpDesc,body:jpBody,route:'tools',variants:variants('data/surnames-japan.html'),family:'surname'});
+ page({f:jf,l,title:S.japan,desc:S.jpDesc,body:jpBody,route:'surname-rankings',variants:variants('data/surnames-japan.html'),family:'surname'});
 }
+const current=vm.runInNewContext(read('surnames-index.js')+';SurnameIndex');
 // Combined surname page; preserve the two historical URLs.
 for(const l of lang){
  const S=surnameCopy[l],f=site(l,'data/surnames.html'),cf=site(l,'data/surnames-china.html'),jf=site(l,'data/surnames-japan.html');
- const d=surnames.extended,c=d.china,j=d.japan;
- const title=ui[l][9];
- const note=combinedNotes[l]||{ja:'中国2013年は研究書「中国四百大姓」の二次転載（原書未照合、191位は卓／直の異同あり、卓は暫定）。日本は2026年4月の名字由来net独自推計。異なる時点・集計方法であり、現在の公式統計ではありません。','zh-CN':'中国2013年榜为《中国四百大姓》二手转载，未逐项核对原书；第191位转载正文为卓、编号表为直，暂用卓。日本榜为2026年4月名字由来net独自推计。不同年份和口径，不是2026年官方统一统计。',en:'China 2013 is a secondary transcription of the historical research book, not fully checked against the original; rank 191 has a 卓/直 discrepancy, with 卓 provisional. Japan is Myoji Yurai Net’s April 2026 estimate. Different dates and methods; not a unified official 2026 census.'}[l];
- const body=p(note)+sec(ui[l][7]+' 2013 / '+ui[l][8]+' 2026-04',table([S.rank,ui[l][7],ui[l][8]],Array.from({length:Math.max(c.ranks.length,j.ranks.length)},(_,i)=>[i+1,(c.ranks[i]||'—')+(i===190?' *':''),j.ranks[i]||'—'])))+sec(S.source,list([ext(c.source,'中国四百大姓（2013）· '+ui[l][12]),ext(j.source,'名字由来net · 2026-04')]))+p(S.review+': '+d.reviewed)+sec(S.related,list([a(rel(f,cf),S.china),a(rel(f,jf),S.japan)]));
+ const title=ui[l][9],note=combinedNotes[l],cn=surnames.china[1];
+ const lookup=a(spa(f,l,'surname-rankings'),lex[l][7]+' · '+title+' →');
+ const body='<p>'+lookup+'</p>'+sec(ui[l][7]+' · 2020',table([S.rank,S.name],cn.ranks.map((n,i)=>[i+1,n])))+
+   sec(ui[l][7]+' · 2020 / 2021',table([S.name,S.people,'2021 · %'],Object.entries(current.compounds).map(([n,v])=>[n,v.toLocaleString('en-US'),current.areas[n][0]+' '+current.areas[n][1].toFixed(2)+'%'])))+
+   sec(ui[l][8]+' · 2026-10 · 出典 名字由来net',table([S.rank,S.name,S.people],current.japan.map(([n,p],i)=>[i+1,n,p.toLocaleString('en-US')])))+
+   sec(S.source,list([ext(cn.source,'公安部 · 2020'),ext('https://www.thepaper.cn/newsDetail_forward_11283308','2020 · 欧阳 / 上官'),ext(surnames.china2021,'公安部 · 2021'),ext('https://myoji-yurai.net/prefectureRanking.htm','出典 名字由来net · 2026-10')]))+
+   sec(S.related,list([a(rel(f,cf),S.china),a(rel(f,jf),S.japan)]));
  page({f,l,title,desc:note,body,route:'surname-rankings',variants:variants('data/surnames.html'),family:'surname'});
 }
 for(const l of lang){const L=lex[l],f=site(l);let body=sec(L[23],faqBody(l))+sec(L[1],p(L[25])+linksFor(f,l,prefs.map(r=>[prefPath(r),r[0]+' / '+r[1]])));

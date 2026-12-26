@@ -37,7 +37,10 @@ try:
             assert r.locator('.v1900-total').nth(1).inner_text()=='¥36,000'
             go('surname-rankings');assert r.locator('tbody tr').count()==50
             r.locator('input[type=search]').fill('500')
-            assert r.locator('tbody tr').count()==1 and '小嶋' in r.locator('tbody').inner_text()
+            assert r.locator('tbody tr').count()==1 and '浅見' in r.locator('tbody').inner_text()
+            r.locator('.surname-controls select').select_option('JP202604')
+            assert '小嶋' in r.locator('tbody').inner_text()
+            r.locator('.surname-controls select').select_option('CN2013')
             r.locator('input[type=search]').fill('包');assert '139' in r.locator('tbody').inner_text()
             go('policy-updates');assert '2026-05-29' in r.inner_text()
             go('content-directory');r.locator('input[type=search]').fill('中日姓氏排名')

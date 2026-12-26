@@ -101,6 +101,7 @@ const SiteUI=(()=>{
   }
   function finish(){
     Seasons.mount();
+    Aero.mount();
     for(const star of document.querySelectorAll('#main [data-pages]:not([hidden]) [data-bookmark]'))syncStar(star);
 
     $('skip-link').onclick=e=>{
