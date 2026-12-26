@@ -23,12 +23,12 @@ try:
                 page.locator(f'body[data-page="{route}"]').wait_for(state='attached')
             go()
             sel=page.locator('#ds-theme-select')
-            assert sel.locator('option').count()==7
+            assert sel.locator('option').count()==8
             pal=page.locator('#ds-palette-select')
             assert pal.locator('option').count()==7
             pal.select_option('jade')
             assert page.locator('html').get_attribute('data-palette')=='jade'
-            for t in ['editorial','aurora','modern','seiran']:
+            for t in ['editorial','aurora','modern','aero','seiran']:
                 sel.select_option(t)
                 assert page.locator('html').get_attribute('data-palette')=='jade'
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(t,width)
@@ -93,4 +93,4 @@ try:
             ctx.close()
         b.close()
 finally:server.shutdown()
-print('Seven themes, relocated shortcuts, global search, saved preference and mobile checks passed.')
+print('Eight theme choices, relocated shortcuts, global search, saved preference and mobile checks passed.')

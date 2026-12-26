@@ -4,7 +4,7 @@
 
 ## 摘录依据
 
-v1.30.0 新增九则。中文选王勃《滕王阁序》、王维《鸟鸣涧》、孟浩然《宿建德江》。日文选松尾芭蕉《奥の細道》的「荒海や」「五月雨を」和正冈子规的「春や昔」。英文选 Emily Dickinson 的 The Brain—is wider than the Sky、Sara Teasdale 的 There Will Come Soft Rains 与 Byron 的 She Walks in Beauty。
+v1.30.0 新增九则。中文选王勃《滕王阁序》、王维《鸟鸣涧》、孟浩然《宿建德江》。日文选松尾芭蕉《奥の細道》的「荒海や」「五月雨を」和纪贯之的「人はいさ」。英文选 Emily Dickinson 的 The Brain—is wider than the Sky、Sara Teasdale 的 There Will Come Soft Rains 与 Byron 的 She Walks in Beauty。
 
 
 - v1.28.1 增选王维《终南别业》、王湾《次北固山下》、李白《独坐敬亭山》，松尾芭蕉「古池や」、小林一茶「かたつぶり」、与謝蕪村「春の海」，William Wordsworth《I Wandered Lonely as a Cloud》、William Blake《Auguries of Innocence》及 P. B. Shelley《Ode to the West Wind》。俳句用首句标识，短句的标点与假名按本站排版。
@@ -12,8 +12,8 @@ v1.30.0 新增九则。中文选王勃《滕王阁序》、王维《鸟鸣涧》
 - 古典作品优先使用站内 [中日古诗文底本](../v2100-poems.js)，例如《春夜喜雨》《蒹葭》《山行》《江雪》《元日》和《鹊桥仙》。首页只保存需要的诗句，不预载全库。
 - 另选白居易[《问刘十九》](https://www.gushiwen.cn/mingju/juv_175a551b73b8.aspx)、王安石[《梅花》](https://zh.wikisource.org/wiki/梅花_(王安石))、杜甫[《小至》](https://www.gushiwen.cn/mingju/juv_f1722f263659.aspx)。
 - 徐志摩[《偶然》](https://zh.wikisource.org/wiki/偶然)、[《再别康桥》](https://zh.wikisource.org/wiki/再別康橋)的文本来自维基文库。
-- 日本近代诗选自青空文库的[宮澤賢治「雨ニモマケズ」](https://www.aozora.gr.jp/cards/000081/files/45630_23908.html)和[島崎藤村「初戀」](https://www.aozora.gr.jp/cards/000158/files/18352_15628.html)。
-- 英语选句依据 Poetry Foundation 收录的 [Emily Dickinson](https://www.poetryfoundation.org/poems/42889/hope-is-the-thing-with-feathers-314)、[Robert Frost](https://www.poetryfoundation.org/poems/44272/the-road-not-taken) 和 [W. B. Yeats](https://www.poetryfoundation.org/poems/43281/the-lake-isle-of-innisfree) 作品。
+- 日本近代诗选自青空文库的[宮澤賢治「雨ニモマケズ」](https://www.aozora.gr.jp/cards/000081/files/45630_23908.html)和[石川啄木《一握の砂》](https://www.aozora.gr.jp/cards/000153/files/816_15786.html)。
+- 英语选句依据 Poetry Foundation 收录的 [Emily Dickinson](https://www.poetryfoundation.org/poems/42889/hope-is-the-thing-with-feathers-314)、[Robert Frost](https://www.poetryfoundation.org/poems/44272/the-road-not-taken) 和 [Tennyson](https://www.poetryfoundation.org/poems/45392/ulysses) 作品。
 
 ### v1.29.2 选句
 

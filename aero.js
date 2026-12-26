@@ -10,7 +10,7 @@ const Aero=(()=>{
     frost:'粉雾与淡紫交叠，磨砂面板柔化背景，让文字更突出。|淡いピンクと紫をすりガラスでぼかし、文字を引き立てます。|Frosted panels soften the pink and lavender backdrop, keeping text in focus.|분홍과 연보라 배경을 흐린 유리로 부드럽게 눌러 글이 돋보여요.|Kính mờ làm dịu nền hồng tím để chữ nổi bật hơn.|ပန်းနုနှင့် ခရမ်းနု နောက်ခံကို မှန်မှုန်ဖြင့် ဖုံးကာ စာကို ထင်ရှားစေသည်။',
     aurora:'深蓝夜幕衬着极光和浅色文字，适合在暗处阅读。|深い紺にオーロラと明るい文字。暗い場所での読書に。|Pale text and northern lights on deep navy for reading in dim rooms.|짙은 남색 위에 오로라와 밝은 글씨를 더해 어두운 곳에 어울려요.|Chữ sáng và cực quang trên nền xanh đêm khi đọc ở nơi ít sáng.|နက်ပြာရောင်ပေါ်တွင် မြောက်အလင်းတန်းနှင့် စာလုံးဖျော့ဖြင့် ညဘက်ဖတ်ရန်။',
     modern:'白底、清晰的分隔线和简洁的字形，方便快速查找和填表。|白地にシンプルな文字と区切り線。検索やフォーム入力に。|Clean white surfaces and crisp dividers for scanning lists and filling forms.|흰 바탕과 선명한 구분선으로 검색과 입력이 편해요.|Nền trắng, đường phân cách rõ để tra cứu và điền biểu mẫu.|အဖြူရောင်နှင့် ပိုင်းခြားမျဉ်းများကြောင့် ရှာဖွေရန်နှင့် ဖောင်ဖြည့်ရန် လွယ်ကူသည်။',
-    seiran:'青蓝色与大片留白相映，层次清爽，适合浏览目录和资料。|青の濃淡と余白を生かし、目次や資料を見渡しやすく。|Cool blues and open space make directories and references easy to scan.|시원한 푸른색과 넓은 여백으로 목록과 자료가 한눈에 들어와요.|Tông xanh mát và khoảng trống rộng giúp dễ xem danh mục và tài liệu.|ပြာလဲ့သောအရောင်နှင့် နေရာလွတ်များက စာရင်းများကို ကြည့်ရလွယ်စေသည်။',
+    seiran:'松绿、米白和细网格，像一册留有页边的笔记本，适合查资料、排日程。|松葉色と生成りに細い方眼を重ねたノート風。調べ物や予定の整理に。|Pine green, ivory and fine grid lines give your reading and planning space the feel of a notebook.|솔잎색과 미색에 가는 격자를 더해 일정과 자료를 정리하는 노트 같은 테마입니다.|Xanh thông, trắng ngà và ô kẻ mảnh như một cuốn sổ tra cứu và lên lịch.|ထင်းရှူးစိမ်း၊ ဆင်စွယ်ဖြူနှင့် ကွက်စိတ်မျဉ်းများက အချိန်ဇယားရေးရန် မှတ်စုစာအုပ်နှင့် တူသည်။',
     aero:'透过水蓝玻璃，眺望千禧年想象中的未来城市。可切换晨昏，暂停气泡、水光和列车。|水色のガラス越しに眺める、2000年頃に夢見た未来都市。時間帯を選び、泡や水面、列車の動きを止められます。|A turn-of-the-millennium vision of tomorrow, seen through blue glass. Pick the light or pause the bubbles, ripples and train.|물빛 유리 너머로 펼쳐지는 2000년대의 미래 도시. 시간대를 고르고 물방울과 물결, 열차를 멈출 수 있어요.|Thành phố tương lai trong mơ đầu thiên niên kỷ sau khung kính xanh. Chọn thời điểm hoặc tạm dừng bong bóng, sóng nước và tàu.|ရေပြာမှန်မှမြင်ရသော ထောင်စုနှစ်အစက စိတ်ကူးယဉ် အနာဂတ်မြို့။ အချိန်ရွေးနိုင်ပြီး ပူဖောင်း၊ ရေလှိုင်းနှင့် ရထားကို ရပ်ထားနိုင်သည်။'
   };
   const guideTitle=()=>v26L('主题说明|テーマガイド|Theme guide|테마 안내|Giới thiệu giao diện|အပြင်အဆင် လမ်းညွှန်');
@@ -23,9 +23,6 @@ const Aero=(()=>{
     b.innerHTML='<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">'+path+'</svg>';
     return b;
   }
-  function guideButton(){
-    return iconButton('theme-guide','<path d="M12 3a9 9 0 1 0 0 18c1.8 0 2.5-1.3 1.8-2.7-1.3-2.5.3-3.8 2.4-3.8H18c5 0 3.7-11.5-6-11.5Z"/><circle cx="8" cy="9" r="1"/><circle cx="13" cy="7" r="1"/><circle cx="17" cy="10" r="1"/><circle cx="7" cy="14" r="1"/>',guide);
-  }
   function dialog(title,content){
     const d=el('dialog','theme-sheet'),h=el('h2','',title),head=el('div','theme-heading');
     h.id='theme-sheet-title';d.setAttribute('aria-labelledby',h.id);
@@ -37,14 +34,17 @@ const Aero=(()=>{
     return d;
   }
   function guide(){
+    const details=el('details','theme-sheet theme-directory');
     const grid=el('div','theme-choices');
     for(const row of DS_THEMES){
-      const id=row[0],b=v15Btn('',()=>{d.close();dsSetTheme(id);},'theme-choice');
-      b.dataset.sample=id;b.setAttribute('aria-pressed',String(id===root.dataset.theme));
+      const id=row[0],b=v15Btn('',()=>dsSetTheme(id),'theme-choice');
+      b.dataset.sample=id;
+      b.setAttribute('aria-pressed',String(id===root.dataset.theme));
       b.append(el('strong','',name(row)),el('span','',describe(id)));
       grid.append(b);
     }
-    const d=dialog(guideTitle(),grid);
+    details.append(el('summary','',guideTitle()),grid);
+    return details;
   }
   const times={
     auto:'自动（日本时间）|自動（日本時間）|Auto (Japan time)|자동 (일본 시간)|Tự động (giờ Nhật)|အလိုအလျောက် (ဂျပန်စံတော်ချိန်)',
@@ -93,8 +93,9 @@ const Aero=(()=>{
     document.body.prepend(scene);
   }
   function mount(){
-    const help=$('theme-guide');
-    if(help){help.title=guideTitle();help.setAttribute('aria-label',help.title);}
+    document.querySelectorAll('.theme-directory .theme-choice').forEach(b=>{
+      b.setAttribute('aria-pressed',String(b.dataset.sample===root.dataset.theme));
+    });
     paint();
     if(root.dataset.theme!=='aero'){
       delete root.dataset.aeroTime;delete root.dataset.aeroMotion;
@@ -158,5 +159,5 @@ const Aero=(()=>{
   window.addEventListener('pageshow',paint);
   reduce.addEventListener?.('change',paint);
   navigator.connection?.addEventListener('change',paint);
-  return {name,describe,guideButton,mount};
+  return {name,describe,guide,mount};
 })();

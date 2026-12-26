@@ -28,8 +28,13 @@ def exercise(page,url):
     go('life-rights');assert page.locator('.v110-document-map').count()==12;assert page.locator('#v18-docs details').count()==12;page.locator('#v18-docs input').fill('住民票');assert page.locator('#v18-docs details').count()==1
     go('knowledge-tax');assert '课税所得' in page.locator('.v18-panel').inner_text()
     go('smart-life');assert page.locator('.v18-schedule').is_visible()
-    for code,needle in [('zh-CN','统一设计系统'),('zh-Hant','統一設計系統'),('ja','デザインシステム'),('en','design system'),('ko','디자인 시스템'),('vi','hệ thống thiết kế'),('my','ဒီဇိုင်းစနစ်')]:
-        page.goto(url+'?lang='+code+'#about',wait_until='load');assert needle in page.locator('#project-page').inner_text(),code
+    for code,needle in [('zh-CN','搬家'),('zh-Hant','搬家'),('ja','引っ越し'),('en','For a move'),('ko','이사할 때'),('vi','chuyển nhà'),('my','အိမ်ပြောင်း')]:
+        page.goto(url+'?lang='+code+'#about',wait_until='load')
+        philosophy=page.locator('#project-page .project-section').nth(1)
+        assert needle in philosophy.inner_text(),code
+        philosophy.locator('.theme-directory summary').click()
+        assert philosophy.locator('.theme-choice:visible').count()==8,code
+        assert philosophy.locator('.theme-choice[aria-pressed=true]').count()==1,code
     for code in ['zh-CN','zh-Hant','ja','en','ko','vi','my']:
         page.goto(url+'?lang='+code+'#schools',wait_until='load');project_page=page.locator('#project-page');assert project_page.locator('.project-section').count()==4,code;assert 'PWA' in project_page.inner_text(),code;assert project_page.locator('a[href="#life-events"]').count()==1;assert project_page.locator('a[href="#feedback"]').count()==1;assert project_page.locator('.project-section').nth(1).inner_text();assert '与学校指导配合' not in project_page.inner_text()
     assert not errors,errors

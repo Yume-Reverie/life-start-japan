@@ -24,9 +24,14 @@ def run(p, base):
     q = p.locator
     p.goto(base + "?lang=zh-CN#home")
 
-    p.click('#theme-guide')
+    expect(q('header #theme-guide')).to_have_count(0)
+    expect(q('#ds-theme-select option[value=seiran]')).to_have_text('青岚松影')
+    p.goto(base+'?lang=zh-CN#about')
+    p.click('.theme-directory summary')
     expect(q('.theme-choice')).to_have_count(8)
     p.click('.theme-choice[data-sample=aero]')
+    expect(q('.theme-choice[aria-pressed=true]')).to_have_count(1)
+    p.goto(base+'?lang=zh-CN#home')
     expect(q('html')).to_have_attribute('data-aero-motion','off')
     expect(q('.aero-scene')).to_have_count(1)
     expect(q('#hero-description')).to_be_hidden()
