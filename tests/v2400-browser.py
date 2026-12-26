@@ -215,7 +215,7 @@ def exercise(page,width):
     q('.v2330-agenda [role=status] button').click()
     assert not ev('v15State.tasks[0].done')
     visit('home')
-    assert q('.personal-count').inner_text()=='1' and 'PrivateExample' not in q('main').inner_text()
+    assert q('[data-info=todo]').count()==1 and not q('.personal-count').count() and 'PrivateExample' not in q('main').inner_text()
     assert q('#personal-glance a').count()==3
     assert not errors,errors
     print('v1.24.1 homepage privacy, agenda, dictionary and resource navigation passed',width,flush=True)

@@ -181,7 +181,7 @@ const LifeCenter=(()=>{
     dialog(T('layout'),[],()=>{if(!chosen.size){list.querySelector('input').focus();list.querySelector('input').setCustomValidity(L('至少保留一个模块','1つ以上選択','Choose at least one module'));list.querySelector('input').reportValidity();return false;}
       current.layout=options.filter(k=>chosen.has(k));current.compact=compact;current.homeSummary=homeSummary;},
       [small(L('至少保留一个模块。','1つ以上選択してください。','Keep at least one module.')),list,check(T('compact'),compact,v=>compact=v),
-       check(L('首页显示城市名、待办数量和常用工具','ホームに地域名・予定数・ツールを表示','Show city, task counts and tools on the homepage','홈에 지역명, 일정 수와 도구 표시','Hiện thành phố, số việc và công cụ ở trang chủ','ပင်မတွင် မြို့၊ အလုပ်အရေအတွက်နှင့် ကိရိယာများပြရန်'),homeSummary,v=>homeSummary=v)]);
+       check(L('首页显示城市名和常用工具','ホームに地域名とよく使うツールを表示','Show city and frequent tools on the homepage','홈에 지역명과 자주 쓰는 도구 표시','Hiện thành phố và công cụ thường dùng ở trang chủ','ပင်မတွင် မြို့နှင့် အသုံးများသော ကိရိယာများကို ပြရန်'),homeSummary,v=>homeSummary=v)]);
   }
   function recentTools(){
     return v15State.recent.filter(k=>v15KnownKey(k)&&!v15State.pins.includes(k)&&!k.startsWith('my-life'));
@@ -194,11 +194,7 @@ const LifeCenter=(()=>{
     if(!hero)return;
     if(v15State.smart.pref&&v15State.smart.city){const region=V27.shortcut(true);region.id='v27-home';hero.after(region);}
     if(!S().homeSummary)return;
-    const d=today(),tasks=v15State.tasks.filter(t=>!t.done&&t.date&&t.date<=d);
     const box=el('section','');box.id='personal-glance';
-    const dueLabel=L('今天及逾期待办','本日・期限超過','Tasks due','오늘 및 기한 초과','Việc đến hạn','ယနေ့နှင့် ရက်လွန်')+' · '+tasks.length;
-    const target=hero.querySelector('a[href="#my-life-tasks"]');
-    if(target){const badge=el('span','personal-count',String(tasks.length));badge.title=dueLabel;badge.setAttribute('aria-label',dueLabel);target.append(badge);}
     const seen=new Set([...document.querySelectorAll('main a[href]')].map(a=>a.hash));
     const entries=[];
     for(const key of [...v15State.pins,...recentTools()]){
@@ -509,7 +505,6 @@ const LifeCenter=(()=>{
   globalThis.addEventListener?.('scroll',onRead,{passive:true});
   globalThis.addEventListener?.('resize',onRead,{passive:true});
   function chrome(){
-    document.querySelectorAll('.personal-count').forEach(n=>n.remove());
     homeSummary();
     const reading=$('reading-label');
     if(reading)reading.dataset.short=L('注音','読み','Ruby','독음','Âm đọc','အသံ');

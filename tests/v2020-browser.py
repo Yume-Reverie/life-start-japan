@@ -14,7 +14,7 @@ try:
         for width in (320,390,430,1440):
             ctx=b.new_context(viewport={'width':width,'height':900},service_workers='block',reduced_motion='reduce')
             page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
-            page.goto(base+'?lang=zh-CN#home');sel=page.locator('#ds-theme-select');sel.wait_for()
+            page.goto(base+'?lang=ja#home');sel=page.locator('#ds-theme-select');sel.wait_for()
             assert sel.input_value()=='washi'
             for theme in ('washi','editorial','liquid','frost','aurora','modern','seiran'):
                 sel.select_option(theme)
@@ -61,14 +61,17 @@ try:
             if width<761:
                 for lang in ('zh-CN','zh-Hant','ja','en','ko','vi','my'):
                     page.goto(base+'?lang='+lang+'#home')
-                    page.locator('header .languages > .reading-controls #reading-mode').wait_for()
+                    assert page.locator('header .languages > .reading-controls #reading-mode').is_visible()==(lang=='ja')
                     assert page.locator('header .languages select').count()==3
                     assert page.locator('header > #locale-select + #v1401-global-search').count()==1
-                    assert page.locator('header .languages').evaluate('(n)=>{const a=[...n.querySelectorAll("select")].map(s=>s.getBoundingClientRect());return a.every(r=>r.width>0)&&Math.max(...a.map(r=>r.top))-Math.min(...a.map(r=>r.top))<=2}')
+                    assert page.locator('header .languages').evaluate('(n)=>{const a=[...n.querySelectorAll("select")].filter(s=>s.offsetWidth).map(s=>s.getBoundingClientRect());return a.every(r=>r.width>0)&&Math.max(...a.map(r=>r.top))-Math.min(...a.map(r=>r.top))<=2}')
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(lang,width)
                     assert page.locator('header .languages').evaluate('(n)=>n.scrollWidth<=n.clientWidth+2'),(lang,width)
+                    if lang!='ja':continue
                     page.locator('#reading-mode').select_option('hira')
                     assert page.locator('#reading-mode').input_value()=='hira'
+                page.select_option('#locale-select','ja')
+                assert page.input_value('#reading-mode')=='hira'
                 page.locator('#reading-mode').select_option('off')
             page.goto(base+'?lang=zh-CN#language-learning')
             grid=page.locator('.v1701-language-hub')

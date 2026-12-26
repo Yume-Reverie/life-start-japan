@@ -473,8 +473,6 @@ body[data-page=knowledge] #main #v15-page>a.v15-link:has(+h1){justify-self:start
  background:var(--ds-surface)!important;color:var(--ds-text)!important;box-shadow:none!important}
 #main #personal-glance{border-block:1px solid var(--hair);padding:8px 0}
 #main #personal-glance a{display:inline-flex;align-items:center;text-decoration:none}
-#main #v1400-home .personal-count{background:var(--ink-mix);color:var(--ds-surface);font:600 .81rem/1.6 var(--ds-font);
- padding:0 8px;border-radius:2em;font-variant-numeric:tabular-nums}
 #main #v15-page .lsj-library-jumps{padding:0;border:0;background:transparent;gap:8px}
 #main #v15-page .lsj-library-jumps select{display:none}
 #main #v15-page .lsj-library-jumps button{flex:1 1 auto}

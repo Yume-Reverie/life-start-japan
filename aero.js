@@ -75,11 +75,28 @@ const Aero=(()=>{
     if(reduce.matches||navigator.connection?.saveData)panel.append(el('small','',v26L('已按设备偏好停用动态效果。|端末の設定により動きは停止中です。|Motion is off due to your device settings.|기기 설정에 따라 동작이 꺼져 있습니다.|Hiệu ứng đang tắt theo cài đặt thiết bị.|စက်ဆက်တင်အရ လှုပ်ရှားမှု ပိတ်ထားသည်။')));
     dialog(sceneTitle(),panel);
   }
+  function updateLight(){
+    const button=$('aero-settings');
+    if(!button)return;
+    const time=root.dataset.aeroTime;
+    const label=v26L(times[time]);
+    let span=button.querySelector('span');
+    if(!span){span=el('span');button.append(span);}
+    if(span.textContent!==label)span.textContent=label;
+    button.setAttribute('aria-label',sceneTitle()+' · '+label);
+    if(button.dataset.time===time)return;
+    button.dataset.time=time;
+    button.querySelector('svg').innerHTML=time==='night'
+      ? '<path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/><path d="M17 3v6m-3-3h6"/>'
+      : time==='day'?'<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>'
+      : '<path d="M7 15a5 5 0 0 1 10 0M2 15h20M5 19h14M12 4v2M4 8l2 2m12 0 2-2"/>';
+  }
   function paint(){
     clearTimeout(timer);
     if(root.dataset.theme!=='aero')return;
     const now=Date.now(),hour=(new Date(now).getUTCHours()+9)%24;
     root.dataset.aeroTime=period==='auto'?(hour<5?'night':hour<8?'dawn':hour<17?'day':hour<19?'dusk':'night'):period;
+    updateLight();
     root.dataset.aeroMotion=paused||reduce.matches||navigator.connection?.saveData||document.hidden?'off':'on';
     if(!document.hidden&&period==='auto')timer=setTimeout(paint,3600000-now%3600000+100);
   }
@@ -88,9 +105,50 @@ const Aero=(()=>{
     scene.setAttribute('aria-hidden','true');
     const track=el('div','aero-track'),train=el('div','aero-train');
     for(let i=0;i<4;i++)train.append(el('i'));
-    track.append(train);scene.append(el('div','aero-ripples'),track);
+    const crossing=el('div','aero-crossing');
+    track.append(train);
+    crossing.append(track);
+    scene.append(el('div','aero-ripples'),crossing,el('div','aero-sail'),el('div','aero-starlight'));
     for(let i=0;i<7;i++)scene.append(el('i','aero-bubble'));
     document.body.prepend(scene);
+  }
+  // Local, two-tone symbols. Keep the original SVG for instant theme changes.
+  const glyphs={
+    todo:['M6 4h12a2 2 0 0 1 2 2v14H4V6a2 2 0 0 1 2-2Z','M8 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2M9 2h6v4H9z','m8 13 3 3 5-6'],
+    expiry:['M2 6h20v13H2z','M5 5h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Z M14 10h5m-5 4h3','M10 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm-6 6q4-5 8 0'],
+    hours:['M12 5a8 8 0 1 1 0 16 8 8 0 1 1 0-16','M12 6a8 8 0 1 1 0 16 8 8 0 1 1 0-16M10 2h4m-2 0v4m6 2 2-2','M12 10v4l3 2'],
+    budget:['M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z','M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z','m9 8 3 4 3-4m-6 4h6m-6 3h6m-3-3v5'],
+    living:['M3 8h17v12H3z','M19 8H5a2 2 0 0 1 0-4l11-1v5M3 6v12q0 2 2 2h13q2 0 2-2v-2m0-5V9q0-1-2-1','M22 11h-6a2.5 2.5 0 1 0 0 5h6z'],
+    pay:['M3 6h18v12H3z','M5 5h14q2 0 2 2v10q0 2-2 2H5q-2 0-2-2V7q0-2 2-2Zm1 7h.5m11 0h.5','m9 8 3 4 3-4m-6 4h6m-6 2.5h6m-3-2.5v5'],
+    dates:['M3 9h18v11H3z','M5 5h14q2 0 2 2v11q0 2-2 2H5q-2 0-2-2V7q0-2 2-2Zm-2 4h18M7 3v4m10-4v4','m9 12-2.5 2.5L9 17m6-5 2.5 2.5L15 17m-8-2.5h10'],
+    deadline:['M6 3h12v3l-5 6 5 6v3H6v-3l5-6-5-6z','M4 3h16M4 21h16M6 3v2q0 3 5 7-5 4-5 7v2M18 3v2q0 3-5 7 5 4 5 7v2','m10 7 2 2 2-2m-5 11 3-3 3 3'],
+    admin:['M5 2h9l5 5v14H5z','M14 2H7q-2 0-2 2v16q0 2 2 2h10q2 0 2-2V7l-5-5v5h5M9 10h5','m9 15 2 2 4-4'],
+    housing:['M4 10 12 3l8 7v11H4z','M2 11 12 3l10 8M4 10v9q0 2 2 2h12q2 0 2-2v-9','M9 21v-8h6v8'],
+    study:['M2 9 12 4l10 5-10 5z','M2 9 12 4l10 5-10 5zM6 11v6q6 5 12 0v-6','M22 9v7'],
+    work:['M3 10h18v10H3z','M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M5 7h14q2 0 2 2v9q0 2-2 2H5q-2 0-2-2V9q0-2 2-2Z','M3 11q9 5 18 0m-9 1v4'],
+    words:['M3 4h14v11H8l-4 4z','M3 17V6q0-2 2-2h11q2 0 2 2v7q0 2-2 2H7l-4 3zM21 10v11l-4-3h-6','m8 12 2.5-5 2.5 5m-4-1h3'],
+    apps:['M5 6q7-6 14 0v6l-4 5H9l-4-5z','M9 17c0-3-4-4-4-8a7 7 0 0 1 14 0c0 4-4 5-4 8ZM10 21h4','m9 10 3 3 3-3m-3 3v4'],
+    waste:['M5 7h14l-1 14H6z','M3 6h18m-16 0 1 13q0 2 2 2h8q2 0 2-2l1-13M9 6V3h6v3','M10 10v7m4-7v7'],
+    health:['M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20','M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20','M7 12h10m-5-5v10'],
+    schedule:['M3 9h18v11H3z','M5 5h14q2 0 2 2v11q0 2-2 2H5q-2 0-2-2V7q0-2 2-2Zm-2 4h18M7 3v4m10-4v4','m9 14 2 2 4-4']
+  };
+  function symbol(svg,key){
+    const shape=glyphs[key];
+    if(!svg||!shape||svg.querySelector('.aero-glyph'))return;
+    const group=document.createElementNS(svg.namespaceURI,'g');
+    group.setAttribute('class','aero-glyph');
+    group.dataset.aeroOnly='';
+    for(const d of shape){
+      const path=document.createElementNS(svg.namespaceURI,'path');
+      path.setAttribute('d',d);
+      group.append(path);
+    }
+    svg.append(group);
+  }
+  function icons(){
+    for(const link of document.querySelectorAll('.v1701-info-link[data-info]'))symbol(link.querySelector('svg'),link.dataset.info);
+    for(const link of document.querySelectorAll('.d2-quick-link'))symbol(link.querySelector('svg'),Array.from(link.classList).find(k=>Object.hasOwn(glyphs,k)));
+    for(const link of document.querySelectorAll('#v27-home .v27-jump'))symbol(link.querySelector('svg'),link.dataset.jump==='guides'?'admin':link.dataset.jump);
   }
   function mount(){
     document.querySelectorAll('.theme-directory .theme-choice').forEach(b=>{
@@ -134,14 +192,13 @@ const Aero=(()=>{
       const city=$('v27-home');
       if(city&&city.parentElement!==stack)stack.append(city);
     }
+    if(page==='home')icons();
     const hero=$('hero-description')?.parentElement;
     if(!hero)return;
     let actions=hero.querySelector('.aero-actions');
     if(!actions){
       actions=el('div','aero-actions');
-      const search=v15Btn('',()=>v1401Open(),'secondary');
-      search.append(v1401SearchIcon(),el('span'));
-      actions.append(search,iconButton('aero-settings','<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',options));
+      actions.append(iconButton('aero-settings','',options));
       const poem=iconButton('aero-poem','<path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14"/>',
         ()=>poem.setAttribute('aria-expanded',String(poem.getAttribute('aria-expanded')!=='true')));
       poem.removeAttribute('aria-haspopup');
@@ -151,9 +208,9 @@ const Aero=(()=>{
       actions.insertBefore(poem,actions.lastChild);
       hero.prepend(actions);
     }
-    actions.querySelector('button span:last-child').textContent=$('v1401-global-search')?.getAttribute('aria-label')||dsText('全站搜索','サイト内検索','Search');
+    if(!$('aero-settings').dataset.time)updateLight();
     $('aero-poem').querySelector('span').textContent=v26L('诗笺|詩箋|Poetry|시 한 편|Thơ|ကဗျာ');
-    $('aero-settings').title=sceneTitle();$('aero-settings').setAttribute('aria-label',sceneTitle());
+    $('aero-settings').title=sceneTitle();
   }
   document.addEventListener('visibilitychange',paint);
   window.addEventListener('pageshow',paint);

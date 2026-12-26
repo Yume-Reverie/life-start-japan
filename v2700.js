@@ -146,6 +146,7 @@ const V27=(()=>{
         };
         V25Data.load('city').then(()=>requestAnimationFrame(reveal),reveal);
       }),'v27-jump');
+      b.dataset.jump=k;
       b.append(icon(k),el('span','',L(text)));bar.append(b);
     }
     return bar;

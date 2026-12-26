@@ -17,10 +17,10 @@ try:
         ctx=b.new_context(viewport={'width':1440,'height':900},service_workers='block')
         page=ctx.new_page();errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
-        page.goto(base+'?lang=zh-CN#home')
+        page.goto(base+'?lang=ja#home')
         def desktop():
             page.locator('header:not(.v2020-mobile-header) .languages > #locale-select').wait_for()
-            page.locator('.languages .reading-controls #reading-mode').wait_for()
+            assert page.locator('.languages .reading-controls #reading-mode').is_visible()==(page.evaluate("activeLocale()")=='ja')
             assert page.locator('#reading-mode').count()==1
             assert page.evaluate("""()=>{const r=document.querySelector('.languages .reading-controls');return r.nextElementSibling?.id==='locale-select'}""")
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
@@ -77,8 +77,7 @@ try:
                 transform=summary.evaluate('(n)=>getComputedStyle(n,"::after").transform')
                 summary.focus();page.keyboard.press('Space')
                 page.wait_for_function('(before)=>document.activeElement?.parentElement?.open===!before',arg=before)
-                page.wait_for_timeout(200)
-                assert summary.evaluate('(n)=>getComputedStyle(n,"::after").transform')!=transform
+                page.wait_for_function('(prev)=>getComputedStyle(document.activeElement,"::after").transform!==prev',arg=transform,timeout=3000)
         page.set_viewport_size({'width':1440,'height':900})
         for lang in ['zh-CN','zh-Hant','ja','en','ko','vi','my']:
             page.goto(base+'?lang='+lang+'#home');desktop()

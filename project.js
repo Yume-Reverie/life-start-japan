@@ -1,9 +1,10 @@
 'use strict';
 // Project information is separate from the study guides. Optional aggregate web analytics is configured only at publication.
 const PROJECT_PAGES=[['about','关于项目','プロジェクトについて'],['schools','学校及教育机构','学校関係者の方へ'],['privacy-policy','隐私说明','プライバシーについて'],['how-to-use','功能使用说明','使い方'],['disclaimer','免责声明','免責事項'],['feedback','意见反馈','ご意見・情報提供'],['releases','版本记录','更新履歴'],['install-app','安装应用与离线','アプリ・オフライン'],['site-health','网站状态','サイト・データ状況']];
-const LSJ_VERSION='1.30.0';
+const LSJ_VERSION='1.30.1';
 const RELEASES=[
-[LSJ_VERSION,'水色未来、姓氏名录与实用资源使用示例。','水色の未来、姓の一覧、サイトとアプリの使い方。'],
+[LSJ_VERSION,'水色未来湖畔新景、首页与生活导航优化、日语注音设置。','水色の未来の湖畔風景、ホームと生活ナビの改善、ふりがな設定の見直し。'],
+['1.30.0','水色未来、姓氏名录与实用资源使用示例。','水色の未来、姓の一覧、サイトとアプリの使い方。'],
 ['1.29.2','首页「我的城市」与日常管理、实用计算对齐。更新中日英诗句 9 则。','「わたしのまち」の配置を見直し、日中英の詩句を9つ入れ替え・追加しました。'],
 ['1.29.1','手机端生活支援入口按行排列，修复配色切换，新增中日英诗句 12 条，优先显示当前语言的原作。','スマホの生活サポートを行ごとに整理し、配色の反映を修正。日中英の詩を12編追加し、表示言語の原詩を優先します。'],
 ['1.29.0','和纸物语新增四季昼夜景色，按日本时间自动切换，也可手动选择。更新七种主题、专题插画和手机设置栏。教材馆增加学科快选与上次阅读记录入口，古诗文、教材文字和指南可调字号与阅读底色。','和紙テーマに四季と昼夜の風景を追加。日本時間で自動切り替え、手動選択も可能です。7つのテーマ、挿絵、スマホの設定欄を刷新。教科書の教科別検索と前回の記録、古典・教材・ガイド本文の文字サイズと背景色の調整に対応しました。'],
@@ -178,11 +179,21 @@ function renderReleaseArchive(root){
  }
  const entries=RELEASES.map(([v,z,j,year=2026],i)=>{
   const item=el('section','release-entry');item.append(el('h2','','v'+v));
-  if(v==='1.30.0'){
+  if(v==='1.30.1'){
+   const body=el('div','v26-release release-notes');
+   const note=(heading,text)=>body.append(el('h3','',v26L(heading)),el('p','',v26L(text)));
+   note('水色未来的湖畔昼夜|水色の未来の湖畔風景|A new lakeside view in Frutiger Aero|물빛 미래의 호숫가 풍경|Ngày và đêm bên hồ trong Frutiger Aero|Frutiger Aero ရှိ ရေကန်ဘေး မြင်ကွင်း',
+    '白天看列车驶过湖面高架桥，夜晚看右岸灯火映入水中。帆船随波轻摇，点首页的时段按钮可切换晨光、白天、黄昏和夜晚，也可以暂停动效。|昼は湖を渡る列車、夜は水面に映る右岸の街明かりを楽しめます。ヨットも波に合わせて揺れます。ホームの時間帯ボタンで朝・昼・夕方・夜を切り替えたり、動きを止めたりできます。|Watch the train cross the lake and the sailboat rock on the water. At night the city lights reflect off the lake. Use the time button on Home to choose dawn, day, dusk or night, or pause the motion.|호수를 가로지르는 열차와 물결에 흔들리는 요트를 담았습니다. 밤에는 오른쪽 호숫가의 불빛이 물에 비칩니다. 홈의 시간대 버튼에서 새벽, 낮, 저녁, 밤을 선택하거나 움직임을 멈출 수 있습니다.|Ngắm tàu qua cầu, thuyền buồm đung đưa và ánh đèn thành phố phản chiếu trên mặt hồ về đêm. Dùng nút thời gian trên trang chủ để chọn bình minh, ban ngày, hoàng hôn, ban đêm hoặc tạm dừng chuyển động.|ရေကန်ပေါ်က တံတားကို ရထားဖြတ်သန်းပြီး ရွက်လှေက လှိုင်းနဲ့အတူ ညင်သာစွာ လှုပ်ရှားပါတယ်။ ညဘက်မှာ မြို့မီးရောင်တွေ ရေပေါ်မှာ ထင်ဟပ်ပါတယ်။ ပင်မစာမျက်နှာရှိ အချိန်ခလုတ်နဲ့ အချိန်ပြောင်းနိုင်သလို လှုပ်ရှားမှုကိုလည်း ရပ်ထားနိုင်ပါတယ်။');
+   note('首页与生活导航|ホームと生活ナビ|Home and Life Guide|홈과 생활 안내|Trang chủ và hướng dẫn cuộc sống|ပင်မစာမျက်နှာနှင့် နေထိုင်မှုလမ်းညွှန်',
+    '手机端减少页顶留白，「我的城市」四个入口保留两行，白色图标与文字并排。生活快捷工具和实用资源统一圆角与透明度，生活导航和教材图书馆的标题更清晰。全站搜索保留在页顶，首页待办入口不再显示数字。|スマホの「わたしのまち」は白いアイコンを2列2段で表示します。ツールと資料の角丸や透明感をそろえ、生活ナビと教科書図書館の見出しを読みやすくしました。検索はページ上部にまとめ、ホームの予定・ToDoの件数表示を外しました。|My City keeps four white icons in two rows on phones. Tools and resources now share rounded translucent panels. Life Guide and textbook library headings are easier to read. Search stays in the header and the home shortcut no longer shows a task count.|모바일의 내 도시에는 흰색 아이콘 네 개가 두 줄로 표시됩니다. 도구와 자료의 모서리와 투명도를 맞추고 생활 안내와 교과서 도서관 제목을 더 선명하게 했습니다. 검색은 상단에만 두고 홈에서 할 일 개수를 없앴습니다.|Trên điện thoại, bốn biểu tượng trắng của Thành phố của tôi được xếp thành hai hàng. Các mục công cụ và tài nguyên có cùng kiểu bo góc và độ trong. Tiêu đề hướng dẫn và thư viện sách giáo khoa dễ đọc hơn. Ô tìm kiếm nằm ở đầu trang và lối tắt việc cần làm không còn hiển thị số lượng.|ဖုန်းပေါ်တွင် မိမိမြို့အတွက် အဖြူရောင်သင်္ကေတ လေးခုကို နှစ်တန်းပြထားပါတယ်။ ကိရိယာနဲ့ အရင်းအမြစ်ကတ်တွေရဲ့ ထောင့်နဲ့ အကြည်အလင်းကို ညှိထားပြီး လမ်းညွှန်နဲ့ ကျောင်းသုံးစာအုပ်စာကြည့်တိုက် ခေါင်းစဉ်တွေကို ပိုဖတ်လွယ်စေပါတယ်။ ရှာဖွေမှုကို အပေါ်ဘက်မှာသာ ထားပြီး လုပ်စရာအရေအတွက်ကို ပင်မစာမျက်နှာမှ ဖယ်ထားပါတယ်။');
+   note('日语读音标注|ふりがな設定|Japanese readings|일본어 읽기 표시|Cách đọc tiếng Nhật|ဂျပန်စာ အသံထွက်',
+    '切换到日语界面才会显示注音设置。暂时换用其他语言后，再切回日语会恢复上次的选择。|ふりがな設定は日本語表示のときだけ現れます。別の言語から日本語に戻すと、前回の設定が復元されます。|Reading controls appear only in Japanese. Switch back to Japanese to restore your last choice.|일본어 화면에서만 읽기 설정이 표시됩니다. 일본어로 돌아오면 이전 설정이 복원됩니다.|Tùy chọn cách đọc chỉ hiện khi giao diện dùng tiếng Nhật. Khi chuyển lại tiếng Nhật, lựa chọn trước đó sẽ được khôi phục.|ဂျပန်ဘာသာဖြင့် ကြည့်သည့်အခါမှသာ အသံထွက်ဆက်တင် ပေါ်လာပါမည်။ ဂျပန်ဘာသာသို့ ပြန်ပြောင်းလျှင် ယခင်ရွေးချယ်မှုကို ပြန်သုံးပါမည်။');
+   item.append(body);
+  }else if(v==='1.30.0'){
    const body=el('div','v26-release release-notes');
    const note=(heading,text)=>body.append(el('h3','',v26L(heading)),el('p','',v26L(text)));
    note('水色未来 · Frutiger Aero|水色の未来 · Frutiger Aero|Frutiger Aero|물빛 미래 · Frutiger Aero|Tương lai xanh · Frutiger Aero|ရေပြာအနာဂတ် · Frutiger Aero',
-    '在「关于 LifeStart Japan」的设计理念下查看八款主题。水色未来把城市全景留给你，点「诗笺」阅读标语和诗句，点太阳切换时段或暂停背景动效。|「LifeStart Japan について」の設計方針で8テーマを紹介。水色の未来では「詩箋」で詩を読み、太陽のボタンで時間帯や動きを選べます。|Explore eight themes in About LifeStart Japan. In Frutiger Aero, open Poetry for a verse or use the sun to set the light or pause the scene.|LifeStart Japan 소개에서 8가지 테마를 확인하세요. 물빛 미래에서는 시 한 편을 열거나 해 버튼으로 시간대와 움직임을 설정할 수 있습니다.|Xem tám giao diện trong phần Giới thiệu LifeStart Japan. Chọn Thơ để đọc hoặc chạm mặt trời để chọn giờ và tạm dừng hiệu ứng.|LifeStart Japan အကြောင်းတွင် အပြင်အဆင်ရှစ်ခုကို ကြည့်ပါ။ ကဗျာကိုဖတ်ရန် ကဗျာခလုတ်၊ အချိန်ပြောင်းရန်နှင့် လှုပ်ရှားမှုရပ်ရန် နေခလုတ်ကို နှိပ်ပါ။');
+    '在「关于 LifeStart Japan」的设计理念下查看八款主题。水色未来把城市全景留给你，点「诗笺」阅读标语和诗句，点时段切换光影或暂停背景动效。|「LifeStart Japan について」の設計方針で8テーマを紹介。水色の未来では「詩箋」で詩を読み、時間帯のボタンで時間帯や動きを選べます。|Explore eight themes in About LifeStart Japan. In Frutiger Aero, open Poetry for a verse or choose the time of day to set the light or pause the scene.|LifeStart Japan 소개에서 8가지 테마를 확인하세요. 물빛 미래에서는 시 한 편을 열거나 시간대 버튼으로 시간대와 움직임을 설정할 수 있습니다.|Xem tám giao diện trong phần Giới thiệu LifeStart Japan. Chọn Thơ để đọc hoặc chạm nút thời gian để chọn giờ và tạm dừng hiệu ứng.|LifeStart Japan အကြောင်းတွင် အပြင်အဆင်ရှစ်ခုကို ကြည့်ပါ။ ကဗျာကိုဖတ်ရန် ကဗျာခလုတ်၊ အချိန်ပြောင်းရန်နှင့် လှုပ်ရှားမှုရပ်ရန် အချိန်ခလုတ်ကို နှိပ်ပါ။');
    note('中日姓氏排名与名录|日中の姓と名字|Surname rankings and directory|성씨 순위와 목록|Xếp hạng và danh mục họ|မျိုးရိုးအမည်နှင့် အဆင့်',
     '新增 4,020 个中国姓氏写法的查询名录，含历史氏族。单列常见复姓人数和分布，保留往年榜单。日本民间估算扩至 2026 年 10 月前 1,000 名。|中国の歴史上の氏族を含む4,020の表記を検索できます。主な複姓の人口・分布と旧資料を分け、日本は2026年10月推計の上位1,000姓まで掲載。|Search 4,020 Chinese surname forms including historical clans. Compare selected compound names by population and region. Japan now covers the top 1,000 estimates for October 2026. Older lists remain available.|중국의 역사상 성씨 등 4,020개 표기와 주요 복성 분포를 검색합니다. 일본은 2026년 10월 추정 1,000위까지 수록했습니다.|Tra 4.020 dạng họ Trung Quốc gồm họ xưa, dân số và phân bố một số họ kép. Nhật Bản có 1.000 họ theo ước tính tháng 10/2026.|သမိုင်းဝင်အပါအဝင် တရုတ်အမည် ၄၀၂၀ နှင့် မျိုးရိုးအမည်တွဲ ပျံ့နှံ့ပုံကို ရှာပါ။ ဂျပန်အတွက် ၂၀၂၆ အောက်တိုဘာ ထိပ်ဆုံး ၁၀၀၀ ထည့်ထားသည်။');
    note('实用资源与首页诗选|サイト・アプリと詩|Resources and poetry|생활 자료와 시|Tài nguyên và thơ|အရင်းအမြစ်နှင့် ကဗျာ',

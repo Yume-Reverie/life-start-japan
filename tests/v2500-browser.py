@@ -142,10 +142,12 @@ def offline(browser, errors):
     p.evaluate("()=>Promise.all([V25Data.load('lines'),V25Data.load('lines'),V25Data.load('books')])")
     assert len(p.evaluate(cached))==3
     if p.evaluate('!!globalThis.LSJ_READING_REV'):
+        p.select_option('#locale-select','ja')
         p.locator('#reading-mode').select_option('hira')
         p.wait_for_function("V25Data.loaded('readings')")
         assert len(p.evaluate(cached))==4
         p.locator('#reading-mode').select_option('off')
+        p.select_option('#locale-select','zh')
     assert p.evaluate("!V25Data.loaded('contrast') && searchResults('スマホ').some(x=>x.id==='word-contrast')")
     deny_bundles.set()
     p.evaluate("location.hash='word-contrast'")

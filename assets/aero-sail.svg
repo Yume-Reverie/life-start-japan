@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 110">
+  <defs>
+    <linearGradient id="cloth" x2=".95" y2=".25"><stop stop-color="#809bb5"/><stop offset=".36" stop-color="#fafdfa"/><stop offset=".65" stop-color="#fff"/><stop offset="1" stop-color="#cde4f4"/></linearGradient>
+    <linearGradient id="keel" x2=".12" y2="1"><stop stop-color="#b1cada"/><stop offset=".45" stop-color="#fffefa"/><stop offset=".6" stop-color="#ecf4fb"/><stop offset=".76" stop-color="#2c6185"/><stop offset="1" stop-color="#103352"/></linearGradient>
+  </defs>
+  <ellipse cx="46" cy="83" rx="37" ry="2" fill="#042943" opacity=".6"/>
+  <path d="M1 81h19m4 4h10m32-2h32m-90 4h17m15 1h36m-51 3h37l-25 2m0 3h31m-24 3h11m-9 5h15" stroke="#f9ffff" fill="none" stroke-width="1.45" opacity=".58"/>
+  <path d="M51 5v70M19 73 51 8l35 67" stroke="#3e5f77" stroke-width=".9" fill="none"/>
+  <path d="M49 8Q46 35 18 65L49 69Z" fill="url(#cloth)" stroke="#e8f6ff" stroke-width=".65"/>
+  <path d="M53 17Q68 42 80 65L54 68Z" fill="url(#cloth)"/>
+  <path d="M25 59l24 2m-17-14 17 2m-8-14 8 1m6 12h15m-15 9h20" stroke="#a8bacc" fill="none" opacity=".56"/>
+  <path d="M51 6 39 10h12" fill="#ed7d39"/>
+  <path fill="#ebfaff" d="M31 76l6-6h20l9 6Z"/>
+  <path fill="#2e5270" d="M36 74l2-3h8v3Zm12-3h8l4 3H48Z"/>
+  <path d="M14 74q40 4 76-2L74 82q-24 3-55 0Z" fill="url(#keel)"/>
+  <path d="M16 76q38 4 70-2" stroke="#39658e" stroke-width="1.7" fill="none"/>
+  <path d="M5 83h20m44 0q12-1 21-5" stroke="#fff" fill="none"/>
+</svg>
