@@ -1,9 +1,10 @@
 'use strict';
 // Project information is separate from the study guides. Optional aggregate web analytics is configured only at publication.
 const PROJECT_PAGES=[['about','关于项目','プロジェクトについて'],['schools','学校及教育机构','学校関係者の方へ'],['privacy-policy','隐私说明','プライバシーについて'],['how-to-use','功能使用说明','使い方'],['disclaimer','免责声明','免責事項'],['feedback','意见反馈','ご意見・情報提供'],['releases','版本记录','更新履歴'],['install-app','安装应用与离线','アプリ・オフライン'],['site-health','网站状态','サイト・データ状況']];
-const LSJ_VERSION='1.30.1';
+const LSJ_VERSION='1.30.2';
 const RELEASES=[
-[LSJ_VERSION,'水色未来湖畔新景、首页与生活导航优化、日语注音设置。','水色の未来の湖畔風景、ホームと生活ナビの改善、ふりがな設定の見直し。'],
+[LSJ_VERSION,'新增生活与巡礼地图资源、更新湖畔动效、改善地区服务排版。','暮らしと聖地巡礼の地図を追加し、湖畔の動きと地域情報の表示を改善。'],
+['1.30.1','水色未来湖畔新景、首页与生活导航优化、日语注音设置。','水色の未来の湖畔風景、ホームと生活ナビの改善、ふりがな設定の見直し。'],
 ['1.30.0','水色未来、姓氏名录与实用资源使用示例。','水色の未来、姓の一覧、サイトとアプリの使い方。'],
 ['1.29.2','首页「我的城市」与日常管理、实用计算对齐。更新中日英诗句 9 则。','「わたしのまち」の配置を見直し、日中英の詩句を9つ入れ替え・追加しました。'],
 ['1.29.1','手机端生活支援入口按行排列，修复配色切换，新增中日英诗句 12 条，优先显示当前语言的原作。','スマホの生活サポートを行ごとに整理し、配色の反映を修正。日中英の詩を12編追加し、表示言語の原詩を優先します。'],
@@ -179,7 +180,17 @@ function renderReleaseArchive(root){
  }
  const entries=RELEASES.map(([v,z,j,year=2026],i)=>{
   const item=el('section','release-entry');item.append(el('h2','','v'+v));
-  if(v==='1.30.1'){
+  if(v==='1.30.2'){
+   const body=el('div','v26-release release-notes');
+   const note=(heading,text)=>body.append(el('h3','',v26L(heading)),el('p','',v26L(text)));
+   note('四个生活与出行资源|暮らしとお出かけのリンク4件|Four local and travel resources|생활과 여행 자료 4개|Bốn nguồn thông tin sinh hoạt và du lịch|နေထိုင်ရေးနှင့် ခရီးသွားဝက်ဘ်ဆိုက် ၄ ခု',
+    '在「住房」比较东京 23 区的车站和商店分布，在「水电燃气与生活」查阅「わが街事典」里的地方生活手册。「旅行与观光」新增两张圣地巡礼地图，一张可按作品查找取景地，另一张可查看或投稿实地照片。|「住まい」で東京23区の駅やお店を比較し、「光熱費・生活」で「わが街事典」を読めます。「旅行・観光」には作品から舞台を探す地図と、現地の写真を投稿できる地図を追加しました。|Find a map of shops and stations in Tokyo’s 23 wards under Housing and municipal handbooks under Utilities & daily life. Travel adds two maps for finding filming locations by title and sharing photos from visits.|주거에서 도쿄 23구의 역과 상점을 비교하고 공과금·생활에서 지역 안내서를 읽을 수 있어요. 여행에는 작품별 촬영지 검색 지도와 현장 사진 공유 지도를 추가했어요.|Mục Nhà ở có bản đồ ga và cửa hàng của 23 quận Tokyo. Mục Điện nước và sinh hoạt có cẩm nang địa phương. Mục Du lịch thêm hai bản đồ để tìm bối cảnh theo tác phẩm và chia sẻ ảnh thực tế.|အိမ်ရာတွင် တိုကျို ၂၃ ရပ်ကွက်၏ ဘူတာနှင့် ဆိုင်များကို နှိုင်းနိုင်ပြီး နေ့စဉ်ဘဝတွင် ဒေသလမ်းညွှန်ကို ဖတ်နိုင်သည်။ ခရီးသွားတွင် ဇာတ်ကားအလိုက် နေရာရှာရန်နှင့် ဓာတ်ပုံမျှဝေရန် မြေပုံနှစ်ခု ထည့်ထားသည်။');
+   note('水色未来的列车、船与鱼|湖畔の列車と船、泳ぐ魚|Trains, boats and fish in Frutiger Aero|물빛 미래의 열차와 배, 물고기|Tàu, thuyền và cá trong Frutiger Aero|Frutiger Aero ၏ ရထား၊ လှေနှင့် ငါးများ',
+    '细化白天的树影和夜晚的湖面倒影，重绘跨湖列车。帆船与小艇以不同速度航行，近处的鱼会摆尾转向。首页的暂停按钮可让整幅风景静止。|木陰や夜の湖面の映り込みを調整し、湖を渡る列車を描き直しました。ヨットと小舟は別々の速さで進み、魚は尾を振って泳ぎます。ホームから一時停止できます。|Look for new tree shadows, moonlit reflections and a redesigned train. Two boats cross the lake at different speeds while fish turn in the foreground. Pause the scene from Home.|나무 그늘과 야경의 반사를 다듬고 열차를 다시 그렸어요. 배 두 척은 다른 속도로 움직이고 물고기는 꼬리를 흔들어요. 홈에서 멈출 수 있어요.|Tinh chỉnh bóng cây và ánh trăng trên hồ, vẽ lại tàu. Hai thuyền đi với tốc độ khác nhau, cá vẫy đuôi đổi hướng. Có thể tạm dừng từ trang chủ.|သစ်ရိပ်နှင့် ညရေပြင်ကို ပြင်ပြီး ရထားကို ပြန်ဆွဲထားသည်။ လှေနှစ်စင်းက အမြန်နှုန်းမတူဘဲ သွားပြီး ငါးများ အမြီးခတ်ကူးသည်။ ပင်မစာမျက်နှာတွင် ရပ်ထားနိုင်သည်။');
+   note('地区服务更易浏览|地域情報の表示|Local services layout|지역 서비스 화면|Bố cục dịch vụ địa phương|ဒေသဆိုင်ရာ ဝန်ဆောင်မှုများ',
+    '水色未来下，地区办事窗口与联系方式集中显示。垃圾回收、防灾、医疗、咨询、手续和日程使用统一卡片，窄屏自动排成一列。|水色の未来では役所の連絡先をまとめ、ごみ・防災・医療・相談・手続き・予定のカードを狭い画面で1列に表示します。|In Frutiger Aero, municipal contact details stay together above six consistent service cards. They stack in a single column on narrow screens.|물빛 미래에서 관공서 연락처를 모으고 좁은 화면에서는 여섯 개 서비스 카드를 한 열로 표시해요.|Trong Frutiger Aero, thông tin liên hệ của chính quyền nằm trên sáu thẻ dịch vụ. Các thẻ xếp một cột trên màn hình hẹp.|Frutiger Aero တွင် ရုံးဆက်သွယ်ရန် အချက်အလက်ကို စုစည်းထားပြီး မျက်နှာပြင်ကျဉ်းပါက ဝန်ဆောင်မှုကတ် ခြောက်ခုကို တစ်တန်းတည်း စီပြသည်။');
+   item.append(body);
+  }else if(v==='1.30.1'){
    const body=el('div','v26-release release-notes');
    const note=(heading,text)=>body.append(el('h3','',v26L(heading)),el('p','',v26L(text)));
    note('水色未来的湖畔昼夜|水色の未来の湖畔風景|A new lakeside view in Frutiger Aero|물빛 미래의 호숫가 풍경|Ngày và đêm bên hồ trong Frutiger Aero|Frutiger Aero ရှိ ရေကန်ဘေး မြင်ကွင်း',

@@ -84,12 +84,21 @@ def run(p, base):
     p.keyboard.press('Escape')
     p.emulate_media(reduced_motion='no-preference')
     expect(q('html')).to_have_attribute('data-aero-motion','on')
-    assert q('.aero-scene').evaluate("n=>['aero-bob','aero-ride'].every(k=>n.getAnimations({subtree:true}).some(a=>a.animationName===k && a.playState==='running'))")
+    assert q('.aero-scene').evaluate("n=>['aero-bob','aero-ride','aero-glide','aero-pass','aero-swim','aero-beat'].every(k=>n.getAnimations({subtree:true}).some(a=>a.animationName===k && a.playState==='running'))")
     p.click('#aero-settings')
     p.check('.aero-controls input')
     p.select_option('.aero-controls select','day')
     p.keyboard.press('Escape')
     expect(q('html')).to_have_attribute('data-aero-motion','off')
+    assert q('.aero-scene').evaluate("n=>n.getAnimations({subtree:true}).every(a=>a.playState!=='running')")
+    p.goto(base+'?lang=zh-CN#local-life')
+    expect(q('.v27-active .v27-office')).to_be_visible()
+    for width, columns in [(390, 1), (1420, 2)]:
+        p.set_viewport_size(dict(width=width, height=844))
+        for grid in ['.v27-grid', '.local-actions']:
+            assert q('.v27-active '+grid).evaluate("n=>getComputedStyle(n).gridTemplateColumns.split(' ').length") == columns
+        assert q('.v27-active').evaluate('n=>n.scrollWidth<=n.clientWidth+1')
+    p.set_viewport_size(dict(width=390, height=844))
     for lang in ['zh-CN','ja','en','my','vi','ko','zh-Hant']:
         p.goto(base+'?lang='+lang+'#home')
         expect(q('#aero-settings')).to_be_visible()

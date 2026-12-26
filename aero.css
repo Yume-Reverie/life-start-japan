@@ -129,44 +129,89 @@
   animation:aero-spark 3.8s ease-in-out infinite alternate
 }
 .aero-ripples::after{content:"";top:9%;left:5%;height:100%;animation-delay:-2s}
+.aero-voyage,.aero-launch{position:absolute;top:74%;left:51%;width:clamp(30px,4.8vh,68px);animation:aero-glide 92s linear -39s infinite}
+.aero-launch{top:71%;left:32%;width:clamp(28px,4.4vh,64px);animation:aero-pass 65s linear -17s infinite}
+.aero-launch svg{display:block;transform:translateY(-75%);animation:aero-bob 3s ease-in-out -1s infinite alternate}
 .aero-sail{
-  position:absolute;left:55%;top:75%;width:clamp(28px,4.4vh,58px);aspect-ratio:10/11;
-  background:center / contain no-repeat url('assets/aero-sail.svg');
-  transform:translateY(-75%);transform-origin:50% 78%;animation:aero-bob 7.5s ease-in-out infinite alternate
+  width:100%;aspect-ratio:10/11;background:center/contain no-repeat url('assets/aero-sail.svg');
+  transform:translateY(-75%);transform-origin:50% 78%;animation:aero-bob 5s ease-in-out infinite alternate
 }
 @keyframes aero-bob{
-  0%{transform:translate(-4px,-75%) rotate(-2deg)}
-  48%{transform:translate(0,calc(-75% + 1.5px)) rotate(1deg)}
-  100%{transform:translate(5px,-75%) rotate(-.5deg)}
+  0%{transform:translateY(-75%) rotate(-2deg)}
+  48%{transform:translateY(calc(-75% + 1.5px)) rotate(1deg)}
+  100%{transform:translateY(-75%) rotate(-.5deg)}
 }
-[data-aero-time=night] .aero-sail{filter:brightness(.83) sepia(.2) hue-rotate(150deg)}
+/* Small launches and yachts pass on separate tracks and fade behind the banks. */
+@keyframes aero-glide{
+  0%{transform:translateX(37vw) scaleX(-1);opacity:0}
+  6%,94%{opacity:1}
+  100%{transform:translateX(-40vw) scaleX(-1);opacity:0}
+}
+@keyframes aero-pass{
+  0%{transform:translateX(-22vw);opacity:0}
+  6%,94%{opacity:.88}
+  100%{transform:translateX(57vw);opacity:0}
+}
+[data-aero-time=night] :is(.aero-sail,.aero-launch){filter:brightness(.82) sepia(.2) hue-rotate(150deg)}
 .aero-crossing{
-  position:absolute;inset:0;perspective:115vw;perspective-origin:50% 58%;
-  /* Bridge runs behind the foliage at the two edges of the terrace. */
-  --bank:max(0px,calc(50vw - max(39vw,62vh)));
-  mask-image:linear-gradient(to right,transparent var(--bank),black calc(var(--bank) + 1vw),black calc(100% - var(--bank) * .38 - 1vw),transparent calc(100% - var(--bank) * .38))
+  position:absolute;inset:0;perspective:142vw;perspective-origin:50% 59%;
+  --bank:max(0px,calc(50vw - max(46vw,73.6vh)));
+  mask-image:linear-gradient(to right,transparent var(--bank),black calc(var(--bank) + 1vw),black calc(100% - var(--bank) * .6 - 1vw),transparent calc(100% - var(--bank) * .6))
 }
 .aero-track{
-  position:absolute;top:66%;width:152vw;left:-26vw;height:6.4vh;
-  transform:rotateY(26deg);transform-origin:50% 0;
-  background:url(assets/aero-viaduct.svg) center top / clamp(90px,17vh,208px) 100% repeat-x
+  position:absolute;top:65%;width:152vw;left:-26vw;height:5.3vh;
+  transform:rotateY(22deg);transform-origin:50% 0;
+  background:url(assets/aero-viaduct.svg) center top / clamp(72px,14vh,189px) 100% repeat-x
 }
 .aero-train{
-  display:flex;gap:.7px;position:absolute;bottom:100%;width:clamp(116px,20vh,225px);height:clamp(8px,1.38vh,16px);
-  left:26vw;transform:translateX(42vw);animation:aero-ride 42s linear -17s infinite
+  --ae-window:#79b7d6;position:absolute;bottom:calc(100% - 1px);width:clamp(132px,22vh,310px);
+  left:26vw;transform:translateX(42vw);animation:aero-ride 44s linear -19s infinite
 }
-.aero-train i{
-  position:relative;flex:1;background:linear-gradient(#d5fcff,#fff 24%,#195488 25% 59%,#f7feff 60% 74%,#39b3db 75%,#869dad);
-  border-radius:2px;box-shadow:0 1px 1px #01304c9e
-}
-.aero-train i::before{content:"";position:absolute;inset:25% 9% 41%;background:repeating-linear-gradient(to right,transparent 0 12%,#143750 12% 15%)}
-.aero-train i:first-child{border-radius:90% 2px 2px 2px;overflow:hidden}
-.aero-train i:last-child{border-radius:2px 90% 2px 2px;overflow:hidden}
-[data-aero-time=night] .aero-train i{background:linear-gradient(#a6cbe3,#213268 25%,#ffe391 28% 56%,#246199 58%,#7287b2)}
+.aero-train svg{display:block;aspect-ratio:632/40;height:auto;filter:drop-shadow(0 .7px .5px #00264091)}
+[data-aero-time=night] .aero-train{--ae-window:#ffda88}
+[data-aero-time=night] .aero-train svg{filter:brightness(.8) drop-shadow(0 1px 1px #001c3b)}
 [data-aero-time=night] .aero-track{background-image:none}
 [data-aero-time=night] .aero-track::before{
   content:"";position:absolute;inset:0;background:inherit;background-image:url(assets/aero-viaduct.svg);
-  filter:brightness(.72) saturate(1.35)
+  filter:brightness(.55) saturate(1.35)
+}
+/* Match the cover-sized photograph and crop origin so fish stay between the rails. */
+.aero-aquarium{
+  position:absolute;left:50%;top:61%;transform:translate(-50%,-61%);
+  width:max(100vw,159.78vh);height:max(100vh,62.59vw);pointer-events:none
+}
+.aero-fish{
+  position:absolute;left:var(--x);top:var(--y);width:var(--size);aspect-ratio:5/3;
+  animation:aero-swim var(--cycle) ease-in-out var(--start) infinite;opacity:.92
+}
+.aero-fish:nth-of-type(1){--x:31%;--y:90%;--size:2.8%;--cycle:17s;--start:-3s}
+.aero-fish:nth-of-type(2){--x:47%;--y:85%;--size:4.2%;--cycle:23s;--start:-8s}
+.aero-fish:nth-of-type(3){--x:70%;--y:89%;--size:4%;--cycle:21s;--start:-15s}
+.aero-fish:nth-of-type(4){--x:83%;--y:85%;--size:3.2%;--cycle:19s;--start:-13s}
+.aero-fish svg{display:block;animation:aero-fin 2.9s ease-in-out var(--start) infinite alternate}
+.aero-tail{transform-origin:22px 31px;animation:aero-beat .52s ease-in-out var(--start) infinite alternate}
+[data-aero-time=night] .aero-fish{opacity:.77}
+@keyframes aero-swim{
+  0%,100%{transform:translateX(-70%) scaleX(.34)}
+  99.95%{transform:translateX(-70%) scaleX(-.34)}
+  6%{transform:translate(-64%,4%) scaleX(.97)}
+  44%{transform:translate(64%,-8%) scaleX(1)}
+  49.95%{transform:translate(70%,-4%) scaleX(.34)}
+  50%{transform:translate(70%,-4%) scaleX(-.34)}
+  56%{transform:translate(64%,6%) scaleX(-.95)}
+  94%{transform:translate(-64%,12%) scaleX(-1)}
+}
+@keyframes aero-fin{from{transform:translateY(-5%) rotate(-4deg)}to{transform:translateY(6%) rotate(4deg)}}
+@keyframes aero-beat{from{transform:scaleX(.52) rotate(-8deg)}to{transform:scaleX(1) rotate(7deg)}}
+@media(max-width:850px){
+  .aero-track{height:4.6vh;background-size:12vh 100%}
+  .aero-crossing{perspective:165vw;mask-image:none}
+  .aero-launch{top:70%;width:25px}
+  .aero-voyage{width:30px}
+  @media(orientation:portrait){
+    .aero-scene::before{background-position:73% center!important}
+    .aero-aquarium{left:73%;top:50%;transform:translate(-73%,-50%)}
+  }
 }
 /* A small, composited cluster avoids repainting the full sky. */
 .aero-starlight{display:none}
@@ -188,7 +233,7 @@
 @keyframes aero-spark{from{opacity:.18;transform:translateX(-9px) scaleX(.72)}to{opacity:.98;transform:translateX(12px) scaleX(1.16)}}
 @keyframes aero-float{45%{transform:translate(-7px,-4vh)}to{transform:translate(10px,-10vh)}}
 [data-aero-motion=off] .aero-scene *,[data-aero-motion=off] .aero-scene *::after{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){.aero-scene *,.aero-scene *::after{animation:none}}
+@media(prefers-reduced-motion:reduce){.aero-scene *,.aero-scene *::after{animation:none!important}}
 @media print,(forced-colors:active){.aero-scene{display:none}}
 
 @layer appearance {
@@ -233,6 +278,31 @@
     border:var(--aero-rim)!important;box-shadow:var(--aero-depth)!important;text-shadow:0 1px 2px #013c60a6
   }
   [data-theme=aero] #main :is(.v15-hero,.v1700-head,.v1400-page-head,#page-heading.inner-hero,.planner-panel>h1){border-radius:16px!important}
+  /* The municipal page uses its parent sheet and one grid for services and actions. */
+  [data-theme=aero] #main #v15-page .v27-active{
+    padding:0!important;background:none!important;border:none!important;box-shadow:none!important
+  }
+  [data-theme=aero] #main .v27 .v27-office{
+    background:var(--aero-banner)!important;border:var(--aero-rim);box-shadow:var(--aero-depth)
+  }
+  [data-theme=aero] #main .v27 :is(.v27-grid,.local-actions){
+    gap:14px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important
+  }
+  [data-theme=aero] #main .v27 .local-actions{margin-top:14px!important}
+  [data-theme=aero] #main .v27 :is(.v27-card,.v27-schedule){
+    padding:clamp(14px,1.5vw,22px)!important;border-radius:var(--ds-radius)!important;
+    background:linear-gradient(155deg,#ffffffbf,#e6f6ff95)!important;
+    border:1px solid #f4fdffdc!important;box-shadow:0 2px 8px #003f6712!important
+  }
+  [data-theme=aero] #main .v27 .v27-card h3{margin:0 0 6px!important}
+  [data-theme=aero] #main .v27 .v27-card .v27-links{gap:2px 16px}
+  [data-theme=aero] #main .v27 :is(.v27-card,.v27-schedule) a.v15-link{color:#004e77!important}
+  [data-theme=aero] #main .v27 [data-service] .v27-icon{color:#005485;background:#ceebff}
+  @media(max-width:1040px){
+    [data-theme=aero] #main .v27 :is(.v27-grid,.local-actions,.v27-office){grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+    [data-theme=aero] #main .v27 .v27-office>div+div{border:0;padding-inline-start:0}
+    [data-theme=aero] #main .v27 .local-actions{margin-top:10px!important}
+  }
   [data-theme=aero] #main .v1700-head{padding:clamp(16px,2vw,26px)!important}
   [data-theme=aero] #main .v1700-head>.muted{max-width:58ch!important;text-wrap:pretty}
   [data-theme=aero] #main .v1700-head>.v15-link{margin-top:8px!important}
@@ -587,13 +657,6 @@
    [data-theme=aero] #v1400-home .v1701-info:has(.aero-more) .v1701-info-links{flex:none!important}
    [data-theme=aero] #v1400-home .v1701-info-link+.v1701-info-link{border-top:1px solid #dcffff75!important;border-radius:0!important}
    [data-theme=aero] body[data-page=home] #main>#ds-quick-slot{margin-top:clamp(36px,calc(99svh - 660px),235px)!important}
-   .aero-track{top:66%!important;height:5vh;background-size:13vh 100%}
-   .aero-crossing{perspective:165vw;mask-image:none}
-   .aero-sail{top:72%;width:28px}
-   @media (orientation:portrait){
-     .aero-scene::before{background-position:73% center!important}
-     .aero-sail{left:22%}
-   }
    .aero-bubble:nth-of-type(3){top:42%!important;left:84%!important}
    .aero-bubble:nth-of-type(2){left:12%!important;top:44%!important}
    [data-theme=aero] #v1400-home .v2000-cta a{padding:5px!important;font-size:.82rem!important}

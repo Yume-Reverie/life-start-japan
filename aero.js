@@ -100,15 +100,92 @@ const Aero=(()=>{
     root.dataset.aeroMotion=paused||reduce.matches||navigator.connection?.saveData||document.hidden?'off':'on';
     if(!document.hidden&&period==='auto')timer=setTimeout(paint,3600000-now%3600000+100);
   }
+  // Inline vector parts share paint definitions, so the train and fish can
+  // change lighting and articulate independently without redrawing the lake.
+  function express(){
+    const train=el('div','aero-train');
+    train.innerHTML=`<svg viewBox="0 0 632 40" width="100%" height="100%">
+      <defs>
+        <linearGradient id="ae-hull" x2="0" y2="1">
+          <stop stop-color="#8baec4"/><stop offset=".14" stop-color="#fff"/>
+          <stop offset=".58" stop-color="#f1f8fc"/><stop offset=".81" stop-color="#bcd8e4"/><stop offset="1" stop-color="#4d6579"/>
+        </linearGradient>
+        <linearGradient id="ae-cab" x2="0" y2="1"><stop stop-color="#2d6e8a"/><stop offset="1" stop-color="#081e35"/></linearGradient>
+        <pattern id="ae-windows" width="13" height="40" patternUnits="userSpaceOnUse">
+          <rect x="1" y="11" width="9" height="8" rx="2" fill="var(--ae-window)"/>
+        </pattern>
+        <g id="ae-coach">
+          <rect x="0" y="2" width="145" height="33" rx="4" fill="url(#ae-hull)"/>
+          <path d="M0 9H145V21H0Z" fill="#163551"/>
+          <path d="M7 9H139V21H7Z" fill="url(#ae-windows)"/>
+          <path d="M0 25H145" stroke="#007aa4" stroke-width="3"/>
+          <path d="M7 35h23m85 0h23" stroke="#122c40" stroke-width="5"/>
+          <path d="M137 6v26h-11V6Z" stroke="#547088" fill="none"/>
+          <path d="M10 5H135" stroke="white" opacity=".9"/>
+        </g>
+        <g id="ae-nose">
+          <path d="M0 3Q72 -1 105 5Q123 8 136 17Q164 22 168 29Q169 35 153 35H0Z" fill="url(#ae-hull)"/>
+          <path d="M0 9H86V21H0Z" fill="#163551"/><path d="M6 9H80V21H6Z" fill="url(#ae-windows)"/>
+          <path d="M94 6Q119 5 139 18Q113 20 94 14Z" fill="url(#ae-cab)"/>
+          <path d="M0 24H83Q128 24 155 30Q85 26 0 28Z" fill="#007aa4"/>
+          <path d="M86 6h-9v25h9Z" stroke="#647f97" fill="none"/>
+          <path d="M8 35h21m54 0h26" stroke="#122c40" stroke-width="5"/>
+          <path d="M146 22l12 3" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </g>
+      </defs>
+      <path d="M143 17H490" stroke="#243a4a" stroke-width="24"/>
+      <use href="#ae-nose" transform="translate(168 0) scale(-1 1)" color="#ed7758"/>
+      <use href="#ae-coach" x="170"/><use href="#ae-coach" x="317"/>
+      <use href="#ae-nose" x="464" color="#fffcd3"/>
+    </svg>`;
+    return train;
+  }
+  function aquarium(){
+    const pool=el('div','aero-aquarium');
+    pool.innerHTML=`<svg width="0" height="0" style="position:absolute"><defs>
+      <radialGradient id="ae-scale" cx=".61" cy=".25" r=".74">
+        <stop stop-color="#fffff4"/><stop offset=".48" stop-color="#98dce2"/><stop offset="1" stop-color="#186477"/>
+      </radialGradient>
+      <linearGradient id="ae-fin" x2=".12" y2="1">
+        <stop stop-color="#fff6a3"/><stop offset=".36" stop-color="#ffcf00"/><stop offset="1" stop-color="#cc7710"/>
+      </linearGradient>
+      <g id="ae-fish-body">
+        <path d="M23 28Q23 5 49 4L68 7L49 54L24 49Z" fill="url(#ae-fin)"/>
+        <path d="M16 30Q35 -6 71 10Q85 17 95 28L99 31L91 33Q75 54 45 50Q30 49 16 34Z" fill="url(#ae-scale)"/>
+        <path d="M17 30Q28 11 53 6Q31 22 39 49L18 35Z" fill="url(#ae-fin)"/>
+        <path d="M59 7Q45 23 49 50L59 50Q55 25 69 10ZM79 15Q72 26 79 44L85 39Q80 26 85 20Z" fill="#12384a"/>
+        <circle cx="82" cy="26" r="3.4" fill="#071d34" stroke="#eee4ae"/><circle cx="83" cy="25" r="1.1" fill="white"/>
+        <path d="M24 23Q51 -4 80 17" fill="none" stroke="#fff" stroke-width="1.8" opacity=".65"/>
+        <path d="M65 32Q56 38 48 34Q57 28 65 32" fill="#f6cb24" opacity=".73"/>
+      </g>
+    </defs></svg>`;
+    for(let i=0;i<4;i++){
+      const fish=el('div','aero-fish');
+      fish.innerHTML=`<svg viewBox="0 0 100 60" width="100%" height="100%">
+        <path class="aero-tail" d="M24 28Q15 27 1 16Q8 31 1 47Q15 38 24 34Z" fill="url(#ae-fin)"/>
+        <use href="#ae-fish-body"/>
+      </svg>`;
+      pool.append(fish);
+    }
+    return pool;
+  }
   function scenery(){
     const scene=el('div','aero-scene');
     scene.setAttribute('aria-hidden','true');
-    const track=el('div','aero-track'),train=el('div','aero-train');
-    for(let i=0;i<4;i++)train.append(el('i'));
-    const crossing=el('div','aero-crossing');
-    track.append(train);
+    const track=el('div','aero-track'),crossing=el('div','aero-crossing');
+    track.append(express());
     crossing.append(track);
-    scene.append(el('div','aero-ripples'),crossing,el('div','aero-sail'),el('div','aero-starlight'));
+    const voyage=el('div','aero-voyage'),launch=el('div','aero-launch');
+    voyage.append(el('div','aero-sail'));
+    launch.innerHTML=`<svg viewBox="0 0 100 36" width="100%" height="100%">
+      <path d="M0 28Q34 24 58 27L9 30" fill="#e6fdff" opacity=".7"/>
+      <path d="M48 20L60 13H76L83 20M65 13V5" fill="#203e57" stroke="#fff" stroke-width="2"/>
+      <path d="M35 19Q64 21 97 16L84 26H44Z" fill="#f6feff"/>
+      <path d="M41 24H88L82 27H45Z" fill="#114569"/>
+      <path d="M52 30h34m-28 3h18" stroke="#e0fbff" stroke-width="1.4" opacity=".65"/>
+      <circle cx="65" cy="6" r="2" fill="#ffb053"/>
+    </svg>`;
+    scene.append(el('div','aero-ripples'),crossing,voyage,launch,aquarium(),el('div','aero-starlight'));
     for(let i=0;i<7;i++)scene.append(el('i','aero-bubble'));
     document.body.prepend(scene);
   }

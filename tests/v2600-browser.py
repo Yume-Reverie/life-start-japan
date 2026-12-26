@@ -134,6 +134,7 @@ def run(p):
         assert q('.release-entry .lsj-languages').count()==0
         assert by_version('1.29.2').locator('.release-notes h3').count()==2
         assert by_version('1.29.1').locator('.release-notes h3').count()==3
+        assert by_version('1.30.2').locator('.release-notes h3').count()==3
         assert by_version('1.30.1').locator('.release-notes h3').count()==3
         assert by_version('1.30.0').locator('.release-notes h3').count()==3
         # Inspect earlier releases after opening their year groups.
