@@ -61,10 +61,22 @@
 .science .s-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,248px),1fr));gap:7px}
 #v15-page .science .s-list .s-cell{grid-template-columns:2rem 2.5rem 2.5rem 1fr;text-align:left;padding:10px;font-size:1rem;gap:5px;justify-items:start}
 .science .s-results,.science .s-parts,.science .s-convert,.science .s-calc{background:var(--soft);border:var(--rule);border-radius:var(--r);padding:0 clamp(12px,2vw,24px)}
-.science .s-row{display:grid;align-items:center;grid-template-columns:1.12fr 1.4fr 1.5fr auto auto;gap:10px 18px;padding:18px 0;overflow-wrap:anywhere}
+.science .s-row{display:grid;align-items:center;grid-template-columns:1fr 1fr 1.18fr 1.24fr 44px;gap:10px 18px;padding:18px 0;overflow-wrap:anywhere}
 .science .s-row+.s-row,.science .s-part+.s-part{border-top:var(--rule)}
-.science[data-course=math-formulas] .s-row{grid-template-columns:1.2fr 1fr 1.35fr auto}
-.science[data-course=subject-terms] .s-row{grid-template-columns:1fr 1.35fr 1.35fr 1.6fr auto;padding-block:10px}
+.science .s-guide{font-size:.9rem;color:var(--ds-muted);margin:0 0 12px;max-width:65ch}
+.science .s-empty{padding-block:20px}
+.science .s-line{align-content:start}
+.science .s-row .s-form{align-content:center}
+.science[data-course=math-formulas] .s-row{grid-template-columns:1fr 1fr 1fr 44px;align-items:start}
+.science[data-course=math-formulas] .s-form{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px}
+.science .s-row .s-form .s-equation{max-width:100%}
+.science .s-row .s-form .s-frac{max-width:100%}
+.science .s-row .s-form strong{text-wrap:balance}
+.science .s-row .s-form a{justify-self:start}
+.science .s-row [lang=en]{hyphens:auto}
+.science .s-form small{font-weight:600}
+.science .s-line [lang=ja]{line-break:strict}
+.science[data-course=subject-terms] .s-row{grid-template-columns:1fr 1fr 1.2fr 1.32fr 44px;padding-block:10px}
 .science :is(.s-form,.s-line){display:grid;gap:3px}
 .science .s-form strong{font:600 1.34rem/1.4 Cambria,Georgia,serif;color:var(--accent);letter-spacing:.02em}
 .science .s-line b{font-size:1.04rem}
@@ -93,9 +105,10 @@
 .science .s-refs{margin-top:20px;padding:10px 0;background:transparent}
 .science .s-refs a{display:inline-block;margin:10px 18px 0 0;color:var(--accent)}
 @media(max-width:1100px){
- .science .s-row{grid-template-columns:1fr 1fr auto;gap:6px 12px}
+ .science[data-course] .s-row{grid-template-columns:1fr 1fr 1fr 44px;gap:8px 12px}
+ .science .s-form{grid-column:1/-1}
  .science[data-course=chem-dictionary] .s-form{grid-column:1/-1;display:flex;align-items:baseline;gap:12px}
- .science[data-course=chem-dictionary] .s-row a{grid-column:1/-1}
+ .science[data-course=chem-dictionary] .s-form{flex-wrap:wrap;gap:4px 12px}
 }
 @media(max-width:760px){
  #v15-page .science h1{font-size:1.42rem}
@@ -114,17 +127,17 @@
  .science .s-facts,.science .s-detail a{grid-column:1/-1}
  .science .s-facts{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:.9rem}
  .science .s-grid{min-width:905px}
- .science[data-course] .s-row{grid-template-columns:1fr auto}
- .science .s-row .s-form,.science .s-row .s-line{grid-column:1}
- .science[data-course=math-formulas] .s-row .s-form{grid-column:1/-1}
- .science[data-course=math-formulas] .s-row .s-voice{grid-row:2/4}
- .science .s-row .s-line{grid-template-columns: minmax(3.3em,auto) 1fr;gap:2px 9px}
- .science .s-line .s-lang{grid-row:1/4;max-width:6em;padding-top:3px}
+ .science[data-course] .s-row{grid-template-columns:1fr 44px;gap:8px 4px}
+ .science .s-row .s-form{grid-column:1/-1}
+ .science .s-row .s-line{grid-column:1/-1;grid-template-columns:minmax(3rem,16%) 1fr;gap:1px 10px;align-items:baseline}
+ .science .s-row .s-line:nth-child(3){grid-column:1}
+ .science .s-line .s-lang{grid-row:1/4;padding-top:3px;align-self:start}
  .science .s-line>*:not(.s-lang){grid-column:2}
- .science .s-row .s-voice{grid-column:2;grid-row:1/3}
- .science[data-course=subject-terms] .s-row{grid-template-columns:1fr 1fr auto;gap:2px 8px}
- .science[data-course=subject-terms] .s-voice{grid-column:3;grid-row:1/3}
- .science[data-course=subject-terms] .s-row b:not(.s-ja){grid-column:1;grid-row:2}
+ .science .s-row .s-voice{grid-column:2;grid-row:3}
+ .science .s-row .s-form strong{font-size:1.22rem}
+ .science .s-bar:has(.s-stage){gap:6px}
+ #v15-page .science .s-bar:has(.s-stage) select{padding-inline:6px;font-size:.9rem;max-width:44%!important}
+ .science .s-guide{font-size:.84rem}
  .science .s-calc{grid-template-columns:1fr}
  .science .s-part{grid-template-columns:2rem 1fr auto;font-size:.92rem;gap:5px;overflow-wrap:anywhere}
  .science .s-meter{grid-row:2;grid-column:1/-1}
@@ -132,7 +145,7 @@
  .science .s-fields label:last-child{grid-column:1/-1}
 }
 @media(max-width:365px){
- .science .s-row .s-line{display:flex;align-items:start;flex-direction:column}
+ .science .s-count{font-size:.8rem}
  .science .s-bar{gap:5px}
  #v15-page .science .s-bar :is(.s-action,select){padding-inline:7px}
 }

@@ -3,7 +3,16 @@ const Science=(()=>{
  const M=ScienceModel;
  const routes=['periodic-table','chem-dictionary','chem-calculator','math-formulas','subject-terms'];
  const copy={
-  title:'中日数理学习|日中の数学・理科|Chinese & Japanese STEM|중일 수학·과학|Toán và khoa học Trung–Nhật|တရုတ် ဂျပန် သင်္ချာနှင့် သိပ္ပံ',
+  title:'中日英数理学习|日中英の数学・理科|STEM in Chinese, Japanese & English|중일영 수학·과학|Toán và khoa học Trung–Nhật–Anh|တရုတ် ဂျပန် အင်္ဂလိပ် သင်္ချာနှင့် သိပ္ပံ',
+  en:'英语|英語|English|영어|Tiếng Anh|အင်္ဂလိပ်',
+  categories:'全部分类|全分野|All topics|전체 분야|Mọi chủ đề|ကဏ္ဍအားလုံး',
+  level:'推荐学段|学習段階の目安|Suggested level|권장 단계|Cấp học tham khảo|လေ့လာမှုအဆင့်',
+  levels:'全部学段|全段階|All levels|전체 단계|Mọi cấp học|အဆင့်အားလုံး',
+  junior:'初中|中学|Junior high|중학교|THCS|အလယ်တန်း',
+  senior:'高中|高校|High school|고등학교|THPT|အထက်တန်း',
+  college:'大学|大学|University|대학교|Đại học|တက္ကသိုလ်',
+  clear:'清除筛选|条件をクリア|Clear filters|필터 초기화|Bỏ bộ lọc|စစ်ထုတ်မှု ရှင်းရန်',
+  hint:'学段仅供参考，各地教材的学习顺序可能不同。|学習段階は目安です。教材により学ぶ順序は異なります。|Levels are a guide. Textbooks may cover topics in a different order.|학습 단계는 참고용이며 교재마다 순서가 다릅니다.|Cấp học chỉ để tham khảo, thứ tự tùy giáo trình.|သင်ယူမှုအဆင့်သည် ကိုးကားရန်သာ ဖြစ်သည်။',
   'periodic-table':'元素周期表|元素周期表|Periodic table|주기율표|Bảng tuần hoàn|ဒြပ်စင်ဇယား',
   'chem-dictionary':'化学辞典|化学辞典|Chemistry dictionary|화학 사전|Từ điển hóa học|ဓာတုဗေဒအဘိဓာန်',
   'chem-calculator':'化学计算|化学計算|Chemistry calculator|화학 계산|Tính hóa học|ဓာတုတွက်ချက်မှု',
@@ -47,10 +56,12 @@ const Science=(()=>{
  for(const id of routes)V15_ROUTES.push([id,...copy[id].split('|').slice(0,3)]);
  const groups=[
   ['单质','単体','Elements','홑원소 물질','Đơn chất','ဒြပ်စင်'],['氧化物等','酸化物など','Oxides & related','산화물 등','Oxit và khác','အောက်ဆိုဒ်'],['酸与碱','酸と塩基','Acids & bases','산·염기','Axit và bazơ','အက်ဆစ်နှင့် ဘေ့စ်'],['盐类','塩類','Salts','염','Muối','ဆား'],['有机物','有機物','Organic','유기물','Hữu cơ','အော်ဂဲနစ်'],
-  ['数与运算','数と計算','Arithmetic','산술','Số học','ဂဏန်း'],['代数','代数','Algebra','대수','Đại số','အက္ခရာသင်္ချာ'],['几何','図形','Geometry','기하','Hình học','ဂျီသြမေတြီ'],['函数与数列','関数と数列','Functions & sequences','함수·수열','Hàm và dãy','ဖန်ရှင်နှင့် ကိန်းစဉ်'],['微积分与概率','微積分と確率','Calculus & probability','미적분·확률','Giải tích và xác suất','ကဲကုလ နှင့် ဖြစ်တန်စွမ်း'],
+  ['数与运算','数と計算','Arithmetic','산술','Số học','ဂဏန်း'],['代数','代数','Algebra','대수','Đại số','အက္ခရာသင်္ချာ'],['几何','図形','Geometry','기하','Hình học','ဂျီသြမေတြီ'],['函数与数列','関数と数列','Functions & sequences','함수·수열','Hàm và dãy','ဖန်ရှင်နှင့် ကိန်းစဉ်'],['微积分','微積分','Calculus','미적분','Giải tích','ကဲကုလ'],
+  ['向量与线性代数','ベクトルと線形代数','Vectors & linear algebra','벡터와 선형대수','Vectơ và đại số tuyến tính','ဗက်တာနှင့် လီနီယာအက္ခရာသင်္ချာ'],
+  ['概率与统计','確率と統計','Probability & statistics','확률과 통계','Xác suất và thống kê','ဖြစ်တန်စွမ်းနှင့် စာရင်းအင်း'],
   ['数学','数学','Math','수학','Toán','သင်္ချာ'],['化学','化学','Chemistry','화학','Hóa học','ဓာတုဗေဒ'],['物理','物理','Physics','물리','Vật lý','ရူပဗေဒ'],['生物','生物','Biology','생물','Sinh học','ဇီဝဗေဒ'],['地学','地学','Earth science','지구과학','Khoa học Trái Đất','ကမ္ဘာသိပ္ပံ'],['课堂与考试','授業と試験','Class & exams','수업·시험','Lớp và thi','အတန်းနှင့်စာမေးပွဲ']
  ];
- const state={z:8,formula:'H2O',value:'18',unit:'g',volume:'',list:false,queries:{},filter:{}};
+ const state={z:8,formula:'H2O',value:'18',unit:'g',volume:'',list:false,queries:{},filter:{},levels:{}};
  const btn=(label,fn,cls='s-action')=>v15Btn(label,fn,cls);
  const node=(tag,cls,...kids)=>{const n=el(tag,cls);n.append(...kids);return n};
  const cn=str=>activeLocale()==='zh-Hant'?traditional(str):str;
@@ -180,41 +191,75 @@ const Science=(()=>{
  function dictionary(root){
    const chem=page===routes[1],math=page===routes[3];
    const data=chem?ScienceData.comp:math?ScienceData.math:ScienceData.terms;
-   const cats=groups.slice(chem?0:math?5:10,chem?5:math?10:16).map(a=>v172L(a));
-   const results=el('div','s-results'),ui=toolbar(root,page,cats.map((s,i)=>[String(i),s]),draw);
-   root.append(results);
-   function draw(q,filter){
-     const simplify=s=>M.norm(s).replace(/[−]/g,'-').replace(/\^/g,'').replace(/π/g,'pi').replace(/√/g,'sqrt');
-     const match=data.filter(([cat,...values])=>(!filter||String(cat)===filter)&&(!q||values.some(v=>M.norm(v).includes(q)||M.norm(traditional(v)).includes(q)||math&&simplify(v).includes(simplify(q)))));
-     if(chem&&q)match.sort((a,b)=>Number(M.norm(b[1])===q)-Number(M.norm(a[1])===q));
+   const cats=groups.slice(chem?0:math?5:12,chem?5:math?12:18).map(a=>v172L(a));
+   const levels=['junior','senior','college'].map(t);
+   const results=el('div','s-results');
+   const ui=toolbar(root,page,cats.map((s,i)=>[String(i),s]),draw);
+   const stage=el('select','s-stage');
+   stage.setAttribute('aria-label',t('level'));
+   stage.add(new Option(t('levels'),''));
+   levels.forEach((label,i)=>stage.add(new Option(label,String(i))));
+   stage.value=state.levels[page]??'';
+   stage.onchange=()=>{state.levels[page]=stage.value;ui.update()};
+   ui.filter.after(stage);
+   ui.filter.options[0].textContent=t('categories');
+   root.append(el('p','s-guide',t('hint')),results);
+   function normalize(s){
+     const key=M.norm(s).replace(/[’‘]/g,"'");
+     if(chem)return key.replace(/[⋅・]/g,'·');
+     if(!math)return key;
+     return key.replace(/−/g,'-').replace(/\^/g,'').replace(/π/g,'pi').replace(/√/g,'sqrt').replace(/∣/g,'|');
+   }
+   const index=data.map(([cat,level,...fields])=>{
+     const values=new Set(fields.map(normalize));
+     values.add(normalize(traditional(fields[chem||math?1:0])));
+     return {cat,level,fields,values:[...values]};
+   });
+   function line(label,title,reading){
+     const n=node('div','s-line',el('small','s-lang',t(label)),title);
+     if(reading)n.append(reading);
+     return n;
+   }
+   function card({cat,level,fields}){
+     const item=el('article','s-row');
+     const head=el('div','s-form');
+     const [f,z,j,r,...notes]=fields;
+     if(chem)head.append(el('strong','',M.typeset(f)));
+     if(math)head.append(notation(f));
+     head.append(el('small','',cats[cat]+' · '+levels[level]));
+     const [zh,ja,kana,en,enReading]=chem?[z,j,r,notes[0]]:
+       math?[z,j,notes[0],notes[1],notes[2]]:[f,z,j,r];
+     const english=line('en',el('b','',en),enReading&&el('span','',enReading));
+     english.lang='en';english.translate=false;
+     const chinese=line('zh',el('b','',cn(zh)),math&&el('span','',cn(r)));
+     const japanese=line('ja',jp(ja,'b'),jp(kana));
+     item.append(head,chinese,japanese,english,sound(kana));
+     if(chem){
+       const aliases=notes.slice(1);
+       if(aliases.length)chinese.append(el('small','',aliases.map(cn).join(' · ')));
+       head.append(calcLink(f));
+     }
+     return item;
+   }
+   function draw(query,filter){
+     const q=normalize(query);
+     const match=index.filter(({cat,level,values})=>
+       (!filter||String(cat)===filter)&&(!stage.value||String(level)===stage.value)&&
+       (!q||values.some(v=>v.includes(q))));
+     if(q)match.sort((a,b)=>Number(b.values.includes(q))-Number(a.values.includes(q)));
      results.replaceChildren();
-     if(!match.length)results.append(el('p','',t('none')));
+     if(!match.length){
+       const reset=btn(t('clear'),()=>{
+         ui.filter.value=stage.value=ui.query.value=state.levels[page]='';
+         ui.update();ui.query.focus();
+       });
+       results.append(node('div','s-empty',el('p','',t('none')),reset));
+     }
      let next=0;
      const more=btn(t('more'),()=>{const start=next;append();results.children[start]?.querySelector('button')?.focus()});
      function append(){
        more.remove();
-       for(const entry of match.slice(next,next+24)){
-         const [cat,f,z,j,r,...notes]=entry;
-         const item=el('article','s-row');
-         if(chem){
-           const [en,...also]=notes;
-           item.append(node('div','s-form',el('strong','',M.typeset(f)),el('small','',cats[cat])),
-             node('div','s-line',el('b','',cn(z)),el('span','',en),el('small','',also.map(cn).join(' · '))),
-             node('div','s-line',jp(j,'b'),jp(r)),sound(r),calcLink(f));
-         }else if(math){
-           item.append(node('div','s-form',notation(f),el('small','',cats[cat])),
-             node('div','s-line',el('b','',cn(z)),el('span','',cn(r))),
-             node('div','s-line',jp(j,'b'),jp(notes[0])),sound(notes[0]));
-         }else{
-           item.append(el('small','',cats[cat]),el('b','',cn(f)),jp(z,'b'),jp(j),sound(j));
-         }
-         if(chem||math){
-           const [zhLine,jaLine]=item.querySelectorAll('.s-line');
-           zhLine.prepend(el('small','s-lang',t('zh')));
-           jaLine.prepend(el('small','s-lang',t('ja')));
-         }
-         results.append(item);next++;
-       }
+       for(const entry of match.slice(next,next+24)){results.append(card(entry));next++}
        if(next<match.length)results.append(more);
      }
      append();return match.length+' / '+data.length;
@@ -278,19 +323,19 @@ const Science=(()=>{
    else if(page===routes[2])calculator(panel);
    else dictionary(panel);
    const refs=node('details','s-refs',el('summary','',t('sources')));
-   const links=page===routes[3]?[['OpenStax · College Algebra','https://openstax.org/books/college-algebra/pages/2-key-equations']]:
-    page===routes[4]?[['多文化共生センター東京 · 中学理科学習用語集','https://tabunka.or.jp/project/rikayougosyu/']]:
-    [['CIAAW · 2024','https://ciaaw.org/abridged-atomic-weights.htm'],['日本化学会 · 原子量表','https://www.chemistry.or.jp/know/atom_2025_nc.pdf'],['中国科学院 · 新元素','https://isl.cas.cn/kxcbn/kpwz/202306/t20230629_6798114.html'],['OpenStax · Chemistry','https://openstax.org/books/chemistry/pages/3-summary']];
+   const links=page===routes[3]?[['OpenStax · Calculus','https://openstax.org/books/calculus-volume-2/pages/1-key-equations'],['Penn State · Binomial distribution','https://online.stat.psu.edu/stat414/Lesson10'],['OpenStax · College Algebra','https://openstax.org/books/college-algebra/pages/2-key-equations']]:
+    page===routes[4]?[['文部科学省 · 高等学校学習指導要領解説','https://www.mext.go.jp/content/20250311-mxt_kyoiku02-100002620_05.pdf'],['多文化共生センター東京 · 中学理科学習用語集','https://tabunka.or.jp/project/rikayougosyu/']]:
+    [['OpenStax · Chemical nomenclature','https://openstax.org/books/chemistry-2e/pages/2-7-chemical-nomenclature'],['CIAAW · 2024','https://ciaaw.org/abridged-atomic-weights.htm'],['日本化学会 · 原子量表','https://www.chemistry.or.jp/know/atom_2025_nc.pdf'],['中国科学院 · 新元素','https://isl.cas.cn/kxcbn/kpwz/202306/t20230629_6798114.html'],['OpenStax · Chemistry','https://openstax.org/books/chemistry/pages/3-summary']];
    for(const [title,url] of links){const a=el('a','',title+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';refs.append(a)}
    panel.append(refs);
  }
  function keywords(route){
    switch(route){
-     case routes[0]:return ['化学 周期表 periodic elements',...ScienceData.elements.flat().filter(Boolean)];
-     case routes[1]:return ['化合物 化学式 化學式',...ScienceData.comp.flat()];
+     case routes[0]:return ['中日数理学习 化学 周期表 periodic elements',...ScienceData.elements.flat().filter(Boolean)];
+     case routes[1]:return ['化合物 化学式 化學式',...ScienceData.comp.flatMap(row=>row.slice(2))];
      case routes[2]:return ['分子量 摩尔质量 モル質量 化学式 质量分数 物质的量 浓度 molar mass concentration'];
-     case routes[3]:return ['公式 読み方 数学 算数',...ScienceData.math.flat()];
-     default:return ['学科词汇 物理 数学 化学 生物 地学 术语',...ScienceData.terms.flat()];
+     case routes[3]:return ['公式 読み方 数学 算数',...ScienceData.math.flatMap(row=>row.slice(2))];
+     default:return ['学科词汇 物理 数学 化学 生物 地学 术语',...ScienceData.terms.flatMap(row=>row.slice(2))];
    }
  }
  return {mount,routes,t,keywords};

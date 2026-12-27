@@ -3,7 +3,7 @@
 const PROJECT_PAGES=[['about','关于项目','プロジェクトについて'],['schools','学校及教育机构','学校関係者の方へ'],['privacy-policy','隐私说明','プライバシーについて'],['how-to-use','功能使用说明','使い方'],['disclaimer','免责声明','免責事項'],['feedback','意见反馈','ご意見・情報提供'],['releases','版本记录','更新履歴'],['install-app','安装应用与离线','アプリ・オフライン'],['site-health','网站状态','サイト・データ状況']];
 const LSJ_VERSION='1.31.0';
 const RELEASES=[
-[LSJ_VERSION,'中日数理学习，新增元素周期表、化学辞典与计算、数学公式和学科术语。','日中の数学・理科に周期表、化学辞典、化学計算、数学の公式、教科の用語を追加。'],
+[LSJ_VERSION,'新增中日英数理学习，可查元素周期表，按学段检索化学辞典、数学公式和学科术语，并用化学式计算摩尔质量。','日中英の数学・理科に周期表、化学辞典、化学計算、数学の公式、教科の用語を追加。'],
 ['1.30.3','七款主题背景与导航、防灾准备清单、阅读页和水下动效。','7種類の背景とナビ、防災チェックリスト、読み物と魚の動き。'],
 ['1.30.2','新增生活与巡礼地图资源、更新湖畔动效、改善地区服务排版。','暮らしと聖地巡礼の地図を追加し、湖畔の動きと地域情報の表示を改善。'],
 ['1.30.1','水色未来湖畔新景、首页与生活导航优化、日语注音设置。','水色の未来の湖畔風景、ホームと生活ナビの改善、ふりがな設定の見直し。'],
@@ -185,11 +185,17 @@ function renderReleaseArchive(root){
   if(v==='1.31.0'){
    const body=el('div','v26-release release-notes');
    for(const [id,text] of [
-    ['periodic-table','从语言学习进入。按元素符号、中日名称、拼音或假名查找 118 种元素，也可切换列表。|ことば・日本語から開き、118元素を記号、日中の名称、読みで検索。一覧にも切り替えられます。|Find all 118 elements by name, symbol or reading under Language learning. Switch to a list on small screens.|언어 학습에서 118개 원소를 이름과 기호로 검색하고 목록으로 볼 수 있습니다.|Tra 118 nguyên tố theo tên và ký hiệu trong mục ngôn ngữ.|ဒြပ်စင် ၁၁၈ မျိုးကို အမည်နှင့် သင်္ကေတအလိုက် ရှာနိုင်သည်။'],
-    ['chem-calculator','从化学辞典带入化学式，查看摩尔质量、元素质量占比，并在克和摩尔之间换算。|化学辞典から式を渡してモル質量と質量百分率を求め、グラムとモルを換算できます。|Send a dictionary entry to the calculator for molar mass, composition and gram to mole conversions.|화학 사전에서 몰 질량과 조성을 계산하고 단위를 변환합니다.|Từ từ điển tra khối lượng mol, thành phần và đổi đơn vị.|အဘိဓာန်မှ မိုးလ်ဒြပ်ထုကို တွက်နိုင်သည်။'],
-    ['math-formulas','对照中日两种读法，按学科检索数学、化学、物理、生物、地学和课堂用语。|数式の日中の読み方を比較し、数学・理科と授業の用語を科目別に検索できます。|Compare readings and filter math, science and classroom terms by subject.|수식 읽기와 과목별 용어를 비교합니다.|So sánh cách đọc công thức và tra thuật ngữ theo môn.|သင်္ချာဖတ်ပုံများနှင့် ဘာသာရပ်အလိုက် ဝေါဟာရ ရှာနိုင်သည်။']
-   ])body.append(el('h3','',Science.t(id)),el('p','',v26L(text)));
-   body.append(v15A(Science.routes[0],Science.t('title')+' →'));item.append(body);
+    ['periodic-table','从语言学习进入。按元素符号、中日英名称、拼音或假名查找 118 种元素，也可切换列表。|ことば・日本語から開き、118元素を記号、日中の名称、読みで検索。一覧にも切り替えられます。|Find all 118 elements by name, symbol or reading under Language learning. Switch to a list on small screens.|언어 학습에서 118개 원소를 이름과 기호로 검색하고 목록으로 볼 수 있습니다.|Tra 118 nguyên tố theo tên và ký hiệu trong mục ngôn ngữ.|ဒြပ်စင် ၁၁၈ မျိုးကို အမည်နှင့် သင်္ကေတအလိုက် ရှာနိုင်သည်။'],
+    ['chem-dictionary','收录 216 条化学辞典条目。用明矾、ミョウバン或 potassium alum 都能查到同一条目，可直接带入计算器。|化学辞典を216件に拡充。ミョウバンは中国語や英語名でも検索でき、式を計算に使えます。|Search 216 chemistry entries in three languages and send formulas to the calculator.|화학 사전 216개 항목을 세 언어로 찾아 계산기로 보낼 수 있습니다.|Tra 216 mục hóa học bằng ba ngôn ngữ và chuyển công thức sang máy tính.|ဓာတုဗေဒ 216 ခုကို ဘာသာသုံးမျိုးဖြင့် ရှာပြီး တွက်ချက်နိုင်သည်။'],
+    ['chem-calculator','从化学辞典带入化学式，查看摩尔质量、元素质量占比，在克和摩尔之间换算。填入溶液总体积后还可估算物质的量浓度。|化学辞典から式を渡してモル質量と質量百分率を求め、グラムとモルを換算できます。|Send a dictionary entry to the calculator for molar mass, composition and gram to mole conversions.|화학 사전에서 몰 질량과 조성을 계산하고 단위를 변환합니다.|Từ từ điển tra khối lượng mol, thành phần và đổi đơn vị.|အဘိဓာန်မှ မိုးလ်ဒြပ်ထုကို တွက်နိုင်သည်။'],
+    ['math-formulas','127 组数学表达提供中日英名称和读法，涵盖三角函数、数列、微积分、线性代数与概率统计。|数式127件に英語名と読み方を追加。三角関数、数列、微積分、線形代数、確率・統計を収録。|Compare names and readings for 127 expressions, including trigonometry, calculus, linear algebra and statistics.|수식 127개의 영어 명칭과 읽는 법을 추가했습니다. 미적분, 선형대수, 통계도 포함합니다.|127 biểu thức có tên và cách đọc tiếng Anh, gồm giải tích, đại số tuyến tính và thống kê.|သင်္ချာပုံစံ 127 ခုအတွက် အင်္ဂလိပ်အမည်နှင့် ဖတ်ပုံကို ထည့်ထားသည်။'],
+    ['subject-terms','515 条学科与课堂术语可按推荐学段和分类组合筛选。例如搜「分子」，能对照数学中的 numerator 和化学中的 molecule。|教科・授業の用語515件を段階と分野で検索。「分子」の英語は数学では numerator、化学では molecule です。|Filter 515 academic terms by subject and suggested level. Compare numerator and molecule, both written 分子.|교과 용어 515개를 과목과 권장 학습 단계로 필터링할 수 있습니다.|Lọc 515 thuật ngữ theo môn và cấp học tham khảo.|ဝေါဟာရ 515 ခုကို ဘာသာရပ်နှင့် အဆင့်အလိုက် ရှာနိုင်သည်။']
+   ]){
+    const heading=el('h3');
+    heading.append(v15A(id,Science.t(id)+' →'));
+    body.append(heading,el('p','',v26L(text)));
+   }
+   item.append(body);
   }else if(v==='1.30.3'){
    const body=el('div','v26-release release-notes');
    const note=(heading,text)=>body.append(el('h3','',v26L(heading)),el('p','',v26L(text)));
