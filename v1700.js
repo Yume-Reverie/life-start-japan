@@ -69,12 +69,12 @@ function v2320PersonalTarget(id){return ({'v1700-tasks':'my-life-tasks','v15-exp
 const V1700_LANG=[['language-learning','overview','words'],['words','words','words'],['phrases','phrases','phrases']];
 const V1700_CATS={procedures:['lost','renew','leave'],housing:['deposit','move'],money:['bank','pension','tax'],work:['jobless','wages','quit','child'],health:['sick','disaster','scam'],region:['garbage','move']};
 function v1700Group(){
- if(page==='surname-rankings')return 'language-learning';
+ if(page==='surname-rankings'||Science.routes.includes(page))return 'language-learning';
  if(page.endsWith('-tools'))return 'tools';
  if(page==='life-db'||V1900_ROUTES.some(([id])=>id===page))return 'life-journey';if(V1700_P.some(r=>r[0]===page))return 'my-life';if(V1700_LANG.some(r=>r[0]===page))return 'language-learning';if(V1700_J.some(r=>r[0]===page)||page.startsWith('career-')||page==='housing-guide'||page==='family-school'||page.startsWith('support-'))return 'life-journey';return page;}
 function v1700Label(k){return k==='knowledge'?v15ItemLabel('knowledge'):v1700L(k);}
 function journeyIcon(route,fallback){
- const key={'life-journey':'home','life-start':'plane','life-check':'search','life-events':'schedule',guide:'guides',knowledge:'book','local-life':'city','life-rights':'safety'}[route];
+ const key={'periodic-table':'study','life-journey':'home','life-start':'plane','life-check':'search','life-events':'schedule',guide:'guides',knowledge:'book','local-life':'city','life-rights':'safety'}[route];
  if(!key)return d2Icon(fallback);
  const glyph=el('span','d2-icon');
  glyph.setAttribute('aria-hidden','true');glyph.append(V27.icon(key));return glyph;
@@ -145,8 +145,9 @@ function v1700CenterNav(){
  if(page==='life-journey'||page==='language-learning'||!['life-journey','my-life','language-learning'].includes(g))return;
  const items=g==='life-journey'?V1700_J:g==='my-life'?V2320_PERSONAL_TABS:V1700_LANG;
  const nav=el('nav','v1700-subnav');
+ if(Science.routes.includes(page))nav.classList.add('science-nav');
  nav.setAttribute('aria-label',v1700L(g==='life-journey'?'journey':g==='my-life'?'personal':'language'));
- const route=g==='my-life'?v2320PersonalRoute():page;
+ const route=g==='my-life'?v2320PersonalRoute():Science.routes.includes(page)?Science.routes[0]:page;
  for(const [r,k,i] of items)nav.append(v1700NavLink(r,k,i,'v1700-tab',r===route));
  if(!nav.querySelector('[aria-current]')){
    const name=page==='surname-rankings'?v1900L(page):page==='life-db'?v26Title():V1900_ROUTES.some(([id])=>id===page)?v1900L(page):null;

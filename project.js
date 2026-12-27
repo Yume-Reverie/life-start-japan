@@ -1,9 +1,10 @@
 'use strict';
 // Project information is separate from the study guides. Optional aggregate web analytics is configured only at publication.
 const PROJECT_PAGES=[['about','关于项目','プロジェクトについて'],['schools','学校及教育机构','学校関係者の方へ'],['privacy-policy','隐私说明','プライバシーについて'],['how-to-use','功能使用说明','使い方'],['disclaimer','免责声明','免責事項'],['feedback','意见反馈','ご意見・情報提供'],['releases','版本记录','更新履歴'],['install-app','安装应用与离线','アプリ・オフライン'],['site-health','网站状态','サイト・データ状況']];
-const LSJ_VERSION='1.30.3';
+const LSJ_VERSION='1.31.0';
 const RELEASES=[
-[LSJ_VERSION,'七款主题背景与导航、防灾准备清单、阅读页和水下动效。','7種類の背景とナビ、防災チェックリスト、読み物と魚の動き。'],
+[LSJ_VERSION,'中日数理学习，新增元素周期表、化学辞典与计算、数学公式和学科术语。','日中の数学・理科に周期表、化学辞典、化学計算、数学の公式、教科の用語を追加。'],
+['1.30.3','七款主题背景与导航、防灾准备清单、阅读页和水下动效。','7種類の背景とナビ、防災チェックリスト、読み物と魚の動き。'],
 ['1.30.2','新增生活与巡礼地图资源、更新湖畔动效、改善地区服务排版。','暮らしと聖地巡礼の地図を追加し、湖畔の動きと地域情報の表示を改善。'],
 ['1.30.1','水色未来湖畔新景、首页与生活导航优化、日语注音设置。','水色の未来の湖畔風景、ホームと生活ナビの改善、ふりがな設定の見直し。'],
 ['1.30.0','水色未来、姓氏名录与实用资源使用示例。','水色の未来、姓の一覧、サイトとアプリの使い方。'],
@@ -181,7 +182,15 @@ function renderReleaseArchive(root){
  }
  const entries=RELEASES.map(([v,z,j,year=2026],i)=>{
   const item=el('section','release-entry');item.append(el('h2','','v'+v));
-  if(v==='1.30.3'){
+  if(v==='1.31.0'){
+   const body=el('div','v26-release release-notes');
+   for(const [id,text] of [
+    ['periodic-table','从语言学习进入。按元素符号、中日名称、拼音或假名查找 118 种元素，也可切换列表。|ことば・日本語から開き、118元素を記号、日中の名称、読みで検索。一覧にも切り替えられます。|Find all 118 elements by name, symbol or reading under Language learning. Switch to a list on small screens.|언어 학습에서 118개 원소를 이름과 기호로 검색하고 목록으로 볼 수 있습니다.|Tra 118 nguyên tố theo tên và ký hiệu trong mục ngôn ngữ.|ဒြပ်စင် ၁၁၈ မျိုးကို အမည်နှင့် သင်္ကေတအလိုက် ရှာနိုင်သည်။'],
+    ['chem-calculator','从化学辞典带入化学式，查看摩尔质量、元素质量占比，并在克和摩尔之间换算。|化学辞典から式を渡してモル質量と質量百分率を求め、グラムとモルを換算できます。|Send a dictionary entry to the calculator for molar mass, composition and gram to mole conversions.|화학 사전에서 몰 질량과 조성을 계산하고 단위를 변환합니다.|Từ từ điển tra khối lượng mol, thành phần và đổi đơn vị.|အဘိဓာန်မှ မိုးလ်ဒြပ်ထုကို တွက်နိုင်သည်။'],
+    ['math-formulas','对照中日两种读法，按学科检索数学、化学、物理、生物、地学和课堂用语。|数式の日中の読み方を比較し、数学・理科と授業の用語を科目別に検索できます。|Compare readings and filter math, science and classroom terms by subject.|수식 읽기와 과목별 용어를 비교합니다.|So sánh cách đọc công thức và tra thuật ngữ theo môn.|သင်္ချာဖတ်ပုံများနှင့် ဘာသာရပ်အလိုက် ဝေါဟာရ ရှာနိုင်သည်။']
+   ])body.append(el('h3','',Science.t(id)),el('p','',v26L(text)));
+   body.append(v15A(Science.routes[0],Science.t('title')+' →'));item.append(body);
+  }else if(v==='1.30.3'){
    const body=el('div','v26-release release-notes');
    const note=(heading,text)=>body.append(el('h3','',v26L(heading)),el('p','',v26L(text)));
    note('七款新背景与导航|7種類の背景とナビ|Seven new backdrops and navigation|배경 7종과 탐색 메뉴|Bảy phông nền và thanh điều hướng|နောက်ခံ ၇ မျိုးနှင့် လမ်းညွှန်',

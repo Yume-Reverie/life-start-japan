@@ -102,6 +102,7 @@ const V27=(()=>{
     bag:'M5 7h14l2 14H3ZM9 9V6q0-4 3-4t3 4v3',
     spark:'M10 4q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9ZM19 2v6m-3-3h6',
     screen:'M3 4h18v13H3ZM12 17v4m-5 0h10M9 8l-3 3 3 3m6-6 3 3-3 3',
+    sound:'M3 9h4l5-4v14l-5-4H3ZM16 8q4 4 0 8m3-11q7 7 0 14',
     plane:'M2 10 22 3 15 22 11 14 2 10Zm9 4L22 3',
     home:'M3 10 12 3l9 7v11h-7v-7h-4v7H3Z',
     work:'M3 7h18v13H3ZM9 7V4h6v3M3 11q9 5 18 0M12 12v3',
