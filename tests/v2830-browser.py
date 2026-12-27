@@ -168,7 +168,7 @@ def check(p):
 
     for width in (390, 1440):
         p.set_viewport_size({"width": width, "height": 900})
-        for route, count, sprite in (("life-journey", 8, "journey"), ("language-learning", 7, "study")):
+        for route, count, sprite in (("life-journey", 8, "journey"), ("language-learning", 8, "study")):
             p.goto(base + "ja#" + route)
             q("#ds-theme-select").select_option("washi")
             q("#reading-mode").select_option("hira")

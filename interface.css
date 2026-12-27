@@ -408,7 +408,8 @@ body header .brand small{letter-spacing:.065em}
 .v1701-language-hub [href="#tools-han"]{--mark:5}
 .v1701-language-hub [href="#surname-rankings"]{--mark:6}
 .v1701-journey-hub{--marks:url("assets/journey-marks.svg");--columns:8}
-.v1701-language-hub{--marks:url("assets/study-marks.svg");--columns:7}
+.v1701-language-hub [href="#periodic-table"]{--mark:7}
+.v1701-language-hub{--marks:url("assets/study-marks.svg");--columns:8}
 #main #v15-page .v1701-language-hub{display:flex!important;flex-wrap:wrap;gap:12px}
 #main #v15-page .v1701-language-hub .v1700-card{flex:1 1 calc(25% - 12px);padding:18px 14px}
 @media(max-width:1000px){
