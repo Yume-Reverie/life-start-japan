@@ -75,7 +75,11 @@ try:
             go('tools')
             assert page.locator('#life-tools .v1900-related a[href="#surname-rankings"]').is_visible()
             assert page.locator('#life-tools .v1900-related a[href="#content-directory"]').is_visible()
-            assert page.locator('#life-tools .v1900-related a').count()==4
+            shortcuts = page.locator('#life-tools .v1900-related a')
+            assert shortcuts.evaluate_all("links => links.map(a => a.getAttribute('href'))") == [
+                '#service-compare', '#surname-rankings', '#content-directory',
+                '#extra-tools-postal', '#chem-calculator'
+            ]
             go('my-life')
             assert page.locator('#v15-page a[href="#policy-updates"]').is_visible()
             go()

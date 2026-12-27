@@ -50,7 +50,18 @@ try:
                 assert hub.locator('.v1700-highlight').count()==1
                 for route in expected:
                     assert hub.locator(f'a[href="#{route}"]').is_visible()
-                boxes=[a.bounding_box() for a in hub.locator(':scope > a').all()]
+                # A theme change can animate the cards. Measure the settled grid in one frame.
+                boxes=hub.evaluate("""async grid => {
+                    await document.fonts.ready;
+                    await new Promise(requestAnimationFrame);
+                    const motions = grid.getAnimations({subtree:true}).filter(a =>
+                        a.playState === 'running' && Number.isFinite(a.effect?.getComputedTiming().endTime));
+                    await Promise.allSettled(motions.map(a => a.finished));
+                    return Array.from(grid.querySelectorAll(':scope > a'), a => {
+                        const {x,y,width,height} = a.getBoundingClientRect();
+                        return {x,y,width,height};
+                    });
+                }""")
                 assert all(44<=r['height']<125 for r in boxes),(theme,width,boxes)
                 # Bounding boxes can differ slightly due to subpixel rounding,
                 # borders or focus/hover styles. Group by actual row geometry.
