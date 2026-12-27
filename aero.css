@@ -180,29 +180,38 @@
   position:absolute;left:50%;top:61%;transform:translate(-50%,-61%);
   width:max(100vw,159.78vh);height:max(100vh,62.59vw);pointer-events:none
 }
+.fish-lane{
+  position:absolute;left:var(--x);top:var(--y);width:var(--span);height:4%;
+  --speed:.54s;--sweep:155%;--start:-4s
+}
+.fish-lane:nth-child(1){--x:31%;--y:89%;--span:3.8%;--cycle:16s;--start:-5s;--speed:.42s;--sweep:125%}
+.fish-lane:nth-child(2){--x:40%;--y:86%;--span:4.6%;--cycle:23s;--start:-17s;--sweep:212%}
+.fish-lane:nth-child(3){--x:68%;--y:86%;--span:4.1%;--cycle:19s;--start:-6s;--speed:.47s;--sweep:221%}
+.fish-lane:nth-child(4){--x:84%;--y:87%;--span:3.2%;--cycle:15s;--start:-2s;--speed:.38s;--sweep:80%}
 .aero-fish{
-  position:absolute;left:var(--x);top:var(--y);width:var(--size);aspect-ratio:5/3;
-  animation:aero-swim var(--cycle) ease-in-out var(--start) infinite;opacity:.92
+  width:100%;aspect-ratio:100/48;opacity:.88;
+  animation:aero-swim var(--cycle) ease-in-out var(--start) infinite
 }
-.aero-fish:nth-of-type(1){--x:31%;--y:90%;--size:2.8%;--cycle:17s;--start:-3s}
-.aero-fish:nth-of-type(2){--x:47%;--y:85%;--size:4.2%;--cycle:23s;--start:-8s}
-.aero-fish:nth-of-type(3){--x:70%;--y:89%;--size:4%;--cycle:21s;--start:-15s}
-.aero-fish:nth-of-type(4){--x:83%;--y:85%;--size:3.2%;--cycle:19s;--start:-13s}
-.aero-fish svg{display:block;animation:aero-fin 2.9s ease-in-out var(--start) infinite alternate}
-.aero-tail{transform-origin:22px 31px;animation:aero-beat .52s ease-in-out var(--start) infinite alternate}
-[data-aero-time=night] .aero-fish{opacity:.77}
+.aero-fish svg{display:block;overflow:visible;filter:drop-shadow(1px 4px 2px #00435966)}
+.aero-tail,.fish-paddles{transform-origin:27px 25px;animation:aero-beat var(--speed) ease-in-out var(--start) infinite alternate}
+.fish-paddles{transform-origin:73px 24px;animation-name:aero-paddle;animation-duration:calc(1.6 * var(--speed))}
+.fish-glint{opacity:.26;animation:aero-glint 3.3s ease-in-out var(--start) infinite alternate}
+[data-aero-time=night] .aero-fish{opacity:.68}
+/* Turn around the vertical axis at each end, so the belly never faces up. */
 @keyframes aero-swim{
-  0%,100%{transform:translateX(-70%) scaleX(.34)}
-  99.95%{transform:translateX(-70%) scaleX(-.34)}
-  6%{transform:translate(-64%,4%) scaleX(.97)}
-  44%{transform:translate(64%,-8%) scaleX(1)}
-  49.95%{transform:translate(70%,-4%) scaleX(.34)}
-  50%{transform:translate(70%,-4%) scaleX(-.34)}
-  56%{transform:translate(64%,6%) scaleX(-.95)}
-  94%{transform:translate(-64%,12%) scaleX(-1)}
+  0%,100%{transform:translate(0,0) rotateY(0) rotate(-4deg)}
+  44%{transform:translate(var(--sweep),-30%) rotateY(0) rotate(2deg)}
+  47%{transform:translate(var(--sweep),-12%) rotateY(76deg) rotate(3deg)}
+  47.01%{transform:translate(var(--sweep),-12%) rotateY(104deg) rotate(3deg)}
+  50%{transform:translate(var(--sweep),6%) rotateY(180deg) rotate(4deg)}
+  94%{transform:translate(0,34%) rotateY(180deg) rotate(-3deg)}
+  97%{transform:translate(0,17%) rotateY(104deg) rotate(-3deg)}
+  97.01%{transform:translate(0,17%) rotateY(76deg) rotate(-3deg)}
 }
-@keyframes aero-fin{from{transform:translateY(-5%) rotate(-4deg)}to{transform:translateY(6%) rotate(4deg)}}
-@keyframes aero-beat{from{transform:scaleX(.52) rotate(-8deg)}to{transform:scaleX(1) rotate(7deg)}}
+@keyframes aero-paddle{from{transform:rotate(-12deg) scaleY(.65)}to{transform:rotate(15deg)}}
+@keyframes aero-beat{from{transform:scaleX(.61) skewY(6deg)}to{transform:scaleX(1) skewY(-4deg)}}
+@keyframes aero-glint{from{transform:translateX(-12px);opacity:.05}to{transform:translateX(14px);opacity:.6}}
+
 @media(max-width:850px){
   .aero-track{height:4.6vh;background-size:12vh 100%}
   .aero-crossing{perspective:165vw;mask-image:none}

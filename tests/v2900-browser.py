@@ -43,6 +43,10 @@ def run(p, base):
             q("#view-light").select_option(light)
             done.click()
             expect(q("html")).to_have_attribute("data-scene", season + "-" + light)
+            expect(q("html")).to_have_attribute("data-washi-season", season)
+            image = p.evaluate("getComputedStyle(document.body, '::before').backgroundImage")
+            suffix = "" if season == "autumn" else "-" + season
+            assert f"scenery-washi{suffix}.webp" in image, image
             expect(button).to_be_focused()
     button.click()
     q("#view-season").select_option("summer")

@@ -45,8 +45,8 @@ function aboutPages(base,write){
 <html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(heading)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">${alts}
 <meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:title" content="${esc(heading)}"><meta property="og:description" content="${esc(desc)}">${sharing(base)}${schema(ld)}
-<link rel="icon" href="../assets/favicon.png"><link rel="stylesheet" href="../about.css"></head>
-<body><header><a class="brand" href="${home}"><img src="../assets/brand-mark.svg" width="38" height="38" alt="">LifeStart Japan</a><nav aria-label="Languages">${languages}</nav></header>
+<link rel="icon" href="../assets/favicon.png"><script src="../theme-init.js"></script><link rel="stylesheet" href="../v16.css"><link rel="stylesheet" href="../about.css"></head>
+<body class="brand-page"><header><a class="brand" href="${home}"><img src="../assets/brand-mark.svg" width="38" height="38" alt="">LifeStart Japan</a><nav aria-label="Languages">${languages}</nav></header>
 <main><div class="intro"><div><h1>${esc(heading).replace('LifeStart Japan','<span>LifeStart Japan</span>')}</h1><p>${esc(desc)}</p><a class="start" href="${home}">${esc(c.open)} →</a></div><img src="../assets/fuji-express.svg" width="1000" height="400" alt=""></div>
 <article>${sections}</article></main>
 <footer><a href="../discover/${l}/index.html">${esc(c.guide)}</a><a href="${home}#feedback">${esc(c.feedback)}</a><a href="https://github.com/Yume-Reverie/life-start-japan">GitHub ↗</a></footer></body></html>`);

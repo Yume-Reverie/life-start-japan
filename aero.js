@@ -142,30 +142,46 @@ const Aero=(()=>{
   }
   function aquarium(){
     const pool=el('div','aero-aquarium');
-    pool.innerHTML=`<svg width="0" height="0" style="position:absolute"><defs>
-      <radialGradient id="ae-scale" cx=".61" cy=".25" r=".74">
-        <stop stop-color="#fffff4"/><stop offset=".48" stop-color="#98dce2"/><stop offset="1" stop-color="#186477"/>
-      </radialGradient>
-      <linearGradient id="ae-fin" x2=".12" y2="1">
-        <stop stop-color="#fff6a3"/><stop offset=".36" stop-color="#ffcf00"/><stop offset="1" stop-color="#cc7710"/>
-      </linearGradient>
-      <g id="ae-fish-body">
-        <path d="M23 28Q23 5 49 4L68 7L49 54L24 49Z" fill="url(#ae-fin)"/>
-        <path d="M16 30Q35 -6 71 10Q85 17 95 28L99 31L91 33Q75 54 45 50Q30 49 16 34Z" fill="url(#ae-scale)"/>
-        <path d="M17 30Q28 11 53 6Q31 22 39 49L18 35Z" fill="url(#ae-fin)"/>
-        <path d="M59 7Q45 23 49 50L59 50Q55 25 69 10ZM79 15Q72 26 79 44L85 39Q80 26 85 20Z" fill="#12384a"/>
-        <circle cx="82" cy="26" r="3.4" fill="#071d34" stroke="#eee4ae"/><circle cx="83" cy="25" r="1.1" fill="white"/>
-        <path d="M24 23Q51 -4 80 17" fill="none" stroke="#fff" stroke-width="1.8" opacity=".65"/>
-        <path d="M65 32Q56 38 48 34Q57 28 65 32" fill="#f6cb24" opacity=".73"/>
-      </g>
-    </defs></svg>`;
-    for(let i=0;i<4;i++){
-      const fish=el('div','aero-fish');
-      fish.innerHTML=`<svg viewBox="0 0 100 60" width="100%" height="100%">
-        <path class="aero-tail" d="M24 28Q15 27 1 16Q8 31 1 47Q15 38 24 34Z" fill="url(#ae-fin)"/>
-        <use href="#ae-fish-body"/>
+    // Side profiles. Each silhouette keeps a single visible eye and a level dorsal fin.
+    const reef=[
+      {color:'#ff8729',stripe:'#fffbea',bars:'M76 3Q63 24 77 46M51 2Q43 15 53 19Q44 29 51 48M32 11Q27 25 32 35'},
+      {color:'#ffe45b',stripe:'#16405a',bars:'M84 5Q93 23 78 46M57 2Q64 21 51 48M38 4Q43 16 36 36',deep:true},
+      {color:'#fffbd6',stripe:'#183850',bars:'M86 2Q91 20 77 47M58 1Q70 28 47 49M35 6Q47 22 34 42',deep:true},
+      {color:'#ffab39',stripe:'#f9ffef',bars:'M79 3Q64 24 78 46M50 2Q58 15 49 28L47 46M31 10L31 36'}
+    ];
+    for(const [i,{color,stripe,bars,deep}] of reef.entries()){
+      const path=el('div','fish-lane'),fish=el('div','aero-fish');
+      const shape=deep?'M22 22C42 21 41 6 62 5Q80 4 92 21L99 24Q97 27 93 27C73 55 45 44 34 31L22 28Z'
+        :'M21 22C41 22 47 9 69 10Q88 10 98 23Q100 27 94 29C77 44 55 37 36 30L21 28Z';
+      fish.innerHTML=`<svg viewBox="0 0 100 48" width="100%" height="100%">
+        <defs>
+          <linearGradient id="fish-light-${i}" x2="0" y2="1">
+            <stop stop-color="#005c75" stop-opacity=".48"/><stop offset=".22" stop-color="#fffece" stop-opacity=".42"/>
+            <stop offset=".43" stop-color="#fff" stop-opacity="0"/><stop offset=".83" stop-color="#005879" stop-opacity=".42"/>
+            <stop offset="1" stop-color="#8ae6ef" stop-opacity=".75"/>
+          </linearGradient>
+          <clipPath id="fish-clip-${i}"><path d="${shape}"/></clipPath>
+        </defs>
+        <g fill="${deep?'#ffcf27':color}" stroke="#184952" stroke-width="1.7" opacity=".86">
+          <path d="${deep?'M77 12C62 0 44 1 32 -6L43 12L34 21L62 17ZM72 35Q60 52 38 45L40 31Z':'M78 12Q60 0 50 9L40 10L36 21ZM65 32Q50 45 36 37L42 26Z'}"/>
+          <g class="aero-tail">
+            <path d="M32 22Q19 24 9 13Q3 11 2 23Q1 38 7 37Q19 27 32 28Z"/>
+            <path d="M21 25L6 18M21 25H5M21 25L6 33" stroke="#fff8c5" opacity=".65"/>
+          </g>
+        </g>
+        <path d="${shape}" fill="${color}"/>
+        <g clip-path="url(#fish-clip-${i})">
+          ${deep?'<path d="M23 12H51L66 47H24Z" fill="#ffd520"/>':'<path d="'+bars+'" fill="none" stroke="#512f24" stroke-width="12"/>'}
+          <path d="${bars}" fill="none" stroke="${stripe}" stroke-width="${deep?10:7}"/>
+          <path d="${shape}" fill="url(#fish-light-${i})"/>
+          <path d="M79 21Q74 30 83 32M92 25L99 26" fill="none" stroke="#144858" stroke-width="1.4" opacity=".65"/>
+          <path class="fish-glint" d="M36 7Q62 23 72 1L67 16L81 26" fill="none" stroke="#deffff" stroke-width="2.7"/>
+        </g>
+        <path class="fish-paddles" d="M73 24Q51 21 56 35Q67 36 73 24" stroke="#947a45" fill="#ffda68" opacity=".8"/>
+        <circle cx="87" cy="20" r="3.8" fill="#102b3c" stroke="#fff7c1" stroke-width="1.4"/>
+        <circle cx="88" cy="19" r="1.2" fill="#fff"/>
       </svg>`;
-      pool.append(fish);
+      path.append(fish);pool.append(path);
     }
     return pool;
   }

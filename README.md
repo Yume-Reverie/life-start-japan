@@ -2,7 +2,7 @@
 
 ![LifeStart Japan — 日本生活スタートナビ](assets/github-cover.png)
 
-**v1.30.2 · Local maps and travel resources, Aero lakeside motion and city services**
+**v1.30.3 · Theme backgrounds, reading pages and disaster preparedness checklist**
 
 [项目介绍](https://lifestartjapan.com/about/zh-CN.html) · [プロジェクトについて](https://lifestartjapan.com/about/ja.html) · [About LifeStart Japan](https://lifestartjapan.com/about/en.html) · [7 languages](https://lifestartjapan.com/about/)
 

@@ -19,3 +19,81 @@ header{background:var(--ds-nav)!important;border-bottom:1px solid var(--ds-line)
 
 /* Sixth, independent material system; no paper texture or glass. */
 :root[data-theme=modern]{color-scheme:light;--ds-bg:#f6f8fb;--ds-surface:#fff;--ds-soft:#edf2f8;--ds-tint:#dce7f3;--ds-text:#17283b;--ds-muted:#52657b;--ds-accent:#2a5b86;--ds-action:#254e75;--ds-on-action:#fff;--ds-line:#dce4ee;--ds-panel:#fff;--ds-nav:#fff;--ds-radius:12px;--ds-large:20px;--ds-shadow:0 3px 14px #223d5809;--ds-shadow-ink:#223d58;--ds-sheen:#fff;--ds-heading:var(--ds-font);--ds-hero:linear-gradient(120deg,#f6f8fb,#edf3fa);--ds-body-bg:#f6f8fb}
+
+/* The scenery moves behind the document. Keep text, forms and the Aero scene independent. */
+@media screen and (forced-colors:none) {
+  :root[data-theme=washi]{--view-image:url(assets/scenery-washi.webp)}
+  :root[data-theme=washi][data-washi-season=spring]{--view-image:url(assets/scenery-washi-spring.webp)}
+  :root[data-theme=washi][data-washi-season=summer]{--view-image:url(assets/scenery-washi-summer.webp)}
+  :root[data-theme=washi][data-washi-season=winter]{--view-image:url(assets/scenery-washi-winter.webp)}
+  :root[data-theme=seiran]{--view-image:url(assets/scenery-seiran.webp)}
+  :root[data-theme=editorial]{--view-image:url(assets/scenery-editorial.webp)}
+  :root[data-theme=liquid]{--view-image:url(assets/scenery-liquid.webp)}
+  :root[data-theme=aurora]{--view-image:url(assets/scenery-aurora.webp)}
+  :root[data-theme=frost]{--view-image:url(assets/scenery-frost.webp)}
+  :root[data-theme=modern]{--view-image:url(assets/scenery-modern.webp)}
+  @media(min-width:1400px),(min-height:1100px),(min-resolution:1.5dppx) and (min-width:700px),(min-resolution:2dppx) and (min-height:750px){
+    :root[data-theme=washi]{--view-image:url(assets/scenery-washi-hd.webp)}
+    :root[data-theme=washi][data-washi-season=spring]{--view-image:url(assets/scenery-washi-spring-hd.webp)}
+    :root[data-theme=washi][data-washi-season=summer]{--view-image:url(assets/scenery-washi-summer-hd.webp)}
+    :root[data-theme=washi][data-washi-season=winter]{--view-image:url(assets/scenery-washi-winter-hd.webp)}
+    :root[data-theme=seiran]{--view-image:url(assets/scenery-seiran-hd.webp)}
+    :root[data-theme=editorial]{--view-image:url(assets/scenery-editorial-hd.webp)}
+    :root[data-theme=liquid]{--view-image:url(assets/scenery-liquid-hd.webp)}
+    :root[data-theme=aurora]{--view-image:url(assets/scenery-aurora-hd.webp)}
+    :root[data-theme=frost]{--view-image:url(assets/scenery-frost-hd.webp)}
+    :root[data-theme=modern]{--view-image:url(assets/scenery-modern-hd.webp)}
+  }
+  :root[data-theme=washi] {--view-art:var(--view-image);--view-position:8%;--view-wash:#f7f6f136}
+  :root[data-theme=editorial] {--view-art:var(--view-image);--view-position:100%;--view-wash:#f7f6f247}
+  :root[data-theme=liquid] {--view-art:var(--view-image);--view-wash:#e8edf908}
+  :root[data-theme=frost] {--view-art:var(--view-image);--view-position:68%;--view-wash:#ece8f21a}
+  :root[data-theme=aurora] {--view-art:var(--view-image);--view-wash:#101a2d12}
+  :root[data-theme=modern] {--view-art:var(--view-image);--view-position:96%;--view-wash:#f5f8ff16}
+  :root[data-theme=seiran] {
+    --view-art:linear-gradient(#276a520b 1px,transparent 1px) 0 0/22px 22px,
+      linear-gradient(90deg,#276a520b 1px,transparent 1px) 0 0/22px 22px,var(--view-image);
+    --view-position:1%;--view-wash:#e6f0ea1a
+  }
+  :root[data-theme]:not([data-theme=aero]) body {isolation:isolate}
+  :root[data-theme]:not([data-theme=aero]) body::before {
+    content:"";position:fixed;z-index:-1;pointer-events:none;inset:0 0 -15vh;
+    background:linear-gradient(var(--view-wash),var(--view-wash)),var(--view-art) var(--view-position,50%) 50%/cover no-repeat;
+  }
+  @media (min-aspect-ratio: 6/5) {
+    :root[data-theme]:not([data-theme=aero]) body::before {
+      background:linear-gradient(var(--view-wash),var(--view-wash)),var(--view-art) center/100% 100% no-repeat;
+    }
+  }
+  @supports (animation-timeline:scroll()) {
+    @media(prefers-reduced-motion:no-preference){
+      :root[data-theme]:not([data-theme=aero]) body::before {
+        animation:scenery-scroll auto linear both;
+        animation-timeline:scroll(root block);
+      }
+    }
+  }
+  @keyframes scenery-scroll{from{transform:translateY(0)}to{transform:translateY(-15vh)}}
+}
+/* Reading pages use the same scenery without loading the interactive dashboard. */
+:root[data-theme=seiran] :is(.seo-page,.brand-page){
+ --ds-tint:#d5ebdb;--ds-bg:#f6f7f1;--ds-surface:#fffefa;--ds-soft:#e6eee2;--ds-text:#193c32;--ds-muted:#415e54;--ds-accent:#235b46;--ds-action:#235b46;--ds-line:#c7d8ce;--ds-nav:#f6f7f1ee
+}
+:root[data-theme=aero] :is(.seo-page,.brand-page){
+ --ds-tint:#bee8fa;--ds-bg:#dff5fe;--ds-surface:#fafeff;--ds-soft:#e2f3fd;--ds-text:#083650;--ds-muted:#25475f;--ds-accent:#005a89;--ds-action:#005ca3;--ds-line:#afd3e6;--ds-nav:#e6f7fff5;--ds-heading:system-ui,sans-serif;
+ --read-lake:url(assets/aero-day.webp);isolation:isolate
+}
+:root[data-theme=aero][data-aero-time=night] :is(.seo-page,.brand-page){--read-lake:url(assets/aero-night.webp)}
+@media(min-width:1500px),(min-resolution:1.5dppx) and (min-width:760px){
+ :root[data-theme=aero] :is(.seo-page,.brand-page){--read-lake:url(assets/aero-day-hd.webp)}
+ :root[data-theme=aero][data-aero-time=night] :is(.seo-page,.brand-page){--read-lake:url(assets/aero-night-hd.webp)}
+}
+@media screen and (forced-colors:none) and (not (prefers-reduced-transparency:reduce)){
+ :root[data-theme=aero] :is(.seo-page,.brand-page)::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--read-lake) 50% 61%/cover no-repeat
+ }
+}
+:is(.seo-page,.brand-page){--reading-panel:color-mix(in srgb,var(--ds-surface) 94%,transparent)}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+ :root[data-theme]:not([data-theme=aero]) body::before{display:none}
+}

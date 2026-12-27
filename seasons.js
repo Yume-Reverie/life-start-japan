@@ -54,6 +54,7 @@ const Seasons=(()=>{
     clearTimeout(timer);
     const now=new Date(),{season,light,paper,scene}=resolve(now,state);
     if(root.dataset.scene!==scene){
+      root.dataset.washiSeason=season;
       root.dataset.scene=scene;
       root.dataset.light=light;
       root.style.setProperty('--landscape','url("assets/lake-morning.svg#'+scene+'")');

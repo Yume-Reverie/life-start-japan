@@ -39,3 +39,16 @@ body.language-entry{margin:2rem auto;max-width:920px;background:#faf8f2;color:#1
 html body.seo-page .seo-header,html body.seo-page main.seo-main,html body.seo-page main.seo-main>h1{
  transition-property:background-color,color,border-color!important
 }
+html[data-theme] body.seo-page main.seo-main{
+ margin:clamp(12px,2.5vw,34px) auto!important;width:min(1000px,94%)!important;
+ background:var(--reading-panel)!important;backdrop-filter:blur(10px);color:var(--ds-text)!important;
+ border-radius:var(--ds-large,16px);border:1px solid var(--ds-line);padding:clamp(16px,3vw,38px)!important
+}
+html[data-theme] body.seo-page main.seo-main>h1{
+ color:var(--ds-text)!important;background-image:url("assets/scene-route.svg"),linear-gradient(115deg,var(--ds-soft),var(--ds-tint))!important;
+ border-radius:var(--ds-radius)!important;text-wrap:balance
+}
+html[data-theme] body.seo-page main.seo-main:has(.seo-table)>h1{
+ background-image:url("assets/scene-tools.svg"),linear-gradient(115deg,var(--ds-soft),var(--ds-tint))!important
+}
+.seo-page .seo-main p{max-width:68ch;text-wrap:pretty}

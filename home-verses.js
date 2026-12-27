@@ -99,23 +99,6 @@ const HomeVerses=(()=>{
   "road": ["en","Robert Frost","The Road Not Taken","我选了人迹更少的那条路，从此一切都不同了。","我選了人跡更少的那條路，從此一切都不同了。","私は人のあまり通らない道を選んだ。それで何もかもが変わった。","I took the one less traveled by, And that has made all the difference.","나는 사람들이 덜 다닌 길을 택했고, 그것이 모든 차이를 만들었다.","Tôi chọn con đường ít người qua, và điều ấy đã làm nên bao khác biệt.","လူသွားနည်းတဲ့ လမ်းကို ရွေးလိုက်တယ်။ အဲဒါက အရာရာကို ပြောင်းလဲစေခဲ့တယ်။"],
   "resolve": ["en","Alfred, Lord Tennyson","Ulysses","去奋斗，去探寻，去发现，永不屈服。","去奮鬥，去探尋，去發現，永不屈服。","力を尽くし、求め、見いだし、決して屈しない。","To strive, to seek, to find, and not to yield.","힘쓰고, 찾고, 발견하고, 굴하지 않으리.","Phấn đấu, tìm kiếm, khám phá và không khuất phục.","ကြိုးစားမယ်၊ ရှာဖွေမယ်၊ တွေ့ရှိမယ်၊ ဘယ်တော့မှ အရှုံးမပေးဘူး။"],
  };
- // Japan Standard Time. Each pair holds the two days in that month.
- // NAOJ: https://eco.mtk.nao.ac.jp/cgi-bin/koyomi/cande/phenomena_sy.cgi?year=2028
- const days={
-  2024:[6,20,4,19,5,20,4,19,5,20,5,21,6,22,7,22,7,22,8,23,7,22,7,21],
-  2025:[5,20,3,18,5,20,4,20,5,21,5,21,7,22,7,23,7,23,8,23,7,22,7,22],
-  2026:[5,20,4,19,5,20,5,20,5,21,6,21,7,23,7,23,7,23,8,23,7,22,7,22],
-  2027:[5,20,4,19,6,21,5,20,6,21,6,21,7,23,8,23,8,23,8,24,8,22,7,22],
-  2028:[6,20,4,19,5,20,4,19,5,20,5,21,6,22,7,22,7,22,8,23,7,22,6,21],
-  2029:[5,20,3,18,5,20,4,20,5,21,5,21,7,22,7,23,7,23,8,23,7,22,7,21],
-  2030:[5,20,4,18,5,20,5,20,5,21,5,21,7,23,7,23,7,23,8,23,7,22,7,22],
-  2031:[5,20,4,19,6,21,5,20,6,21,6,21,7,23,8,23,8,23,8,23,8,22,7,22],
-  2032:[6,20,4,19,5,20,4,19,5,20,5,21,6,22,7,22,7,22,8,23,7,22,6,21],
-  2033:[5,20,3,18,5,20,4,20,5,21,5,21,7,22,7,23,7,23,8,23,7,22,7,21],
-  2034:[5,20,4,18,5,20,5,20,5,21,5,21,7,23,7,23,7,23,8,23,7,22,7,22],
-  2035:[5,20,4,19,6,21,5,20,6,21,6,21,7,23,8,23,8,23,8,23,7,22,7,22],
-  2036:[6,20,4,19,5,20,4,19,5,20,5,21,6,22,7,22,7,22,8,23,7,22,6,21],
- };
  // Lunar New Year and Mid-Autumn, month * 100 + day. HKO calendar tables.
  // https://www.hko.gov.hk/tc/gts/time/calendar/pdf/files/2027.pdf
  const lunarDates={
@@ -154,11 +137,7 @@ const HomeVerses=(()=>{
  const translated='译|譯|訳|Translation|번역|Bản dịch|ဘာသာပြန်'.split('|');
  const original='原文|原文|原文|Original|원문|Bản gốc|မူရင်း'.split('|');
  function calendar(date){
-  const timeZone='Asia/Tokyo';
-  const parts=new Intl.DateTimeFormat('en',{timeZone,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(date);
-  const value=key=>Number(parts.find(p=>p.type===key).value);
-  const m=value('month'),d=value('day'),year=value('year'),schedule=days[year];
-  const term=schedule?schedule.findIndex((day,i)=>(i>>1)===m-1&&day===d):-1;
+  const {m,d,year,term,season}=japanSolarDate(date);
   const featured=[];
   if(m===1&&d<=3)featured.push('newYear');
   if(m===3&&d>=15&&d<=25)featured.push('graduation');
@@ -169,9 +148,7 @@ const HomeVerses=(()=>{
   if(lunar?.[0]===day)featured.push('lunarYear');
   if(lunar?.[1]===day)featured.push('moon');
   if(term>=0)featured.push('term'+term);
-  // Change seasons on 立春, 立夏, 立秋 and 立冬, including the first day.
-  const season=schedule?[2,8,14,20].filter(i=>m>1+(i>>1)||m===1+(i>>1)&&d>=schedule[i]).length-1:Math.floor(((m+9)%12)/3);
-  return {season:season<0?3:season,term,featured};
+  return {season,term,featured};
  }
  function headlineIndex(previous,roll){
   if(previous!==0&&roll<.05)return 0;

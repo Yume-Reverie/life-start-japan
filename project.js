@@ -1,9 +1,10 @@
 'use strict';
 // Project information is separate from the study guides. Optional aggregate web analytics is configured only at publication.
 const PROJECT_PAGES=[['about','关于项目','プロジェクトについて'],['schools','学校及教育机构','学校関係者の方へ'],['privacy-policy','隐私说明','プライバシーについて'],['how-to-use','功能使用说明','使い方'],['disclaimer','免责声明','免責事項'],['feedback','意见反馈','ご意見・情報提供'],['releases','版本记录','更新履歴'],['install-app','安装应用与离线','アプリ・オフライン'],['site-health','网站状态','サイト・データ状況']];
-const LSJ_VERSION='1.30.2';
+const LSJ_VERSION='1.30.3';
 const RELEASES=[
-[LSJ_VERSION,'新增生活与巡礼地图资源、更新湖畔动效、改善地区服务排版。','暮らしと聖地巡礼の地図を追加し、湖畔の動きと地域情報の表示を改善。'],
+[LSJ_VERSION,'七款主题背景与导航、防灾准备清单、阅读页和水下动效。','7種類の背景とナビ、防災チェックリスト、読み物と魚の動き。'],
+['1.30.2','新增生活与巡礼地图资源、更新湖畔动效、改善地区服务排版。','暮らしと聖地巡礼の地図を追加し、湖畔の動きと地域情報の表示を改善。'],
 ['1.30.1','水色未来湖畔新景、首页与生活导航优化、日语注音设置。','水色の未来の湖畔風景、ホームと生活ナビの改善、ふりがな設定の見直し。'],
 ['1.30.0','水色未来、姓氏名录与实用资源使用示例。','水色の未来、姓の一覧、サイトとアプリの使い方。'],
 ['1.29.2','首页「我的城市」与日常管理、实用计算对齐。更新中日英诗句 9 则。','「わたしのまち」の配置を見直し、日中英の詩句を9つ入れ替え・追加しました。'],
@@ -180,7 +181,17 @@ function renderReleaseArchive(root){
  }
  const entries=RELEASES.map(([v,z,j,year=2026],i)=>{
   const item=el('section','release-entry');item.append(el('h2','','v'+v));
-  if(v==='1.30.2'){
+  if(v==='1.30.3'){
+   const body=el('div','v26-release release-notes');
+   const note=(heading,text)=>body.append(el('h3','',v26L(heading)),el('p','',v26L(text)));
+   note('七款新背景与导航|7種類の背景とナビ|Seven new backdrops and navigation|배경 7종과 탐색 메뉴|Bảy phông nền và thanh điều hướng|နောက်ခံ ၇ မျိုးနှင့် လမ်းညွှန်',
+    '七款背景随页面缓慢移动。和纸物语的背景随头图变换春樱、夏绿、秋枫和冬雪，点头图左下角的山景按钮也可手动选季节。手机底栏与顶部导航沿用主题配色。开启系统减少动态效果后背景固定。水色未来的鱼会沿弧线转弯，尾鳍随身体摆动。|7種類の背景がスクロールに合わせてゆっくり移動します。和紙の物語では桜、青葉、紅葉、雪景色がトップ画像と連動します。画像左下の山のボタンで季節も選べます。上下のナビの色を統一し、視差効果を減らす設定では背景を固定します。水色の未来では魚が尾を振り弧を描いて泳ぎます。|Seven backgrounds move gently as you scroll. Washi follows the seasons in the banner, from cherry blossoms and green leaves to red maples and snow. Use the mountain button to choose a season. Reduced motion keeps them still. Both navigation bars follow the theme. In Frutiger Aero, fish now swim in curves with moving fins.|와시 배경은 상단 풍경과 함께 벚꽃, 녹음, 단풍, 설경으로 바뀝니다. 산 버튼으로 계절을 선택할 수 있습니다. 일곱 배경이 천천히 이동하며 동작 줄이기 설정에서는 멈춥니다. 위아래 메뉴 색을 맞추고 물빛 미래에서는 물고기가 지느러미를 움직여 곡선을 따라 헤엄칩니다.|Nền Washi đổi theo mùa cùng ảnh đầu trang, từ hoa anh đào, lá xanh đến lá đỏ và tuyết. Nhấn nút hình núi để chọn mùa. Bảy nền cuộn nhẹ và sẽ đứng yên khi bật giảm chuyển động. Hai thanh điều hướng cùng tông màu. Cá trong Frutiger Aero bơi theo đường cong và vẫy đuôi.|ဝါရှီနောက်ခံသည် ပင်မပုံနှင့်အတူ ရာသီအလိုက် ပြောင်းလဲသည်။ တောင်ပုံခလုတ်ဖြင့် ရာသီကို ရွေးနိုင်သည်။ နောက်ခံ ခုနစ်မျိုးသည် ဖြည်းညင်းစွာ ရွေ့ပြီး လှုပ်ရှားမှုလျှော့ထားပါက ရပ်နေသည်။ အပေါ်နှင့်အောက် မီနူးအရောင်ကို ညှိထားသည်။ Frutiger Aero တွင် ငါးများ အမြီးခတ်ကူးသည်။');
+   note('防灾准备清单|防災準備チェック|Preparedness checklist|재난 대비 목록|Danh sách phòng thiên tai|ဘေးကြိုတင်ပြင်ဆင်ရန် စာရင်း',
+    '首页「日本生活支援」可直接打开 16 项清单。分组检查居家储备、应急包、避难联络和住所安全。原有勾选继续保留，可按家庭人数估算一周的水和应急厕所用量。|ホームから備蓄・持ち出し袋・避難連絡・住まいの安全の16項目へ。以前のチェックを引き継ぎ、世帯人数から1週間分の水と携帯トイレの目安も確認できます。|Open the 16 checks from Home. Review supplies, your grab bag, contacts and home safety. Prior checks are kept. Select household size for a week’s water and emergency toilet estimates.|홈에서 비축품, 비상 배낭, 연락과 주거 안전 16개 항목을 확인하세요. 기존 기록은 유지되며 가구원 수로 일주일 물과 휴대용 화장실 분량을 계산합니다.|Mở 16 mục từ trang chủ để kiểm tra dự trữ, túi khẩn cấp, liên lạc và an toàn. Giữ các mục đã đánh dấu và tính lượng nước, túi vệ sinh trong tuần theo số người.|ပင်မစာမျက်နှာမှ အိမ်သုံးပစ္စည်း၊ အရေးပေါ်အိတ်၊ ဆက်သွယ်မှုနှင့် အိမ်လုံခြုံရေး ၁၆ ချက်ကို စစ်ပါ။ ယခင်မှတ်တမ်းများရှိပြီး လူဦးရေအလိုက် တစ်ပတ်စာရေနှင့် အိမ်သာအိတ်ကို ခန့်မှန်းနိုင်သည်။');
+   note('项目介绍与阅读页|プロジェクト紹介と読み物|About and reading pages|소개 및 읽기 화면|Trang giới thiệu và trang đọc|မိတ်ဆက်နှင့် ဖတ်ရှုရန် စာမျက်နှာ',
+    '「关于项目」去掉页内导航，调整标题、行宽与段间距。项目介绍、生活指南与数据、中日姓氏排名沿用你选择的主题。|プロジェクト紹介のページ内ナビを省き、行幅と段落を調整しました。紹介、生活ガイドとデータ、日中名字ランキングにも選択したテーマを適用します。|The project page has shorter lines, clearer spacing and no section menu. The introduction, guide directory and surname rankings use your chosen theme.|프로젝트 소개에서 페이지 내 메뉴를 없애고 줄 길이와 간격을 조정했습니다. 소개, 생활 안내와 데이터, 성씨 순위에 선택한 테마를 적용합니다.|Bỏ mục lục trong trang dự án và chỉnh độ dài dòng, khoảng cách. Trang giới thiệu, hướng dẫn và bảng xếp hạng họ dùng chủ đề đã chọn.|ပရောဂျက်အကြောင်းတွင် စာမျက်နှာတွင်းမီနူးကို ဖယ်ပြီး စာကြောင်းနှင့် အကွာအဝေး ညှိထားသည်။ မိတ်ဆက်၊ လမ်းညွှန်နှင့် မျိုးရိုးအမည်စာရင်းတို့တွင် ရွေးထားသော အပြင်အဆင်ကို သုံးသည်။');
+   item.append(body);
+  }else if(v==='1.30.2'){
    const body=el('div','v26-release release-notes');
    const note=(heading,text)=>body.append(el('h3','',v26L(heading)),el('p','',v26L(text)));
    note('四个生活与出行资源|暮らしとお出かけのリンク4件|Four local and travel resources|생활과 여행 자료 4개|Bốn nguồn thông tin sinh hoạt và du lịch|နေထိုင်ရေးနှင့် ခရီးသွားဝက်ဘ်ဆိုက် ၄ ခု',

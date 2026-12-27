@@ -46,6 +46,8 @@ def run(p, base):
     expect(q('html')).to_have_attribute('data-aero-motion','off')
     expect(q('.aero-scene')).to_have_count(1)
     expect(q('.aero-sail')).to_be_visible()
+    expect(q('.aero-fish')).to_have_count(4)
+    expect(q('.support-home .v161-disaster-link')).to_have_attribute('href','#my-life-safety')
     expect(q('.aero-track .aero-train')).to_be_visible()
     p.evaluate("v15State.smart.pref='東京都';v15State.smart.city='新宿区';v15State.center.homeSummary=true;v15Save()")
     p.reload()
