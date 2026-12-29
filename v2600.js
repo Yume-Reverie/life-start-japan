@@ -172,14 +172,37 @@ function v26Directory(root,area){
   count.setAttribute('role','status');
   const labels={all:v26L('全部|すべて|All|전체|Tất cả|အားလုံး')};
   for(const k of Object.keys(V26_GROUPS))labels[k]=v26Group(k);
+  const category=el('select','v26-category'),counter=el('div','v26-counter');
+  category.setAttribute('aria-label',v26L('手续分类|手続きの分類|Procedure category|절차 분류|Nhóm thủ tục|လုပ်ငန်းစဉ် အမျိုးအစား'));
+  category.onchange=()=>{v26Filters.group=category.value;draw();};
   for(const [group,label] of Object.entries(labels)){
+    category.append(new Option(group==='all'?v26L('全部分类|すべての分類|All categories|모든 분류|Tất cả danh mục|အမျိုးအစားအားလုံး'):label,group));
     const b=v15Btn(label,()=>{v26Filters.group=group;draw();});b.dataset.group=group;filters.append(b);
   }
   const body=el('div','v26-layout'),left=el('div',''),side=el('aside','');
   const local=v26AreaPicker(null,area),finder=v26Finder();
   if(area)root.append(local);else side.append(local,finder);
   if(area)side.append(finder);
-  body.classList.add('v26-directory');body.append(left,side);root.append(form,filters,body,v26Coverage());left.append(count,list);
+  // Respond to rotation without overriding panels opened or closed by the reader.
+  if(typeof ResizeObserver==='function'){
+    const wide=matchMedia('(min-width:851px)');
+    let wasWide=wide.matches;
+    const panels=new Set(side.children);
+    for(const panel of panels){
+      panel.querySelector('summary').addEventListener('click',()=>panels.delete(panel),{once:true});
+    }
+    const observer=new ResizeObserver(()=>{
+      if(!body.isConnected){observer.disconnect();return;}
+      if(wasWide===wide.matches)return;
+      wasWide=wide.matches;
+      for(const panel of panels){
+        if(panel.contains(document.activeElement))panels.delete(panel);
+        else panel.open=wasWide;
+      }
+    });
+    observer.observe(body);
+  }
+  body.classList.add('v26-directory');body.append(left,side);root.append(form,filters,body,v26Coverage());counter.append(category,count);left.append(counter,list);
   const cities=v26Regions.flatMap(region=>v26Aliases(region).map(alias=>({region,alias:alias.toLowerCase()})))
     .sort((a,b)=>b.alias.length-a.alias.length);
   const hay=new Map(V26DB.records.map(r=>[r.id,v141Norm([...r.title,r.terms,...r.materials.flat(),...r.steps,...r.audience,...r.timing,r.phrase,v26Group(r.group)].join(' '))]));
@@ -200,11 +223,18 @@ function v26Directory(root,area){
       const order=Object.keys(V26_GROUPS);
       rows.sort((a,b)=>order.indexOf(a.group)-order.indexOf(b.group));
     }
-    count.textContent=labels[v26Filters.group]+' · '+rows.length+(rows.length===V26DB.records.length?'':' / '+V26DB.records.length);
+    category.value=v26Filters.group;
+    const total=rows.length===V26DB.records.length?String(rows.length):rows.length+' / '+V26DB.records.length;
+    count.replaceChildren(el('span','',labels[v26Filters.group]+' · '),v26L('{n} 项|{n} 件|{n}|{n}건|{n} mục|{n} ခု').replace('{n}',total));
     list.classList.toggle('by-topic',grouped || v26Filters.group!=='all');
     list.replaceChildren();
     if(match)list.append(v26AreaLinks(match.region));
-    if(!rows.length)list.append(el('p','',v26L('没有匹配的手续。试试更短的关键词或重置分类。|該当なし。短い語か別の分類をお試しください。|No matches. Try a shorter term or reset the category.|일치하는 절차가 없습니다. 검색어를 줄이거나 분류를 초기화하세요.|Không có kết quả. Rút ngắn từ khóa hoặc đặt lại bộ lọc.|မတွေ့ပါ။ စာတိုဖြင့်ရှာပါ သို့မဟုတ် စစ်ထုတ်မှု ပြန်စပါ။')));
+    if(!rows.length){
+      const empty=el('div','directory-empty');
+      empty.append(el('p','muted',v26L('没有匹配的手续|該当する手続きはありません|No matching procedures|일치하는 절차가 없습니다|Không có thủ tục phù hợp|ကိုက်ညီသည့် လုပ်ငန်းစဉ် မရှိပါ')),
+        v15Btn(reset.textContent,()=>reset.click()));
+      list.append(empty);
+    }
     let lastGroup;
     for(const row of rows){
       if(grouped && lastGroup!==row.group){
@@ -226,9 +256,15 @@ function v26Plan(row){
   const section=el('section','v26-box v26-plan'),header=el('div','v26-line'),progress=el('strong','');
   progress.setAttribute('role','status');
   header.append(el('h2','',v26L('准备清单|準備リスト|Preparation checklist|준비물|Cần chuẩn bị|ပြင်ဆင်ရန်')),progress);
-  section.append(header);
+  const meter=el('progress','v26-meter');
+  meter.setAttribute('aria-hidden','true');
+  section.append(header,meter);
   const checks=[];
-  const update=()=>progress.textContent=checks.filter(c=>c.checked).length+' / '+checks.length;
+  const update=()=>{
+    meter.max=checks.length;
+    meter.value=checks.filter(c=>c.checked).length;
+    progress.textContent=meter.value+' / '+checks.length;
+  };
   const i=({zh:0,'zh-Hant':0,ja:1,en:2,ko:3,vi:4,my:5})[activeLocale()]??2;
   for(const value of row.materials[i]){
     const label=el('label',''),check=el('input');
@@ -289,7 +325,15 @@ function v26Detail(root,row){
   related.append(v15A(route,dest+' →'));
   guide.append(v15A('procedure-planner',V28.t('procedure-planner')+' →'));
   left.append(guide,sources);
-  side.append(v26Plan(row),related);
+  const plan=v26Plan(row),planHeading=plan.querySelector('h2');
+  const jump=v15Btn(planHeading.textContent+' ↓',()=>{
+    planHeading.focus({preventScroll:true});
+    plan.scrollIntoView({block:'start'});
+  });
+  planHeading.tabIndex=-1;
+  jump.classList.add('v26-jump');
+  root.querySelector('.v26-head').append(jump);
+  side.append(plan,related);
   if(['city','education','pension'].includes(row.office))side.append(v26AreaPicker(row));
   body.append(left,side);root.append(body);
 }

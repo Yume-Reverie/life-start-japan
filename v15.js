@@ -132,13 +132,57 @@ function v2330ExpiryPanel(root,today){const date=v15Panel(v15T('在留期限','�
 }
 let v2330TaskFilter='all';
 function v2330TasksPanel(root,today){const ts=v15Panel(v15T('待办与重要日期','予定・重要日','Tasks & dates'));ts.id='v1700-tasks';const form=el('form','v15-inline'),[tf,ti]=v15Field(v15T('事项','予定','Task')),[dd,dt]=v15Field(v15T('截止日（可选）','期限（任意）','Due date (optional)'),'date');ti.required=true;ti.maxLength=160;const add=el('button','primary',v15T('添加','追加','Add'));add.type='submit';form.append(tf,dd,add);form.onsubmit=e=>{e.preventDefault();if(!ti.value.trim()){ti.focus();return;}if(v15State.tasks.length>=300){$('v15-storage').textContent=LifeCenter.label('limit');return;}v15State.tasks.push({id:Date.now()+'-'+Math.random().toString(36).slice(2),title:ti.value.trim(),date:v15Date(dt.value),done:false});if(v2330TaskFilter==='done')v2330TaskFilter='active';v15Save();v15Render();};ts.append(form);const rows=[...v15State.tasks].sort((a,b)=>Number(a.done)-Number(b.done)||(a.date||'9999').localeCompare(b.date||'9999'));const filters=el('div','v2330-list-controls'),status=el('span','muted'),list=el('div','v2330-task-list');status.setAttribute('role','status');const empty=el('p','muted',v15T('没有符合条件的事项。','該当する予定はありません。','No matching tasks.'));const options=[['all',v15T('全部','すべて','All')],['active',v15T('未完成','未完了','Open')],['done',v15T('已完成','完了','Done')]];for(const [k,label] of options){const b=v15Btn(label,()=>{v2330TaskFilter=k;draw();});b.dataset.taskFilter=k;filters.append(b);}filters.append(status);
- if(rows.length)ts.append(filters,list);
- else empty.textContent=v111T('还没有待办。','まだ予定はありません。','No tasks yet.','아직 할 일이 없습니다.','Chưa có việc cần làm.','လုပ်စရာ မရှိသေးပါ။');
+ if(!rows.length)empty.textContent=v111T('还没有待办。','まだ予定はありません。','No tasks yet.','아직 할 일이 없습니다.','Chưa có việc cần làm.','လုပ်စရာ မရှိသေးပါ။');
+ else {
+  ts.append(filters,list);
+  const showAll=v15Btn(v26L('查看全部待办|すべての予定を見る|Show all tasks|모든 할 일 보기|Xem mọi việc|အားလုံးကြည့်ရန်'),()=>{
+   const first=filters.querySelector('[data-task-filter=all]');
+   first.click();first.focus();
+  });
+  empty.append(showAll);
+ }
+ empty.setAttribute('role','status');
  ts.append(empty);
  function draw(){let count=0;for(const row of list.children){row.hidden=v2330TaskFilter!=='all'&&row.dataset.taskState!==v2330TaskFilter;if(!row.hidden)count++;}for(const b of filters.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.taskFilter===v2330TaskFilter));status.textContent=rows.length?count+' / '+rows.length:'';empty.hidden=count>0;}
  for(const t of rows){const row=el('div','v15-row');row.dataset.taskState=t.done?'done':'active';const l=el('label','v15-task'),check=el('input');check.type='checkbox';check.checked=t.done;check.onchange=()=>{t.done=check.checked;v15Save();v15Render();};l.append(check,el('span',t.done?'v15-done':'',t.title));row.append(l,el('span','muted',t.date?t.date+' · '+v15DaysLabel(v15Diff(today,t.date)):''));row.append(v15Btn(LifeCenter.label('edit'),()=>LifeCenter.editTask(t)));if(t.date)row.append(v15Btn('ICS',()=>v15Download('lifestart-task.ics',icsEvent(t.date,t.title),'text/calendar;charset=utf-8')));row.append(v15Btn(v15T('删除','削除','Delete'),()=>{if(!LifeCenter.confirmDelete())return;v15State.tasks=v15State.tasks.filter(x=>x.id!==t.id);v15Save();v15Render();}));list.append(row);}draw();root.append(ts);
 }
-function v2330HoursPanel(root,today){const hs=v15Panel(v15T('兼职工时记录','勤務時間の記録','Work-hour log'),v15T('登记所有工作地点合计实际工时（扣除休息）；按日本日期拆分跨午夜班次。最近7天仅统计已登记记录，不是合法性判定。','全勤務先の実働合計（休憩除く）。日をまたぐ勤務は分割。直近7日は記録のみで適法性判定ではありません。','Log actual hours across jobs excluding breaks, splitting overnight shifts by date. Logged totals are not a legal determination.'));hs.id='v15-hours';const hf=el('form','v15-inline'),[hd,hi]=v15Field(v15T('工作日期','勤務日','Date'),'date',today),[hm,mi]=v15Field(v15T('实际分钟','実働分','Minutes'),'number');mi.min=1;mi.max=1440;mi.step=1;hi.required=true;mi.required=true;const hb=el('button','primary',v15T('登记','記録','Log'));hb.type='submit';const err=el('p','tool-note');err.setAttribute('role','status');hf.append(hd,hm,hb);hf.onsubmit=e=>{e.preventDefault();const d=v15Date(hi.value),m=Number(mi.value),sum=v15State.hours.filter(x=>x.date===d).reduce((s,x)=>s+x.minutes,0);if(!d||d>today||!Number.isInteger(m)||m<=0||sum+m>1440||v15State.hours.length>=1500){err.textContent=v15T('日期无效、单日超过24小时或达到记录上限。','日付・24時間上限・件数を確認。','Invalid date, daily limit or record limit.');return;}v15State.hours.push({date:d,minutes:m});v15Save();v15Render();};hs.append(hf,err);
+function v2330HoursPanel(root,today){const hs=v15Panel(v15T('兼职工时记录','勤務時間の記録','Work-hour log'),v15T('登记所有工作地点合计实际工时（扣除休息）；按日本日期拆分跨午夜班次。最近7天仅统计已登记记录，不是合法性判定。','全勤務先の実働合計（休憩除く）。日をまたぐ勤務は分割。直近7日は記録のみで適法性判定ではありません。','Log actual hours across jobs excluding breaks, splitting overnight shifts by date. Logged totals are not a legal determination.'));hs.id='v15-hours';const hf=el('form','v15-inline'),[hd,hi]=v15Field(v15T('工作日期','勤務日','Date'),'date',today),[hm,mi]=v15Field(v15T('实际分钟','実働分','Minutes'),'number');mi.min=1;mi.max=1440;mi.step=1;hi.required=true;mi.required=true;const hb=el('button','primary',v15T('登记','記録','Log'));hb.type='submit';
+ const note=el('p','shift-feedback');
+ note.id='shift-feedback';note.setAttribute('role','status');
+ hi.max=today;mi.inputMode='numeric';
+ for(const field of [hi,mi])field.setAttribute('aria-describedby',note.id);
+ hf.append(hd,hm,hb);
+ function validateShift(){
+  const d=v15Date(hi.value),m=mi.valueAsNumber;
+  const sum=v15State.hours.filter(x=>x.date===d).reduce((s,x)=>s+x.minutes,0);
+  const format=n=>v26L('{h} 小时 {m} 分钟|{h} 時間 {m} 分|{h} h {m} min|{h}시간 {m}분|{h} giờ {m} phút|{h} နာရီ {m} မိနစ်').replace('{h}',Math.floor(n/60)).replace('{m}',n%60);
+  let problem='',field;
+  if(!d||d>today){
+   field=hi;
+   problem=v26L('请选择今天或之前的日期。|今日以前の日付を選んでください。|Choose today or an earlier date.|오늘 또는 이전 날짜를 선택하세요.|Chọn hôm nay hoặc ngày trước đó.|ယနေ့ သို့မဟုတ် အစောပိုင်းရက်ကို ရွေးပါ။');
+  }else if(mi.validity.badInput||mi.value&&!mi.validity.valid){
+   field=mi;
+   problem=v26L('请填写 1 到 1440 之间的整数分钟。|1～1440 の整数で分数を入力してください。|Enter 1–1440 whole minutes.|1~1440 사이의 정수로 입력하세요.|Nhập số phút nguyên từ 1 đến 1440.|မိနစ် 1 မှ 1440 အထိ ကိန်းပြည့်ထည့်ပါ။');
+  }else if(sum+m>1440){
+   field=mi;
+   problem=v26L('当天已登记 {n} 分钟，合计不能超过 24 小时。|この日は {n} 分登録済みです。合計24時間を超えています。|Already logged {n} minutes. The daily total cannot exceed 24 hours.|이미 {n}분을 기록했습니다. 하루 합계는 24시간 이내입니다.|Đã ghi {n} phút. Tổng trong ngày không được quá 24 giờ.|{n} မိနစ် မှတ်ပြီးပါပြီ။ တစ်နေ့ 24 နာရီ မကျော်ရပါ။').replace('{n}',sum);
+  }else if(v15State.hours.length>=1500)problem=LifeCenter.label('limit');
+  for(const input of [hi,mi])input.setAttribute('aria-invalid',String(input===field));
+  note.classList.toggle('field-hint',!!problem);
+  note.textContent=problem||(!mi.value?'':format(m)+(sum?' · '+v26L('当天合计|日計|Day total|하루 합계|Tổng ngày|နေ့စဉ်စုစုပေါင်း')+' '+format(sum+m):''));
+  if(problem||!mi.value)return null;
+  return {date:d,minutes:m};
+ }
+ hf.oninput=validateShift;
+ hf.onsubmit=e=>{
+  e.preventDefault();
+  const entry=validateShift();
+  if(!entry){hf.querySelector('[aria-invalid=true]')?.focus();return;}
+  v15State.hours.push(entry);
+  if(!v15Save()){v15State.hours.pop();note.textContent=$('v15-storage').textContent;return;}
+  v15Render();
+ };
+ hf.insertBefore(note,hb);hs.append(hf);
  const log=el('section','desk-log'),past=el('section','desk-history');
  log.append(...hs.childNodes);
  log.querySelector('h2').textContent=v111T('登记工时','勤務を追加','Log a shift','근무 등록','Ghi ca làm','အလုပ်ချိန် မှတ်ရန်');

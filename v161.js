@@ -22,6 +22,8 @@ function v161ToolNav(){
 }
 // Replace old double row of links with a common directory. Existing hashes and tool tab handlers stay valid.
 function v161PaintTools(){
+ // The dictionary shares its host with calculators but has its own navigation.
+ if(page==='words')$('life-tools')?.querySelector('.v161-tool-nav')?.remove();
  if(page==='tools'){
   const root=$('life-tools'),tabs=$('tools-tabs');if(!root||!tabs)return;
   root.querySelector('.v161-tool-nav')?.remove();$('v141-direct-tools')?.remove();tabs.hidden=true;
@@ -48,7 +50,7 @@ function v161Connect(){
  const help=home.querySelector('.d2-help'),support=home.querySelector('.support-home');if(help&&support)support.after(help);
  const old=home.querySelector('.v141-tools-bar .ls13-hub-title a');if(old)old.href='#tools';
  // Add a direct preparedness entry to the support area, instead of another duplicate card.
- if(support){const g=support.querySelector('.support-home-grid');if(g&&!g.querySelector('.v161-disaster-link')){const a=v161DisasterLink();a.classList.add('support-card');a.append(el('span','', ' ↗'));g.append(a);}}
+ if(support){const g=support.querySelector('.support-home-grid');if(g&&!g.querySelector('.v161-disaster-link')){const a=v161DisasterLink();a.classList.add('support-card');a.append(el('span','support-arrow','→'));g.append(a);}}
  }
  if(page==='guide'||page==='planner'){
  const card=document.querySelector('[data-task="disaster"] .task-detail');if(card&&!card.querySelector('.v161-related'))card.append(v161Related([['disaster'],['support-1',supportT(3)],['support-0',supportT(2)],['support-2',supportT(4)],['weather',v161Text('实用资源与防灾 App','リソース・防災アプリ','Resources & disaster apps')]]));

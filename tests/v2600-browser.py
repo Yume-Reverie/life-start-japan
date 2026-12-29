@@ -50,14 +50,25 @@ def run(p):
     assert '横浜市' in q('.v26-results .v26-local').inner_text()
     q('.v26-bar button').click()
     assert not q('.v26-results .v26-local').count()
+    assert not q('.v26-tabs').is_visible()
+    q('.v26-category').select_option('proof')
+    p.set_viewport_size(dict(width=1280,height=840))
+    assert q('[data-group=proof]').get_attribute('aria-pressed')=='true'
+    q('[data-group=all]').click()
     q('[data-group=proof]').click()
+    p.set_viewport_size(dict(width=390,height=840))
+    assert q('.v26-category').input_value()=='proof'
+    p.wait_for_function("!document.querySelector('.v26-directory aside details[open]')")
     assert q('.v26-results>a').count()==6
     assert not q('.v26-group-title, .v26-results>a>small').count()
     q('#v26-search').fill('非課税')
     q('.v26-results>a[href="#life-db-assessment"]').click()
     q('.v26-plan').wait_for()
     assert '2025' in q('.v26-facts + h2 + p').inner_text()
+    q('.v26-jump').click()
+    assert q('.v26-plan h2').evaluate('el=>el===document.activeElement')
     q('.v26-plan input[type=checkbox]').first.check()
+    assert q('.v26-meter').evaluate('el=>el.value===1 && el.max===el.parentElement.querySelectorAll("input[type=checkbox]").length')
     assert '1 /' in q('.v26-plan [role=status]').first.inner_text()
     day=p.evaluate("v15Shift(v15Today(),8)")
     q('#v26-reminder').fill(day)
@@ -93,7 +104,8 @@ def run(p):
     go(p,'life-db')
     q('#v26-search').fill('NoSuchRecord_123')
     assert q('.v26-results>a').count()==0
-    q('.v26-bar button').click()
+    q('.v26-results .directory-empty button').click()
+    assert q('#v26-search').evaluate('el=>el===document.activeElement && !el.value')
     assert q('.v26-results>a').count()==33
     ids=p.evaluate('V26DB.records.map(r=>r.id)')
     assert p.evaluate("""()=>V26DB.records.every(r=>v26Fees[r.fee]&&v26Office[r.office]&&V26_GROUPS[r.group])""")
@@ -137,6 +149,7 @@ def run(p):
         assert q('.release-entry .lsj-languages').count()==0
         assert by_version('1.29.2').locator('.release-notes h3').count()==2
         assert by_version('1.29.1').locator('.release-notes h3').count()==3
+        assert by_version('1.32.1').locator('.release-notes h3 a').count()==7
         assert by_version('1.32.0').locator('.release-notes h3 a').count()==4
         assert by_version('1.31.0').count()==1
         assert by_version('1.31.0').locator('.release-notes h3 a').count()==5

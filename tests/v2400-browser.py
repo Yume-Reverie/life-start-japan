@@ -65,6 +65,7 @@ def exercise(page,width):
     assert ev('v15State.center.papers[0].done')
     go('hours')
     q('#v15-hours form input[type=number]').fill('90')
+    assert '1 小时 30 分钟' in q('#v15-hours .shift-feedback').inner_text()
     q('#v15-hours form button').click()
     q('#v15-hours .lc-block input[type=number]').fill('1200')
     q('#v15-hours .lc-block button').nth(1).click()
@@ -142,6 +143,26 @@ def exercise(page,width):
     assert q('.v141-resource-preview:visible a').count()==4
     page.keyboard.press('Space')
     assert q('.v141-resource-preview:visible').count()==0
+    preview.evaluate('e=>scrollBy(0,e.getBoundingClientRect().bottom-innerHeight+105)')
+    preview.press('Enter')
+    opened=q('.v141-resource-preview:visible a')
+    assert opened.last.evaluate('e=>e.getBoundingClientRect().bottom<=innerHeight-(parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom)||0)+1')
+    assert preview.bounding_box()['y']>=0
+    assert opened.first.bounding_box()['y']<opened.last.bounding_box()['y']
+    panel=q('.v141-resource-preview:visible')
+    assert panel.evaluate("e=>e.parentElement.matches('.v141-core-card') && e.offsetWidth<=e.parentElement.offsetWidth")
+    if width==1440:
+        assert panel.evaluate("e=>getComputedStyle(e).position==='absolute'")
+        q('.v141-hub h2').click()
+        assert not opened.count()
+        preview.click()
+    else:
+        assert panel.evaluate("e=>getComputedStyle(e).position==='static'")
+    q('.front-toggle').nth(1).click()
+    assert preview.get_attribute('aria-expanded')=='false'
+    opened.first.press('Escape')
+    assert not opened.count()
+    assert q('.front-toggle').nth(1).evaluate('n=>document.activeElement===n')
     more=q('.front-other summary')
     assert more.locator('.category-count').inner_text()=='15'
     more.press('Enter')

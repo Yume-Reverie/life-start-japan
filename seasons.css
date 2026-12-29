@@ -521,7 +521,13 @@ body[data-page=smart-life] #main #v15-page>.v18-schedule{
   font:700 1rem/1.55 var(--ds-font)!important;margin:1.05em 0 .25em!important;color:var(--ds-text)!important
 }
 #main #project-page .release-notes>h3:first-child{margin-top:0!important}
-#main #project-page .release-notes>p{font-size:.95rem;overflow-wrap:anywhere}
+#main #project-page .release-notes>p{font-size:1rem;line-height:1.75;max-width:65ch;text-wrap:pretty;overflow-wrap:anywhere}
+#main #project-page .release-notes>h3>a.v15-link{
+ display:inline-flex;align-items:center;min-height:44px;max-width:100%;
+ padding:4px 0!important;border:0!important;border-radius:0;background:none!important;box-shadow:none!important;
+ color:var(--ds-action)!important;line-height:1.5;font-weight:700;text-wrap:balance
+}
+#main #project-page .release-notes>h3>a.v15-link:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.24em}
 
 /* Compact, full-row destinations. The label stays one text flow with ruby on. */
 #main #v15-page .desk-directory{

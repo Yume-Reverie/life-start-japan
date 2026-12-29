@@ -337,7 +337,8 @@ body:is([data-page=tools],[data-page=extra-tools]) #main{--jr-ink:#235554;--jr-a
 #main #life-tools #tools-content .tool-results{border:0!important;background:var(--folio-ink)!important;border-radius:var(--ui-radius);gap:0}
 #main #life-tools #tools-content .tool-results .tool-stat{border:none;background:none!important;padding:16px}
 #main #life-tools #tools-content .tool-results .tool-stat :is(small,strong,rt){color:#fffdf7!important}
-#main #life-tools #tools-content .tool-results .tool-stat:last-child strong{color:#ffda9d!important}
+#main #life-tools #tools-content .tool-results:not(:has(.tool-total)) .tool-stat:last-child strong,
+#main #life-tools #tools-content .tool-results .tool-total strong{color:#ffda9d!important}
 #main #life-tools #tools-content .han-root{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:12px;margin:0;padding:0}
 #main #tools-content .han-root :is(.han-output,.han-extra-status,.han-v14-results,p):empty{display:none}
 #main #tools-content .han-dataset-note{order:2;font-size:.82rem;padding:0;margin:0;color:var(--ds-muted);background:none!important;border:none!important;line-height:1.65}

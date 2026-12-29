@@ -79,7 +79,10 @@ function renderUserGuide(content){
  select.add(new Option(all,''));
  const reset=el('button','secondary',L('重置','リセット','Reset','초기화','Đặt lại','ပြန်စရန်'));
  reset.type='button';count.setAttribute('role','status');
- controls.append(input,select,reset);guide.append(controls,count);
+ const clearEmpty=v15Btn(reset.textContent,()=>reset.click());
+ const empty=el('div','directory-empty');
+ empty.hidden=true;empty.append(clearEmpty);
+ controls.append(input,select,reset);guide.append(controls,count,empty);
  const sections=[],normalize=s=>s.normalize('NFKC').toLowerCase();
  for(const [key,{group,topics}] of HELP261.entries()){
   const title=read(group),section=el('section','usage-section'),rows=[];
@@ -111,6 +114,7 @@ function renderUserGuide(content){
    }
    section.hidden=!visible;n+=visible;
   }
+  empty.hidden=!!n;
   count.textContent=n?L('使用主题','トピック','Topics','주제','Chủ đề','အကြောင်းအရာ')+' · '+n:L('没有匹配项，请重置分类或缩短关键词。','分類を戻すか、短い語をお試しください。','No matches. Reset the filters or shorten your search.','검색어를 줄이거나 초기화하세요.','Không có kết quả. Hãy đặt lại bộ lọc.','မတွေ့ပါ။ အုပ်စု ပြန်ရွေးပါ။');
  }
  input.oninput=select.onchange=filter;

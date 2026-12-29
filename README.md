@@ -2,7 +2,7 @@
 
 ![LifeStart Japan — 日本生活スタートナビ](assets/github-cover.png)
 
-**v1.32.0 · Discovery Lab with twelve interactive science and math lessons**
+**v1.32.1 · Procedure search, calculator results and resource maps**
 
 [项目介绍](https://lifestartjapan.com/about/zh-CN.html) · [プロジェクトについて](https://lifestartjapan.com/about/ja.html) · [About LifeStart Japan](https://lifestartjapan.com/about/en.html) · [7 languages](https://lifestartjapan.com/about/)
 

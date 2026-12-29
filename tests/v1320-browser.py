@@ -13,6 +13,8 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 root = Path(__file__).resolve().parents[1]
+# Allow parallel startup requests for the site scripts on Windows.
+ThreadingHTTPServer.request_queue_size = 128
 server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=str(root)))
 Thread(target=server.serve_forever, daemon=True).start()
 base = f'http://127.0.0.1:{server.server_port}/?lang=zh-CN#'
@@ -29,12 +31,12 @@ try:
         p.goto(base+'home')
         q('#ds-theme-select').wait_for()
         p.wait_for_function('typeof DiscoveryLab !== "undefined" && !!document.querySelector("#portal-nav [data-destination=discovery-lab]")')
-        expect(q('#home-links .resource-map')).to_have_count(2)
+        expect(q('#home-links .resource-map')).to_have_count(0)
         p.evaluate("location.hash = 'guide'")
         q('#career-entry-slot .v141-hub').wait_for(state='attached')
         expect(q('#career-entry-slot .resource-map')).to_have_count(0)
         p.evaluate("location.hash = 'home'")
-        expect(q('#home-links .resource-map:visible')).to_have_count(2)
+        expect(q('#home-links .v141-hub')).to_be_visible()
         q('#portal-nav a[href="#discovery-lab"]').click()
         expect(q('.lab-link:visible')).to_have_count(12)
         q('.lab-filters button').nth(2).click()
@@ -82,8 +84,17 @@ try:
         expect(q('#ls13-directory .resource-map')).to_have_count(0)
         maps = q('.ls13-res-grid .resource-visit')
         expect(maps).to_have_count(12)
-        for i, url in enumerate(['https://seikatsu-map.pages.dev/', 'https://www.seichi-map.com/']):
+        for i, url in enumerate(['https://seikatsu-map.pages.dev/', 'https://www.seichi-map.com/',
+                                 'https://tenbou.nies.go.jp/arcgis/monitor/?field=8&map_mode=monitoring_map']):
             expect(maps.nth(i)).to_have_attribute('href', url)
+        q('.directory-shortcuts [data-group=housing]').click()
+        expect(maps.nth(1)).to_have_attribute('href','https://tenbou.nies.go.jp/arcgis/monitor/?field=8&map_mode=monitoring_map')
+        q('.ls13-type').select_option('app')
+        q('.ls13-search').fill('not-a-real-service-888')
+        q('.directory-empty button').click()
+        expect(q('.ls13-search')).to_be_focused()
+        expect(q('.ls13-type')).to_have_value('all')
+        expect(maps).to_have_count(12)
         q('.ls13-search').fill('圣地巡礼地图')
         expect(q(".ls13-res-grid .ls13-card").first).to_contain_text("SeichiMap")
         visit = q('.ls13-res-grid .resource-visit').first
@@ -94,8 +105,83 @@ try:
         for term in ['东京噪音地图', '大阪噪音地图']:
             q('.ls13-search').fill(term)
             expect(visit).to_have_attribute('href', 'https://tenbou.nies.go.jp/arcgis/monitor/?field=8&map_mode=monitoring_map')
+        p.goto(base+'life-db')
+        q('#v26-search').wait_for()
+        for width in (1366, 320, 768):
+            p.set_viewport_size({'width': width, 'height': 850})
+            p.wait_for_function("""() => {
+                const nav = document.querySelector('.section-index .v1700-subnav');
+                const tab = nav?.querySelector('a[aria-current]')?.getBoundingClientRect();
+                const box = nav?.getBoundingClientRect();
+                return tab && tab.width > 0 && tab.left >= box.left - 2 && tab.right <= box.right + 2;
+            }""", timeout=4500)
+        p.set_viewport_size({'width': 390, 'height': 850})
+        for route, field, amount, total in [
+            ('tools-budget', 'support', '100000', '25,500'),
+            ('tools-rent', 'deposit', '1.5', '186,250')
+        ]:
+            p.goto(base+route)
+            rent = q('input[data-amount=rent]')
+            rent.fill('74500')
+            second = q(f'input[data-amount={field}]')
+            second.fill(amount)
+            result = q('.tool-results .tool-total:first-child strong')
+            expect(result).to_contain_text(total)
+            reset = q('.money-reset')
+            reset.click()
+            expect(rent).to_have_value('0')
+            expect(reset).to_have_text('撤销清空')
+            reset.click()
+            expect(result).to_contain_text(total)
+            expect(second).to_have_value(amount)
+            reset.click()
+            rent.fill('1000')
+            expect(reset).to_have_text('清空本工具输入')
+            expect(result).to_contain_text('1,000')
+        p.goto(base+'tools-budget')
+        hours = q('input[data-amount=hours]')
+        hours.fill('8.2')
+        expect(q('#tool-error-hours')).to_contain_text('8.25')
+        q('.money-reset').click()
+        expect(q('#tool-error-hours')).to_be_hidden()
+        q('.money-reset').click()
+        expect(hours).to_have_attribute('aria-invalid','true')
+        expect(q('#tool-error-hours')).to_be_visible()
+        hours.fill('8.25')
+        expect(q('#tool-error-hours')).to_be_hidden()
+        p.goto(base+'tools-work')
+        q('.duration-hour').first.fill('4')
+        q('.duration-minute').nth(3).fill('70')
+        expect(q('.shift-error')).to_have_count(1)
+        expect(q('.work-table tbody tr').first).to_contain_text('4h')
+        q('.duration-minute').nth(3).fill('30')
+        expect(q('.shift-error')).to_have_count(0)
+        q('.duration-hour').nth(1).fill('21')
+        expect(q('.shift-error')).to_contain_text('超过 24')
+        q('.duration-hour').nth(1).fill('2')
+        expect(q('.tool-results')).to_contain_text('6h 30m')
+        p.goto(base+'tools-deadline')
+        expect(q('.tool-results')).to_be_hidden()
+        q('.deadline-fields input[type=date]').fill('2030-06-20')
+        expect(q('.tool-total')).to_contain_text('2030-05-21')
+        q('input[data-amount=lead]').fill('-1')
+        expect(q('.tool-results')).to_be_hidden()
+        expect(q('#tool-error-lead')).to_be_visible()
+        p.goto(base+'words')
+        expect(q('#life-tools .v161-tool-nav')).to_have_count(0)
+        q('.word-search').fill('NoSuchWord_9876')
+        q('.word-grid .directory-empty button').click()
+        expect(q('.word-search')).to_be_focused()
+        expect(q('.word-card')).to_have_count(12)
+        p.goto(base+'my-life-tasks')
+        q('#v1700-tasks form input').first.fill('看房')
+        q('#v1700-tasks form button').click()
+        q('[data-task-filter=done]').click()
+        q('#v1700-tasks p[role=status] button').click()
+        expect(q('[data-task-filter=all]')).to_be_focused()
+        expect(q('.v2330-task-list')).to_contain_text('看房')
         assert not errors, errors
-        print('Discovery Lab: 12 interactive lessons, themes, quizzes and local progress passed')
+        print('Discovery Lab, maps, navigation, calculator undo, dictionary and task filters passed')
         b.close()
 finally:
     server.shutdown()

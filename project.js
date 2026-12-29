@@ -1,9 +1,10 @@
 'use strict';
 // Project information is separate from the study guides. Optional aggregate web analytics is configured only at publication.
 const PROJECT_PAGES=[['about','关于项目','プロジェクトについて'],['schools','学校及教育机构','学校関係者の方へ'],['privacy-policy','隐私说明','プライバシーについて'],['how-to-use','功能使用说明','使い方'],['disclaimer','免责声明','免責事項'],['feedback','意见反馈','ご意見・情報提供'],['releases','版本记录','更新履歴'],['install-app','安装应用与离线','アプリ・オフライン'],['site-health','网站状态','サイト・データ状況']];
-const LSJ_VERSION='1.32.0';
+const LSJ_VERSION='1.32.1';
 const RELEASES=[
-[LSJ_VERSION,'探索课堂新增 12 个互动模型、三语讲解与随堂小测。','まなびラボに12の体験型モデルと3言語の解説、確認クイズを追加。'],
+[LSJ_VERSION,'三张地图移入实用资源，手机查手续更快，生活费和租房计算可撤销清空。','3つの地図をまとめ、スマホの手続き検索と計算ツールを改善しました。'],
+['1.32.0','探索课堂新增 12 个互动模型、三语讲解与随堂小测。','まなびラボに12の体験型モデルと3言語の解説、確認クイズを追加。'],
 ['1.31.0','新增中日英数理学习，可查元素周期表，按学段检索化学辞典、数学公式和学科术语，并用化学式计算摩尔质量。','日中英の数学・理科に周期表、化学辞典、化学計算、数学の公式、教科の用語を追加。'],
 ['1.30.3','七款主题背景与导航、防灾准备清单、阅读页和水下动效。','7種類の背景とナビ、防災チェックリスト、読み物と魚の動き。'],
 ['1.30.2','新增生活与巡礼地图资源、更新湖畔动效、改善地区服务排版。','暮らしと聖地巡礼の地図を追加し、湖畔の動きと地域情報の表示を改善。'],
@@ -183,7 +184,29 @@ function renderReleaseArchive(root){
  }
  const entries=RELEASES.map(([v,z,j,year=2026],i)=>{
   const item=el('section','release-entry');item.append(el('h2','','v'+v));
-  if(v==='1.32.0'){
+  if(v==='1.32.1'){
+   const body=el('div','v26-release release-notes');
+   for(const [route,heading,change] of [
+    ['home','首页预览网站|ホームでサイトを確認|Preview sites on the home page|홈에서 사이트 미리보기|Xem trước trên trang chủ|ပင်မစာမျက်နှာတွင် ကြည့်ရန်',
+     '点分类旁的箭头，四个网站就列在该分类下方。电脑上点空白处或按 Esc 收起，手机上再点一次箭头即可。|分類の横の矢印を押すと、すぐ下にサイトが4件並びます。パソコンでは枠の外をクリックするか Esc キーで、スマホではもう一度矢印を押して閉じます。|Use the arrow beside a category to see four sites directly below it. Click outside or press Esc on desktop. On mobile, tap the arrow again to close.|분류 옆 화살표를 누르면 바로 아래에 사이트 4개가 표시됩니다. PC에서는 바깥을 클릭하거나 Esc를 누르고, 휴대폰에서는 화살표를 다시 눌러 닫으세요.|Nhấn mũi tên bên cạnh danh mục để xem bốn trang web ngay bên dưới. Trên máy tính, nhấp ra ngoài hoặc nhấn Esc để đóng. Trên điện thoại, chạm lại vào mũi tên.|အမျိုးအစားဘေးရှိ မြှားကို နှိပ်ပါက အောက်တွင် ဝဘ်ဆိုက် လေးခု ပေါ်လာပါမည်။ ကွန်ပျူတာတွင် အပြင်ဘက်ကို နှိပ်ပါ သို့မဟုတ် Esc နှိပ်ပါ။ ဖုန်းတွင် မြှားကို ထပ်နှိပ်၍ ပိတ်ပါ။'],
+    ['apps','三张地图放在一起|地図を一覧の先頭に|Three maps in one place|지도 세 개를 한곳에|Ba bản đồ ở đầu danh sách|မြေပုံသုံးခုကို တစ်နေရာတည်းမှာ',
+     '首页撤下了两张地图横幅。打开「全部资源」，前三项依次是东京生活便利地图、圣地巡礼地图和道路交通噪声地图。搜索时仍优先显示最相关的结果。|ホームの地図バナーを外しました。サイト・アプリの一覧は生活利便性マップ、聖地マップ、自動車交通騒音マップの順に始まります。検索時は関連度順です。|The home banners moved into Resources. The list starts with the Tokyo neighborhood map, SeichiMap and the road traffic noise map. Searches still rank matches by relevance.|홈 배너를 없애고 전체 자료 목록 맨 위에 도쿄 생활 편의 지도, 성지순례 지도, 도로 교통 소음 지도를 모았습니다. 검색하면 관련도순으로 표시됩니다.|Ba bản đồ tiện ích Tokyo, địa điểm trong phim và tiếng ồn giao thông nằm đầu danh sách tài nguyên. Tìm kiếm vẫn ưu tiên kết quả liên quan.|ရင်းမြစ်စာရင်းထိပ်တွင် တိုကျိုနေထိုင်မှု၊ ရုပ်ရှင်ရိုက်ကွင်းနှင့် လမ်းဆူညံသံမြေပုံများ ရှိသည်။ ရှာလျှင် ဆက်စပ်မှုအလိုက် ပြသည်။'],
+    ['life-db','手机查手续|スマホで手続きを探す|Finding procedures on a phone|휴대폰으로 절차 찾기|Tra thủ tục trên điện thoại|ဖုန်းဖြင့် လုပ်ငန်းစဉ်ရှာရန်',
+     '手机上把多行分类收成一个选择框，第一屏能看到更多手续。打开详情，点右上角「准备清单」就能直接勾选材料、查看进度。|スマホでは分類を一つの選択欄にまとめました。詳細画面の右上から準備リストに移り、書類をチェックして進み具合を確認できます。|One category picker leaves more room for results. On a guide, jump to the checklist at the top right and track the documents you have ready.|분류를 한 칸에 모아 검색 결과가 더 많이 보입니다. 상세 화면 오른쪽 위에서 준비물로 이동해 서류 준비 상황을 확인하세요.|Bộ chọn danh mục gọn hơn để hiển thị thêm kết quả. Từ góc trên bên phải, mở danh sách giấy tờ và đánh dấu từng mục đã chuẩn bị.|အမျိုးအစားကို တစ်နေရာတည်းတွင် ရွေးနိုင်သည်။ အသေးစိတ်စာမျက်နှာ ညာဘက်အပေါ်မှ ပြင်ဆင်ရန်စာရင်းသို့ သွားပြီး ပြင်ဆင်ပြီးသည့် စာရွက်စာတမ်းများကို အမှန်ခြစ်နိုင်သည်။'],
+    ['tools-budget','先看每月能剩多少|毎月の収支を先に確認|Monthly balance first|월 잔액 먼저 보기|Xem ngay số dư hằng tháng|လစဉ်လက်ကျန်ကို အရင်ကြည့်ရန်',
+     '生活费计算器先显示月均结余，再列出收入和支出。手机上金额靠右对齐，方便逐项核对。|生活費の計算結果は月平均収支を先頭に、次に収入と支出を表示。スマホでは金額を右揃えにしました。|The living costs calculator shows your monthly balance before income and expenses. On phones the amounts line up on the right.|생활비 계산 결과에 월평균 잔액을 먼저 표시하고 수입과 지출을 보여 줍니다. 휴대폰에서는 금액을 오른쪽에 맞췄습니다.|Máy tính sinh hoạt phí hiển thị số dư trước thu nhập và chi phí. Trên điện thoại các số tiền được căn phải.|နေထိုင်စရိတ်တွက်ရာတွင် လစဉ်လက်ကျန်ကို ဝင်ငွေနှင့် အသုံးစရိတ်မတိုင်မီ ပြသည်။ ဖုန်းတွင် ငွေပမာဏများကို ညာဘက်ညှိထားသည်။'],
+    ['tools-rent','分清入住总价和月租|初期費用と月額を区別|Move-in costs and monthly rent|초기 비용과 월세 구분|Phân biệt chi phí ban đầu và tiền thuê|ကနဦးစရိတ်နှင့် လစဉ်အိမ်ငှားခ',
+     '租房计算器突出初期费用合计，月租另列。两款计算器误点清空后，重新输入或离开页面前都可以撤销。|賃貸の初期費用合計を強調し、月額と区別しました。どちらの計算でも、次の入力や画面移動の前ならクリアを取り消せます。|The rental calculator highlights the upfront total separately from monthly rent. In both calculators you can undo a reset until you edit a field or leave the page.|초기 비용 합계를 월세와 구분해 강조했습니다. 두 계산기 모두 다시 입력하거나 페이지를 떠나기 전까지 초기화를 취소할 수 있습니다.|Tổng chi phí ban đầu được làm nổi bật, tách khỏi tiền thuê hằng tháng. Cả hai máy tính cho phép hoàn tác đặt lại trước khi nhập tiếp hoặc rời trang.|ကနဦးကုန်ကျငွေနှင့် လစဉ်ငှားခကို သီးခြားပြသည်။ တွက်စက်နှစ်ခုလုံးတွင် နောက်တစ်ကြိမ် မဖြည့်မီ သို့မဟုတ် စာမျက်နှာမှ မထွက်မီ ရှင်းလိုက်သည့်အချက်များကို ပြန်ယူနိုင်သည်။'],
+    ['tools-work','工时填错，直接改那一天|勤務時間の入力ミスをその場で修正|Correct hours one day at a time|잘못 입력한 날만 수정|Sửa giờ làm theo ngày|မှားသည့်ရက်ကို ပြင်ရန်',
+     '例如把分钟填成 70，工时表会在当天提示，其他日期的小计仍然可见。在「我的生活」登记 95 分钟时，保存前就能看到是 1 小时 35 分钟。|例えば分に70と入力すると、その日の行に案内が出ます。他の日の合計は残ります。マイ生活で95分と入力すると、登録前に1時間35分と確認できます。|Enter 70 minutes and the table flags that day while keeping the other daily totals visible. In My Life, 95 minutes appears as 1 h 35 min before saving.|70분을 입력하면 해당 날짜에만 안내가 표시되고 다른 날의 합계는 유지됩니다. 내 생활에서 95분을 입력하면 저장 전에 1시간 35분으로 확인할 수 있습니다.|Nếu nhập 70 vào ô phút, bảng chỉ cảnh báo ở ngày đó và vẫn hiện tổng các ngày khác. Trong phần cá nhân, 95 phút được hiển thị là 1 giờ 35 phút trước khi lưu.|မိနစ် 70 ထည့်ပါက ထိုနေ့ကို သတိပေးပြီး အခြားနေ့များ၏ စုစုပေါင်းကို ဆက်ပြသည်။ 95 မိနစ်ကို မသိမ်းမီ 1 နာရီ 35 မိနစ်ဟု မြင်ရသည်။'],
+    ['words','筛选后没有结果时|該当する項目がないとき|When filters hide all results|검색 결과가 없을 때|Khi không có kết quả|ရှာမတွေ့သည့်အခါ',
+     '生活词典、实用资源和生活数据库都能在空结果处直接重置筛选。待办列表也能一键回到全部事项。|生活辞典、サイト・アプリ、生活データベースでは該当なしの画面から絞り込みを解除できます。予定も全件表示に戻せます。|Clear filters directly from an empty dictionary, resource or procedure search. An empty task view also links back to all tasks.|생활 사전, 자료, 생활 데이터베이스에서 결과가 없으면 바로 필터를 초기화할 수 있습니다. 할 일도 전체 목록으로 돌아갈 수 있습니다.|Khi không có kết quả trong từ điển, tài nguyên hay cơ sở dữ liệu đời sống, bạn có thể xóa bộ lọc ngay. Danh sách việc làm cũng có nút xem tất cả.|အဘိဓာန်၊ ရင်းမြစ်နှင့် လုပ်ငန်းစဉ်များတွင် ရလဒ်မရှိပါက စစ်ထုတ်မှုကို တိုက်ရိုက်ရှင်းနိုင်သည်။ လုပ်စရာအားလုံးကိုလည်း ပြန်ကြည့်နိုင်သည်။']
+   ]){
+    const h=el('h3');h.append(v15A(route,v26L(heading)+' →'));
+    body.append(h,el('p','',v26L(change)));
+   }
+   item.append(body);
+  }else if(v==='1.32.0'){
    const body=el('div','v26-release release-notes');
    for(const [id,description] of [
     ['discovery-lab','从主菜单进入，按数学、物理、化学或天文与地球筛选 12 个实验。手机端从顶部菜单打开。|メインメニューから数学・物理・化学・天文と地球の12のモデルを選べます。スマホでは上部のメニューから開きます。|Choose among 12 math, physics, chemistry and space models in the main menu. On phones open the top menu.|상단 메뉴에서 수학, 물리, 화학, 천문과 지구의 모형 12개를 선택하세요.|Chọn 12 mô hình toán, vật lý, hóa học và thiên văn trong trình đơn trên cùng.|အပေါ်မီနူးမှ ဘာသာရပ်လေးမျိုး၏ ပုံစံ ၁၂ ခုကို ရွေးပါ။'],
@@ -193,7 +216,7 @@ function renderReleaseArchive(root){
     const title=el('h3');title.append(v15A(id,DiscoveryLab.label(id)+' →'));body.append(title,el('p','',v26L(description)));
    }
    const maps=el('h3');maps.append(v15A('apps',ls13T('title')+' →'));
-   body.append(maps,el('p','',v26L('首页可直达东京生活便利地图和 SeichiMap。「住房」新增道路交通噪声地图。资源卡片可直接进入网站，或展开使用指南。|ホームから生活利便性マップと SeichiMap を開けます。住まいの情報に自動車交通騒音マップを追加。各カードからサイトと利用ガイドを開けます。|Open the Tokyo neighborhood map and SeichiMap from Home. Find the road noise map under Housing. Visit a website or expand its guide from each resource card.|홈에서 도쿄 생활 편의 지도와 SeichiMap을 열 수 있습니다. 주거에 도로 소음 지도를 추가했습니다. 각 자료에서 사이트와 이용 안내를 확인하세요.|Mở bản đồ tiện ích Tokyo và SeichiMap từ trang chủ. Mục nhà ở có bản đồ tiếng ồn giao thông. Mỗi thẻ có liên kết và hướng dẫn.|ပင်မစာမျက်နှာမှ တိုကျိုမြေပုံနှင့် SeichiMap ကို ဖွင့်နိုင်သည်။ အိမ်ရာကဏ္ဍတွင် လမ်းဆူညံသံမြေပုံ ထည့်ထားသည်။ ကတ်မှ ဝက်ဘ်ဆိုက်နှင့် လမ်းညွှန်ကို ဖွင့်နိုင်သည်။')));
+   body.append(maps,el('p','',v26L('在实用资源中查看东京生活便利地图、SeichiMap 和道路交通噪声地图。每张卡片都可直接进入网站或展开使用指南。|サイト・アプリで生活利便性マップ、SeichiMap、自動車交通騒音マップを紹介。各カードからサイトと利用ガイドを開けます。|Find the Tokyo neighborhood map, SeichiMap and the road traffic noise map in Resources. Each entry links to the site and its guide.|자료에서 도쿄 생활 편의 지도, SeichiMap, 도로 소음 지도를 찾을 수 있습니다. 각 카드에서 사이트와 이용 안내를 확인하세요.|Tìm bản đồ tiện ích Tokyo, SeichiMap và bản đồ tiếng ồn giao thông trong mục tài nguyên. Mỗi thẻ có liên kết và hướng dẫn.|ရင်းမြစ်များတွင် တိုကျိုမြေပုံ၊ SeichiMap နှင့် လမ်းဆူညံသံမြေပုံ ရှိသည်။ ကတ်မှ ဝက်ဘ်ဆိုက်နှင့် လမ်းညွှန်ကို ဖွင့်နိုင်သည်။')));
    item.append(body);
   }else if(v==='1.31.0'){
    const body=el('div','v26-release release-notes');
@@ -456,11 +479,11 @@ function renderProject(){
  const info=PROJECT_PAGES.find(x=>x[0]===page);if(!info)return;
  const root=$('project-page');const heading=el('div','project-heading');heading.append(el('p','project-status',releaseCopy()[2]),el('h1','',loc(info[1],info[2])));root.replaceChildren(heading);const content=el('div','project-body');root.append(content);
  if(page==='how-to-use'){
-  heading.append(el('p','project-intro',v1400L('subtitle')+' · '+v1401L('privacy')));
   heading.append(el('p','project-intro',v111T('按功能查找说明，展开查看操作步骤和实例。','項目を開いて手順を確認し、各機能へ移動できます。','Find a topic, expand the steps and open the feature.','주제를 펼쳐 사용법을 확인하고 기능으로 이동하세요.','Mở chủ đề để xem hướng dẫn rồi tới chức năng.','အကြောင်းအရာဖွင့်၍ သုံးနည်းကြည့်ပြီး လုပ်ဆောင်ချက်ဖွင့်ပါ။')));
   renderUserGuide(content);
  }
- if(['about','schools','how-to-use'].includes(page))root.insertBefore(languageCoverage(),content);
+ if(['about','schools'].includes(page))root.insertBefore(languageCoverage(),content);
+ if(page==='how-to-use')root.append(languageCoverage());
  const copy=PROJECT_COPY[page];if(B42_PROJECT[activeLocale()]?.[page]){const v=B42_PROJECT[activeLocale()][page];heading.append(el('p','project-intro',v.intro));for(const [title,text] of v.sections){const sec=el('section','project-section');sec.append(el('h2','',title),...projectParagraphs(text));content.append(sec);}}else if(copy&&extraIndex()>=0&&POLICY_ROWS[page]){content.append(el('p','',POLICY_ROWS[page][0][extraIndex()]));}else if(copy){heading.append(el('p','project-intro',loc(...copy.intro)));for(const [z,j,cz,cj] of copy.sections){const s=el('section','project-section');s.append(el('h2','',loc(z,j)),...projectParagraphs(loc(cz,cj)));content.append(s);}}
  if(page==='about'){
   const philosophy=content.querySelectorAll('.project-section')[1];

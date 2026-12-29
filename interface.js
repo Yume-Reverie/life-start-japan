@@ -76,15 +76,33 @@ const SiteUI=(()=>{
       if(['life-events','my-life-finance','my-life-learning','classical-poetry'].includes(key))a.classList.add('section-break');
     }
     nav.addEventListener('keydown',arrows);
+    // Edge fades indicate hidden links without covering the current or focused tab.
+    function scrollEdges(){
+      const left=nav.scrollLeft;
+      nav.classList.toggle('more-before',left>2);
+      nav.classList.toggle('more-after',nav.scrollWidth-nav.clientWidth-left>2);
+    }
+    nav.addEventListener('scroll',scrollEdges,{passive:true});
     box.append(titleLine,nav,more);$('main').prepend(box);
     if(activeLocale()==='zh-Hant')translateTraditionalDOM(box);
-    requestAnimationFrame(()=>{
-      const a=nav.querySelector('[aria-current]');
-      if(!a||!nav.isConnected)return;
-      const rect=a.getBoundingClientRect(),bounds=nav.getBoundingClientRect();
-      if(nav.scrollWidth>nav.clientWidth)nav.scrollLeft+=rect.left-bounds.left-(bounds.width-rect.width)/2;
-      if(nav.scrollHeight>nav.clientHeight)nav.scrollTop+=Math.max(0,rect.bottom-bounds.bottom+4);
-    });
+    function revealTab(){
+      if(!nav.isConnected){observer?.disconnect();return;}
+      const a=nav.querySelector('a:focus')||nav.querySelector('[aria-current]');
+      if(a){
+        const rect=a.getBoundingClientRect(),bounds=nav.getBoundingClientRect();
+        if(nav.scrollWidth>nav.clientWidth && (rect.left<bounds.left+4||rect.right>bounds.right-4)){
+          nav.scrollTo({left:nav.scrollLeft+rect.left-bounds.left-16,behavior:'instant'});
+        }
+        if(nav.scrollHeight>nav.clientHeight){
+          const shift=Math.min(0,rect.top-bounds.top-4)||Math.max(0,rect.bottom-bounds.bottom+4);
+          if(shift)nav.scrollTop+=shift;
+        }
+      }
+      scrollEdges();
+    }
+    const observer=typeof ResizeObserver==='function'?new ResizeObserver(revealTab):null;
+    observer?.observe(nav);
+    requestAnimationFrame(revealTab);
   }
   // Only group destination links. Keep their original click handlers and ruby runs intact.
   function jumpList(group,fallback='guides'){

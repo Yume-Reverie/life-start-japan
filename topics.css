@@ -552,5 +552,8 @@ body[data-page=knowledge] #main #v15-page>a.v15-link:has(+h1){justify-self:start
  #main #v15-page .v2300-count{margin:4px 0}
  #main #ls13-directory .ls13-filters .ls13-search{font-size:1rem!important;padding-inline:8px!important}
  #main #ls13-directory .ls13-directory-body>.muted{font-size:.85rem}
- #main #ls13-directory .ls13-filters .ls13-type{flex:0 0 5.6em}
+ #main #ls13-directory .ls13-filters .ls13-type{flex:0 0 min(7em,40%);min-width:0;max-width:40%}
+ #main #ls13-directory .directory-shortcuts{gap:4px}
+ #main #ls13-directory .directory-shortcuts button{padding-inline:4px!important;min-width:44px;min-height:44px}
+ #main #ls13-directory .ls13-filters{padding:0!important;background:none!important;gap:8px}
 }

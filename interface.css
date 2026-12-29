@@ -89,6 +89,16 @@ body :is(a,button,summary,input,textarea,select,[tabindex="0"]):focus-visible{
   #main .section-index .v1700-tab{max-width:calc(100% - 4px);white-space:normal;gap:6px;padding-inline:10px;font-size:.87rem}
   #main .section-index{border-bottom:var(--ui-border);padding-bottom:4px}
 }
+@media screen and (max-width:1039px) and (forced-colors:none){
+ #main .section-index .v1700-subnav{
+  scroll-padding-inline:16px;
+  mask-image:linear-gradient(to right,transparent,#000 var(--nav-start,0px),#000 calc(100% - var(--nav-end,0px)),transparent)
+ }
+ #main .section-index .v1700-tab{max-width:calc(100% - 32px)}
+ #main .section-index .v1700-subnav.more-before{--nav-start:16px}
+ #main .section-index .v1700-subnav.more-after{--nav-end:16px}
+ #main .section-index .v1700-subnav:focus-within{mask:none}
+}
 @media screen and (min-width:1040px){
   #main:has(> .section-index){display:grid;grid-template-columns:clamp(196px,16vw,236px) minmax(0,1fr);column-gap:clamp(16px,1.7vw,28px);align-items:start}
   #main:has(> .section-index)>:not(.section-index){grid-column:2;min-width:0;max-width:100%}
@@ -788,7 +798,7 @@ body header .brand small{letter-spacing:.065em}
  #main #life-tools>.v1900-related{border-top:1px solid var(--ds-line);padding-top:16px;margin-top:24px}
  #main #life-tools #tools-intro{max-width:65ch;font-size:.9rem;line-height:1.6}
  #main #life-tools #tools-content .tool-fields{border:0!important;box-shadow:none!important;padding:0!important;background:transparent!important;gap:16px}
- #main #life-tools #tools-content .tool-note{line-height:1.7;max-width:76ch;text-wrap:pretty;padding-inline:0}
+ #main #life-tools #tools-content .tool-note{line-height:1.7;max-width:65ch;text-wrap:pretty;padding-inline:0}
  #main #life-tools #tools-content .ls163-tool-head+.tool-note{margin-block:4px 16px;padding-block:0}
 
  #main #life-tools #tools-content .tool-results{border:0!important;gap:0;align-items:stretch}
@@ -803,4 +813,176 @@ body header .brand small{letter-spacing:.065em}
   #main #life-tools #tools-content .tool-fields{gap:12px}
   #main #life-tools #tools-content .tool-fields>.tool-field:last-child:nth-child(odd){grid-column:1/-1}
  }
+}
+
+/* Inner pages: keep the main result distinct from its breakdown. */
+#main #life-tools #tools-content .tool-results:has(.tool-total){
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));padding:0 8px;
+ font-variant-numeric:tabular-nums
+}
+#main #life-tools #tools-content .tool-results .tool-total strong{font-size:clamp(1.5rem,2.1vw,2rem);line-height:1.2}
+#main #life-tools #tools-content .tool-results .tool-total small{font-weight:650}
+#main #life-tools #tools-content .tool-fields .tool-field{display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+#main #life-tools #tools-content .tool-fields .tool-input-wrap{width:100%;margin:0}
+#main #life-tools #tools-content .tool-note{max-width:65ch;text-wrap:pretty}
+#main #life-tools #tools-content .tool-fields+.tool-results:not(:has(.tool-stat)){display:block;color:#fff;padding:16px}
+#main #life-tools #tools-content .money-reset{display:block;margin-top:16px;min-height:44px}
+@media(max-width:850px){
+ #main #life-tools #tools-content .tool-results:has(.tool-total){grid-template-columns:minmax(0,1fr);padding:4px 16px 12px}
+ #main #life-tools #tools-content .tool-results:has(.tool-total) .tool-stat{
+  display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;
+  gap:4px 12px;padding:4px 0;line-height:1.5
+ }
+ #main #life-tools #tools-content .tool-results:has(.tool-total) .tool-stat strong{margin:0 0 0 auto;font-size:1rem}
+ #main #life-tools #tools-content .tool-results:has(.tool-total) .tool-total{
+  border-bottom:1px solid #ffffff52;padding:12px 0;margin:0 0 8px
+ }
+ #main #life-tools #tools-content .tool-results:has(.tool-total) .tool-total strong{font-size:1.55rem}
+}
+#main #v1700-tasks p[role=status]{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;line-height:1.6}
+#main #v1700-tasks p[role=status][hidden]{display:none}
+#main #v1700-tasks p[role=status] button{min-height:44px}
+#main #tools-content .word-grid>.directory-empty{grid-column:1/-1}
+#main #tools-content .word-card h4[lang=ja]{line-height:1.55;text-wrap:balance;overflow-wrap:anywhere}
+#main #tools-content .word-card h4:has(rt){line-height:2}
+#main #tools-content .word-card details p{line-height:1.8;font-size:1rem;max-width:65ch;text-wrap:pretty}
+#main #tools-content .word-card summary{min-height:44px;display:flex;align-items:center}
+#main .workspace #task-list .guide-section p:has(rt){line-height:2.1}
+#main .workspace #task-list .guide-section :is(h3,p){text-wrap:pretty}
+
+/* Use one section gap. The preview follows its trigger in the tab order. */
+body[data-page=home] #main #home-links{gap:clamp(16px,1.5vw,24px)}
+#main #home-links .v141-hub{row-gap:0}
+#main #ds-quick-slot .ds-section-title,
+#main #home-links .v141-hub .ls13-hub-title,
+#main #home-links :is(.d2-quick,.d2-featured) .d2-section-head{
+ margin:0 0 8px;align-items:center;min-height:44px;padding-inline:0
+}
+#main #home-links :is(.ls13-hub-title,.d2-section-head) h2{margin-block:0;line-height:1.35}
+#main #home-links .v141-hub .v141-core-grid{gap:8px 12px}
+#main #home-links .v141-hub .front-toggle{scroll-margin-block:12px 88px}
+#main #home-links .v141-hub .v141-core-card:has([aria-expanded=true]){
+ --preview-edge:color-mix(in srgb,var(--tone) 38%,var(--ds-line));
+ border-color:var(--preview-edge)!important;background:var(--ds-surface)!important
+}
+#main #home-links .v141-hub .v141-core-card .front-toggle[aria-expanded=true]{
+ background:transparent!important;border-color:transparent!important;color:var(--tone)!important
+}
+#main #home-links .v141-hub .v141-resource-preview:not([hidden]){
+ display:grid;grid-template-columns:minmax(0,1fr);scroll-margin-block:4.5rem 8px;
+ padding:4px 6px 6px;box-sizing:border-box;
+ background:linear-gradient(var(--ds-line),var(--ds-line)) center top / calc(100% - 28px) 1px no-repeat
+}
+#main #home-links .v141-hub .v141-preview-link{
+ min-height:44px;padding:8px 10px;color:var(--ds-text)!important;border:0;
+ font-size:.9rem!important;font-weight:500;line-height:1.5;min-width:0;
+ border-radius:calc(var(--ds-radius) * .65);box-sizing:border-box;text-decoration:none
+}
+#main #home-links .v141-hub .v141-preview-link:after{
+ color:var(--ds-muted);font-size:1rem;flex:none
+}
+#main #home-links .v141-hub .v141-preview-link:is(:hover,:focus-visible){
+ background:var(--ds-soft);color:var(--tone)!important;outline-offset:-2px!important
+}
+#main #home-links .v141-hub .v141-preview-link:is(:hover,:focus-visible):after{color:currentColor}
+@media(min-width:601px){
+ #main #home-links .v141-hub:has(.front-toggle[aria-expanded=true]){position:relative;z-index:2;overflow:visible}
+ /* Join the trigger and the floating list even in themes with glass tiles. */
+ @layer appearance {
+  #main #home-links .v141-hub .v141-core-card:has([aria-expanded=true]){
+   z-index:4;overflow:visible;border-radius:var(--ds-radius) var(--ds-radius) 0 0!important;
+   background:var(--ds-surface)!important;box-shadow:none!important;
+   border-color:var(--preview-edge)!important;border-bottom-color:transparent!important
+  }
+ }
+ #main #home-links .v141-hub .v141-resource-preview:not([hidden]){
+  position:absolute;inset:100% -1px auto;grid-column:auto;
+  background-color:var(--ds-surface);border:1px solid var(--preview-edge);border-top:0;
+  border-radius:0 0 var(--ds-radius) var(--ds-radius);box-shadow:0 9px 14px -6px #11293430
+ }
+}
+#main #home-links .support-home-grid>a{
+ display:flex;flex-flow:row nowrap;gap:8px;min-height:56px;align-items:center;justify-content:space-between;
+ text-align:start;line-height:1.5;padding:12px;min-width:0;overflow-wrap:anywhere
+}
+#main #home-links .support-home-grid>a strong{font-size:inherit;font-weight:650}
+#main #home-links .v141-core-card .front-toggle{border-start-end-radius:var(--ds-radius)!important;border-end-end-radius:var(--ds-radius)!important}
+#main #home-links .support-home-grid .muted:empty{display:none}
+#main #home-links .support-home-grid .support-arrow{position:static;color:var(--ds-action);flex:none;margin-inline-start:auto}
+#main #home-links .support-home-grid>a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
+@media(max-width:600px){
+ #main #home-links .v141-hub .v141-core-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+ #main #home-links .support-home-grid{gap:8px}
+ #main #home-links .support-home-grid>a{font-size:.9375rem;min-height:56px!important;padding:8px!important}
+}
+#main #project-page .usage-topic summary{gap:12px}
+#main #project-page .usage-topic summary:after{
+ content:'';width:8px;height:8px;flex:none;margin-inline:4px;border:solid var(--ds-muted);
+ border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translate(-2px,-2px)
+}
+#main #project-page .usage-topic[open] summary:after{transform:rotate(225deg)}
+#main #project-page .usage-steps :is(ol,p),#main #project-page .project-section .project-paragraph{
+ max-width:65ch;font-size:1rem;line-height:1.75;text-wrap:pretty
+}
+#main #project-page .usage-steps :is(ol,p):has(rt){line-height:2.15}
+#main #project-page .usage-section h2{margin-bottom:8px;text-wrap:balance}
+#main #project-page .usage-guide .directory-empty{justify-content:flex-start;padding:4px 0}
+@media(max-width:620px){
+ #main #project-page .usage-topic summary{min-height:48px;padding-block:12px}
+ #main #project-page .usage-steps{padding:12px 12px 4px}
+}
+
+/* Keep correction hints next to their input. Never draw a result before it exists. */
+#main #life-tools #tools-content .tool-results:empty,
+#main #life-tools #tools-content .field-hint:empty,
+#main #life-tools #tools-content>.tool-note:empty,
+#main #v15-page .shift-feedback:empty{display:none!important}
+#main #life-tools #tools-content .tool-fields .tool-field:has(.field-hint){
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto auto;align-items:end;gap:0
+}
+#main #life-tools #tools-content .tool-fields .tool-field .tool-input-wrap{margin-top:6px}
+#main #life-tools #tools-content .tool-fields:has(.field-hint:not(:empty)){align-items:start}
+#main #life-tools #tools-content .field-hint,#main #v15-page .shift-feedback,
+#main #life-tools #tools-content .work-table .shift-error td{
+ display:block;font:600 .9rem/1.55 var(--ds-font);margin:4px 0 0;
+ color:var(--ds-action);overflow-wrap:anywhere;text-align:start
+}
+#main #life-tools #tools-content .tool-input-wrap:has([aria-invalid=true]){
+ border-color:var(--ds-action)!important;box-shadow:inset 0 0 0 1px var(--ds-action)
+}
+#main #life-tools #tools-content .work-table .shift-error td{
+ display:table-cell;padding:8px 12px;background:var(--ds-soft);white-space:normal
+}
+#main #life-tools #tools-content .work-table .shift-invalid th{
+ color:var(--ds-action);box-shadow:inset 3px 0 var(--ds-action)
+}
+#main #life-tools #tools-content .work-table .duration-input{gap:0;align-items:center}
+#main #life-tools #tools-content .work-table .duration-input input{
+ background:transparent!important;box-shadow:none!important;border:0!important;
+ padding-inline:1px!important;border-radius:4px!important;font-variant-numeric:tabular-nums
+}
+#main #life-tools #tools-content .work-table .duration-input input:focus{
+ outline:2px solid var(--ink-mix)!important;outline-offset:-2px
+}
+#main #life-tools #tools-content .work-table .duration-input input[aria-invalid=true]{
+ color:var(--ds-action)!important;text-decoration:underline wavy;text-underline-offset:4px
+}
+#main #life-tools #tools-content>.tool-note{
+ margin:8px 0 16px!important;padding:0!important;font-size:.9375rem;line-height:1.65
+}
+#main #life-tools #tools-content>.guide-link{display:flex;align-items:center;width:fit-content;min-height:44px;max-width:100%;overflow-wrap:anywhere}
+#main #life-tools #tools-content .deadline-fields{align-items:end}
+#main #life-tools #tools-content .deadline-fields select{width:100%;max-width:100%;text-align:start}
+#main #v15-page .desk-log .shift-feedback{font-variant-numeric:tabular-nums;margin:0;align-self:center;max-width:28rem}
+#main #v15-page .desk-log .shift-feedback:not(.field-hint){color:var(--ink-mix);font-size:1rem}
+#main #v15-page .desk-log .v15-field input[aria-invalid=true]{border-color:var(--ds-action)!important}
+@media(max-width:700px){
+ #main #life-tools #tools-content .deadline-fields>.tool-field:first-child{grid-column:1/-1}
+ #main #life-tools #tools-content .deadline-fields>.tool-field:last-child:nth-child(odd){grid-column:auto}
+ #main #life-tools #tools-content .deadline-fields>.tool-field :is(input,select){min-width:0}
+ #main #life-tools #tools-content .work-table thead th{overflow-wrap:anywhere;white-space:normal;padding:8px 2px}
+ #main #life-tools #tools-content .work-table td{padding-inline:2px}
+}
+@media(max-width:380px){
+ #main #life-tools #tools-content .deadline-fields{grid-template-columns:1fr}
 }

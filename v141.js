@@ -14,7 +14,17 @@ function v141DirectTool(id,label){const a=el('a','v141-tool-link',label||ls13T(i
 function v141ToolsBar(){const s=el('section','v141-tools-bar');const h=el('div','ls13-hub-title');h.append(el('h2','',ls13Label('生活小工具','生活便利ツール','Everyday tools')),ls13RouteLink('extra-tools',ls13Label('全部工具','すべてのツール','All tools')+' →'));const g=el('div','v141-tool-links');for(const [id] of V141_TOOLS)g.append(v141DirectTool(id));g.append(ls13ToolLink('han',ls13Label('汉字古今中外','漢字音比較','Han readings')),ls13ToolLink('name',ls13Label('中文姓名读音','中国語氏名の読み方','Name readings')),ls13ToolLink('work',ls13Label('兼职工时','バイト時間','Work hours')),ls13RouteLink('support-1',ls13T('emergency')));s.append(h,g);return s;}
 const V141_CORE=['visa','work','housing','study','bank','medical','transport','shopping','ai','online-tools','academic','language'];
 // A category is a direct destination. Its adjacent button previews four sites in place.
+// Dismiss a floating preview on outside interaction. On phones the list is
+// in normal flow, so closing on pointerdown would move the next tap target.
+function dismissFrontPreview(event){
+ const panel=document.getElementById('home-links')?.querySelector('.v141-resource-preview:not([hidden])');
+ if(panel&&!panel.parentElement.contains(event.target)&&getComputedStyle(panel).position==='absolute'){
+  panel.parentElement.querySelector('.front-toggle').click();
+ }
+}
 function v141DirectoryOverview(){
+ document.addEventListener('pointerdown',dismissFrontPreview,true);
+ document.addEventListener('focusin',dismissFrontPreview);
  const hub=el('section','ls13-home-hub v141-hub');
  const head=el('div','ls13-hub-title');
  head.append(el('h2','',ls13T('title')),ls13RouteLink('apps',ls13T('all')+' →'));
@@ -23,6 +33,7 @@ function v141DirectoryOverview(){
  const moreLabel=v172L(['其他分类','その他の分類','Other categories','기타 분류','Danh mục khác','အခြားအမျိုးအစားများ']);
  const counts=new Map();
  for(const row of rows)counts.set(row.cat,(counts.get(row.cat)||0)+1);
+ let activePreview=null;
  const symbols={visa:'card',work:'work',housing:'home',study:'study',bank:'wallet',medical:'health',
   transport:'train',shopping:'bag',ai:'spark','online-tools':'screen',academic:'book',language:'support'};
  for(const id of V141_CORE){
@@ -36,15 +47,35 @@ function v141DirectoryOverview(){
   const links=el('div','v141-resource-preview');
   links.id='front-links-'+id;links.hidden=true;
   toggle.setAttribute('aria-controls',links.id);toggle.setAttribute('aria-expanded','false');
-  toggle.onclick=()=>{
-   links.hidden=!links.hidden;
-   toggle.setAttribute('aria-expanded',String(!links.hidden));
+  links.setAttribute('role','group');
+  links.setAttribute('aria-label',name);
+  const close=()=>{
+   links.hidden=true;
+   toggle.setAttribute('aria-expanded','false');
+   activePreview=null;
   };
+  toggle.onclick=()=>{
+   if(!links.hidden)return close();
+   if(activePreview)activePreview();
+   links.hidden=false;
+   toggle.setAttribute('aria-expanded','true');
+   activePreview=close;
+   toggle.focus({preventScroll:true});
+   // Reveal the links above the mobile dock, keeping their trigger in view.
+   links.scrollIntoView({block:'nearest',behavior:'instant'});
+  };
+  const escape=e=>{
+   if(e.key!=='Escape'||links.hidden)return;
+   e.stopPropagation();
+   close();
+   toggle.focus();
+  };
+  card.addEventListener('keydown',escape);
   for(const row of rows.filter(r=>r.cat===id).slice(0,4)){
    const a=link(row.url,row.name,'v141-preview-link');
    a.title=ls13Desc(row);links.append(a);
   }
-  card.append(title,toggle,links,V27.icon(symbols[id]));grid.append(card);
+  card.append(title,toggle,V27.icon(symbols[id]),links);grid.append(card);
  }
  const more=el('details','front-other'),tiles=el('div','v141-other-grid');
  const groups=LS13_GROUPS.filter(g=>!V141_CORE.includes(g[0]));
@@ -61,9 +92,7 @@ function v141DirectoryOverview(){
  sync();more.addEventListener('toggle',sync);
  summary.append(document.createTextNode(moreLabel),el('span','category-count',String(groups.length)),action);
  more.append(summary,tiles);
- hub.append(head);
- if(page==='home')hub.append(resourceMapLinks(rows));
- hub.append(grid,more);return hub;
+ hub.append(head,grid,more);return hub;
 }
 ls13Hub=v141DirectoryOverview;
 const v141OldTabs=ls13ToolTab;ls13ToolTab=function(){v141OldTabs();const tabs=$('tools-tabs');if(!tabs||tabs.hidden)return;let bar=$('v141-direct-tools');if(bar)bar.remove();bar=el('div','v141-tool-links');bar.id='v141-direct-tools';for(const [id] of V141_TOOLS)bar.append(v141DirectTool(id));bar.append(ls13RouteLink('support-1',ls13T('emergency')));tabs.after(bar);};
