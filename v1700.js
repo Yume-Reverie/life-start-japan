@@ -69,6 +69,7 @@ function v2320PersonalTarget(id){return ({'v1700-tasks':'my-life-tasks','v15-exp
 const V1700_LANG=[['language-learning','overview','words'],['words','words','words'],['phrases','phrases','phrases']];
 const V1700_CATS={procedures:['lost','renew','leave'],housing:['deposit','move'],money:['bank','pension','tax'],work:['jobless','wages','quit','child'],health:['sick','disaster','scam'],region:['garbage','move']};
 function v1700Group(){
+ if(DiscoveryLab.routes.includes(page))return 'discovery-lab';
  if(page==='surname-rankings'||Science.routes.includes(page))return 'language-learning';
  if(page.endsWith('-tools'))return 'tools';
  if(page==='life-db'||V1900_ROUTES.some(([id])=>id===page))return 'life-journey';if(V1700_P.some(r=>r[0]===page))return 'my-life';if(V1700_LANG.some(r=>r[0]===page))return 'language-learning';if(V1700_J.some(r=>r[0]===page)||page.startsWith('career-')||page==='housing-guide'||page==='family-school'||page.startsWith('support-'))return 'life-journey';return page;}
@@ -80,7 +81,7 @@ function journeyIcon(route,fallback){
  glyph.setAttribute('aria-hidden','true');glyph.append(V27.icon(key));return glyph;
 }
 function v1700NavLink(r,k,i,cls,active){const a=el('a',cls);a.href='#'+r;a.dataset.destination=r;const label=v1700Label(k);a.setAttribute('aria-label',label);a.append(cls==='portal-link'?lsIcon(i,'nav-icon'):cls==='dock-link'?d2Icon(i):journeyIcon(r,i));if(cls==='portal-link')a.append(el('span','nav-label-full',label),el('span','nav-label-short',label));else a.append(el('span','',label));if(active)a.setAttribute('aria-current','page');return a;}
-function v1700Nav(){const items=[['home','home','home'],['life-journey','journey','planner'],['my-life','personal','home'],['tools','tools','tools'],['language-learning','language','words'],['apps','resources','apps']],g=v1700Group();$('portal-nav').replaceChildren(...items.map(([r,k,i])=>v1700NavLink(r,k,i,'portal-link',g===r)));$('mobile-dock').replaceChildren(...[...items.slice(0,4),['favorites','favorites','favorites']].map(([r,k,i])=>v1700NavLink(r,k,i,'dock-link',r==='favorites'?page===r:r===g&&page!=='favorites')));document.querySelector('header .languages .v15-header-link')?.remove();}
+function v1700Nav(){const items=[['home','home','home'],['life-journey','journey','planner'],['my-life','personal','home'],['tools','tools','tools'],['language-learning','language','words'],['discovery-lab','lab','lab'],['apps','resources','apps']],g=v1700Group();$('portal-nav').replaceChildren(...items.map(([r,k,i])=>v1700NavLink(r,k,i,'portal-link',g===r)));$('mobile-dock').replaceChildren(...[...items.slice(0,4),['favorites','favorites','favorites']].map(([r,k,i])=>v1700NavLink(r,k,i,'dock-link',r==='favorites'?page===r:r===g&&page!=='favorites')));document.querySelector('header .languages .v15-header-link')?.remove();}
 function v1700Card(r,k,desc,ico,cls=''){const a=el('a','v1700-card '+cls);a.href='#'+r;const c=el('div','v1700-copy');c.append(el('h2','',v1700Label(k)));if(desc)c.append(el('p','',v1700L(desc)));a.append(journeyIcon(r,ico),c,el('span','v1700-arrow','→'));return a;}
 // v1.17.1: compact home information columns, independent of the inner hubs.
 const V1701_LABELS={
@@ -122,12 +123,12 @@ function v1700Home(){const root=$('v1400-home'),hero=document.querySelector('.he
  document.querySelectorAll('#home-links .v15-hub,#home-links .v17-home,#home-links .v172-problems,#home-links .v18-unified').forEach(n=>n.remove());if(activeLocale()==='zh-Hant'){translateTraditionalDOM(hero);translateTraditionalDOM(root);}}
 v1401Home=v1700Home;
 function v1700Hub(root,lang){
- const h=el('div','v1700-head');if(!lang)h.append(el('span','v1700-kicker',v111T('生活阶段','暮らしの段階','Life stages','생활 단계','Giai đoạn sống','နေထိုင်မှုအဆင့်များ')));
+ const h=el('div','v1700-head');
  h.append(el('h1','',v1700L(lang?'language':'title')));
  if(!lang){
    const entry=Arrival.link('timeline',Arrival.t('entry'));
    entry.replaceChildren(V27.icon('plane'),el('span','',Arrival.t('entry')),el('span','','→'));
-   h.append(el('p','muted',v1700L('desc')),entry);
+   h.append(entry);
  }
  root.append(h);
  const grid=el('nav','v1700-hub '+(lang?'v1701-language-hub':'v1701-journey-hub'));

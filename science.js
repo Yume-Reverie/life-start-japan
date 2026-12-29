@@ -318,7 +318,8 @@ const Science=(()=>{
      const a=v15A(r,t(r));if(page===r)a.setAttribute('aria-current','page');tabs.append(a);
    }
    const status=el('div','s-status');status.setAttribute('role','status');
-   panel.append(el('h1','',t('title')),tabs,status);root.append(panel);
+   const title=el('div','lab-science');title.append(el('h1','',t('title')),v15A('discovery-lab',DiscoveryLab.label('discovery-lab')+' →'));
+   panel.append(title,tabs,status);root.append(panel);
    if(page===routes[0])periodic(panel);
    else if(page===routes[2])calculator(panel);
    else dictionary(panel);

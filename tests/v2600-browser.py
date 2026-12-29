@@ -41,6 +41,8 @@ def run(p):
     q('.v26-gateway a').first.click()
     q('#v26-search').wait_for()
     assert q('.v26-results>a').count()==33
+    assert q('.v26-group-title').count()==q('.v26-tabs button').count()-1
+    assert not q('.v26-results>a>small').count()
     q('#v26-search').fill('新宿区 国保')
     assert q('.v26-results .v26-local a[href^="https://www.city.shinjuku.lg.jp/"]').count()==3
     assert 0<q('.v26-results>a').count()<33
@@ -50,6 +52,7 @@ def run(p):
     assert not q('.v26-results .v26-local').count()
     q('[data-group=proof]').click()
     assert q('.v26-results>a').count()==6
+    assert not q('.v26-group-title, .v26-results>a>small').count()
     q('#v26-search').fill('非課税')
     q('.v26-results>a[href="#life-db-assessment"]').click()
     q('.v26-plan').wait_for()
@@ -134,6 +137,7 @@ def run(p):
         assert q('.release-entry .lsj-languages').count()==0
         assert by_version('1.29.2').locator('.release-notes h3').count()==2
         assert by_version('1.29.1').locator('.release-notes h3').count()==3
+        assert by_version('1.32.0').locator('.release-notes h3 a').count()==4
         assert by_version('1.31.0').count()==1
         assert by_version('1.31.0').locator('.release-notes h3 a').count()==5
         assert by_version('1.30.3').locator('.release-notes h3').count()==3

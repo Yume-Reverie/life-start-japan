@@ -525,7 +525,7 @@ body header .brand small{letter-spacing:.065em}
   }
   :root[data-theme] body header .languages #v1401-global-search{min-width:44px!important}
   :root[data-theme] body header #portal-nav{
-    display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));
+    display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));
     align-items:stretch;width:100%;gap:3px!important
   }
   :root[data-theme] body header #portal-nav a{
@@ -755,3 +755,52 @@ body header .brand small{letter-spacing:.065em}
 #v15-page .kit-summary progress::-webkit-progress-bar{background:var(--ds-soft)}
 #v15-page .kit-summary progress::-webkit-progress-value{background:var(--ds-accent);border-radius:8px}
 #v15-page .kit-summary progress::-moz-progress-bar{background:var(--ds-accent)}
+
+/* Interior reading hierarchy. Preserve theme surfaces on the containing page. */
+@media screen{
+ #main .section-index .v1700-tab:not([aria-current]):not(:hover),.section-sheet .v1700-tab:not([aria-current]){font-weight:500}
+ #main .section-index .v1700-tab[aria-current],.section-sheet .v1700-tab[aria-current]{font-weight:750}
+ #main #v15-page .v1700-hub{gap:0 clamp(16px,2vw,32px)}
+ #main #v15-page .v1700-hub>a.v1700-card{
+  border:0!important;border-bottom:1px solid var(--ds-line)!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;padding-inline:4px;gap:12px
+ }
+ #main #v15-page .v1700-hub>a.v1700-card:is(:hover,:focus-visible){background:var(--ds-soft)!important}
+ #main .v1700-hub .v1700-arrow{color:var(--ds-muted);font-size:1.125rem}
+ #main #v15-page .v1700-hub+.v1900-related{margin-top:24px}
+ #main #v15-page :is(.v1400-note,.arrival-order p,.v1400-task-main small,.v27-privacy){line-height:1.65}
+ #main .workspace #task-list .task-detail .guide-grid{gap:16px 24px}
+ #main .workspace #task-list .guide-grid>.guide-section:not(.caution){
+  border:0!important;box-shadow:none!important;background:transparent!important;padding:0!important
+ }
+ #main .workspace #task-list .guide-section h3{font-size:.95rem;line-height:1.5;margin:0 0 4px}
+ #main .workspace #task-list .guide-section p{max-width:65ch;line-height:1.8;margin-block:0}
+ #main .workspace #task-list .task-detail .guide-section.caution{padding:12px 16px}
+ #main .workspace #task-list .task-detail{padding-block:12px}
+ #main #v15-page #v2330-overview .v15-metric span{font-size:.9rem;font-weight:500;color:var(--ds-muted)}
+ #main #v15-page #v2330-overview .v15-metric strong{font-size:clamp(1.125rem,1.55vw,1.5rem);line-height:1.35;margin-top:4px}
+ #main #v15-page #v2330-overview>.v15-panel,#main #v15-page>#v1700-tasks.v15-panel{
+  background:transparent!important;box-shadow:none!important;border:0!important;
+  border-top:1px solid var(--ds-line)!important;border-radius:0!important;padding:20px 0 4px!important
+ }
+ #main #v15-page #v1700-tasks .v2330-list-controls{margin-top:16px}
+ #main #v15-page #v1700-tasks form.v15-inline{background:none;border:0;padding:0}
+ #main #life-tools>.v1900-related{border-top:1px solid var(--ds-line);padding-top:16px;margin-top:24px}
+ #main #life-tools #tools-intro{max-width:65ch;font-size:.9rem;line-height:1.6}
+ #main #life-tools #tools-content .tool-fields{border:0!important;box-shadow:none!important;padding:0!important;background:transparent!important;gap:16px}
+ #main #life-tools #tools-content .tool-note{line-height:1.7;max-width:76ch;text-wrap:pretty;padding-inline:0}
+ #main #life-tools #tools-content .ls163-tool-head+.tool-note{margin-block:4px 16px;padding-block:0}
+
+ #main #life-tools #tools-content .tool-results{border:0!important;gap:0;align-items:stretch}
+ #main #life-tools #tools-content .tool-stat{box-shadow:none;border:0;background:none;display:grid;align-content:center;gap:4px}
+ #main #life-tools #tools-content .tool-stat small{font-size:.9rem;font-weight:500;color:var(--ds-muted)}
+ #main #life-tools #tools-content .tool-stat strong{color:var(--ds-text);font-size:1.125rem;line-height:1.35}
+ #main #life-tools #tools-content .tool-total strong{font-size:clamp(1.4rem,2vw,1.875rem);color:var(--ds-accent)}
+ #main #life-tools #tools-content .tool-total small{font-weight:700;color:var(--ds-text)}
+ @media(max-width:640px){
+  #main #v15-page .v1700-hub{column-gap:12px}
+  #main #v15-page .v1700-hub>a.v1700-card{gap:8px;padding-inline:0}
+  #main #life-tools #tools-content .tool-fields{gap:12px}
+  #main #life-tools #tools-content .tool-fields>.tool-field:last-child:nth-child(odd){grid-column:1/-1}
+ }
+}

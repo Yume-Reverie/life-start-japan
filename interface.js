@@ -39,7 +39,7 @@ const SiteUI=(()=>{
       const link=a.cloneNode(true);
       if(a.classList.contains('portal-link')){
         link.className='v1700-tab';
-        link.replaceChildren(d2Icon(a.dataset.destination==='language-learning'?'words':a.dataset.destination==='life-journey'?'planner':a.dataset.destination),el('span','',a.getAttribute('aria-label')));
+        link.replaceChildren(a.dataset.destination==='discovery-lab'?lsIcon('lab','d2-icon'):d2Icon(a.dataset.destination==='language-learning'?'words':a.dataset.destination==='life-journey'?'planner':a.dataset.destination),el('span','',a.getAttribute('aria-label')));
       }
       link.addEventListener('click',()=>d.close());list.append(link);
     }

@@ -29,7 +29,8 @@ try:
                 assert page.locator('.v1700-core > *').count()==3
                 assert page.locator('#site-search-form').count()==1 and not page.locator('#site-search').is_visible()
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(width,theme)
-                assert page.locator('#portal-nav .portal-link').count()==6
+                assert page.locator('#portal-nav .portal-link').count()==7
+                assert page.locator('#portal-nav a[href="#discovery-lab"]').count()==1
                 assert page.locator('#mobile-dock a').count()==5
                 if width==390:
                     links=page.locator('#v1400-home .v1701-info-link')

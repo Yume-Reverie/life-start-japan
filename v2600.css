@@ -69,7 +69,7 @@
  #main .v26 .v26-directory>aside{display:grid;order:-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
  #main .v26 .v26-directory>aside:has(>.v26-finder[open],>.v26-picker[open]){grid-template-columns:minmax(0,1fr)}
  #main .v26 .v26-directory details.v26-box{margin:0;padding:3px 10px}
- #main .v26 .v26-directory .v26-info{grid-column:1/-1}
+ #main .v26 .v26-info{margin-top:24px}
  #main .v26 .v26-box:not([open])>summary{border:0}
  #main .v26 .v26-directory details summary{font-size:.92rem}
  #main .v26 .v26-tabs{margin:10px 0;gap:5px}
@@ -143,3 +143,20 @@ html[lang=my] #main #v15-page .v26 p{line-break:auto;word-break:break-all}
  #main .usage-section h2{grid-column:1/-1}}
 #main .usage-guide [hidden]{display:none!important}
 .lsj-locale-list span{display:inline-block;white-space:nowrap}
+
+/* One heading per category when browsing. Search keeps individual context and rank. */
+#main .v26 .v26-results.by-topic{padding:0;border:0;background:none;box-shadow:none}
+#main .v26 .v26-results.by-topic>a{grid-template-columns:minmax(0,1fr) 1.25em;gap:4px 12px;padding:12px 8px}
+#main .v26 .v26-results.by-topic .v26-arrow{grid-area:1/2}
+#main .v26 .v26-results .v26-group-title{
+ margin:24px 0 0;padding:8px 12px;font-size:1rem;line-height:1.5;font-weight:700;
+ color:var(--ds-text);background:var(--lc-mix);border-radius:min(8px,var(--ds-radius))
+}
+#main .v26 .v26-results .v26-group-title:first-child{margin-top:8px}
+#main .v26 .v26-layout:not(.v26-directory)>div>.v26-box{
+ background:transparent;border:0;box-shadow:none;padding:0;border-radius:0
+}
+#main .v26 .v26-layout:not(.v26-directory)>div>.v26-box+.v26-box{padding-top:20px;border-top:var(--edge)}
+#main .v26 .v26-facts dt{font-size:.92rem;font-weight:600;color:var(--ds-muted)}
+#main .v26 .v26-facts dd{font-weight:550}
+#main .v26 .v26-box>p{max-width:65ch;line-height:1.85}

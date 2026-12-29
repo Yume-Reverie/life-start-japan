@@ -31,12 +31,12 @@ const LS13_GROUPS=[
 ];
 const LS13_UI={
  title:['实用资源','便利なリソース','Resources','생활 리소스','Tài nguyên','အသုံးဝင်သော ရင်းမြစ်များ'],
- desc:['按生活场景查找网站与应用。外部平台不代表本站背书，使用前请确认地区、注册与费用条件。','生活場面別にサイト・アプリを探せます。外部サービスの地域・登録・料金等は各提供元で確認してください。','Browse websites and apps by topic. Check regional availability, registration and costs with each provider.','생활 주제별 사이트와 앱을 찾고 이용 조건을 확인하세요.','Tìm website và ứng dụng theo chủ đề. Kiểm tra điều kiện sử dụng.','အကြောင်းအရာအလိုက် ဝက်ဘ်ဆိုက်နှင့် အက်ပ်များကို ရှာပြီး အသုံးပြုမှု စည်းကမ်းများ စစ်ဆေးပါ။'],
+ desc:['外部服务由各平台提供，请确认服务地区、注册要求和费用。','対象地域・登録条件・料金は各サイトでご確認ください。','Check availability, sign-up requirements and fees with each provider.','각 사이트에서 서비스 지역, 가입 조건과 요금을 확인하세요.','Kiểm tra khu vực hỗ trợ, điều kiện đăng ký và chi phí trên từng trang.','ဝန်ဆောင်မှုရသည့်ဒေသ၊ စာရင်းသွင်းရန် လိုအပ်ချက်များနှင့် ကုန်ကျစရိတ်ကို သက်ဆိုင်ရာဝက်ဘ်ဆိုက်တွင် စစ်ဆေးပါ။'],
  all:['全部','すべて','All','전체','Tất cả','အားလုံး'], search:['搜索资源、应用或网址','リソース・アプリを検索','Search resources or apps','리소스·앱 검색','Tìm tài nguyên, ứng dụng','ရင်းမြစ်နှင့် အက်ပ် ရှာရန်'],
  apps:['App 与网站','アプリ・サイト','Apps & websites','앱·사이트','Ứng dụng và website','အက်ပ်နှင့် ဝက်ဘ်ဆိုက်'],
  lang:['日语学习','日本語学習','Japanese learning','일본어 학습','Học tiếng Nhật','ဂျပန်စာလေ့လာရေး'],
  tools:['更多生活工具','生活便利ツール','More life tools','생활 도구','Công cụ cuộc sống','နေ့စဉ်သုံး ကိရိယာများ'],
- official:['提供方入口','提供元サイト','Provider website','제공사 사이트','Trang nhà cung cấp','ဝန်ဆောင်မှုပေးသူ ဝက်ဘ်ဆိုက်'],
+ official:['进入网站','サイトを開く','Visit website','사이트 열기','Mở trang web','ဝဘ်ဆိုက်ဖွင့်ရန်'],
  linked:['关联指南与工具','関連ガイド・ツール','Related guides and tools','관련 가이드·도구','Hướng dẫn và công cụ liên quan','ဆက်စပ် လမ်းညွှန်နှင့် ကိရိယာ'],
  next:['显示更多结果','さらに表示','Show more results','더 보기','Xem thêm','ပိုမိုကြည့်ရန်'],
  no:['暂无匹配资源','該当なし','No matching resources','검색 결과 없음','Không có kết quả','ကိုက်ညီသည့် ရင်းမြစ် မရှိပါ'],
@@ -70,24 +70,118 @@ function ls13ToolLink(tab,text){const a=ls13RouteLink('tools-'+tab,text);a.oncli
 const LS13_OLD_CAT={'交通':'transport','行政':'visa','防灾':'weather','医疗':'medical','支付':'bank','生活':'utilities','学习':'study','就业':'work','求职':'work','住房':'housing','招聘与就业':'work','住房与生活':'housing'};
 function ls13OldGroup(a){return LS13_OLD_CAT[a[0]]||(/SUUMO|アットホーム|HOME'S|租房|国土交通省/.test(a.join(' '))?'housing':/就活|マイナビ|リクナビ|ハローワーク|Indeed|バイトル|キャリタス|雇用/.test(a[2])?'work':'utilities');}
 function ls13URL(s){try{const u=new URL(s);return u.protocol==='https:'||u.protocol==='http:'?u.href.replace(/\/$/,''):'';}catch{return '';}}
-const LS13_ALIASES={'可灵 AI · Kling 4.5 Preview':['可灵4.5','可靈4.5','Kling AI','Kling4.5','二维动画','二維動畫','2D动画','2D動畫','クリング']};
+const LS13_ALIASES={
+ '全国自動車交通騒音マップ':['东京大阪噪音地图','东京噪音地图','大阪噪音地图','東京噪音地圖','大阪噪音地圖','东京噪声地图','大阪噪声地图','道路噪音','東京騒音マップ','大阪騒音マップ','東京 大阪 環境GIS 自動車騒音常時監視結果','Tokyo noise map','Osaka noise map'],
+ '生活利便性マップ':['东京生活便利地图','生活利便性地图','生活便利性地图','Tokyo neighborhood map','seikatsu map'],
+ 'SeichiMap - 聖地マップ':['圣地巡礼地图','聖地巡礼マップ','动漫取景地','anime map','film locations'],
+ '可灵 AI · Kling 4.5 Preview':['可灵4.5','可靈4.5','Kling AI','Kling4.5','二维动画','二維動畫','2D动画','2D動畫','クリング']};
 function ls13Rows(){const old=LIFE_APPS.map((a,i)=>({key:'app:'+a[2],cat:ls13OldGroup(a),name:a[2],url:a[6],z:a[4],j:a[5],e:APP_TRANSLATIONS[i]?.[0]||a[5],legacy:i,hay:a.join(' ')}));const seen=new Set(old.map(r=>ls13URL(r.url)+'|'+r.name));const names=new Set(old.map(r=>r.name.toLowerCase()));const added=[];for(const [cat,name,url,z,e,j] of LS13_RESOURCES){if(!ls13URL(url)||names.has(name.toLowerCase())||seen.has(ls13URL(url)+'|'+name))continue;names.add(name.toLowerCase());seen.add(ls13URL(url)+'|'+name);added.push({key:'resource:'+name,cat,name,url,z,j:j||e,e,hay:[name,url,z,j,e,...(TOPIC_COPY[e]||[]),...(LS13_ALIASES[name]||[])].join(' ')});}return [...old,...added];}
 function ls13Desc(r){if(r.legacy!==undefined&&extraIndex()>=0)return APP_TRANSLATIONS[r.legacy]?.[extraIndex()]||localizedEnglish(r.e,activeLocale());if(activeLocale()==='zh')return r.z;if(activeLocale()==='zh-Hant')return traditional(r.z);if(activeLocale()==='ja')return r.j;return localizedEnglish(r.e,activeLocale());}
 const LS13_APP_NAMES=new Set('Penmark|PayPay|モバイルSuica|Google Maps|Yahoo!マップ|Yahoo!乗換案内|ジョルダン乗換案内|NAVITIME|駅すぱあと|えきねっと|EXサービス|PASMO|GO|S.RIDE|DiDi|Amazon Japan|楽天市場|Yahoo!ショッピング|メルカリ|Yahoo!オークション|価格.com|ビックカメラ|BOOKOFF|ニトリ|ABC-MART|UNIQLO|GU|GAP|ZOZOTOWN|マツキヨココカラ|Uber Eats|出前館|HungryPanda 熊猫外卖|menu|食べログ|ぐるなび|ホットペッパーグルメ|マクドナルド|松屋フーズ|バーガーキング|スターバックス|モスバーガー|やよい軒|セブン-イレブン|ファミリーマート|ローソン|さんあ〜る（threeR）|PrintSmash|セブン マルチコピー|Money Forward ME|myTOKYOGAS|東京都水道局|Google 翻訳|DeepL|Papago|MOJi辞書|Weblio|VoiceTra|有道词典|沪江小D|Duolingo|ChatGPT|Anki|MCPDict|日语语法酷|じゃらん|楽天トラベル|Booking.com|Agoda|Trip.com|携程|Airbnb|ウェザーニュース|tenki.jp|Yahoo!天気|Yahoo!防災速報|特務機関NERV防災|LINE|Discord|Snapchat|BeReal|Instagram|X|Facebook|Gmail|小红书|TikTok|微信|YouTube|Netflix|Prime Video|TVer|Spotify|dポイント|Ponta|Vポイント|JRE POINT|iAEON|smart WAON|トモズ|d払い|楽天ペイ|ゆうちょ通帳アプリ|ゆうちょ認証アプリ|Alipay|WeChat Pay|マイナポータル|タウンワーク|doda|リクナビNEXT|Wantedly|マイナビ転職|UQ mobile'.split('|'));
 function ls13IsApp(r){return LS13_APP_NAMES.has(r.name)||['可灵 AI · Kling 4.5 Preview','Claude','Gemini','DeepSeek','豆包 Doubao','Kimi','千问 Qwen','Microsoft Copilot','Perplexity','Grok','Poe','腾讯元宝','Canva','Google Docs','Google Sheets','Zotero','小绿鲸英文文献阅读器'].includes(r.name)||/アプリ|App|Suica|Safety tips/.test(r.name);}
 const ls13Batch=()=>ls13Cat==='all'?12:48;
 let ls13Cat='all',ls13Q='',ls13Limit=12,ls13Type='all';
-function ls13Card(r){const a=el('article','ls13-card');a.dataset.resourceKey=r.key;const top=el('div','ls13-card-top');const mon=el('span','ls13-monogram',Array.from(r.name.trim())[0]||'↗');mon.setAttribute('aria-hidden','true');top.append(mon,el('span','muted',ls13GroupName(r.cat)+(ls13IsApp(r)?' · App':'')),bookmarkButton(r.key));const name=el('h3','',r.name);name.dataset.hanValue='true';if(/[ぁ-ゖァ-ヺ]/.test(r.name))name.lang='ja';else if(/[\u3400-\u9fff]/.test(r.name)&&!/[驻语术汉书图鲸问腾优简体龙]/.test(r.name)&&!['豆包 Doubao','小红书','微信','携程','小武爸爸'].includes(r.name)&&activeLocale()==='ja')name.lang='ja';else name.dataset.rubyExclude='true';const p=el('p','',ls13Desc(r));p.lang=activeLocale()==='ja'?'ja':activeLocale()==='zh-Hant'?'zh-Hant':activeLocale()==='zh'?'zh-CN':r.legacy===undefined&&!TOPIC_COPY[r.e]?'en':activeLocale();a.append(top,name,p,link(r.url,ls13T('official')+' ↗','guide-link'));return a;}
+// Reuse directory destinations so that changing a URL also updates both shortcuts.
+const featuredMaps=[
+ ['生活利便性マップ','东京生活便利地图|生活利便性マップ|Tokyo neighborhood map|도쿄 생활 편의 지도|Bản đồ tiện ích Tokyo|တိုကျို နေထိုင်မှုမြေပုံ',
+  '查 23 区的车站、商店和通勤时间|東京23区の駅・お店・通勤時間を比較|Compare shops, stations and commutes in the 23 wards|도쿄 23구의 역과 상점, 통근 시간 비교|So sánh ga, cửa hàng và thời gian đi làm ở 23 quận|ရပ်ကွက် ၂၃ ခုမှ ဘူတာ၊ ဆိုင်နှင့် ခရီးချိန်ကို နှိုင်းယှဉ်ပါ'],
+ ['SeichiMap - 聖地マップ','圣地巡礼地图|聖地マップ|Anime & film locations|성지순례 지도|Bản đồ bối cảnh phim|ရုပ်ရှင် နေရာပြမြေပုံ',
+  '按作品或地区找取景地|作品名や地域からアニメの舞台やロケ地を検索|Find locations by title or region|작품명이나 지역으로 배경과 촬영지 찾기|Tìm địa điểm theo tác phẩm hoặc khu vực|ဇာတ်ကား သို့မဟုတ် ဒေသဖြင့် ရှာပါ']
+];
+function resourceMapArt(travel){
+ const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ icon.setAttribute('viewBox','0 0 96 72');icon.setAttribute('aria-hidden','true');
+ icon.innerHTML=travel?
+  '<path fill="#f9e5be" d="M0 0h96v72H0z"/><circle cx="69" cy="18" r="11" fill="#e8875f"/><path fill="#83b6aa" d="M0 42 24 24 39 33 63 13 96 46V72H0Z"/><path fill="#fffaf1" d="m49 25 14-12 14 14-12-5-4 4-3-4Z"/><path fill="#356674" d="m0 46 40-12 23 10 33-10v38H0Z"/><path fill="#99cdd4" d="M0 53h96v19H0z"/><path d="M0 45h96M11 45v19m63-19v16" fill="none" stroke="#254455" stroke-width="3"/><rect x="24" y="31" width="46" height="13" rx="4" fill="#fff6d8"/><path stroke="#214858" stroke-width="5" stroke-dasharray="5 2" d="M28 36h40"/><path stroke="#bd4931" stroke-width="4" d="M24 42h46"/><path stroke="#fff9ec" stroke-width="2" d="M34 60h24m-9 6h17"/>':
+  '<path fill="#cde7cf" d="M0 0h96v72H0z"/><path stroke="#81bfce" stroke-width="13" fill="none" d="M-5 64Q43 63 52 36T101 0"/><path stroke="#fffdf2" stroke-width="5" fill="none" d="M-4 19 68 53 96 45M15 76 37 0M75 76 60 0M-5 40 99 11"/><path stroke="#428882" stroke-width="3" fill="none" stroke-dasharray="4 3" d="M13 8 11 35 47 49 80 42 91 64"/><circle cx="14" cy="9" r="5" fill="#155567"/><path fill="#bb4933" stroke="#fff9e3" stroke-width="2" d="M48 52Q31 34 31 25a17 17 0 1 1 34 0Q65 34 48 52Z"/><circle cx="48" cy="25" r="7" fill="#fffdf5"/>';
+ return icon;
+}
+function resourceArrow(){
+ const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');
+ icon.innerHTML='<path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>';
+ return icon;
+}
+function resourceMapLinks(rows){
+ const maps=el('div','resource-maps');
+ for(const [i,[name,caption,hint]] of featuredMaps.entries()){
+   const row=rows.find(r=>r.name===name);
+   if(!row)continue;
+   const a=link(row.url,'','resource-map'),copy=el('span','resource-map-copy');
+   const title=el('strong','',v26L(caption));
+   copy.append(title,el('span','',v26L(hint)));
+   a.title=name+' · '+ls13T('official');
+   a.setAttribute('aria-label',v26L(caption)+' · '+name+' · '+ls13T('official'));
+   a.append(resourceMapArt(i===1),copy,resourceArrow());maps.append(a);
+ }
+ return maps;
+}
+function resourceVisit(r){
+ const a=link(r.url,ls13T('official'),'guide-link resource-visit');
+ a.setAttribute('aria-label',ls13T('official')+' · '+r.name);
+ a.title=new URL(r.url).hostname;
+ a.append(resourceArrow());
+ return a;
+}
+// Small subject illustrations. Other resources use the site's initial tile.
+const resourcePictures={
+ '全国自動車交通騒音マップ':'<path fill="#246265" d="M5 19h8l11-9v28L13 29H5z"/><path d="M30 17q6 7 0 14m6-20q12 13 0 26" stroke="#c35938" stroke-width="3" fill="none"/>',
+ 'Amazon Japan':'<path fill="#f0bc68" d="m5 15 19-9 19 9v20l-19 9-19-9z"/><path fill="#f9db9a" d="m5 15 19-9 19 9-19 9z"/><path fill="#c78745" d="M24 24v20l19-9V15z"/><path fill="#fff5dc" d="m13 11 5-2 19 9v9l-5 2v-9Z"/><path d="M10 27h8m-8 4h5" stroke="#885837"/>',
+ '楽天市場':'<path fill="#fff3d6" d="M7 19h34v22H7z"/><path fill="#21625d" d="M12 27h10v14H12zm14 0h11v9H26z"/><path fill="#c65a41" d="M10 7h28l6 11c0 7-7 7-8 3-2 5-7 4-8 0-1 4-7 4-8 0-1 4-7 5-8 0-1 4-8 4-8-3z"/><path fill="#ffe5b4" d="M16 7h5l-1 13q-4 7-8 0zm11 0h5l4 13q-4 7-8 0Z"/>',
+ 'Yahoo!ショッピング':'<path d="M12 33h25l5-19H10L8 8H3" stroke="#5c478b" fill="none" stroke-width="3"/><path fill="#9b85ca" d="M10 14h32l-4 15H14z"/><path d="M17 18h17m-15 5h13" stroke="#fdf8ec"/><circle cx="17" cy="39" r="4" fill="#5c478b"/><circle cx="34" cy="39" r="4" fill="#5c478b"/>',
+ 'メルカリ':'<path fill="#cf5949" d="M8 15h32l3 27H5Z"/><path d="M16 17V11a8 8 0 0 1 16 0v6" stroke="#853d34" fill="none" stroke-width="3"/><path fill="#fff3da" d="m24 35-9-8a5 5 0 0 1 9-4 5 5 0 0 1 9 4z"/>',
+ 'Yahoo!オークション':'<g transform="rotate(-40 24 24)"><rect x="21" y="17" width="6" height="29" rx="3" fill="#b96a39"/><rect x="10" y="8" width="28" height="15" rx="4" fill="#d79c56"/><path d="M14 8v15m20-15v15" stroke="#854829" stroke-width="4"/></g><path stroke="#854829" stroke-width="4" d="M5 40h18"/>',
+ '価格.com':'<rect x="10" y="4" width="28" height="40" rx="5" fill="#256e78"/><rect x="14" y="9" width="20" height="9" rx="2" fill="#d4ece4"/><path stroke="#ffedbc" stroke-width="3.5" stroke-dasharray="1 6" d="M16 24h17M16 31h10M16 38h10"/><path stroke="#efa650" stroke-width="4" d="M31 31v7"/>',
+ 'ヨドバシカメラ':'<path fill="#46545d" d="M4 14h10l3-6h13l3 6h11v25H4Z"/><circle cx="24" cy="26" r="11" fill="#e0dfcf"/><circle cx="24" cy="26" r="8" fill="#246c7b"/><circle cx="21" cy="23" r="3" fill="#b5dfd8"/><path stroke="#ffba60" stroke-width="3" d="M35 18h4"/>',
+ 'ビックカメラ':'<rect x="3" y="7" width="42" height="29" rx="4" fill="#284866"/><path fill="#7ab5d9" d="M7 11h34v21H7z"/><path fill="#e8f3ee" d="M9 29 19 18l6 6 6-8 10 13z"/><path stroke="#284866" stroke-width="4" d="M24 36v5m-9 0h18"/>',
+ 'BOOKOFF':'<rect fill="#388076" x="6" y="8" width="10" height="33" rx="2"/><rect fill="#cc6442" x="17" y="5" width="10" height="36" rx="2"/><path fill="#d29d4c" d="m27 11 9-2 7 30-9 2z"/><path stroke="#fff6da" d="M9 14h4m7 0h4m-4 20h4m8-16 4-1"/>',
+ 'ニトリ':'<rect fill="#4b8b7f" x="7" y="10" width="34" height="24" rx="7"/><path stroke="#665747" stroke-width="4" d="M11 34v7m26-7v7"/><path fill="#94c6aa" d="M3 24a5 5 0 0 1 10 0v4h22v-4a5 5 0 0 1 10 0v12H3Z"/><rect fill="#ffdda4" x="17" y="17" width="13" height="10" rx="2"/>',
+ 'ABC-MART':'<path fill="#487b9c" d="m7 12 9 6 6-4 10 10 11 4v8H5z"/><path stroke="#f6d39b" stroke-width="3" d="m23 20-4 4m9 0-4 4M6 35h37"/>',
+ 'UNIQLO':'<path fill="#bf5140" d="M5 14 17 6q7 10 14 0l12 8-6 11-4-3v20H15V22l-4 3Z"/><path stroke="#ffdbaf" d="M26 21h5v5h-5z" fill="none"/>'
+};
+function resourceMark(name){
+ const mark=el('span','ls13-monogram');
+ mark.setAttribute('aria-hidden','true');
+ const mapIndex=featuredMaps.findIndex(([title])=>name===title);
+ if(mapIndex>=0){
+   mark.classList.add('map-mark');mark.append(resourceMapArt(mapIndex===1));
+ }else if(Object.hasOwn(resourcePictures,name)){
+   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+   svg.setAttribute('viewBox','0 0 48 48');svg.setAttribute('stroke-linecap','round');
+   svg.innerHTML=resourcePictures[name];mark.append(svg);
+ }else mark.textContent=Array.from(name.trim())[0]||'↗';
+ return mark;
+}
+function ls13Card(r){
+ const a=el('article','ls13-card directory-entry');
+ a.dataset.resourceKey=r.key;
+ const top=el('div','ls13-card-top'),identity=el('div','resource-id');
+ const name=el('h3','',r.name);
+name.dataset.hanValue='true';if(/[ぁ-ゖァ-ヺ]/.test(r.name))name.lang='ja';else if(/[\u3400-\u9fff]/.test(r.name)&&!/[驻语术汉书图鲸问腾优简体龙]/.test(r.name)&&!['豆包 Doubao','小红书','微信','携程','小武爸爸'].includes(r.name)&&activeLocale()==='ja')name.lang='ja';else name.dataset.rubyExclude='true';const p=el('p','',ls13Desc(r));p.lang=activeLocale()==='ja'?'ja':activeLocale()==='zh-Hant'?'zh-Hant':activeLocale()==='zh'?'zh-CN':r.legacy===undefined&&!TOPIC_COPY[r.e]?'en':activeLocale();const host=new URL(r.url).hostname.replace(/^www\./,'');
+ const info=el('span','resource-host',host+(ls13IsApp(r)?'  ·  App':''));
+ info.dataset.rubyExclude='true';
+ identity.append(name,info);
+ top.append(resourceMark(r.name),identity,bookmarkButton(r.key));
+ a.append(top,p,resourceVisit(r));return a;
+}
 function ls13SetCat(id){if(id==='all'){ls13Cat=id;ls13Q='';ls13Limit=ls13Batch();ls13Type='all';navigate('apps');return;}navigate('apps-'+id);}
-function ls13Directory(){const root=$('life-apps');if(!root||page!=='apps')return;let container=$('ls13-directory');if(!container){container=el('div','ls13-directory');container.id='ls13-directory';root.append(container);}$('apps-grid').hidden=true;$('apps-title').textContent=ls13T('title');$('apps-intro').textContent=ls13T('desc');const rows=ls13Rows();const filters=el('div','ls13-filters');const search=el('input','ls13-search');search.type='search';search.placeholder=ls13T('search');search.setAttribute('aria-label',search.placeholder);search.value=ls13Q;const chips=el('div','ls13-category-grid');const body=el('div','ls13-directory-body');const relations=el('div','ls13-relations');const status=el('p','muted');status.setAttribute('aria-live','polite');const grid=el('div','ls13-res-grid');const more=el('button','secondary',ls13T('next'));more.type='button';const type=el('select','ls13-type');type.setAttribute('aria-label',ls13Label('资源类型','種類','Resource type'));for(const [v,t] of [['all',ls13T('all')],['app','App'],['web',ls13Label('网站','サイト','Web directory')]]){const o=el('option','',t);o.value=v;type.append(o);}type.value=ls13Type;type.onchange=()=>{ls13Type=type.value;ls13Limit=ls13Batch();paint();};filters.append(search,type);const resultsHead=el('div','ls163-result-head');resultsHead.id='ls163-resource-results';const resultTitle=el('h2');const back=el('button','ls163-directory-back',ls13Label('分类目录 ↑','カテゴリー一覧 ↑','Categories ↑'));back.type='button';back.onclick=()=>ls163Reveal(chips);resultsHead.append(resultTitle,back);body.append(resultsHead,status,grid,more,relations);const shortcuts=el('div','directory-shortcuts');
+function ls13Directory(){const root=$('life-apps');if(!root||page!=='apps')return;let container=$('ls13-directory');if(!container){container=el('div','ls13-directory');container.id='ls13-directory';root.append(container);}$('apps-grid').hidden=true;$('apps-title').textContent=ls13T('title');$('apps-intro').textContent=ls13T('desc');const rows=ls13Rows();const filters=el('div','ls13-filters');const search=el('input','ls13-search');search.type='search';search.placeholder=ls13T('search');search.setAttribute('aria-label',search.placeholder);search.value=ls13Q;const chips=el('div','ls13-category-grid');const body=el('div','ls13-directory-body');const relations=el('div','ls13-relations');const status=el('p','muted');status.setAttribute('aria-live','polite');const grid=el('div','ls13-res-grid');const more=el('button','secondary',ls13T('next'));more.type='button';const type=el('select','ls13-type');type.setAttribute('aria-label',ls13Label('资源类型','種類','Resource type'));for(const [v,t] of [['all',ls13T('all')],['app','App'],['web',ls13Label('网站','サイト','Web directory')]]){const o=el('option','',t);o.value=v;type.append(o);}type.value=ls13Type;type.onchange=()=>{ls13Type=type.value;ls13Limit=ls13Batch();paint();};filters.append(search,type);const resultsHead=el('div','ls163-result-head');resultsHead.id='ls163-resource-results';const resultTitle=el('h2');const back=el('button','ls163-directory-back',ls13Label('分类目录 ↑','カテゴリー一覧 ↑','Categories ↑'));back.type='button';back.onclick=()=>ls163Reveal(chips);resultsHead.append(resultTitle,back);const sectionTitle=el('div','directory-heading');
+ sectionTitle.append(resultTitle,status);resultsHead.prepend(sectionTitle);
+ body.append(resultsHead,grid,more,relations);const shortcuts=el('div','directory-shortcuts');
  for(const id of ['all','visa','work','housing','medical']){
   const chip=el('button','secondary',id==='all'?ls13T('all'):ls13GroupName(id));chip.type='button';
   chip.dataset.group=id;chip.onclick=()=>chips.children[id==='all'?0:LS13_GROUPS.findIndex(g=>g[0]===id)+1].click();
   shortcuts.append(chip);
  }
+ const priority=new Map(featuredMaps.map(([name],index)=>[name,index]));
+ const rank=name=>priority.get(name)??(ls13Cat==='housing'&&name==='全国自動車交通騒音マップ'?priority.size:priority.size+1);
  container.replaceChildren(filters,shortcuts,chips,body);function paintChips(){
  for(const chip of shortcuts.children)chip.setAttribute('aria-pressed',String(ls13Cat===chip.dataset.group));
- chips.replaceChildren();for(const [id,name] of [['all',ls13T('all')],...LS13_GROUPS.map(g=>[g[0],ls13GroupName(g[0])])]){const b=el('button','ls13-category'+(ls13Cat===id?' selected':''),name);b.type='button';b.setAttribute('aria-pressed',String(ls13Cat===id));b.append(el('small','',String(id==='all'?rows.length:rows.filter(r=>r.cat===id).length)));b.onclick=()=>{ls13Cat=id;ls13Limit=ls13Batch();const u=new URL(location.href);u.hash=id==='all'?'apps':'apps-'+id;history.replaceState(history.state,'',u);paintChips();paint();const fold=chips.closest('details');if(fold)fold.open=false;requestAnimationFrame(()=>ls163Reveal(resultsHead));};chips.append(b);}}function paint(){const q=searchNorm(ls13Q);const match=rows.filter(r=>(ls13Cat==='all'||r.cat===ls13Cat)&&(ls13Type==='all'||(ls13Type==='app')===ls13IsApp(r))&&(!q||v141Matches(q,r.hay+' '+ls13GroupName(r.cat)+' '+ls13Desc(r))));relations.replaceChildren();if(ls13Cat!=='all'){const g=ls13Group(ls13Cat);const rel=el('div','ls13-link-row');for(const route of g.slice(8))rel.append(ls13RouteLink(route));if(ls13Cat==='bank')rel.append(ls13ToolLink('budget','Budget / 生活費'));if(ls13Cat==='housing')rel.append(ls13ToolLink('rent','Rent / 初期費用'));if(ls13Cat==='visa')rel.append(ls13ToolLink('deadline',ls13T('renewal')));if(ls13Cat==='language')rel.append(ls13ToolLink('han','漢字音比較'),ls13RouteLink('extra-tools'));if(rel.childElementCount)relations.append(el('h3','',ls13T('linked')),rel);}else{relations.append(ls13RouteLink('extra-tools'),ls13RouteLink('family-school'));}resultTitle.textContent=ls13Cat==='all'?ls13Label('全部资源','すべてのリソース','All resources'):ls13GroupName(ls13Cat);status.textContent=match.length+' / '+rows.length;grid.replaceChildren(...match.sort((a,b)=>v141Score(q,b.name,b.hay)-v141Score(q,a.name,a.hay)).slice(0,ls13Limit).map(ls13Card));if(!match.length)grid.append(el('p','muted',ls13T('no')));more.hidden=match.length<=ls13Limit;
+ chips.replaceChildren();for(const [id,name] of [['all',ls13T('all')],...LS13_GROUPS.map(g=>[g[0],ls13GroupName(g[0])])]){const b=el('button','ls13-category'+(ls13Cat===id?' selected':''),name);b.type='button';b.setAttribute('aria-pressed',String(ls13Cat===id));b.append(el('small','',String(id==='all'?rows.length:rows.filter(r=>r.cat===id).length)));b.onclick=()=>{ls13Cat=id;ls13Limit=ls13Batch();const u=new URL(location.href);u.hash=id==='all'?'apps':'apps-'+id;history.replaceState(history.state,'',u);paintChips();paint();const fold=chips.closest('details');if(fold)fold.open=false;requestAnimationFrame(()=>ls163Reveal(resultsHead));};chips.append(b);}}function paint(){const q=searchNorm(ls13Q);
+ const match=rows.filter(r=>(ls13Cat==='all'||r.cat===ls13Cat)&&(ls13Type==='all'||(ls13Type==='app')===ls13IsApp(r))&&(!q||v141Matches(q,r.hay+' '+ls13GroupName(r.cat)+' '+ls13Desc(r))));relations.replaceChildren();if(ls13Cat!=='all'){const g=ls13Group(ls13Cat);const rel=el('div','ls13-link-row');for(const route of g.slice(8))rel.append(ls13RouteLink(route));if(ls13Cat==='bank')rel.append(ls13ToolLink('budget','Budget / 生活費'));if(ls13Cat==='housing')rel.append(ls13ToolLink('rent','Rent / 初期費用'));if(ls13Cat==='visa')rel.append(ls13ToolLink('deadline',ls13T('renewal')));if(ls13Cat==='language')rel.append(ls13ToolLink('han','漢字音比較'),ls13RouteLink('extra-tools'));if(rel.childElementCount)relations.append(el('h3','',ls13T('linked')),rel);}else{relations.append(ls13RouteLink('extra-tools'),ls13RouteLink('family-school'));}resultTitle.textContent=ls13Cat==='all'?ls13Label('全部资源','すべてのリソース','All resources'):ls13GroupName(ls13Cat);status.textContent=match.length+' / '+rows.length;grid.replaceChildren(...match.sort((a,b)=>{
+ if(!q)return rank(a.name)-rank(b.name);
+ return v141Score(q,b.name,b.hay)-v141Score(q,a.name,a.hay);
+ }).slice(0,ls13Limit).map(ls13Card));if(!match.length)grid.append(el('p','muted',ls13T('no')));more.hidden=match.length<=ls13Limit;
  more.textContent=ls13T('next')+' · '+Math.min(ls13Limit,match.length)+' / '+match.length;}search.oninput=()=>{ls13Q=search.value;ls13Limit=ls13Batch();paint();};more.onclick=()=>{const n=grid.children.length;ls13Limit+=ls13Batch();paint();if(grid.children[n])ls163Reveal(grid.children[n]);};paintChips();paint();}
 // Add directory records to the existing search and bookmark index without changing old keys.
 const ls13OriginalIndex=portalIndex;

@@ -61,7 +61,9 @@ function v141DirectoryOverview(){
  sync();more.addEventListener('toggle',sync);
  summary.append(document.createTextNode(moreLabel),el('span','category-count',String(groups.length)),action);
  more.append(summary,tiles);
- hub.append(head,grid,more);return hub;
+ hub.append(head);
+ if(page==='home')hub.append(resourceMapLinks(rows));
+ hub.append(grid,more);return hub;
 }
 ls13Hub=v141DirectoryOverview;
 const v141OldTabs=ls13ToolTab;ls13ToolTab=function(){v141OldTabs();const tabs=$('tools-tabs');if(!tabs||tabs.hidden)return;let bar=$('v141-direct-tools');if(bar)bar.remove();bar=el('div','v141-tool-links');bar.id='v141-direct-tools';for(const [id] of V141_TOOLS)bar.append(v141DirectTool(id));bar.append(ls13RouteLink('support-1',ls13T('emergency')));tabs.after(bar);};

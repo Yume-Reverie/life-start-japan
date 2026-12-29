@@ -60,7 +60,7 @@
 .science .s-cell small{justify-self:start;font-size:.75rem;font-weight:500}
 .science .s-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,248px),1fr));gap:7px}
 #v15-page .science .s-list .s-cell{grid-template-columns:2rem 2.5rem 2.5rem 1fr;text-align:left;padding:10px;font-size:1rem;gap:5px;justify-items:start}
-.science .s-results,.science .s-parts,.science .s-convert,.science .s-calc{background:var(--soft);border:var(--rule);border-radius:var(--r);padding:0 clamp(12px,2vw,24px)}
+.science .s-results{background:var(--soft);border:var(--rule);border-radius:var(--r);padding:0 clamp(12px,2vw,24px)}
 .science .s-row{display:grid;align-items:center;grid-template-columns:1fr 1fr 1.18fr 1.24fr 44px;gap:10px 18px;padding:18px 0;overflow-wrap:anywhere}
 .science .s-row+.s-row,.science .s-part+.s-part{border-top:var(--rule)}
 .science .s-guide{font-size:.9rem;color:var(--ds-muted);margin:0 0 12px;max-width:65ch}
@@ -86,7 +86,8 @@
 .science .s-frac span:first-child{border-bottom:1.5px solid;padding:0 .18em .1em}
 .science .s-frac span:last-child{padding-top:.1em}
 #v15-page .science .s-results>.s-action{display:block;margin:16px auto}
-.science .s-parts,.science .s-convert,.science .s-calc{margin-bottom:15px;padding-block:20px}
+.science .s-parts,.science .s-convert{border-top:var(--rule);margin-top:24px;padding-block:20px 4px}
+.science .s-calc{padding-top:4px}
 .science .s-calc{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
 .science label{display:grid;gap:6px;font-weight:600;align-content:start}
 .science .s-inputs{display:grid;gap:12px}

@@ -40,6 +40,7 @@ jobs:
           node scripts/build-life-db.cjs --check
           node scripts/build-local-life.cjs --check
           node tests/science.cjs
+          node tests/lab.cjs
           node tests/v2101-poetry.cjs
           node tests/v2300-textbooks.cjs
           node scripts/audit-textbook-links.cjs --output ui-review/interior/textbook-links.json
@@ -116,6 +117,7 @@ jobs:
           python3 tests/v2900-browser.py
           python3 tests/v1300-browser.py
           python3 tests/v1310-browser.py
+          python3 tests/v1320-browser.py
       - name: Interior route screenshot audit
         if: ${{ !cancelled() && (steps.browser_smoke.outcome == 'success' || steps.browser_smoke.outcome == 'failure') }}
         run: python3 tests/v2300-ui-audit.py

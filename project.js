@@ -1,9 +1,10 @@
 'use strict';
 // Project information is separate from the study guides. Optional aggregate web analytics is configured only at publication.
 const PROJECT_PAGES=[['about','关于项目','プロジェクトについて'],['schools','学校及教育机构','学校関係者の方へ'],['privacy-policy','隐私说明','プライバシーについて'],['how-to-use','功能使用说明','使い方'],['disclaimer','免责声明','免責事項'],['feedback','意见反馈','ご意見・情報提供'],['releases','版本记录','更新履歴'],['install-app','安装应用与离线','アプリ・オフライン'],['site-health','网站状态','サイト・データ状況']];
-const LSJ_VERSION='1.31.0';
+const LSJ_VERSION='1.32.0';
 const RELEASES=[
-[LSJ_VERSION,'新增中日英数理学习，可查元素周期表，按学段检索化学辞典、数学公式和学科术语，并用化学式计算摩尔质量。','日中英の数学・理科に周期表、化学辞典、化学計算、数学の公式、教科の用語を追加。'],
+[LSJ_VERSION,'探索课堂新增 12 个互动模型、三语讲解与随堂小测。','まなびラボに12の体験型モデルと3言語の解説、確認クイズを追加。'],
+['1.31.0','新增中日英数理学习，可查元素周期表，按学段检索化学辞典、数学公式和学科术语，并用化学式计算摩尔质量。','日中英の数学・理科に周期表、化学辞典、化学計算、数学の公式、教科の用語を追加。'],
 ['1.30.3','七款主题背景与导航、防灾准备清单、阅读页和水下动效。','7種類の背景とナビ、防災チェックリスト、読み物と魚の動き。'],
 ['1.30.2','新增生活与巡礼地图资源、更新湖畔动效、改善地区服务排版。','暮らしと聖地巡礼の地図を追加し、湖畔の動きと地域情報の表示を改善。'],
 ['1.30.1','水色未来湖畔新景、首页与生活导航优化、日语注音设置。','水色の未来の湖畔風景、ホームと生活ナビの改善、ふりがな設定の見直し。'],
@@ -182,7 +183,19 @@ function renderReleaseArchive(root){
  }
  const entries=RELEASES.map(([v,z,j,year=2026],i)=>{
   const item=el('section','release-entry');item.append(el('h2','','v'+v));
-  if(v==='1.31.0'){
+  if(v==='1.32.0'){
+   const body=el('div','v26-release release-notes');
+   for(const [id,description] of [
+    ['discovery-lab','从主菜单进入，按数学、物理、化学或天文与地球筛选 12 个实验。手机端从顶部菜单打开。|メインメニューから数学・物理・化学・天文と地球の12のモデルを選べます。スマホでは上部のメニューから開きます。|Choose among 12 math, physics, chemistry and space models in the main menu. On phones open the top menu.|상단 메뉴에서 수학, 물리, 화학, 천문과 지구의 모형 12개를 선택하세요.|Chọn 12 mô hình toán, vật lý, hóa học và thiên văn trong trình đơn trên cùng.|အပေါ်မီနူးမှ ဘာသာရပ်လေးမျိုး၏ ပုံစံ ၁၂ ခုကို ရွေးပါ။'],
+    ['lab-refraction','交换两侧介质，转动入射光，观察什么时候会发生全反射。每个模型都能重置，讲解可切换中文、日语或英语。|媒質と入射角を変えて全反射を観察。各モデルをリセットでき、解説は中国語・日本語・英語で読めます。|Swap media and adjust incidence to see total reflection. Reset any model or switch explanations between Chinese, Japanese and English.|매질과 각도를 바꿔 전반사를 관찰하세요. 중국어, 일본어, 영어 해설을 지원합니다.|Đổi môi trường và góc tới để xem phản xạ toàn phần. Có giải thích bằng tiếng Trung, Nhật và Anh.|အလင်းယိုင်ပုံကို စမ်းသပ်ပြီး တရုတ်၊ ဂျပန်၊ အင်္ဂလိပ်ဘာသာဖြင့် ဖတ်ပါ။'],
+    ['lab-moon','对照月球轨道和地球上看到的月相，暂停后也能逐步调节。每课附术语、来源和小测，答对的课程记录在本机浏览器。|月の位置と見え方を比較し、停止中も操作できます。各回に用語・出典・クイズがあり、正解した回はブラウザに記録します。|Compare the orbit with the Moon seen from Earth. Check terms, sources and a quiz in each lesson. Passed quizzes stay in this browser.|달의 위치와 모양을 비교하세요. 용어와 출처를 확인하고 퀴즈를 풀면 브라우저에 기록됩니다.|So sánh quỹ đạo và pha Mặt Trăng. Mỗi bài có thuật ngữ, nguồn và câu hỏi. Trình duyệt lưu bài đã đạt.|လ၏ပုံစံကို နှိုင်းယှဉ်ပါ။ သင်ခန်းစာတိုင်းတွင် ဝေါဟာရ၊ အရင်းအမြစ်နှင့် မေးခွန်း ပါဝင်ပြီး ရလဒ်ကို ဘရောက်ဇာတွင် သိမ်းသည်။']
+   ]){
+    const title=el('h3');title.append(v15A(id,DiscoveryLab.label(id)+' →'));body.append(title,el('p','',v26L(description)));
+   }
+   const maps=el('h3');maps.append(v15A('apps',ls13T('title')+' →'));
+   body.append(maps,el('p','',v26L('首页可直达东京生活便利地图和 SeichiMap。「住房」新增道路交通噪声地图。资源卡片可直接进入网站，或展开使用指南。|ホームから生活利便性マップと SeichiMap を開けます。住まいの情報に自動車交通騒音マップを追加。各カードからサイトと利用ガイドを開けます。|Open the Tokyo neighborhood map and SeichiMap from Home. Find the road noise map under Housing. Visit a website or expand its guide from each resource card.|홈에서 도쿄 생활 편의 지도와 SeichiMap을 열 수 있습니다. 주거에 도로 소음 지도를 추가했습니다. 각 자료에서 사이트와 이용 안내를 확인하세요.|Mở bản đồ tiện ích Tokyo và SeichiMap từ trang chủ. Mục nhà ở có bản đồ tiếng ồn giao thông. Mỗi thẻ có liên kết và hướng dẫn.|ပင်မစာမျက်နှာမှ တိုကျိုမြေပုံနှင့် SeichiMap ကို ဖွင့်နိုင်သည်။ အိမ်ရာကဏ္ဍတွင် လမ်းဆူညံသံမြေပုံ ထည့်ထားသည်။ ကတ်မှ ဝက်ဘ်ဆိုက်နှင့် လမ်းညွှန်ကို ဖွင့်နိုင်သည်။')));
+   item.append(body);
+  }else if(v==='1.31.0'){
    const body=el('div','v26-release release-notes');
    for(const [id,text] of [
     ['periodic-table','从语言学习进入。按元素符号、中日英名称、拼音或假名查找 118 种元素，也可切换列表。|ことば・日本語から開き、118元素を記号、日中の名称、読みで検索。一覧にも切り替えられます。|Find all 118 elements by name, symbol or reading under Language learning. Switch to a list on small screens.|언어 학습에서 118개 원소를 이름과 기호로 검색하고 목록으로 볼 수 있습니다.|Tra 118 nguyên tố theo tên và ký hiệu trong mục ngôn ngữ.|ဒြပ်စင် ၁၁၈ မျိုးကို အမည်နှင့် သင်္ကေတအလိုက် ရှာနိုင်သည်။'],

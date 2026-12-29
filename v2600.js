@@ -179,8 +179,7 @@ function v26Directory(root,area){
   const local=v26AreaPicker(null,area),finder=v26Finder();
   if(area)root.append(local);else side.append(local,finder);
   if(area)side.append(finder);
-  side.append(v26Coverage());
-  body.classList.add('v26-directory');body.append(left,side);root.append(form,filters,body);left.append(count,list);
+  body.classList.add('v26-directory');body.append(left,side);root.append(form,filters,body,v26Coverage());left.append(count,list);
   const cities=v26Regions.flatMap(region=>v26Aliases(region).map(alias=>({region,alias:alias.toLowerCase()})))
     .sort((a,b)=>b.alias.length-a.alias.length);
   const hay=new Map(V26DB.records.map(r=>[r.id,v141Norm([...r.title,r.terms,...r.materials.flat(),...r.steps,...r.audience,...r.timing,r.phrase,v26Group(r.group)].join(' '))]));
@@ -195,15 +194,28 @@ function v26Directory(root,area){
       const rank=r=>v141Norm(r.title.join(' ')).includes(v141Norm(q))?0:r.terms.includes(q)?1:2;
       rows.sort((a,b)=>rank(a)-rank(b));
     }
-    count.textContent=labels[v26Filters.group]+' · '+rows.length+' / '+V26DB.records.length;
+    // Keep search relevance intact. Only browse mode groups adjacent procedures.
+    const grouped=!q && v26Filters.group==='all';
+    if(grouped){
+      const order=Object.keys(V26_GROUPS);
+      rows.sort((a,b)=>order.indexOf(a.group)-order.indexOf(b.group));
+    }
+    count.textContent=labels[v26Filters.group]+' · '+rows.length+(rows.length===V26DB.records.length?'':' / '+V26DB.records.length);
+    list.classList.toggle('by-topic',grouped || v26Filters.group!=='all');
     list.replaceChildren();
     if(match)list.append(v26AreaLinks(match.region));
     if(!rows.length)list.append(el('p','',v26L('没有匹配的手续。试试更短的关键词或重置分类。|該当なし。短い語か別の分類をお試しください。|No matches. Try a shorter term or reset the category.|일치하는 절차가 없습니다. 검색어를 줄이거나 분류를 초기화하세요.|Không có kết quả. Rút ngắn từ khóa hoặc đặt lại bộ lọc.|မတွေ့ပါ။ စာတိုဖြင့်ရှာပါ သို့မဟုတ် စစ်ထုတ်မှု ပြန်စပါ။')));
+    let lastGroup;
     for(const row of rows){
-      const a=v26Link(row.id,''),copy=el('span',''),tag=el('small','',v26Group(row.group));
+      if(grouped && lastGroup!==row.group){
+        list.append(el('h2','v26-group-title',v26Group(row.group)));
+        lastGroup=row.group;
+      }
+      const a=v26Link(row.id,''),copy=el('span','');
+      if(!grouped && v26Filters.group==='all')a.append(el('small','',v26Group(row.group)));
       const name=el('strong','',v26L(row.title));
       copy.append(name,el('span','muted',v26L(row.timing)));
-      a.append(tag,copy,el('span','v26-arrow','→'));list.append(a);
+      a.append(copy,el('span','v26-arrow','→'));list.append(a);
     }
   }
   input.oninput=()=>{v26Filters.query=input.value;draw();};
@@ -294,7 +306,7 @@ function v26Render(root){
     head.append(line);
     if(activeLocale()!=='ja'){const jp=el('p','muted',row.title[1]);jp.lang='ja';head.append(jp);}
   }else{
-    head.append(el('p','muted',v26L('查办理时间、准备材料和受理窗口。地方示例请与当地官网核对。|時期・持ち物・窓口を確認。地域例はお住まいの自治体でご確認ください。|Check timing, documents and offices. Verify local examples with your municipality.|시기, 서류와 창구를 찾아보세요. 지역 예시는 거주지 공식 사이트에서 확인하세요.|Tra thời gian, hồ sơ và nơi nộp. Kiểm tra quy định tại trang chính thức của địa phương.|အချိန်၊ စာရွက်နှင့် ရုံးကိုရှာပါ။ နမူနာကို မိမိဒေသတရားဝင်ဆိုက်နှင့် တိုက်စစ်ပါ။')));
+    head.append(el('p','muted',v26L('各地要求可能不同，请核对当地官网。|手続きの詳細は自治体の公式サイトでご確認ください。|Check local requirements on your municipality’s website.|지역별 요건은 지자체 공식 사이트에서 확인하세요.|Kiểm tra yêu cầu trên trang chính thức của địa phương.|ဒေသအလိုက် စည်းကမ်းများကို ဒေသဆိုင်ရာ တရားဝင်ဝက်ဘ်ဆိုက်တွင် စစ်ဆေးပါ။')));
   }
   const art=el('img','v26-art');art.src='assets/scene-town.svg';art.alt='';head.append(art);
   view.append(head);
