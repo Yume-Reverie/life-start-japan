@@ -1,62 +1,56 @@
 # LifeStart Japan｜日本生活スタートナビ
 
-![LifeStart Japan — 日本生活スタートナビ](assets/github-cover.png)
+[![LifeStart Japan，富士山下驶过湖畔的红色电车](assets/github-cover.png)](https://lifestartjapan.com/)
 
-**v2.0.0 · Seasonal illustrations, a weekly agenda and six redesigned themes**
+[打开网站](https://lifestartjapan.com/) · [日本語](https://lifestartjapan.com/?lang=ja) · [English](https://lifestartjapan.com/?lang=en) · [全部语言](https://lifestartjapan.com/about/) · [更新记录](CHANGELOG.md)
 
-[项目介绍](https://lifestartjapan.com/about/zh-CN.html) · [プロジェクトについて](https://lifestartjapan.com/about/ja.html) · [About LifeStart Japan](https://lifestartjapan.com/about/en.html) · [7 languages](https://lifestartjapan.com/about/)
+LifeStart Japan 是一个面向在日外国居民和留学生的个人项目。你可以在这里查办事手续、找当地服务，也可以记排班、算生活费、学日语。免费使用，无需注册。
 
-LifeStart Japan is an independent, free guide and toolkit for international residents and students in Japan. No registration is required.
+日本で暮らす外国人や留学生のための生活ガイドです。引っ越しの手続きや自治体の窓口を調べたり、アルバイトの勤務時間や毎月の支出を記録したりできます。登録は不要です。
 
-**日本生活・学习・工作综合支援平台**  
-日本での暮らし・学び・仕事を支える総合生活ナビ
+LifeStart Japan is a free, independent guide for international residents and students in Japan. Find local services, plan a move, track work hours and practice Japanese without an account.
 
-*Start your life. Follow your dreams.*  
-开启新的生活，追寻自己的梦想。
+## 从一件要办的事开始
 
-[打开网站 / サイトを開く](https://lifestartjapan.com/) · [公开指南与数据](https://lifestartjapan.com/discover/index.html) · [更新记录](CHANGELOG.md) · [维护与历史文档索引](docs/README.md)
+比如下个月要搬家。先用[租房初期费用计算器](https://lifestartjapan.com/?lang=zh-CN#tools-rent)算算签约时要准备多少钱，再到[地区生活](https://lifestartjapan.com/?lang=zh-CN#local-life)查新住址的办事窗口和垃圾收集日。确定搬家日期后，把需要办理的手续记进[日程中心](https://lifestartjapan.com/?lang=zh-CN#my-life-calendar)。
 
-面向在日外国人的独立多语言生活信息与工具网站。日本生活の手続き・生活情報・便利ツールをまとめた個人プロジェクトです。不是政府、学校或官方咨询服务。
+| 想做什么 | 从这里开始 |
+| --- | --- |
+| 第一次来日本，按自己的情况整理准备清单 | [我的路线图](https://lifestartjapan.com/#planner) |
+| 记下在留期限，核对这个月的工时和收支 | [我的生活](https://lifestartjapan.com/#my-life) |
+| 估算房租和生活费，换算日期，查询邮编 | [实用工具](https://lifestartjapan.com/#tools) |
+| 给日语文章标假名，查汉字和姓名读音，读中日古诗文 | [语言学习](https://lifestartjapan.com/#language-learning) |
+| 查小学、初中教材版本，找出版社的阅读入口 | [教材图书馆](https://lifestartjapan.com/#textbook-library) |
+| 找交通、购物、银行和学习类网站或 App | [实用资源](https://lifestartjapan.com/#apps) |
 
-## 当前功能 / 機能
+也可以用右上角的搜索直接查「住民票」「搬家」或「工资」。电脑上按 `Ctrl + K` 或 `⌘ + K` 打开搜索。
 
-- 生活手续、个性化路线图、生活事件、地区官方资源、制度与文件解读。
-- 个人生活管理、在留期限、待办、工时、预算、防灾准备与本地备份。
-- 汉字与姓名工具、日语学习、邮编、税费与生活计算、实用资源目录。
-- 七语言、七种主题、阅读辅助、可选 PWA、按需离线数据；公开指南与数据页面可由搜索引擎发现。
-- v1.22.0 古典文学学习库：258篇原文或指定选段，全部具有拼音、参考训读、日语假名、中日段落译述等学习层。小学75首、初中40首、高中40首课标诗词曲，初中文言文22篇、高中文言文37篇全部完成学习参考稿；日本教材及副教材21篇。22个作者或典籍专题、27项句法知识与47篇作品知识关联。移除重复的完成度统计和筛选，保留来源、时代、作者、体裁筛选及搜索。读音、训读与译述仍待专业校勘。
+## 语言、阅读与外观
 
-- 新增文章振假名工具，支持汉字上方平假名/片假名、全文假名、括号和 HTML ruby 复制；保留原假名转换。Kuromoji.js 0.1.2 / IPADIC 词典在构建时准备并由本站提供，首次使用需要下载约17 MB，文章仅在浏览器处理；人名、地名及多音字仍需核对，未识别处保留原文。
+界面支持简体中文、繁体中文、日语、英语、韩语、越南语和缅甸语。日语页面可以开启假名标注。办事指南保留了证件和机构的日文原名，方便对照通知书。
 
-## 运行、发布与隐私
+右上角的调色盘里有六套主题。和纸物语的富士山随四季和昼夜变化，日式杂志和青岚松影把一周的日程排在头图下方。喜欢浅色或深色界面，可以试试玻璃拟态和极光夜色。海湾星轨里，电车穿过长桥，驶入山间隧道。
 
-静态 HTML/CSS/JavaScript；使用本地 HTTP 服务验证存储、剪贴板与离线行为。CI 运行 Node.js、Python 与 Chromium 回归测试，成功后才发布到 GitHub Pages。详见 [部署说明](DEPLOY.md) 与 [当前更新说明](CHANGELOG.md)。
+## 记录、备份与离线使用
 
-无需账号；个人计划、偏好与收藏留在浏览器。可选 Cloudflare Web Analytics 仅在正式域名发布时启用页面载入统计，不发送个人计划或计算器输入作为自定义事件。外部服务和 GitHub Pages 适用各自隐私规则。详见 [隐私说明](https://lifestartjapan.com/#privacy-policy)。
+日程、工时、收藏和偏好保存在当前浏览器里，换设备后不会自动同步。清除浏览器数据或更换设备前，先到[设置与备份](https://lifestartjapan.com/#my-life-settings)导出 JSON。部分教材阅读记录不在备份范围内。用阅读器打开的本地 PDF 不会上传或保存。
 
-## 开发记录与数据来源
+[安装与离线](https://lifestartjapan.com/#install-app)里可以按需下载邮编、汉字等数据。外部网站和部分教材仍需联网。使用外部搜索时，所选地区和关键词会发送给搜索服务。详见[隐私说明](https://lifestartjapan.com/#privacy-policy)。
 
-历史版本与测试报告保留原路径，避免破坏引用。[完整文档索引](docs/README.md) 区分当前维护、历史版本、审核与测试资料。旧报告仅反映当时的范围；来源与行政条件以负责机关最新公告为准。生成式 AI 辅助开发和内容整理；译文与数据仍需持续核验。
+## 本地预览
 
+网站使用 HTML、CSS 和 JavaScript。在仓库根目录用 Python 3 启动本地服务。
 
-### 中国教科书在线阅读图书馆
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
 
-当前目录为2026年六份学校公开选用目录的327条记录（六三学制161条、五四学制166条），另有23项人教社官方分科入口及20个官网列出的单册阅读链接。单册链接实际可访问性及与2026选用版本的一致性仍待核对；不托管未经授权的官方教材PDF、不绕过登录限制。见 V1.23.0-UPDATE.md。
+浏览器打开 [http://127.0.0.1:8000/](http://127.0.0.1:8000/)。首页和常用工具可以直接预览。文章注音词典、PDF 阅读器和离线数据清单等资源需要在构建时准备，具体步骤见 [GitHub Actions 工作流](.github/workflows/validate-and-deploy.yml)。
 
-站内PDF阅读器使用 PDF.js 5.4.624，在用户选择有权使用的本地文件后提供翻页、跳页、缩放与本页文字提取；文件不上传、不保存，最大100 MB。此功能不代表目录教材已经获得站内展示授权。
+## 资料来源与反馈
 
-国家课程教材版本目录收录257个普通学生用教材系列，依据教育部2024年修订目录第1–33页；记录出版社、主编、学制、年级、册次、简谱/五线谱等版本特征。含统编三科、数外地理、科学、物理化学生物、体育、艺术及地理图册。大字版、教师用书和跨高中册次的其他外语暂未收录。此为历史目录索引，不代表2026年发行或可读电子书数。327条学校选用记录及20个官网所列单册链接不变。
+[公开指南与数据](https://lifestartjapan.com/discover/index.html)列出了办事资料和地区信息。项目使用生成式 AI 辅助开发与整理资料。译文和计算结果供参考，办理手续前请核对主管机关的最新说明。
 
-新增教材详情及个人阅读台，支持手动页码、完成状态、最近记录与清除记录；仅在本浏览器保存，不跟踪出版社阅读器进度。北师大版电子教材产品入口及两份历史开放公告分开显示，历史公告不保证当前可读或授权。没有新增单册阅读地址或站内官方教材嵌入。
+发现链接失效、译文有误或页面显示异常，可以用[意见反馈](https://lifestartjapan.com/#feedback)里的模板整理问题。请附上页面地址和界面语言，截图中请遮住姓名、住址和证件号码。
 
-官方授权接入路径见 [TEXTBOOK-AUTHORIZATION.md](TEXTBOOK-AUTHORIZATION.md)。新增个人官方单册链接（浏览器本地保存，仅允许受支持的官方页面、去除额外查询参数），以及三个上海区域资源入口和一份2020历史公告。授权接入数量仍为0。
-
-国家智慧教育平台逐册候选索引：从 pengboyjak/textbook-library 的2026-06-15目录快照提取946条义务教育学生向元数据，保留源标题和资源ID，按普通官方详情页路径构造候选链接；不包含教材正文或PDF直链，不保证各链接可访问、册次与现行版本一致或可嵌入。原索引MIT许可及版权说明随站点发布于 assets/textbook-index-license.txt。
-
-### 混合式阅读（A / C / D）
-
-保留原946个国家平台候选ID，新增 NBrangerF/China-Textbook-New 2026-12-13 书目事实181条（158条官方详情地址，其中108个ID不在旧索引内，50个重合；不复制原库PDF，也不索引无权利证明的镜像文件地址）。接入 LibreMath CC BY 4.0 公开结构化数据，发布构建尝试获取小学至初中条目，失败回退为3篇有明确出处的改编示例。另收录 knightren/open-textbook-library 四篇 CC BY 4.0 原创初中数学内容及本地交互自测。开放资源可以站内阅读；原站嵌入仅按带有许可依据的来源白名单，由用户主动发起，保留直达外链。官方教材嵌入白名单目前为空，官方原书只提供合法官方链接；不代理或绕过嵌入限制。见 V1.23.0-UPDATE.md。
-
-### v1.23.0 最终范围与验收
-
-181条精确版本书目、1054个国家平台候选单册入口、143个课标网单册详情；支持按版本收藏、个人书架、快照差异比较及独立链接结构/HTTP审计。开放PDF 5册、60页，站内阅读器支持单双页、目录、全文文字搜索及版本匹配进度；保留本地PDF的非持久保存机制。LibreMath在CI #280实际导入1003条结构化资源。全站内页视觉整合保留七主题与原有功能。CI #280完成578个审计画面且报告0项异常，人工逐页视觉复核、外链实际可读性及最终发布仍以正式验收为准。新增教材记录可通过隐私页清除；附加阅读记录暂不含在个人中心JSON备份中。
+[项目介绍](https://lifestartjapan.com/about/zh-CN.html) · [维护文档](docs/README.md) · [教材索引来源与许可](TEXTBOOK-INDEX-LICENSE.md)
