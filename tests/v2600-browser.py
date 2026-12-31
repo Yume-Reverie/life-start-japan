@@ -181,6 +181,11 @@ def run(p):
         assert latest.locator('.v26-outlook [data-planned-version]').count()==3
         assert q('.v26-outlook').count()==1
         geometry(p,(lang,'releases'))
+        if lang=='ja':
+            # A ruby-heavy paragraph can grow the grid track even inside the viewport margins.
+            entry=by_version('1.5.0')
+            entry.locator('rt').first.wait_for(state='attached')
+            assert entry.evaluate('n=>n.scrollWidth<=n.clientWidth+1'),lang
         q('.archive-controls input').fill('1.28.0')
         assert q('.release-entry:visible').count()==2 and latest.is_visible() and by_version('1.28.0').is_visible()
         q('.archive-controls input').fill('1.25.0')

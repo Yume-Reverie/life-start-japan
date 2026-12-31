@@ -513,7 +513,7 @@ body[data-page=knowledge] #main #v15-page>a.v15-link:has(+h1){justify-self:start
  #main #v15-page .v2300-controls{gap:8px}
  #main #tools-content .word-grid{grid-template-columns:minmax(0,1fr)}
  #main .archive-controls input{flex-basis:100%}
- #main #project-page .release-entry{grid-template-columns:1fr;gap:4px}
+ #main #project-page .release-entry{grid-template-columns:minmax(0,1fr);gap:4px}
  #main .archive-year{padding:0 12px}
  #main .directory-shortcuts{margin-block:8px}
 }
