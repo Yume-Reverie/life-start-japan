@@ -18,26 +18,23 @@ try:
         page=ctx.new_page();errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(base+'?lang=ja#home')
+        def reading():
+            page.locator('#folio-trigger').click()
+            assert page.locator('#folio-options #reading-mode').is_visible()==(page.evaluate("activeLocale()")=='ja')
+            assert page.locator('#reading-mode').count()==1
+            page.keyboard.press('Escape')
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
         def desktop():
             page.locator('header:not(.v2020-mobile-header) .languages > #locale-select').wait_for()
-            assert page.locator('.languages .reading-controls #reading-mode').is_visible()==(page.evaluate("activeLocale()")=='ja')
-            assert page.locator('#reading-mode').count()==1
-            assert page.evaluate("""()=>{const r=document.querySelector('.languages .reading-controls');return r.nextElementSibling?.id==='locale-select'}""")
-            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+            reading()
         def mobile():
-            # Media query callbacks run on the next frame, after set_viewport_size returns.
-            page.locator('header.v2020-mobile-header > #locale-select + #v1401-global-search').wait_for()
-            page.locator('header .languages > .reading-controls #reading-mode').wait_for()
-            assert page.locator('header > #locale-select + #v1401-global-search').count()==1
-            assert page.locator('header .languages > .reading-controls:first-child').count()==1
-            assert page.locator('header .languages select').count()==3
-            assert page.locator('header.v2020-mobile-header').count()==1
-            assert page.locator('#reading-mode').count()==1
-            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+            page.locator('header.v2020-mobile-header > #locale-select').wait_for()
+            assert page.locator('#folio-editions').is_visible()
+            reading()
         desktop()
         page.locator('#reading-mode').evaluate('(n)=>n.dataset.testIdentity="original"')
         page.locator('#locale-select').evaluate('(n)=>n.dataset.testIdentity="original"')
-        page.locator('#reading-mode').select_option('hira')
+        page.click('#folio-trigger');page.locator('#reading-mode').select_option('hira');page.keyboard.press('Escape')
         assert page.locator('#reading-mode').input_value()=='hira'
         for width in [390,761,800,999,1024,320,1440,390,1440]:
             page.set_viewport_size({'width':width,'height':900})
@@ -45,15 +42,15 @@ try:
             else:mobile()
             if 760<width<1000:
                 assert page.evaluate("""()=> {
-                  const controls=[...document.querySelectorAll('header .languages select,#v1401-global-search')].map(n=>n.getBoundingClientRect())
-                  return controls.length===5 && controls.every((r,i)=>r.width>=32 &&
+                  const controls=[...document.querySelectorAll('header #locale-select,#folio-editions,#v1401-global-search,#folio-trigger')].map(n=>n.getBoundingClientRect()).sort((a,b)=>a.left-b.left)
+                  return controls.length===4 && controls.every((r,i)=>r.width>=32 &&
                     (!i || r.left>=controls[i-1].right) && Math.abs(r.top-controls[0].top)<5)
                 }"""), width
             assert page.locator('#reading-mode').get_attribute('data-test-identity')=='original'
             assert page.locator('#locale-select').get_attribute('data-test-identity')=='original'
             if width>760:assert page.locator('header .languages > #locale-select').count()==1
             assert page.locator('#reading-mode').input_value()=='hira'
-        page.locator('#reading-mode').select_option('off')
+        page.click('#folio-trigger');page.locator('#reading-mode').select_option('off');page.keyboard.press('Escape')
         page.set_viewport_size({'width':390,'height':844});mobile()
         for theme in ['editorial','washi','liquid','frost','aurora']:
             page.evaluate('(t)=>localStorage.setItem("lifestart-theme-v1",t)',theme)

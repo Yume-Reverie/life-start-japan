@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parent.parent
 THEMES=['editorial','washi','liquid','frost','aurora']
 REPRESENTATIVE=['home','planner','guide','tools','tools-han','apps-bank','my-life','smart-life','life-rights','life-events','local-life','tax-tools','knowledge','support-1','career-job','site-health','schools']
 def audit_routes(page):
-    raw=(ROOT/'index.html').read_text()
+    raw=(ROOT/'index.html').read_text(encoding='utf-8')
     routes=list(dict.fromkeys(r for s in re.findall(r'data-pages="([^"]+)"',raw) for r in s.split()))
     subs=page.evaluate("()=>[...V161_PRIMARY.map(x=>'tools-'+x[0]),...LS13_GROUPS.map(x=>'apps-'+x[0]),...V15_GUIDES.map(x=>'knowledge-'+x[1]),...V141_TOOLS.map(x=>'extra-tools-'+x[0])]")
     return list(dict.fromkeys(routes+subs))
@@ -47,7 +47,7 @@ def exercise(page,url=None):
         assert nav.bounding_box()['x']<content.bounding_box()['x']
         fold.locator(':scope > summary').click()
         assert not fold.evaluate('(e)=>e.open')
-    page.locator('#tools-content .ls163-directory-back').click()
+    fold.locator(':scope > summary').click()
     assert fold.evaluate('(e)=>e.open')
     assert page.locator('#life-tools .v161-tool-nav a[href="#tax-tools"]').is_visible()
     go('apps-bank');fold=page.locator('.v111-category-fold');assert not fold.evaluate('(e)=>e.open');page.locator('#ls163-resource-results button').click();assert fold.evaluate('(e)=>e.open');assert page.locator('.ls13-category-grid').is_visible()

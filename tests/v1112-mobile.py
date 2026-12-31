@@ -25,10 +25,11 @@ try:
                 page.locator('#mobile-dock a[href="#my-life"]').click()
                 page.locator('body[data-page="my-life"]').wait_for(state='attached')
                 page.locator('#mobile-dock a[href="#my-life"][aria-current="page"]').wait_for(state='visible')
-                page.locator('#v15-page a[href="#planner"]').first.wait_for(state='visible')
-                assert page.locator('#mobile-dock a[href="#my-life"]').get_attribute('aria-current')=='page'
-                assert page.locator('#v15-page a[href="#planner"]').count()>0
-                page.goto(base+'?lang=zh-CN#planner');page.locator('body[data-page="planner"]').wait_for(state='attached')
+                page.locator('#v2330-overview').wait_for(state='visible')
+                page.locator('#mobile-dock a[href="#home"]').click()
+                page.locator('.v1700-core a[href="#planner"]').first.click()
+                page.locator('body[data-page="planner"]').wait_for(state='attached')
+                assert page.locator('#profile-summary').is_visible()
                 page.goto(base+'?lang=zh-CN#home')
             if width==390:
                 for lang in ['zh-CN','zh-Hant','ja','en','ko','vi','my']:

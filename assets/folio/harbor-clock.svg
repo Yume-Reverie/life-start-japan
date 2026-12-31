@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" fill="none">
+ <defs>
+  <linearGradient id="haze"><stop stop-color="white" stop-opacity="0"/><stop offset=".32" stop-color="white"/></linearGradient>
+  <mask id="edge"><path fill="url(#haze)" d="M0 0h640v160H0z"/></mask>
+  <g id="pane"><path d="M0 0v-9a6 6 0 0112 0V0z" fill="#214859"/><path d="M6-14V0M0-9h12" stroke="#ffe6b0"/></g>
+  <g id="house">
+   <path d="M0 0v-31l19-15 19 15V0" fill="#ffefcb"/><path d="M38-31h41V0H38" fill="#db9971"/>
+   <path d="M-5-30l24-20h44l22 20H36L19-44 3-30" fill="#32586a"/>
+   <use href="#pane" x="13" y="-8"/><path d="M46-20h6v12h-6zm14 0h6v12h-6z" fill="#764a40"/>
+   <path d="M3-3h75" stroke="#964734" stroke-width="3"/>
+  </g>
+  <g id="cypress"><path d="M0 0q-13 0-9-21c2-22 7-32 10-32S9-38 11-15Q13 0 0 0" fill="#2e6564"/><path d="M1-45V0q10 0 9-16" fill="#193e4d"/></g>
+ </defs>
+ <g mask="url(#edge)">
+  <circle cx="251" cy="75" r="47" fill="#f29c66"/>
+  <path d="M49 50h172l-26-3h-99zm184 7h110l-34-4h-38zm-42 14h73l-23 2h-49" fill="#fff4d8"/>
+  <path d="M0 100l69-22 75 5 46-14 71 25 55-22 82-14 36 13 63-8 58-25 98 35v61H0" fill="#bfd2ce"/>
+  <path d="M0 103l97-18 67 9 48-5 41 10 57-10 32-12 49-8 70 11 51 11 128-32v63H0" fill="#83aba9"/>
+  <path d="M0 107l174-8 55 12 68-2 97-29 86 20 80-23 80-6v48H0" fill="#507c82"/>
+  <path d="M0 114h640v46H0" fill="#87b9bb"/>
+  <path d="M0 117h345l-94 3h-79l-48 3H0m128 11h134l-60 3h-53m79 9h141l-63 3h-74" fill="#b7d8d0"/>
+  <path d="M237 114h61l-37 3 20 3-39 2 34 3-22 3 12 1-36 4 13 2-29 2 45 3-21 4 20 3-63 3 36-6-29-3 16-2-9-1 23-6-14-2 23-4-10-4 21-2-26-2" fill="#ffe5a6"/>
+  <path d="M148 124l40 1-6 5h-26" fill="#294f5a"/><path d="M166 90v31h-14zm3 5v26h17" fill="#fff8e2"/>
+  <path d="M309 132h14l-3 2h-8" fill="#325567"/><path d="M316 115v15h-6" fill="#ffffed"/>
+  <path d="M382 108q9-31 31-22 8-35 34-20l9 47z" fill="#366e6a"/>
+  <use href="#cypress" x="406" y="110"/><use href="#cypress" x="391" y="123"/>
+  <use href="#house" x="341" y="132"/><use href="#house" x="399" y="133"/><use href="#house" x="541" y="129"/>
+  <path d="M459 137V51h53v86" fill="#fff2d4"/><path d="M460 53h53v7h-53zM498 60h14v77h-14" fill="#d8b688"/>
+  <path d="M450 53l32-33 38 33z" fill="#234957"/><path d="M450 53l32-33 12 33" fill="#3d7173"/>
+  <path d="M482 23V7" stroke="#194354" stroke-width="2"/><circle cx="482" cy="9" r="3" fill="#dd7c48"/>
+  <circle cx="481" cy="78" r="15" fill="#fffcf1" stroke="#203c4d" stroke-width="3"/>
+  <path d="M481 68v10l8 4" stroke="#294452" stroke-linecap="round" stroke-width="2"/>
+  <path d="M454 99h61M454 104h61" stroke="#b95338" stroke-width="3"/>
+  <use href="#pane" x="466" y="129"/><use href="#pane" x="485" y="129"/>
+  <use href="#house" x="511" y="140"/>
+  <path d="M308 133h116v-3h105v10h112v20H438l-19-13H308z" fill="#244753"/>
+  <path d="M308 134h129l18 13h157m-280-12v9m49-9v9" stroke="#ebc997" stroke-width="3"/>
+  <use href="#cypress" x="578" y="141"/><use href="#cypress" x="590" y="144"/>
+  <path d="M640 45q-47-13-39 38-21 6-13 27-21 6-11 29l-39 21h102" fill="#346a66"/>
+  <path d="M640 75q-27-6-21 38-31 8-17 32l-38 15h76" fill="#183c49"/>
+  <path d="M312 42q6-3 12 4 5-8 14-8m-1-11q6-1 9 3 4-6 10-5m23 14q6-3 10 2 3-5 11-5" stroke="#527884" stroke-width="2" stroke-linecap="round"/>
+ </g>
+</svg>

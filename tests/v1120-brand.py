@@ -33,7 +33,12 @@ try:
                 assert page.locator('#locale-select').is_visible() and page.locator('#ds-theme-select').is_visible()
                 assert page.locator('#v1401-global-search').is_visible() and not page.locator('#site-search').is_visible()
                 if width==1440:
-                    assert abs(page.locator('header .brand').bounding_box()['y']-page.locator('#portal-nav').bounding_box()['y'])<45
+                    brand=page.locator('header .brand').bounding_box()
+                    nav=page.locator('#portal-nav').bounding_box()
+                    if theme in ('frost','liquid','aurora'):
+                        assert nav['width'] <= (128 if theme=='frost' else 200)
+                        assert nav['y']>=brand['y']+brand['height']
+                    else:assert abs(brand['y']-nav['y'])<45
                     assert page.locator('.hero').bounding_box()['height']<390
                 for icon in ['brand-icon.png','favicon.png','pwa-192.png','pwa-512.png','pwa-maskable.png']:
                     assert page.evaluate('async src=>{const i=new Image();i.src=src;try{await i.decode();return i.naturalWidth>0}catch{return false}}','assets/'+icon),icon

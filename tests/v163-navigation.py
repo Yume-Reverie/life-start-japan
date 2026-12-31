@@ -21,7 +21,11 @@ def exercise(page):
     page.locator('.ls13-category').filter(has_text='住房').first.click();visible_target('#ls163-resource-results')
     page.goto(url+'?lang=zh-CN#tools-work',wait_until='load');page.wait_for_selector('#tools-content .ls163-tool-head');visible_target('#tools-content')
     assert page.locator('#tools-content .ls163-tool-head').count()==1
-    page.locator('#tools-content .ls163-directory-back').click();visible_target('#life-tools .v161-tool-nav')
+    directory=page.locator('#life-tools .v111-tool-fold')
+    if not directory.evaluate('n=>n.open'):directory.locator('summary').click()
+    directory.locator('.v161-tool-entry').first.scroll_into_view_if_needed()
+    assert directory.locator('.v161-tool-entry').first.is_visible()
+    visible_target('#life-tools .v161-tool-nav')
     page.goto(url+'?lang=zh-CN#extra-tools-postal',wait_until='load');visible_target('#ls13-tool-postal')
     page.goto(url+'?lang=zh-CN#money-tools',wait_until='load');visible_target('#ls163-v15-content')
     page.goto(url+'?lang=zh-CN#releases',wait_until='load');page.wait_for_selector('#project-page .release-entry');assert page.locator('.release-entry:visible').count()==3

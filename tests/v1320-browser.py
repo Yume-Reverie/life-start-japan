@@ -52,7 +52,7 @@ try:
             q('#ds-theme-select').select_option(themes[i % len(themes)])
             expect(q('.lab-terms span')).to_have_count(9)
             assert p.evaluate('document.documentElement.scrollWidth <= innerWidth+2'), route
-            svg = q('.lab-view svg')
+            svg = q('.lab-view .lab-art svg')
             initial = svg.inner_html()
             slider = q('.lab-controls input').first
             if slider.count():
@@ -62,6 +62,16 @@ try:
             assert svg.inner_html() != initial, route
             q('.lab-actions button').last.click()
             assert svg.inner_html() == initial, route
+            if i == 10:
+                phases = q('.lab-phases button')
+                expect(phases).to_have_count(8)
+                phases.nth(4).click()
+                expect(slider).to_have_value('4')
+                expect(q('.lab-stats')).to_contain_text('满月')
+                slider.press('ArrowLeft')
+                expect(phases.nth(3)).to_have_attribute('aria-pressed', 'true')
+                q('.lab-actions button').last.click()
+                expect(phases.nth(2)).to_have_attribute('aria-pressed', 'true')
             if i == 8:
                 expect(q('.lab-view circle')).to_have_count(32)
                 q('.lab-actions button').first.click()
@@ -160,6 +170,8 @@ try:
         expect(q('.shift-error')).to_contain_text('超过 24')
         q('.duration-hour').nth(1).fill('2')
         expect(q('.tool-results')).to_contain_text('6h 30m')
+        expect(q('.shift-bars .worked')).to_have_count(2)
+        expect(q('.shift-bars .busiest')).to_have_text('1')
         p.goto(base+'tools-deadline')
         expect(q('.tool-results')).to_be_hidden()
         q('.deadline-fields input[type=date]').fill('2030-06-20')
@@ -175,7 +187,14 @@ try:
         expect(q('.word-card')).to_have_count(12)
         p.goto(base+'my-life-tasks')
         q('#v1700-tasks form input').first.fill('看房')
-        q('#v1700-tasks form button').click()
+        q('#v1700-tasks form button[type=submit]').click()
+        q('#v1700-tasks input').first.fill('未提交的事项')
+        q('.task-date').nth(2).click()
+        date = q('#v1700-tasks input[type=date]').input_value()
+        q('.v15-task input').first.check()
+        expect(q('#v1700-tasks input').first).to_have_value('未提交的事项')
+        expect(q('#v1700-tasks input[type=date]')).to_have_value(date)
+        q('.v15-task input').first.uncheck()
         q('[data-task-filter=done]').click()
         q('#v1700-tasks p[role=status] button').click()
         expect(q('[data-task-filter=all]')).to_be_focused()

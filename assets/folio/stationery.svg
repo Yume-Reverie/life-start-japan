@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<style>
+g[id]{display:none}g:target{display:block}
+.ink{fill:#294f55}.sea{fill:#639995}.red{fill:#c75b37}.gold{fill:#ebb465}.paper{fill:#fffae9}.leaf{fill:#99b8a5}
+.fine{stroke:#294f55;stroke-width:2}.line{stroke:#fff7df;stroke-width:2.6}
+</style>
+<ellipse cx="28" cy="49" rx="22" ry="2" fill="#4c6a70" opacity=".13"/>
+<g id="compare">
+ <path class="ink" d="M5 19h46v28H5z"/><path class="paper" d="M8 23h24v21H8zm27 0h13v24H35z"/>
+ <path class="sea" d="M9 27h21v13H9z"/><path class="leaf" d="M37 27h9v17h-9z"/>
+ <path class="red" d="M4 17 10 8h36l6 9v3q-4 8-8 0-4 8-8 0-4 8-8 0-4 8-8 0-4 8-8 0-4 8-8 0z"/>
+ <path class="paper" d="M12 17l4-9h6l-2 9v3q-4 8-8 0zm16 0V8h6l2 9v3q-4 8-8 0zm16 0-4-9h6l6 9v3q-4 8-8 0z"/>
+ <path class="line" d="M12 36l5-5m2 5 5-5"/>
+</g>
+<g id="work">
+ <path class="fine" d="M15 39 9 48m28-10 6 10M27 12V7m-5 0h10"/>
+ <path class="red" d="M4 19Q2 7 16 6l3 4zM52 19Q54 7 40 6l-3 4z"/>
+ <circle class="sea" cx="28" cy="28" r="20"/><circle class="paper" cx="28" cy="28" r="16"/>
+ <path class="fine" d="M28 16v12l8 4m-19-4h1m20 0h1M28 39v-1"/>
+ <circle class="red" cx="28" cy="28" r="2.5"/>
+</g>
+<g id="era">
+ <circle class="gold" cx="34" cy="19" r="14"/>
+ <path class="sea" d="M1 42 22 22l7 7 7-4 19 17z"/><path class="leaf" d="M3 46l22-10 28 10z"/>
+ <path stroke="#fffbe9" stroke-width="2" d="M27 16h24m-7-4h10"/>
+ <path stroke="#bd492e" stroke-width="5" d="M8 16q19 4 38 0M16 20l-2 27m24-27 2 27M10 26h34"/>
+ <path stroke="#25464c" stroke-width="3" d="M5 13q21 5 44 0M14 44v4m26-4v4"/>
+</g>
+<g id="calendar">
+ <rect class="ink" x="6" y="11" width="44" height="37" rx="5"/>
+ <rect class="paper" x="8" y="12" width="40" height="33" rx="3"/>
+ <path class="red" d="M6 21v-7q0-5 5-5h34q5 0 5 5v7z"/>
+ <path class="fine" d="M17 6v8m22-8v8"/>
+ <path stroke="#659690" stroke-width="4" stroke-dasharray="1 8" d="M15 28h29m-29 9h16"/>
+ <circle class="red" cx="42" cy="37" r="4.5"/>
+</g>
+<g id="postal">
+ <rect class="red" x="15" y="6" width="27" height="36" rx="5"/>
+ <path class="ink" d="M18 12h21v5H18zm7 30h7v6h-7z"/>
+ <path class="line" d="M24 23h9m-9 5h9m-4.5 0v7"/>
+ <g transform="rotate(-9 15 39)"><rect x="3" y="30" width="29" height="18" rx="2" class="paper fine"/><path d="M4 31l14 10 13-10" class="fine"/></g>
+</g>
+<g id="kit">
+ <path class="fine" d="M19 15V9h18v6"/>
+ <rect class="sea" x="4" y="14" width="48" height="33" rx="5"/>
+ <path class="ink" d="M4 24v4q24 8 48 0v-4q-24 7-48 0z"/>
+ <rect class="gold" x="23" y="25" width="10" height="10" rx="2"/>
+ <path class="line" d="M17 20h22"/>
+</g>
+<g id="han">
+ <rect x="7" y="10" width="35" height="38" rx="3" class="ink"/>
+ <rect x="11" y="7" width="35" height="38" rx="3" class="gold"/>
+ <path class="paper" d="M15 11h27v30H15z"/>
+ <path class="fine" d="M28 15v4m-10 4v-4h20v4m-15 1h10l-5 5v8h-4m-4-7h16"/>
+</g>
+<g id="name">
+ <rect class="sea" x="3" y="13" width="50" height="32" rx="4"/>
+ <rect class="paper" x="6" y="16" width="44" height="26" rx="2"/>
+ <circle class="ink" cx="16" cy="25" r="5"/>
+ <path class="red" d="M9 38q7-15 15 0z"/><path class="fine" d="M29 22h15m-15 6h12m-12 6h8"/>
+ <path class="gold" d="M22 8h12v10H22z"/>
+</g>
+<g id="poem">
+ <path class="sea" d="M3 16h50v30H3z"/>
+ <path class="paper" stroke="#355958" stroke-width="1.5" d="M5 11q15-2 23 4 8-6 23-4v30q-15-2-23 4-8-6-23-4zM28 15v30"/>
+ <circle class="red" cx="16" cy="22" r="6"/><path class="leaf" d="M6 36l7-10 5 4 3-5 6 11z"/>
+ <path class="fine" d="M34 20v12m5-14v17m5-18v11"/>
+ <path class="red" d="M32 12l6-2v13l-3-2-3 2z"/>
+</g>
+<g id="kana">
+ <rect class="sea" x="8" y="7" width="33" height="42" rx="3"/>
+ <path class="paper" d="M12 10h26v35H12z"/>
+ <path class="fine" d="M17 17h15m-15 7h8m-8 7h6m-6 7h4"/>
+ <path class="gold" d="m28 32 16-24 7 5-16 24-10 7z"/>
+ <path class="ink" d="m25 44 3-12 7 5zm17-33 4-6 7 5-4 6z"/>
+</g>
+<g id="forms">
+ <path class="gold" d="M3 9h33v31H3z"/><path class="fine" d="M9 16h21M19 12v5m-8 5 6 6m-1-6-6 7"/>
+ <rect class="ink" x="21" y="18" width="32" height="30" rx="3"/>
+ <path class="line" d="M28 28h18M37 23v19m-1-13-9 10m11-10 9 10"/>
+</g>
+<g id="width">
+ <rect class="sea" x="3" y="22" width="50" height="23" rx="4"/>
+ <path class="line" stroke-dasharray="1 6" d="M10 29h37m-37 8h7m22 0h7"/>
+ <path class="line" d="M21 37h14"/><path stroke="#c35f3d" stroke-width="3" d="M7 13h42m-5-5 5 5-5 5M12 8l-5 5 5 5"/>
+</g>
+</svg>

@@ -6,7 +6,25 @@ const V161_GROUPS=[['计算与管理','計算・管理','Calculations & planning
 function v161ToolNav(){
  const nav=el('nav','v161-tool-nav');nav.setAttribute('aria-label',v161Text('生活实用工具','生活便利ツール','Everyday life tools'));
  const route=location.hash.slice(1);const active=page==='tools'?toolState.tab:route;
- const group=(i,items)=>{const box=el('div','v161-tool-group'),h=el('h3','',v161Text(...V161_GROUPS[i])),g=el('div','v161-tool-grid');for(const [id,a] of items){a.className='v161-tool-entry';if(id===active)a.setAttribute('aria-current','page');g.append(a);}box.append(h,g);nav.append(box);};
+ const glyphs={
+   budget:'wallet',rent:'home',work:'work',deadline:'clock','tax-tools':'office','money-tools':'card',
+   han:'book',name:'family','extra-tools-kana':'sound','extra-tools-era':'clock','extra-tools-calendar':'schedule',
+   'extra-tools-postal':'search','extra-tools-forms':'book','extra-tools-renewal':'card',
+   'address-tools':'city','date-tools':'schedule','width-tools':'screen','document-tools':'guides',
+   'waste-tools':'waste','support-1':'health'
+ };
+ const group=(i,items)=>{
+   const box=el('div','v161-tool-group'),h=el('h3','',v161Text(...V161_GROUPS[i])),g=el('div','v161-tool-grid');
+   for(const [id,a] of items){
+     a.className='v161-tool-entry';
+     if(id===active)a.setAttribute('aria-current','page');
+     const label=el('span');
+     label.append(...a.childNodes);
+     a.append(V27.icon(glyphs[id]||'guides'),label);
+     g.append(a);
+   }
+   box.append(h,g);nav.append(box);
+ };;
  const p=V161_PRIMARY.map(([id,z,j,e])=>[id,ls13ToolLink(id,v161Text(z,j,e))]);
  const extra=V141_TOOLS.map(([id])=>['extra-tools-'+id,v141DirectTool(id)]);
  const destinations=(...ids)=>ids.map(id=>{
@@ -50,7 +68,7 @@ function v161Connect(){
  const help=home.querySelector('.d2-help'),support=home.querySelector('.support-home');if(help&&support)support.after(help);
  const old=home.querySelector('.v141-tools-bar .ls13-hub-title a');if(old)old.href='#tools';
  // Add a direct preparedness entry to the support area, instead of another duplicate card.
- if(support){const g=support.querySelector('.support-home-grid');if(g&&!g.querySelector('.v161-disaster-link')){const a=v161DisasterLink();a.classList.add('support-card');a.append(el('span','support-arrow','→'));g.append(a);}}
+ if(support){const g=support.querySelector('.support-home-grid');if(g&&!g.querySelector('.v161-disaster-link')){const a=v161DisasterLink();a.classList.add('support-card');a.prepend(Folio.mark('safety'));a.append(el('span','support-arrow','→'));g.append(a);}}
  }
  if(page==='guide'||page==='planner'){
  const card=document.querySelector('[data-task="disaster"] .task-detail');if(card&&!card.querySelector('.v161-related'))card.append(v161Related([['disaster'],['support-1',supportT(3)],['support-0',supportT(2)],['support-2',supportT(4)],['weather',v161Text('实用资源与防灾 App','リソース・防災アプリ','Resources & disaster apps')]]));

@@ -9,8 +9,7 @@ const SiteUI=(()=>{
     undo:'撤销|元に戻す|Undo|실행 취소|Hoàn tác|ပြန်လုပ်ရန်',
     removed:'已取消收藏|お気に入りから削除しました|Removed from favorites|즐겨찾기에서 삭제했습니다|Đã bỏ lưu|အကြိုက်မှဖယ်ပြီး',
     added:'已收藏|お気に入りに追加しました|Added to favorites|즐겨찾기에 추가했습니다|Đã lưu|အကြိုက်သို့ထည့်ပြီး',
-    empty:'把常用内容放在这里|よく使う情報をここに|Keep useful things here|자주 쓰는 항목을 모아 보세요|Lưu mục hay dùng tại đây|မကြာခဏသုံးသည်များကို သိမ်းပါ',
-    guide:'点空心星号收藏，之后可以在这里快速找到。|星印を押すと、ここからいつでも開けます。|Select a star to save an item and find it here later.|별표를 누르면 여기에서 다시 열 수 있어요.|Nhấn ngôi sao để lưu và xem lại tại đây.|ကြယ်ကိုနှိပ်ပြီး ဤနေရာတွင်ပြန်ရှာပါ။',
+    empty:'暂无收藏|お気に入りはまだありません|No favorites yet|자주 쓰는 항목을 모아 보세요|Lưu mục hay dùng tại đây|မကြာခဏသုံးသည်များကို သိမ်းပါ',
     savedSearch:'搜索我的收藏|お気に入りを検索|Search favorites|즐겨찾기 검색|Tìm trong mục đã lưu|သိမ်းထားသည်များရှာရန်',
     clear:'清除筛选|絞り込みを解除|Clear filters|필터 지우기|Xóa bộ lọc|စစ်ထုတ်မှုရှင်းရန်',
     recent:'最近收藏|追加が新しい順|Recently saved|최근 저장순|Mới lưu|မကြာမီသိမ်းခဲ့သည်',
@@ -138,6 +137,7 @@ const SiteUI=(()=>{
     }
     primary.setAttribute('aria-label',v111T('主导航','メインナビ','Main navigation','주 메뉴','Điều hướng chính','အဓိကမီနူး'));
     all.setAttribute('aria-label',primary.getAttribute('aria-label'));all.title=primary.getAttribute('aria-label');
+    if(typeof Folio!=='undefined')Folio.mount();
     for(const nav of document.querySelectorAll('#main .v111-section-links,#main .lsj-service-tabs,#main .pp-tabs,#main .v25-tabs,#main .ap-tabs')){
       nav.addEventListener('keydown',arrows);
     }
@@ -272,7 +272,7 @@ const SiteUI=(()=>{
     const glyph=on?'★':'☆';if(b.textContent!==glyph)b.textContent=glyph;
     b.setAttribute('aria-pressed',String(on));
     const card=b.closest('article,.app-tile,.task,.scene-card');
-    const name=card?.querySelector('h3,.task-title,h2')?.textContent;
+    const name=card?.querySelector('h3,.task-title,h2,.front-site strong')?.textContent;
     b.title=t(on?'unsave':'save');
     b.setAttribute('aria-label',b.title+(name?' · '+name:''));
   }
@@ -295,6 +295,7 @@ const SiteUI=(()=>{
       (next[Math.max(0,Math.min(i,next.length-1))]||$('saved-page').querySelector('input,button,a'))?.focus({preventScroll:true});
     }
     if(page==='search')$('search-page').onfavoriteschange?.();
+    if(page==='apps')$('ls13-directory')?.onfavoriteschange?.();
     if(on&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
       for(const star of document.querySelectorAll('[data-bookmark]')){
         if(star.dataset.bookmark===key&&star.offsetWidth)star.animate?.(
@@ -323,7 +324,7 @@ const SiteUI=(()=>{
       filters={query:'',scope:'all',sort:'recent'};
       const empty=el('div','ui-empty'),links=el('div','ui-actions');
       links.append(v15Btn(v1401L('search'),()=>v1401Open(),'primary'),v15A('guide',v1700L('guides')+' →'),v15A('apps',v1700L('resources')+' →'));
-      empty.append(el('h3','',t('empty')),el('p','muted',t('guide')),links);
+      empty.append(el('h3','',t('empty')),links);
       root.append(empty);return;
     }
     const bar=el('div','saved-controls'),input=el('input'),scope=el('select'),sort=el('select');

@@ -278,12 +278,12 @@ body #main .v111-nav-label{margin-inline-end:8px;color:var(--ds-muted);font-size
   --folio-lift:0 2px 3px #182e3704,0 6px 22px #182e3707;
 }
 :root[data-theme=washi][data-palette=auto] {
-  --ds-bg:#f7f6f1;--ds-body-bg:var(--ds-bg);--ds-surface:#fffefa;--ds-soft:#f1f1e9;
-  --ds-line:#dfe1d8;--ds-muted:#576769;--ds-text:#173542;--ds-accent:#ad4029;
+  --ds-bg:#f7f8f7;--ds-body-bg:var(--ds-bg);--ds-surface:#fefefd;--ds-soft:#f3f3f0;--ds-tint:#f5ebe7;
+  --ds-line:#e0e2de;--ds-muted:#605e5b;--ds-text:#2c2b29;--ds-accent:#a33c25;
   --ds-action:#ad4029;--ds-large:16px;--ds-radius:10px;--ds-shadow:var(--folio-lift)
 }
 :root[data-theme=editorial]{--folio-ink:#383736}
-:root[data-theme=modern]{--folio-ink:#1b3658}
+:root[data-theme=modern]{--folio-ink:#303843}
 :root[data-theme=liquid]{--folio-ink:#30416e}
 :root[data-theme=frost]{--folio-ink:#51466e}
 :root[data-theme=seiran]{--folio-ink:#204f43}
@@ -543,7 +543,7 @@ body header .brand small{letter-spacing:.065em}
     line-height:1.4;min-width:0;white-space:normal!important;overflow-wrap:anywhere
   }
   :root[data-theme=washi] body[data-page=home] main#main>.hero:before{
-    background-image:linear-gradient(90deg,var(--scene-paper,var(--paper)) 30%,color-mix(in srgb,var(--scene-paper,#fcf5e6) 65%,transparent) 48%,transparent 66%),var(--landscape,url("assets/lake-morning.svg"))!important
+    background-image:linear-gradient(90deg,var(--scene-paper,var(--paper)) 30%,color-mix(in srgb,var(--scene-paper,#fdfdfb) 65%,transparent) 48%,transparent 66%),var(--landscape,url("assets/lake-morning.svg"))!important
   }
 }
 :root[data-theme=washi]:lang(vi) body[data-page=home] main#main>.hero :is(#hero-title,#home-verse){
@@ -674,7 +674,7 @@ body header .brand small{letter-spacing:.065em}
 @layer scenery {
  @media screen and (forced-colors:none){
   :root[data-theme=seiran]{--bar:#eff7eff2;--bar-active:#d6eadc;--bar-round:12px}
-  :root[data-theme=modern]{--bar:#fffffffa;--bar-active:#e3eeff;--bar-round:12px}
+  :root[data-theme=modern]{--bar:#fffffffa;--bar-active:#edf0f4;--bar-round:12px}
   :root[data-theme=liquid]{--bar:linear-gradient(135deg,#f5faffdb,#e8eeffcc 48%,#f3ecffde);--bar-active:#ffffffdd;--bar-blur:14px}
   :root[data-theme=frost]{--bar:linear-gradient(105deg,#fff0f6db,#f2f2ffda);--bar-active:#fffaffda;--bar-blur:18px}
   :root[data-theme=aurora]{--bar:linear-gradient(115deg,#101c34f5,#123241ec);--bar-active:#21505a;--bar-blur:10px}
@@ -697,9 +697,9 @@ body header .brand small{letter-spacing:.065em}
   }
   /* Warm paper and print share control geometry, with distinct masthead treatments. */
   :root[data-theme=washi]{
-    --bar:linear-gradient(106deg,#fbf1dff7,#fffcf5f7 48%,#faf2e4f7);
+    --bar:#fefefdf7;
     --bar-active:color-mix(in srgb,var(--ds-accent) 10%,#fffaf1);
-    --bar-round:13px;--paper-rule:#dbccb7;--field-radius:10px
+    --bar-round:13px;--paper-rule:#dedfda;--field-radius:10px
   }
   :root[data-theme=editorial]{
     --bar:#fffdf8fa;--bar-active:transparent;--bar-round:4px;--bar-marker:inset 0 -2px var(--ds-accent);
@@ -896,7 +896,7 @@ body[data-page=home] #main #home-links{gap:clamp(16px,1.5vw,24px)}
   }
  }
  #main #home-links .v141-hub .v141-resource-preview:not([hidden]){
-  position:absolute;inset:100% -1px auto;grid-column:auto;
+  position:absolute;inset:100% 0 auto;grid-column:auto;
   background-color:var(--ds-surface);border:1px solid var(--preview-edge);border-top:0;
   border-radius:0 0 var(--ds-radius) var(--ds-radius);box-shadow:0 9px 14px -6px #11293430
  }

@@ -68,7 +68,7 @@
  font:700 1.25rem/1 var(--ds-heading)
 }
 #main .directory-entry .ls13-monogram:has(svg){background:transparent!important}
-#main .directory-entry .ls13-monogram.map-mark{width:56px;overflow:hidden;border-radius:8px}
+#main .directory-entry .ls13-monogram.pick-mark{width:56px;overflow:hidden;border-radius:8px}
 #main .directory-entry .ls13-monogram svg{width:100%;height:100%;display:block}
 #main .directory-entry .resource-id{min-width:0;flex:1;display:grid;gap:2px}
 #main .directory-entry .resource-id h3{

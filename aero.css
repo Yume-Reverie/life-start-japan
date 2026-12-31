@@ -83,166 +83,15 @@
   --aero-pane:linear-gradient(165deg,#ffffffa8,#dcf5ff80 70%,#bbf4ff78);
   --aero-rim:1px solid #d2f8ffb8;
   --aero-depth:inset 0 1px 1px #ffffff65,0 3px 14px #00396e27;
-  --aero-sky:url('assets/aero-day.webp')
 }
 :root[data-theme=aero][data-aero-time=night]{
-  --aero-sky:url('assets/aero-night.webp');--ds-body-bg:#05285c;
+  --ds-body-bg:#05285c;
   --aero-water:linear-gradient(155deg,#0739796d,#00205785 65%,#00486b78);
   --aero-pane:linear-gradient(165deg,#e4f1ffbb,#c2e4ffa6 65%,#b2e9f397);
   --aero-rim:1px solid #a8e6ff8c;--aero-depth:inset 0 1px 2px #dff9ff80,inset 0 -2px 6px #52dfff40,0 6px 26px #000b365e
 }
 .aero-scene,.aero-scene::before,.aero-scene::after{position:fixed;inset:0;pointer-events:none}
 .aero-scene{overflow:hidden;z-index:-1}
-/* Keep the shore anchored when cover crops the sky on wide screens. */
-@media(min-width:1587px),(min-resolution:1.5dppx) and (min-width:760px){
-  :root[data-theme=aero]{--aero-sky:url('assets/aero-day-hd.webp')}
-  :root[data-theme=aero][data-aero-time=night]{--aero-sky:url('assets/aero-night-hd.webp')}
-}
-.aero-scene::before{
-  content:"";
-  background:radial-gradient(ellipse 37% 21% at 80% 52%,#c2e7ff21,transparent),
-    linear-gradient(#00639f07,#f5fdff05 60%,#007a9e10),var(--aero-sky) 50% 61%/cover no-repeat
-}
-[data-aero-time=night] .aero-scene::before{
-  background:radial-gradient(ellipse 34% 20% at 80% 51%,#4d81b51a,transparent),
-    linear-gradient(#00163504,#0519321a 57%,#00334c09),var(--aero-sky) 50% 61%/cover no-repeat
-}
-[data-aero-time=dawn] .aero-scene::before{filter:saturate(.78) brightness(1.04)}
-[data-aero-time=dawn] .aero-scene::after{content:"";background:radial-gradient(ellipse at 27% 45%,#ffe499a1,transparent 50%),linear-gradient(#b6a2eb40,#ffe4cf22)}
-[data-aero-time=dusk] .aero-scene::before{filter:brightness(.81) hue-rotate(17deg)}
-[data-aero-time=dusk] .aero-scene::after{content:"";background:linear-gradient(#40106d69,#fc858157 42%,#ffbf6954 55%,#27127063);mix-blend-mode:screen}
-.aero-bubble{
-  position:absolute;left:6%;top:56%;width:clamp(18px,2.4vw,46px);aspect-ratio:1;border-radius:50%;
-  border:1px solid #fff9;box-shadow:inset -2px -3px 6px #9beeff99,inset 2px 2px 2px #fff7,0 0 5px #bdf6ff70;
-  background:radial-gradient(ellipse at 28% 21%,#fff 0 4%,transparent 13%),radial-gradient(circle at 40% 40%,transparent 53%,#95fff633 61%,#ffffff9e 74%);
-  animation:aero-float 14s ease-in-out infinite alternate
-}
-.aero-bubble:nth-of-type(2){left:43%;top:42%;width:17px;animation-delay:-9s}
-.aero-bubble:nth-of-type(3){left:58%;top:20%;width:48px;animation-delay:-5s}
-.aero-bubble:nth-of-type(4){left:95%;top:61%;width:26px;animation-delay:-11s}
-.aero-bubble:nth-of-type(5){left:83%;top:78%;width:40px;animation-delay:-3s}
-.aero-bubble:nth-of-type(6){left:19%;top:22%;width:16px;animation-delay:-7s}
-.aero-bubble:nth-of-type(7){left:49%;top:79%;width:23px;animation-delay:-10s}
-.aero-ripples,.aero-ripples::after{
-  position:absolute;top:72%;height:8%;width:32%;left:34%;
-  background:radial-gradient(ellipse 46px 2px at 55% 40%,#fff,transparent),radial-gradient(ellipse 32px 2px at 49% 73%,#fff,transparent),radial-gradient(ellipse 24px 1px at 38% 51%,#fff,transparent);
-  animation:aero-spark 3.8s ease-in-out infinite alternate
-}
-.aero-ripples::after{content:"";top:9%;left:5%;height:100%;animation-delay:-2s}
-.aero-voyage,.aero-launch{position:absolute;top:74%;left:51%;width:clamp(30px,4.8vh,68px);animation:aero-glide 92s linear -39s infinite}
-.aero-launch{top:71%;left:32%;width:clamp(28px,4.4vh,64px);animation:aero-pass 65s linear -17s infinite}
-.aero-launch svg{display:block;transform:translateY(-75%);animation:aero-bob 3s ease-in-out -1s infinite alternate}
-.aero-sail{
-  width:100%;aspect-ratio:10/11;background:center/contain no-repeat url('assets/aero-sail.svg');
-  transform:translateY(-75%);transform-origin:50% 78%;animation:aero-bob 5s ease-in-out infinite alternate
-}
-@keyframes aero-bob{
-  0%{transform:translateY(-75%) rotate(-2deg)}
-  48%{transform:translateY(calc(-75% + 1.5px)) rotate(1deg)}
-  100%{transform:translateY(-75%) rotate(-.5deg)}
-}
-/* Small launches and yachts pass on separate tracks and fade behind the banks. */
-@keyframes aero-glide{
-  0%{transform:translateX(37vw) scaleX(-1);opacity:0}
-  6%,94%{opacity:1}
-  100%{transform:translateX(-40vw) scaleX(-1);opacity:0}
-}
-@keyframes aero-pass{
-  0%{transform:translateX(-22vw);opacity:0}
-  6%,94%{opacity:.88}
-  100%{transform:translateX(57vw);opacity:0}
-}
-[data-aero-time=night] :is(.aero-sail,.aero-launch){filter:brightness(.82) sepia(.2) hue-rotate(150deg)}
-.aero-crossing{
-  position:absolute;inset:0;perspective:142vw;perspective-origin:50% 59%;
-  --bank:max(0px,calc(50vw - max(46vw,73.6vh)));
-  mask-image:linear-gradient(to right,transparent var(--bank),black calc(var(--bank) + 1vw),black calc(100% - var(--bank) * .6 - 1vw),transparent calc(100% - var(--bank) * .6))
-}
-.aero-track{
-  position:absolute;top:65%;width:152vw;left:-26vw;height:5.3vh;
-  transform:rotateY(22deg);transform-origin:50% 0;
-  background:url(assets/aero-viaduct.svg) center top / clamp(72px,14vh,189px) 100% repeat-x
-}
-.aero-train{
-  --ae-window:#79b7d6;position:absolute;bottom:calc(100% - 1px);width:clamp(132px,22vh,310px);
-  left:26vw;transform:translateX(42vw);animation:aero-ride 44s linear -19s infinite
-}
-.aero-train svg{display:block;aspect-ratio:632/40;height:auto;filter:drop-shadow(0 .7px .5px #00264091)}
-[data-aero-time=night] .aero-train{--ae-window:#ffda88}
-[data-aero-time=night] .aero-train svg{filter:brightness(.8) drop-shadow(0 1px 1px #001c3b)}
-[data-aero-time=night] .aero-track{background-image:none}
-[data-aero-time=night] .aero-track::before{
-  content:"";position:absolute;inset:0;background:inherit;background-image:url(assets/aero-viaduct.svg);
-  filter:brightness(.55) saturate(1.35)
-}
-/* Match the cover-sized photograph and crop origin so fish stay between the rails. */
-.aero-aquarium{
-  position:absolute;left:50%;top:61%;transform:translate(-50%,-61%);
-  width:max(100vw,159.78vh);height:max(100vh,62.59vw);pointer-events:none
-}
-.fish-lane{
-  position:absolute;left:var(--x);top:var(--y);width:var(--span);height:4%;
-  --speed:.54s;--sweep:155%;--start:-4s
-}
-.fish-lane:nth-child(1){--x:31%;--y:89%;--span:3.8%;--cycle:16s;--start:-5s;--speed:.42s;--sweep:125%}
-.fish-lane:nth-child(2){--x:40%;--y:86%;--span:4.6%;--cycle:23s;--start:-17s;--sweep:212%}
-.fish-lane:nth-child(3){--x:68%;--y:86%;--span:4.1%;--cycle:19s;--start:-6s;--speed:.47s;--sweep:221%}
-.fish-lane:nth-child(4){--x:84%;--y:87%;--span:3.2%;--cycle:15s;--start:-2s;--speed:.38s;--sweep:80%}
-.aero-fish{
-  width:100%;aspect-ratio:100/48;opacity:.88;
-  animation:aero-swim var(--cycle) ease-in-out var(--start) infinite
-}
-.aero-fish svg{display:block;overflow:visible;filter:drop-shadow(1px 4px 2px #00435966)}
-.aero-tail,.fish-paddles{transform-origin:27px 25px;animation:aero-beat var(--speed) ease-in-out var(--start) infinite alternate}
-.fish-paddles{transform-origin:73px 24px;animation-name:aero-paddle;animation-duration:calc(1.6 * var(--speed))}
-.fish-glint{opacity:.26;animation:aero-glint 3.3s ease-in-out var(--start) infinite alternate}
-[data-aero-time=night] .aero-fish{opacity:.68}
-/* Turn around the vertical axis at each end, so the belly never faces up. */
-@keyframes aero-swim{
-  0%,100%{transform:translate(0,0) rotateY(0) rotate(-4deg)}
-  44%{transform:translate(var(--sweep),-30%) rotateY(0) rotate(2deg)}
-  47%{transform:translate(var(--sweep),-12%) rotateY(76deg) rotate(3deg)}
-  47.01%{transform:translate(var(--sweep),-12%) rotateY(104deg) rotate(3deg)}
-  50%{transform:translate(var(--sweep),6%) rotateY(180deg) rotate(4deg)}
-  94%{transform:translate(0,34%) rotateY(180deg) rotate(-3deg)}
-  97%{transform:translate(0,17%) rotateY(104deg) rotate(-3deg)}
-  97.01%{transform:translate(0,17%) rotateY(76deg) rotate(-3deg)}
-}
-@keyframes aero-paddle{from{transform:rotate(-12deg) scaleY(.65)}to{transform:rotate(15deg)}}
-@keyframes aero-beat{from{transform:scaleX(.61) skewY(6deg)}to{transform:scaleX(1) skewY(-4deg)}}
-@keyframes aero-glint{from{transform:translateX(-12px);opacity:.05}to{transform:translateX(14px);opacity:.6}}
-
-@media(max-width:850px){
-  .aero-track{height:4.6vh;background-size:12vh 100%}
-  .aero-crossing{perspective:165vw;mask-image:none}
-  .aero-launch{top:70%;width:25px}
-  .aero-voyage{width:30px}
-  @media(orientation:portrait){
-    .aero-scene::before{background-position:73% center!important}
-    .aero-aquarium{left:73%;top:50%;transform:translate(-73%,-50%)}
-  }
-}
-/* A small, composited cluster avoids repainting the full sky. */
-.aero-starlight{display:none}
-[data-aero-time=night] .aero-starlight{
-  display:block;position:absolute;left:42%;top:18%;width:16%;height:14%;
-  background:radial-gradient(circle at 12% 35%,#fff 1px,#b5ebff82 2px,transparent 4px),
-             radial-gradient(circle at 56% 65%,#fff 1px,transparent 2px),
-             radial-gradient(circle at 86% 18%,#fff 1px,transparent 3px);
-  animation:aero-twinkle 5s ease-in-out infinite alternate
-}
-@keyframes aero-twinkle{from{opacity:.12}to{opacity:.92}}
-.aero-bubble:nth-of-type(even){animation-duration:19s;animation-direction:alternate-reverse}
-@media(max-width:850px){
-  .aero-bubble:nth-of-type(n+5){display:none}
-  .aero-starlight{left:25%!important;top:14%!important;width:50%!important;height:6%!important}
-  .aero-ripples{top:80%;left:10%;width:80%}
-}
-@keyframes aero-ride{from{transform:translateX(calc(-100% - 3vw))}to{transform:translateX(125vw)}}
-@keyframes aero-spark{from{opacity:.18;transform:translateX(-9px) scaleX(.72)}to{opacity:.98;transform:translateX(12px) scaleX(1.16)}}
-@keyframes aero-float{45%{transform:translate(-7px,-4vh)}to{transform:translate(10px,-10vh)}}
-[data-aero-motion=off] .aero-scene *,[data-aero-motion=off] .aero-scene *::after{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){.aero-scene *,.aero-scene *::after{animation:none!important}}
 @media print,(forced-colors:active){.aero-scene{display:none}}
 
 @layer appearance {
@@ -448,7 +297,9 @@
     [data-theme=aero] #main>.hero #hero-title{font-size:1.55rem!important;margin-top:12px!important}
     [data-theme=aero] #main>.hero .hero-title-part{display:inline!important}
     [data-theme=aero] #v1400-home .v1700-core>.v1700-journey{align-self:start!important;background:var(--aero-water)!important}
-    [data-theme=aero] body[data-page=home] #main>#ds-quick-slot{margin-top:clamp(90px,calc(98svh - 600px),380px)!important}
+    /* Leave the lower waterline visible with either the full or compact city bar. */
+    [data-theme=aero] body[data-page=home] #main>#ds-quick-slot{margin-top:max(96px,calc(100svh - 510px))!important}
+    [data-theme=aero] body[data-page=home] #main:has(#v27-home .v27-jumps)>#ds-quick-slot{margin-top:max(96px,calc(100svh - 552px))!important}
   }
   @media(max-width:850px){
     [data-theme=aero] #main>.hero:has(#aero-poem[aria-expanded=true])>div:first-child{
@@ -621,9 +472,6 @@
      border-bottom:0;backdrop-filter:blur(5px);box-shadow:inset 0 1px 1px #fff6
    }
    [data-theme=aero] #main>.hero #hero-description *{text-shadow:0 1px 3px #00315f,0 0 6px #00315f}
-   [data-theme=aero] .aero-scene::before{
-     background-size:cover!important
-   }
    [data-theme=aero] #main>.hero .hero-title-part{display:inline!important}
    [data-theme=aero] #v1400-home .v1700-core article.v1701-info,
    [data-theme=aero] #v27-home{
@@ -665,7 +513,9 @@
    [data-theme=aero] #v1400-home .v1701-info:has(.aero-more[aria-expanded=false]) .v1701-info-link:nth-child(n+3){display:none!important}
    [data-theme=aero] #v1400-home .v1701-info:has(.aero-more) .v1701-info-links{flex:none!important}
    [data-theme=aero] #v1400-home .v1701-info-link+.v1701-info-link{border-top:1px solid #dcffff75!important;border-radius:0!important}
-   [data-theme=aero] body[data-page=home] #main>#ds-quick-slot{margin-top:clamp(36px,calc(99svh - 660px),235px)!important}
+   [data-theme=aero] body[data-page=home] #main>#ds-quick-slot{margin-top:max(48px,calc(100svh - 644px))!important}
+   [data-theme=aero] body[data-page=home] #main:has(#aero-poem[aria-expanded=false])>#ds-quick-slot{margin-top:max(48px,calc(100svh - 544px))!important}
+   [data-theme=aero] body[data-page=home] #main:has(#aero-poem[aria-expanded=false]):has(#v27-home .v27-jumps)>#ds-quick-slot{margin-top:max(48px,calc(100svh - 625px))!important}
    .aero-bubble:nth-of-type(3){top:42%!important;left:84%!important}
    .aero-bubble:nth-of-type(2){left:12%!important;top:44%!important}
    [data-theme=aero] #v1400-home .v2000-cta a{padding:5px!important;font-size:.82rem!important}

@@ -32,7 +32,7 @@ const LS13_GROUPS=[
 const LS13_UI={
  title:['实用资源','便利なリソース','Resources','생활 리소스','Tài nguyên','အသုံးဝင်သော ရင်းမြစ်များ'],
  desc:['使用前请确认服务地区、注册要求和费用。','対象地域・登録条件・料金は各サイトでご確認ください。','Check availability, sign-up requirements and fees with each provider.','각 사이트에서 서비스 지역, 가입 조건과 요금을 확인하세요.','Kiểm tra khu vực hỗ trợ, điều kiện đăng ký và chi phí trên từng trang.','ဝန်ဆောင်မှုရသည့်ဒေသ၊ စာရင်းသွင်းရန် လိုအပ်ချက်များနှင့် ကုန်ကျစရိတ်ကို သက်ဆိုင်ရာဝက်ဘ်ဆိုက်တွင် စစ်ဆေးပါ။'],
- all:['全部','すべて','All','전체','Tất cả','အားလုံး'], search:['搜索资源、应用或网址','リソース・アプリを検索','Search resources or apps','리소스·앱 검색','Tìm tài nguyên, ứng dụng','ရင်းမြစ်နှင့် အက်ပ် ရှာရန်'],
+ all:['全部','すべて','All','전체','Tất cả','အားလုံး'], search:['搜名称或网址','名前・URLで検索','Name or URL','이름 또는 URL','Tên hoặc URL','အမည် သို့မဟုတ် URL'],
  apps:['App 与网站','アプリ・サイト','Apps & websites','앱·사이트','Ứng dụng và website','အက်ပ်နှင့် ဝက်ဘ်ဆိုက်'],
  lang:['日语学习','日本語学習','Japanese learning','일본어 학습','Học tiếng Nhật','ဂျပန်စာလေ့လာရေး'],
  tools:['更多生活工具','生活便利ツール','More life tools','생활 도구','Công cụ cuộc sống','နေ့စဉ်သုံး ကိရိယာများ'],
@@ -72,6 +72,7 @@ function ls13OldGroup(a){return LS13_OLD_CAT[a[0]]||(/SUUMO|アットホーム|H
 function ls13URL(s){try{const u=new URL(s);return u.protocol==='https:'||u.protocol==='http:'?u.href.replace(/\/$/,''):'';}catch{return '';}}
 const LS13_ALIASES={
  '全国自動車交通騒音マップ':['东京大阪噪音地图','东京噪音地图','大阪噪音地图','東京噪音地圖','大阪噪音地圖','东京噪声地图','大阪噪声地图','道路噪音','東京騒音マップ','大阪騒音マップ','東京 大阪 環境GIS 自動車騒音常時監視結果','Tokyo noise map','Osaka noise map'],
+ 'May 的日本情报屋':['May的日本情报屋','May Money','めいのマネー情報屋','ポイ活','省钱','返现','优惠','积分','信用卡','省錢','優惠','積分','信用卡活動'],
  '生活利便性マップ':['东京生活便利地图','生活利便性地图','生活便利性地图','Tokyo neighborhood map','seikatsu map'],
  'SeichiMap - 聖地マップ':['圣地巡礼地图','聖地巡礼マップ','动漫取景地','anime map','film locations'],
  '可灵 AI · Kling 4.5 Preview':['可灵4.5','可靈4.5','Kling AI','Kling4.5','二维动画','二維動畫','2D动画','2D動畫','クリング']};
@@ -82,15 +83,18 @@ function ls13IsApp(r){return LS13_APP_NAMES.has(r.name)||['可灵 AI · Kling 4.
 const ls13Batch=()=>ls13Cat==='all'?12:48;
 let ls13Cat='all',ls13Q='',ls13Limit=12,ls13Type='all';
 // Pins apply to browsing only. A query always ranks by relevance.
-const directoryMaps=new Map([
+const directoryPicks=new Map([
  ['生活利便性マップ','neighborhood'],
  ['SeichiMap - 聖地マップ','travel'],
- ['全国自動車交通騒音マップ','noise']
+ ['全国自動車交通騒音マップ','noise'],
+ ['May 的日本情报屋','blog']
 ]);
-function resourceMapArt(kind){
+function resourcePickArt(kind){
  const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
  icon.setAttribute('viewBox','0 0 96 72');icon.setAttribute('aria-hidden','true');
- icon.innerHTML=kind==='noise'?
+ icon.innerHTML=kind==='blog'?
+  '<path fill="#f6e4cd" d="M0 0h96v72H0z"/><circle cx="74" cy="16" r="10" fill="#edac60"/><path fill="#a4cec0" d="M0 53Q24 37 48 48T96 38V72H0Z"/><path fill="#28616a" d="M17 21h62v39H17Z"/><path fill="#fffcf1" d="M22 21h52v39H22Z"/><path fill="#cf5036" d="M17 12h62l9 17a8 8 0 0 1-16 0H24a8 8 0 0 1-16 0Z"/><path fill="#fffcf1" d="M29 12h13l-2 17a8 8 0 0 1-16 0Zm25 0h13l5 17a8 8 0 0 1-16 0Z"/><path fill="#cf5036" d="M40 29h16a8 8 0 0 1-16 0"/><path fill="#447a7f" d="M27 41h24v13H27zm29 0h13v19H56z"/><path stroke="#244954" stroke-width="3" d="M12 61h72"/><path stroke="#fffcf1" stroke-width="2" d="M39 41v13"/><circle cx="59" cy="51" r="1.4" fill="#f8d887"/>':
+ kind==='noise'?
   '<path fill="#dbecef" d="M0 0h96v72H0z"/><path fill="#70a9b6" d="M0 43V24h13v19h6V15h17v28h5V30h11v13h44v29H0Z"/><path fill="#f9f5e7" d="M24 21h7v5h-7zm0 10h7v5h-7zM4 30h5v6H4Z"/><path d="M0 57h96" stroke="#295462" stroke-width="24"/><path d="M0 57h96" stroke="#fff9df" stroke-width="3" stroke-dasharray="12 7"/><path d="M60 31q8-8 16 0M54 24q14-14 28 0M48 17q20-20 40 0" fill="none" stroke="#b94e36" stroke-width="4" stroke-linecap="round"/><circle cx="68" cy="38" r="3" fill="#b94e36"/>':
  kind==='travel'?
   '<path fill="#f9e5be" d="M0 0h96v72H0z"/><circle cx="69" cy="18" r="11" fill="#e8875f"/><path fill="#83b6aa" d="M0 42 24 24 39 33 63 13 96 46V72H0Z"/><path fill="#fffaf1" d="m49 25 14-12 14 14-12-5-4 4-3-4Z"/><path fill="#356674" d="m0 46 40-12 23 10 33-10v38H0Z"/><path fill="#99cdd4" d="M0 53h96v19H0z"/><path d="M0 45h96M11 45v19m63-19v16" fill="none" stroke="#254455" stroke-width="3"/><rect x="24" y="31" width="46" height="13" rx="4" fill="#fff6d8"/><path stroke="#214858" stroke-width="5" stroke-dasharray="5 2" d="M28 36h40"/><path stroke="#bd4931" stroke-width="4" d="M24 42h46"/><path stroke="#fff9ec" stroke-width="2" d="M34 60h24m-9 6h17"/>':
@@ -128,8 +132,8 @@ const resourcePictures={
 function resourceMark(name){
  const mark=el('span','ls13-monogram');
  mark.setAttribute('aria-hidden','true');
- if(directoryMaps.has(name)){
-   mark.classList.add('map-mark');mark.append(resourceMapArt(directoryMaps.get(name)));
+ if(directoryPicks.has(name)){
+   mark.classList.add('pick-mark');mark.append(resourcePickArt(directoryPicks.get(name)));
  }else if(Object.hasOwn(resourcePictures,name)){
    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
    svg.setAttribute('viewBox','0 0 48 48');svg.setAttribute('stroke-linecap','round');
@@ -140,9 +144,10 @@ function resourceMark(name){
 function ls13Card(r){
  const a=el('article','ls13-card directory-entry');
  a.dataset.resourceKey=r.key;
+ if(directoryPicks.has(r.name))a.dataset.pick=directoryPicks.get(r.name);
  const top=el('div','ls13-card-top'),identity=el('div','resource-id');
  const name=el('h3','',r.name);
-name.dataset.hanValue='true';if(/[ぁ-ゖァ-ヺ]/.test(r.name))name.lang='ja';else if(/[\u3400-\u9fff]/.test(r.name)&&!/[驻语术汉书图鲸问腾优简体龙]/.test(r.name)&&!['豆包 Doubao','小红书','微信','携程','小武爸爸'].includes(r.name)&&activeLocale()==='ja')name.lang='ja';else name.dataset.rubyExclude='true';const p=el('p','',ls13Desc(r));p.lang=activeLocale()==='ja'?'ja':activeLocale()==='zh-Hant'?'zh-Hant':activeLocale()==='zh'?'zh-CN':r.legacy===undefined&&!TOPIC_COPY[r.e]?'en':activeLocale();const host=new URL(r.url).hostname.replace(/^www\./,'');
+name.dataset.hanValue='true';if(/[ぁ-ゖァ-ヺ]/.test(r.name))name.lang='ja';else if(/[\u3400-\u9fff]/.test(r.name)&&!/[驻语术汉书图鲸问腾优简体龙]/.test(r.name)&&!['豆包 Doubao','小红书','微信','携程','小武爸爸','May 的日本情报屋'].includes(r.name)&&activeLocale()==='ja')name.lang='ja';else name.dataset.rubyExclude='true';const p=el('p','',ls13Desc(r));p.lang=activeLocale()==='ja'?'ja':activeLocale()==='zh-Hant'?'zh-Hant':activeLocale()==='zh'?'zh-CN':r.legacy===undefined&&!TOPIC_COPY[r.e]?'en':activeLocale();const host=new URL(r.url).hostname.replace(/^www\./,'');
  const info=el('span','resource-host',host+(ls13IsApp(r)?'  ·  App':''));
  info.dataset.rubyExclude='true';
  identity.append(name,info);
@@ -150,7 +155,16 @@ name.dataset.hanValue='true';if(/[ぁ-ゖァ-ヺ]/.test(r.name))name.lang='ja';e
  a.append(top,p,resourceVisit(r));return a;
 }
 function ls13SetCat(id){if(id==='all'){ls13Cat=id;ls13Q='';ls13Limit=ls13Batch();ls13Type='all';navigate('apps');return;}navigate('apps-'+id);}
-function ls13Directory(){const root=$('life-apps');if(!root||page!=='apps')return;let container=$('ls13-directory');if(!container){container=el('div','ls13-directory');container.id='ls13-directory';root.append(container);}$('apps-grid').hidden=true;$('apps-title').textContent=ls13T('title');$('apps-intro').textContent=ls13T('desc');const rows=ls13Rows();const filters=el('div','ls13-filters');const search=el('input','ls13-search');search.type='search';search.placeholder=ls13T('search');search.setAttribute('aria-label',search.placeholder);search.value=ls13Q;const chips=el('div','ls13-category-grid');const body=el('div','ls13-directory-body');const relations=el('div','ls13-relations');const status=el('p','muted');status.setAttribute('aria-live','polite');const grid=el('div','ls13-res-grid');const more=el('button','secondary',ls13T('next'));more.type='button';const type=el('select','ls13-type');type.setAttribute('aria-label',ls13Label('资源类型','種類','Resource type'));for(const [v,t] of [['all',v26L('全部类型|全種類|All types|모든 유형|Mọi loại|အားလုံး')],['app','App'],['web',ls13Label('网站','サイト','Web directory')]]){const o=el('option','',t);o.value=v;type.append(o);}type.value=ls13Type;type.onchange=()=>{ls13Type=type.value;ls13Limit=ls13Batch();paint();};filters.append(search,type);const resultsHead=el('div','ls163-result-head');resultsHead.id='ls163-resource-results';const resultTitle=el('h2');const back=el('button','ls163-directory-back',ls13Label('分类目录 ↑','カテゴリー一覧 ↑','Categories ↑'));back.type='button';back.onclick=()=>ls163Reveal(chips);resultsHead.append(resultTitle,back);const sectionTitle=el('div','directory-heading');
+function resourceRelevance(q,r){
+ // When a query names a category, prefer it over incidental words in an agency name.
+ const term=v141Norm(q);
+ const topic=term.length>=2&&v141Norm(ls13GroupName(r.cat)).includes(term);
+ return (topic?60:0)+v141Score(term,r.name,r.hay);
+}
+function matchesResource(q,r){
+ return v141Matches(q,r.hay+' '+ls13GroupName(r.cat)+' '+ls13Desc(r));
+}
+function ls13Directory(){const root=$('life-apps');if(!root||page!=='apps')return;let container=$('ls13-directory');if(!container){container=el('div','ls13-directory');container.id='ls13-directory';root.append(container);}$('apps-grid').hidden=true;$('apps-title').textContent=ls13T('title');$('apps-intro').textContent=ls13T('desc');const rows=ls13Rows();const filters=el('div','ls13-filters');const search=el('input','ls13-search');search.type='search';search.placeholder=ls13T('search');search.setAttribute('aria-label',search.placeholder);search.value=ls13Q;const chips=el('div','ls13-category-grid');const body=el('div','ls13-directory-body');const relations=el('div','ls13-relations');const status=el('p','muted');status.setAttribute('aria-live','polite');const grid=el('div','ls13-res-grid');const more=el('button','secondary',ls13T('next'));more.type='button';const type=el('select','ls13-type');type.setAttribute('aria-label',ls13Label('资源类型','種類','Resource type'));for(const [v,t] of [['all',v26L('全部类型|全種類|All types|모든 유형|Mọi loại|အားလုံး')],['app','App'],['web',ls13Label('网站','サイト','Web directory')],['saved',v26L('只看收藏|保存のみ|Saved only|저장만|Đã lưu|သိမ်းထားသည်')]]){const o=el('option','',t);o.value=v;type.append(o);}type.value=ls13Type;type.onchange=()=>{ls13Type=type.value;ls13Limit=ls13Batch();paint();};filters.append(search,type);const resultsHead=el('div','ls163-result-head');resultsHead.id='ls163-resource-results';const resultTitle=el('h2');const back=el('button','ls163-directory-back',ls13Label('分类目录 ↑','カテゴリー一覧 ↑','Categories ↑'));back.type='button';back.onclick=()=>ls163Reveal(chips);resultsHead.append(resultTitle,back);const sectionTitle=el('div','directory-heading');
  sectionTitle.append(resultTitle,status);resultsHead.prepend(sectionTitle);
  body.append(resultsHead,grid,more,relations);const shortcuts=el('div','directory-shortcuts');
  for(const id of ['all','visa','work','housing','medical']){
@@ -158,7 +172,7 @@ function ls13Directory(){const root=$('life-apps');if(!root||page!=='apps')retur
   chip.dataset.group=id;chip.onclick=()=>chooseCategory(id,false);
   shortcuts.append(chip);
  }
- const priority=new Map([...directoryMaps.keys()].map((name,index)=>[name,index]));
+ const priority=new Map([...directoryPicks.keys()].map((name,index)=>[name,index]));
  const rank=name=>priority.get(name)??priority.size;
  container.replaceChildren(filters,shortcuts,chips,body);function paintChips(){
  for(const chip of shortcuts.children)chip.setAttribute('aria-pressed',String(ls13Cat===chip.dataset.group));
@@ -173,9 +187,9 @@ function ls13Directory(){const root=$('life-apps');if(!root||page!=='apps')retur
    if(reveal)requestAnimationFrame(()=>ls163Reveal(resultsHead));
  }
  function paint(){const q=searchNorm(ls13Q);
- const match=rows.filter(r=>(ls13Cat==='all'||r.cat===ls13Cat)&&(ls13Type==='all'||(ls13Type==='app')===ls13IsApp(r))&&(!q||v141Matches(q,r.hay+' '+ls13GroupName(r.cat)+' '+ls13Desc(r))));relations.replaceChildren();if(ls13Cat!=='all'){const g=ls13Group(ls13Cat);const rel=el('div','ls13-link-row');for(const route of g.slice(8))rel.append(ls13RouteLink(route));if(ls13Cat==='bank')rel.append(ls13ToolLink('budget','Budget / 生活費'));if(ls13Cat==='housing')rel.append(ls13ToolLink('rent','Rent / 初期費用'));if(ls13Cat==='visa')rel.append(ls13ToolLink('deadline',ls13T('renewal')));if(ls13Cat==='language')rel.append(ls13ToolLink('han','漢字音比較'),ls13RouteLink('extra-tools'));if(rel.childElementCount)relations.append(el('h3','',ls13T('linked')),rel);}else{relations.append(ls13RouteLink('extra-tools'),ls13RouteLink('family-school'));}resultTitle.textContent=ls13Cat==='all'?ls13Label('全部资源','すべてのリソース','All resources'):ls13GroupName(ls13Cat);status.textContent=String(match.length);grid.replaceChildren(...match.sort((a,b)=>{
+ const match=rows.filter(r=>(ls13Cat==='all'||r.cat===ls13Cat)&&(ls13Type==='all'||(ls13Type==='saved'?state.favorites.includes(r.key):(ls13Type==='app')===ls13IsApp(r)))&&(!q||matchesResource(q,r)));relations.replaceChildren();if(ls13Cat!=='all'){const g=ls13Group(ls13Cat);const rel=el('div','ls13-link-row');for(const route of g.slice(8))rel.append(ls13RouteLink(route));if(ls13Cat==='bank')rel.append(ls13ToolLink('budget','Budget / 生活費'));if(ls13Cat==='housing')rel.append(ls13ToolLink('rent','Rent / 初期費用'));if(ls13Cat==='visa')rel.append(ls13ToolLink('deadline',ls13T('renewal')));if(ls13Cat==='language')rel.append(ls13ToolLink('han','漢字音比較'),ls13RouteLink('extra-tools'));if(rel.childElementCount)relations.append(el('h3','',ls13T('linked')),rel);}else{relations.append(ls13RouteLink('extra-tools'),ls13RouteLink('family-school'));}resultTitle.textContent=ls13Cat==='all'?ls13Label('全部资源','すべてのリソース','All resources'):ls13GroupName(ls13Cat);status.textContent=String(match.length);grid.replaceChildren(...match.sort((a,b)=>{
  if(!q)return rank(a.name)-rank(b.name);
- return v141Score(q,b.name,b.hay)-v141Score(q,a.name,a.hay);
+ return resourceRelevance(q,b)-resourceRelevance(q,a);
  }).slice(0,ls13Limit).map(ls13Card));if(!match.length){
    const empty=el('div','directory-empty');
    const reset=el('button','secondary',v26L('清除筛选|絞り込みを解除|Clear filters|필터 지우기|Xóa bộ lọc|စစ်ထုတ်မှု ဖယ်ရှားရန်'));
@@ -184,11 +198,25 @@ function ls13Directory(){const root=$('life-apps');if(!root||page!=='apps')retur
      ls13Q=search.value='';ls13Type=type.value='all';
      chooseCategory('all',false);search.focus();
    };
-   empty.append(el('p','muted',ls13T('no')),reset);
+   const noResults=ls13Type==='saved'
+     ?v26L('没有符合条件的收藏。点资源旁的星标即可收藏。|条件に合う保存済みサイトはありません。星印で保存できます。|No saved matches. Use the star to save a resource.|조건에 맞는 즐겨찾기가 없습니다. 별표로 저장하세요.|Không có mục đã lưu phù hợp. Nhấn ngôi sao để lưu.|သိမ်းထားသော ရလဒ် မရှိပါ။ သိမ်းရန် ကြယ်ကို နှိပ်ပါ။')
+     :ls13T('no');
+   empty.append(el('p','muted',noResults),reset);
    grid.append(empty);
  }
  more.hidden=match.length<=ls13Limit;
- more.textContent=ls13T('next')+' · '+Math.min(ls13Limit,match.length)+' / '+match.length;}search.oninput=()=>{ls13Q=search.value;ls13Limit=ls13Batch();paint();};more.onclick=()=>{const n=grid.children.length;ls13Limit+=ls13Batch();paint();if(grid.children[n])ls163Reveal(grid.children[n]);};paintChips();paint();}
+ more.textContent=ls13T('next')+' · '+Math.min(ls13Limit,match.length)+' / '+match.length;}
+ container.onfavoriteschange=()=>{
+   if(ls13Type!=='saved')return;
+   const buttons=[...grid.querySelectorAll('[data-bookmark]')];
+   const index=buttons.indexOf(document.activeElement);
+   paint();
+   if(index>=0){
+     const next=grid.querySelectorAll('[data-bookmark]');
+     (next[Math.min(index,next.length-1)]||type).focus({preventScroll:true});
+   }
+ };
+ search.oninput=()=>{ls13Q=search.value;ls13Limit=ls13Batch();paint();};more.onclick=()=>{const n=grid.children.length;ls13Limit+=ls13Batch();paint();if(grid.children[n])ls163Reveal(grid.children[n]);};paintChips();paint();}
 // Add directory records to the existing search and bookmark index without changing old keys.
 const ls13OriginalIndex=portalIndex;
 portalIndex=function(){const old=ls13OriginalIndex();return [...old,...ls13Rows().filter(r=>r.legacy===undefined).map(r=>({key:r.key,id:r.name,kind:'resource',z:r.name,j:r.name,zdesc:r.z,jdesc:r.j,hay:r.hay+' '+ls13Group(r.cat).slice(1,7).join(' '),resource:r})),...LS13_GROUPS.map(g=>({key:'directory:'+g[0],id:g[0],kind:'resource',z:g[1],j:g[2],zdesc:ls13T('title'),jdesc:ls13T('title'),hay:g.join(' '),directory:true})),...['extra-tools','family-school'].map(id=>({key:'resource-page:'+id,id,kind:'resource',z:ls13L(LS13_ROUTE_LABELS[id]),j:LS13_ROUTE_LABELS[id][1],hay:LS13_ROUTE_LABELS[id].join(' ')+' '+(id==='extra-tools'?'邮编 年号 假名 汉字 日历 祝日 postal kana era holiday':'子女 学校 入学 转学 就学 school enrolment'),resourcePage:true}))];};
@@ -273,10 +301,10 @@ function lsjArticleKana(panel){
  right.append(el('h4','',L('注音结果','変換結果','Reading preview')),preview,ls13Field(L('复制格式','コピー形式','Copy format'),format),ls13Field(L('可复制结果','コピー用結果','Copyable result'),output),ls13Copy(()=>output.value));
  output.placeholder=L('转换后可在这里复制结果','変換結果をここからコピー','Copy converted text here');
  workspace.append(left,right);
- wrap.append(el('h4','',L('日语文章振假名','日本語文章のふりがな振り','Japanese article readings')),el('p','muted',L('通过词法分析标注文章中的汉字。首次使用需加载词典，输入文章仅在浏览器内处理，不上传或保存。人名、地名、生僻词及特殊读音可能有误。','形態素解析で漢字にルビを振ります。初回は辞書の読み込みが必要です。入力はブラウザー内で処理し、送信・保存しません。固有名詞・難読語などは誤る場合があります。','Add ruby using morphological analysis. First use loads a dictionary; text is processed in your browser, not uploaded or saved. Names and unusual readings may be incorrect.')),workspace,el('p','muted','Kuromoji.js 0.1.2 / IPADIC · Apache-2.0 / dictionary notices'),link('assets/furigana/NOTICE.md','License / dictionary notices ↗','guide-link'));
+ wrap.append(el('h4','',L('日语文章振假名','日本語文章のふりがな振り','Japanese article readings')),el('p','muted',L('首次使用需加载词典。原文不上传、不保存。人名、地名和生僻字的读音可能有误。','初回は辞書の読み込みが必要です。入力はブラウザー内で処理し、送信・保存しません。固有名詞・難読語などは誤る場合があります。','First use loads a dictionary; text is processed in your browser, not uploaded or saved. Names and unusual readings may be incorrect.')),workspace,el('p','muted','Kuromoji.js 0.1.2 / IPADIC · Apache-2.0 / dictionary notices'),link('assets/furigana/NOTICE.md','License / dictionary notices ↗','guide-link'));
  panel.append(wrap);reset();
 }
-function ls13Tools(){if(page!=='extra-tools')return;const root=$('extra-tools-page');root.replaceChildren(el('h1','',ls13T('tools')),el('p','muted',ls13Label('日期、文字与地址工具。输入不保存。','日付・文字・住所のツール。入力は保存しません。','Date, text and address tools. Inputs are not saved.')));const grid=el('div','ls13-tool-grid');
+function ls13Tools(){if(page!=='extra-tools')return;const root=$('extra-tools-page');root.replaceChildren(el('h1','',ls13T('tools')),el('p','muted',ls13Label('输入内容不保存。','入力内容は保存しません。','Inputs are not saved.')));const grid=el('div','ls13-tool-grid');
  const kana=ls13Panel('kana'),input=el('textarea'),out=el('textarea');input.rows=3;out.rows=3;out.readOnly=true;input.placeholder='こんにちは / コンニチハ';const ka=el('div','ls13-link-row');ka.append(ls13Button('→ ひらがな',()=>{out.value=ls13Kana(input.value,'hira');}),ls13Button('→ カタカナ',()=>{out.value=ls13Kana(input.value,'kata');}),ls13Copy(()=>out.value));const basic=el('div','lsj-text-workspace lsj-kana-basic'),left=el('div','lsj-text-column'),right=el('div','lsj-text-column'),tabs=el('div','lsj-tool-tabs');
  left.append(ls13Field(ls13Label('输入','入力','Input'),input),ka);right.append(ls13Field(ls13Label('结果','結果','Result'),out));out.placeholder=ls13Label('转换结果','変換結果','Conversion result');basic.id='lsj-kana-basic';basic.append(left,right);
  const kb=ls13Button(ls13Label('假名转换','かな変換','Kana conversion'),()=>switchKana(false)),ab=ls13Button(ls13Label('文章注音','文章のふりがな','Article readings'),()=>switchKana(true));kb.id='lsj-kana-tab';ab.id='lsj-article-tab';kb.setAttribute('aria-controls',basic.id);ab.setAttribute('aria-controls','lsj-furigana');tabs.append(kb,ab);kana.append(tabs,basic);lsjArticleKana(kana);
@@ -284,7 +312,7 @@ function ls13Tools(){if(page!=='extra-tools')return;const root=$('extra-tools-pa
  const era=ls13Panel('era'),date=ls13Input('date'),result=el('p','ls13-result'),select=el('select');date.min='1873-01-01';for(const e of LS13_ERAS.slice().reverse()){const o=el('option','',e[0]+' / '+e[1]);o.value=e[0];select.append(o);}const year=ls13Input('number'),month=ls13Input('number'),day=ls13Input('number');year.min=month.min=day.min='1';year.value='1';month.value='5';day.value='1';month.max='12';day.max='31';const eraFields=el('div','ls13-inline-fields');eraFields.append(ls13Field('元号',select),ls13Field(ls13Label('年','年','Year'),year),ls13Field(ls13Label('月','月','Month'),month),ls13Field(ls13Label('日','日','Day'),day));const invalid=ls13Label('日期无效或不属于该年号','日付・元号が無効です','Invalid date or era');const directions=el('div','lsj-era-directions'),west=el('section','lsj-tool-card'),east=el('section','lsj-tool-card'),resultBox=el('div','lsj-era-result');
  const toEra=ls13Button('→ 和暦',()=>{const v=ls13Era(date.value);result.textContent=v?v.name+(v.year===1?'元':v.year)+'年'+Number(date.value.slice(5,7))+'月'+Number(date.value.slice(8))+'日':invalid;});
  const toWest=ls13Button('→ 西暦',()=>{result.textContent=ls13Western(select.value,Number(year.value),Number(month.value),Number(day.value))||invalid;});toEra.className=toWest.className='primary';
- west.append(el('h4','',ls13Label('西历 → 和历','西暦 → 和暦','Gregorian → Japanese era')),el('p','muted',ls13Label('输入公历日期，查看对应年号。','西暦の日付を元号へ変換。','Convert a Gregorian date to its Japanese era.')),ls13Field(ls13Label('西历日期','西暦の日付','Gregorian date'),date),toEra);
+ west.append(el('h4','',ls13Label('西历 → 和历','西暦 → 和暦','Gregorian → Japanese era')),ls13Field(ls13Label('西历日期','西暦の日付','Gregorian date'),date),toEra);
  east.append(el('h4','',ls13Label('和历 → 西历','和暦 → 西暦','Japanese era → Gregorian')),el('p','muted',ls13Label('选择年号及年月日。','元号と年月日を選択。','Choose the era and date.')),eraFields,toWest);directions.append(west,east);
  result.setAttribute('aria-live','polite');resultBox.append(el('span','lsj-result-label',ls13Label('换算结果','変換結果','Conversion result')),result,ls13Copy(()=>result.textContent));era.append(directions,resultBox,el('p','muted',ls13Label('仅支持1873年改用公历以后；按实际年号生效日期验证。','1873年の改暦以後。元号の開始日を考慮します。','Gregorian dates from 1873 only; era boundaries are checked.')));
  const cal=ls13Panel('calendar');{

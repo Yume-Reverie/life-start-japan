@@ -28,7 +28,7 @@ const Arrival=(()=>{
   function mount(root){
     const view=el('section','ap'),head=el('div','ap-head'),copy=el('div'),art=el('img');
     art.src='assets/journey.svg';art.alt='';
-    copy.append(el('h1','',t('title')),el('p','',t('intro')));head.append(copy,art);
+    copy.append(el('h1','',t('title')));head.append(copy,art);
     const tabs=el('div','ap-tabs'),panel=el('div','ap-panel');
     const sections={timeline, money, pack};
     function select(k){

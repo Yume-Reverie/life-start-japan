@@ -10,7 +10,6 @@ const V1400_TX={
  need:['今天想解决什么问题？','何をお探しですか？','What do you need today?','오늘 무엇이 필요하신가요?','Hôm nay bạn cần gì?','ယနေ့ ဘာလိုအပ်ပါသလဲ။'],
  start:['来日阶段导航','来日前後の生活ナビ','Life stages','생활 단계 안내','Hướng dẫn theo giai đoạn','နေထိုင်မှု အဆင့်များ'],
  check:['三问生活诊断','3問の生活ナビ','Quick life check','세 가지 질문으로 생활 안내','Ba câu hỏi định hướng','မေးခွန်းသုံးခုဖြင့် လမ်းညွှန်'],
- checkdesc:['根据身份、阶段和需求推荐指南，不需要登录。','立場・時期・目的からガイドを提案。ログイン不要。','Find relevant guides by role, stage and need. No account.','상황과 시기, 필요에 따라 안내합니다. 로그인 불필요.','Gợi ý hướng dẫn theo hoàn cảnh, giai đoạn và nhu cầu. Không cần tài khoản.','အခြေအနေ၊ အဆင့်နှင့် လိုအပ်ချက်အလိုက် လမ်းညွှန်ပေးသည်။ အကောင့်မလိုပါ။'],
  personal:['我的生活','マイ生活','My life','내 생활','Cuộc sống của tôi','ကျွန်ုပ်၏ ဘဝ'],
  personaldesc:['待办、期限、工时、预算','予定・期限・勤務時間・予算','Tasks, dates, hours and budget','일정·기한·근무시간·예산','Việc cần làm, thời hạn, giờ làm và ngân sách','လုပ်စရာ၊ သတ်မှတ်ရက်၊ အလုပ်ချိန်နှင့် ဘတ်ဂျက်'],
  guidance:['生活指南','生活ガイド','Life guides','생활 가이드','Hướng dẫn cuộc sống','နေထိုင်မှု လမ်းညွှန်'],
@@ -35,7 +34,7 @@ const V1400_TX={
  month:['抵达后首月','来日後 最初の1か月','First month','입국 후 첫 달','Tháng đầu tiên','ပထမလ'],
  settled:['长期生活','長期の暮らし','Long-term life','장기 생활','Cuộc sống lâu dài','ရေရှည်နေထိုင်မှု'],
  anchor:['预计或实际抵达日（可选）','到着予定日・実際の到着日（任意）','Planned or actual arrival date (optional)','예정 또는 실제 도착일(선택)','Ngày đến dự kiến hoặc thực tế (không bắt buộc)','ရောက်မည့်နေ့ သို့မဟုတ် ရောက်ခဲ့သည့်နေ့ (ရွေးချယ်နိုင်)'],
- notice:['以下仅为准备建议，不是法定期限或在留资格判断。请根据自身条件核对官方指南。回答不会上传；仅在你确认时保存选中的待办。','準備の目安であり、法定期限・在留資格の判定ではありません。個別条件は公式情報を確認してください。回答は送信せず、選択して追加した予定だけを保存します。','Planning suggestions only, not legal deadlines or immigration eligibility. Check official requirements for your circumstances. Answers are not uploaded; only chosen tasks are saved on confirmation.','준비 안내이며 법정 기한·체류 자격 판정이 아닙니다. 공식 요건을 확인하세요. 답변은 전송하지 않으며 선택한 일정만 저장합니다.','Đây chỉ là gợi ý chuẩn bị, không phải thời hạn pháp lý hay kết luận về tư cách lưu trú. Hãy kiểm tra yêu cầu chính thức. Câu trả lời không được gửi đi; chỉ lưu việc đã chọn.','ပြင်ဆင်ရန် အကြံပြုချက်သာဖြစ်ပြီး ဥပဒေသတ်မှတ်ရက် သို့မဟုတ် နေထိုင်ခွင့် ဆုံးဖြတ်ချက် မဟုတ်ပါ။ တရားဝင်လိုအပ်ချက်များ စစ်ဆေးပါ။ ဖြေဆိုချက် မပို့ပါ။ ရွေးချယ်ထားသော လုပ်စရာများသာ သိမ်းမည်။'],
+ notice:['法定期限和在留条件以官方说明为准。','法定期限と在留条件は公式情報をご確認ください。','Check official deadlines and residence requirements.','법정 기한과 체류 요건은 공식 안내를 확인하세요.','Đối chiếu thời hạn và điều kiện lưu trú với nguồn chính thức.','သတ်မှတ်ရက်နှင့် နေထိုင်ခွင့်စည်းကမ်းကို တရားဝင်အချက်အလက်တွင် စစ်ဆေးပါ။'],
  result:['建议优先查看','優先して確認する項目','Suggested next steps','우선 확인할 항목','Việc nên ưu tiên','ဦးစားပေး စစ်ဆေးရန်'],
  generate:['查看我的建议','おすすめを見る','Show my suggestions','추천 보기','Xem gợi ý','အကြံပြုချက် ကြည့်ရန်'],
  add:['将选中事项加入我的生活','選んだ項目をマイ生活に追加','Add selected to My life','선택한 항목을 내 생활에 추가','Thêm mục đã chọn vào cuộc sống của tôi','ရွေးထားသော လုပ်စရာများ ထည့်ရန်'],
@@ -110,11 +109,20 @@ function v1400Home(){
 let v1400Stage='before',v1400Role='other',v1400Need='all',v1400Date='';
 function v1400Select(label,keys,value){return v17Select(v1400L(label),keys.map(k=>[k,v1400L(k)]),value);}
 function v1400Plan(root,diagnosis){
- const header=el('div','v1400-page-head');header.append(el('span','v1400-kicker',diagnosis?'LIFE CHECK':'LIFE JOURNEY'),el('h1','',v1400L(diagnosis?'check':'start')),el('p','muted',v1400L(diagnosis?'checkdesc':'steps')));root.append(header,el('p','v1400-note',v1400L('notice')));
+ const choices=new Map();
+ const header=el('div','v1400-page-head');header.append(el('span','v1400-kicker',diagnosis?'LIFE CHECK':'LIFE JOURNEY'),el('h1','',v1400L(diagnosis?'check':'start')));root.append(header,el('p','v1400-note',v1400L('notice')));
  const form=el('form','v1400-form'),result=el('section','v1400-result'),[rw,role]=v1400Select('role',Object.keys(V1400_ROLE),v1400Role),[dw,date]=v15Field(v1400L('anchor'),'date',v1400Date);
  let stage=null,need=null;const stageButtons=el('div','v1400-stages');
  if(diagnosis){const [sw,si]=v1400Select('stage',V1400_STAGES.map(x=>x[0]),v1400Stage),[nw,ni]=v1400Select('priority',['all',...V1400_NEEDS.map(x=>x[0])],v1400Need);stage=si;need=ni;form.append(rw,sw,nw,dw);const submit=el('button','primary',v1400L('generate'));submit.type='submit';form.append(submit);}
  else{for(const [key] of V1400_STAGES){const b=el('button','v1400-stage',v1400L(key));b.type='button';b.dataset.stage=key;b.onclick=()=>{v1400Stage=key;draw();};stageButtons.append(b);}form.append(rw,dw);root.append(stageButtons);}
+ if(diagnosis){
+   for(const [i,label] of [...form.querySelectorAll('label')].slice(0,3).entries()){
+     const number=el('b','check-number',String(i+1).padStart(2,'0'));
+     number.setAttribute('aria-hidden','true');
+     label.firstElementChild.prepend(number);
+   }
+ }
+ result.classList.add('arrival-plan');
  root.append(form,result);
  const linkrow=el('div','v1400-related');if(diagnosis)linkrow.append(v15A('procedure-planner',V28.t('procedure-planner')+' →'));linkrow.append(el('p','muted',v1400L('event')),v1400Link('life-events',v1400L('eventlink'),'v15-link'),v1400Link('planner',v1700L('roadmap'),'v15-link'),v1400Link(diagnosis?'life-start':'life-check',v1400L(diagnosis?'start':'check'),'v15-link'));root.append(linkrow);
  function draw(){
@@ -126,13 +134,16 @@ function v1400Plan(root,diagnosis){
   const list=el('div','v1400-tasklist');
   const focus=diagnosis?v1400Need:'all';
   const context=JourneySteps.context(s[0],v1400Role,focus);
+  // Dates affect reminders only. Keep explicit choices for each set of answers.
+  const scenario=[s[0],v1400Role,focus].join('/');
+  const previous=choices.get(scenario);
   result.append(context);
   const first=ids.find(id=>!state.done.has(id)&&!v15State.tasks.some(task=>task.id==='journey-'+id));
   const due=v1400Date&&s[1]!==null?(v15Shift(v1400Date,s[1])||''):'';
 
   for(const id of ids){const task=TASKS.find(t=>t.id===id),title=localTask(task),exists=v15State.tasks.some(t=>t.id==='journey-'+id),done=state.done.has(id);
 
-   const row=el('div','v1400-task'),label=el('label'),c=el('input');c.type='checkbox';c.checked=id===first;c.disabled=exists||done;label.append(c,el('span','',title));
+   const row=el('div','v1400-task'),label=el('label'),c=el('input');c.type='checkbox';c.disabled=exists||done;c.checked=!c.disabled&&(previous?previous.has(id):id===first);label.append(c,el('span','',title));
    const details=el('div','v1400-task-main');details.append(label);
    if(exists||done||id===first)details.append(el('small','muted',done?v1400L('completed'):exists?v1400L('added'):JourneySteps.t('first')+(due?' · '+v1400L('reminder')+' '+due:'')));
    const guide=d2Action(id,true);guide.className='v1400-guide';guide.textContent=v1400L('openGuide')+' →';row.append(details,guide);list.append(row);rows.push({id,title,date:due,c});
@@ -140,12 +151,22 @@ function v1400Plan(root,diagnosis){
   result.append(list);
   const msg=el('p','v1400-status');msg.setAttribute('role','status');const save=v15Btn(v1400L('add'),()=>{const n=v1400Add(rows.filter(x=>x.c.checked&&!x.c.disabled));draw();const status=result.querySelector('.v1400-status');status.textContent=n<0?v1400L('failure'):v1400L('saved')+': '+n+' · '+v1400L('limit');},'primary');
   const selected=()=>rows.filter(x=>x.c.checked&&!x.c.disabled);
-  const sync=()=>{save.disabled=!selected().length;save.textContent=v1400L('add')+' · '+selected().length;};
-  list.onchange=sync;sync();
+  const counter=el('output','check-count');
+  const sync=(remember=true)=>{
+   const picked=selected();
+   if(remember)choices.set(scenario,new Set(picked.map(row=>row.id)));
+   save.disabled=!picked.length;
+   save.textContent=v1400L('add')+' · '+picked.length;
+   counter.textContent=v26L('已选|選択済み|Selected|선택|Đã chọn|ရွေးထားသည်')+' '+picked.length+' / '+rows.filter(r=>!r.c.disabled).length;
+  };
+  list.onchange=()=>sync();sync(false);
   const toggle=v15Btn('',()=>{const on=rows.some(x=>!x.c.disabled&&!x.c.checked);for(const {c} of rows)if(!c.disabled)c.checked=on;sync();});
   const updateToggle=()=>toggle.textContent=JourneySteps.t(rows.some(x=>!x.c.disabled&&!x.c.checked)?'select':'clear');
   toggle.addEventListener('click',updateToggle);list.addEventListener('change',updateToggle);updateToggle();
-  if(rows.some(x=>!x.c.disabled))result.insertBefore(toggle,list);
+  if(rows.some(x=>!x.c.disabled)){
+   const selectRow=el('div','check-selection');
+   selectRow.append(counter,toggle);result.insertBefore(selectRow,list);
+  }
   const actions=el('div','v1400-actions');actions.append(save,v1400Link('my-life',v1400L('personal')+' →','v15-link'));result.append(actions,msg);
   if(diagnosis){const related=el('div','v1400-related');related.append(el('h3','',v1400L('related')));const chosen=V1400_NEEDS.find(x=>x[0]===v1400Need);if(chosen)related.append(v1400Link(chosen[2],v1400L(chosen[0]),'v15-link'));if(v1400Role==='family')related.append(v1400Link('family-school',v1400L('family'),'v15-link'));related.append(v1400Link('local-life',v15ItemLabel('local-life'),'v15-link'));result.append(related);}
   if(v1400Role==='student')linkrow.querySelector('a[href="#planner"]').onclick=()=>JourneySteps.handoff(s[0]);
@@ -154,7 +175,7 @@ function v1400Plan(root,diagnosis){
  }
  form.onsubmit=ev=>{ev.preventDefault();draw();result.tabIndex=-1;result.focus({preventScroll:true});result.scrollIntoView({block:'start'});};
  if(diagnosis)form.onchange=()=>{if(result.querySelector('.v1400-tasklist'))draw();};
- if(!diagnosis){role.onchange=date.onchange=draw;draw();}else if(JourneySteps.diagnosed)draw();else result.append(el('p','muted',v1400L('generate')));
+ if(!diagnosis){role.onchange=date.onchange=draw;draw();}else if(JourneySteps.diagnosed)draw();
 }
 const v1400OldRender=v15Render;
 v15Render=function(){v1400OldRender();const root=$('v15-page');if(!root)return;

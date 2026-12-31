@@ -30,7 +30,7 @@ header{background:var(--ds-nav)!important;border-bottom:1px solid var(--ds-line)
   :root[data-theme=editorial]{--view-image:url(assets/scenery-editorial.webp)}
   :root[data-theme=liquid]{--view-image:url(assets/scenery-liquid.webp)}
   :root[data-theme=aurora]{--view-image:url(assets/scenery-aurora.webp)}
-  :root[data-theme=frost]{--view-image:url(assets/scenery-frost.webp)}
+  :root[data-theme=frost]{--view-image:url(assets/folio/mist.webp)}
   :root[data-theme=modern]{--view-image:url(assets/scenery-modern.webp)}
   @media(min-width:1400px),(min-height:1100px),(min-resolution:1.5dppx) and (min-width:700px),(min-resolution:2dppx) and (min-height:750px){
     :root[data-theme=washi]{--view-image:url(assets/scenery-washi-hd.webp)}
@@ -41,7 +41,7 @@ header{background:var(--ds-nav)!important;border-bottom:1px solid var(--ds-line)
     :root[data-theme=editorial]{--view-image:url(assets/scenery-editorial-hd.webp)}
     :root[data-theme=liquid]{--view-image:url(assets/scenery-liquid-hd.webp)}
     :root[data-theme=aurora]{--view-image:url(assets/scenery-aurora-hd.webp)}
-    :root[data-theme=frost]{--view-image:url(assets/scenery-frost-hd.webp)}
+    :root[data-theme=frost]{--view-image:url(assets/folio/mist.webp)}
     :root[data-theme=modern]{--view-image:url(assets/scenery-modern-hd.webp)}
   }
   :root[data-theme=washi] {--view-art:var(--view-image);--view-position:8%;--view-wash:#f7f6f136}

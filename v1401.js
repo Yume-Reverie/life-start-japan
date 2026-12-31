@@ -50,12 +50,7 @@ function v1401Dialog(){
  const input=el('input');input.id='v1401-dialog-query';input.type='search';input.maxLength=120;input.placeholder=v1401L('placeholder');input.setAttribute('aria-label',v1401L('search'));
  const submit=el('button','primary',v1401L('submit'));submit.type='submit';form.append(v1401SearchIcon(),input,submit);
  form.onsubmit=ev=>{ev.preventDefault();$('site-search').value=input.value.trim().slice(0,120);v1401Close();$('site-search-form').requestSubmit();};
- const links=el('div','v1401-dialog-links');for(const [route,key] of [['life-start','journey'],['life-check','check'],['my-life','personal'],['guide','guide'],['tools','tools'],['local-life','region'],['life-rights','rights']]){
-  const a=v1400Link(route,v1401L(key));a.append(el('span','v1401-link-arrow','↗'));a.addEventListener('click',v1401Close);links.append(a);
- }
- links.addEventListener('keydown',ev=>{if(!['ArrowDown','ArrowUp'].includes(ev.key))return;const all=[...links.querySelectorAll('a')],i=all.indexOf(document.activeElement);if(i<0)return;ev.preventDefault();all[(i+(ev.key==='ArrowDown'?1:all.length-1))%all.length].focus();});
- input.addEventListener('keydown',ev=>{if(ev.key==='ArrowDown'&&!input.value){ev.preventDefault();links.querySelector('a')?.focus();}});
- d.replaceChildren(heading,form,el('p','v1401-quick-label',v1401L('quick')),links,el('p','v1401-keyhint',v1401L('keyhint')));
+ d.replaceChildren(heading,form);
  if(activeLocale()==='zh-Hant')translateTraditionalDOM(d);
 }
 function v1401Header(){

@@ -149,6 +149,7 @@ def run(p):
         assert q('.release-entry .lsj-languages').count()==0
         assert by_version('1.29.2').locator('.release-notes h3').count()==2
         assert by_version('1.29.1').locator('.release-notes h3').count()==3
+        assert current.locator('.release-notes h3').count()==6 and current.locator('.release-notes p').count()==6
         assert by_version('1.32.1').locator('.release-notes h3 a').count()==7
         assert by_version('1.32.0').locator('.release-notes h3 a').count()==4
         assert by_version('1.31.0').count()==1

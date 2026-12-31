@@ -10,7 +10,7 @@ def check_category_readings(page):
     plain=links.all_text_contents()
     assert len(plain)==27
     for reading,expected in [('hira','ざいりゅう'),('kata','ザイリュウ')]:
-        mode.select_option(reading)
+        page.locator('#folio-trigger').click();page.locator('#reading-mode').select_option(reading);page.keyboard.press('Escape')
         page.wait_for_function("!globalThis.LSJ_READING_REV || V25Data.loaded('readings')")
         page.wait_for_function("s=>document.querySelector('.v141-category-title rt')?.textContent===s",arg=expected)
         if not more.evaluate('n=>n.parentElement.open'):
@@ -30,7 +30,7 @@ def check_category_readings(page):
             const copy=n.cloneNode(true);copy.querySelectorAll('rt').forEach(t=>t.remove());return copy.textContent;
         })""")==plain
         more.press('Space')
-    mode.select_option('off')
+    page.locator('#folio-trigger').click();page.locator('#reading-mode').select_option('off');page.keyboard.press('Escape')
     assert not page.locator('.v141-hub :is(ruby,[data-ruby-run])').count()
     assert links.all_text_contents()==plain
 def exercise(page,url):
@@ -48,11 +48,11 @@ def exercise(page,url):
     assert page.locator('.ls13-res-grid .ls13-card').count()==16
     assert page.locator('.ls13-res-grid .v171-resource-note').count()==16
     assert page.locator('.ls13-res-grid .ls13-card p[lang=ja]').count()>=16
-    page.locator('#reading-mode').select_option('hira');page.wait_for_function('document.querySelectorAll(".ls13-res-grid ruby").length>10')
+    page.locator('#folio-trigger').click();page.locator('#reading-mode').select_option('hira');page.keyboard.press('Escape');page.wait_for_function('document.querySelectorAll(".ls13-res-grid ruby").length>10')
     assert page.locator('.ls13-card').evaluate_all("""cards=>cards.every(card=>
         card.querySelector('.bookmark-btn').getBoundingClientRect().right<=card.getBoundingClientRect().right+1)""")
     page.locator('.ls13-search').fill('Gemini');assert page.locator('.ls13-res-grid .ls13-card').count()==1
-    page.locator('#reading-mode').select_option('off');assert page.locator('.ls13-res-grid ruby').count()==0
+    page.locator('#folio-trigger').click();page.locator('#reading-mode').select_option('off');page.keyboard.press('Escape');assert page.locator('.ls13-res-grid ruby').count()==0
     page.goto(url+'?lang=zh-CN#apps-academic',wait_until='load');page.wait_for_selector('#ls163-resource-results');assert page.locator('.ls13-res-grid .ls13-card').count()==28
     page.goto(url+'?lang=zh-CN#apps-online-tools',wait_until='load');page.wait_for_selector('#ls163-resource-results');assert page.locator('.ls13-res-grid .ls13-card').count()==18
     page.goto(url+'?lang=ja#life-events',wait_until='load');page.wait_for_selector('.v17-event');assert page.locator('.v17-event').count()==9

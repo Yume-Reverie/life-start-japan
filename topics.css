@@ -1,16 +1,16 @@
 /* Shared page rhythm, topic artwork and reading layouts for LifeStart Japan. */
 :root {
   --scene:url("assets/scene-route.svg");
-  --tone:#216561;
+  --tone:var(--ds-accent);
+  --topic-cover:linear-gradient(110deg,color-mix(in srgb,var(--ds-action) 48%,#181b24),color-mix(in srgb,var(--ds-action) 78%,#131622));
   --pad:clamp(16px,2vw,30px);
   --gap:clamp(12px,1.3vw,20px);
 }
-body:is([data-page=words],[data-page=phrases],[data-page=language-learning],[data-page=classical-poetry],[data-page=textbook-library],[data-page=family-school],[data-page=career-study],[data-page=career-skills],[data-page=schools],[data-page=knowledge],[data-page=surname-rankings]){--scene:url("assets/scene-study.svg");--tone:#3e597f}
-body:is([data-page=tools],[data-page$="-tools"],[data-page=service-compare],[data-page=career-job],[data-page=career-parttime],[data-page=site-health]){--scene:url("assets/scene-tools.svg");--tone:#236062}
-body:is([data-page=medical-help],[data-page=disaster-guide],[data-page^="support-"],[data-page=life-rights],[data-page=smart-life]){--scene:url("assets/scene-care.svg");--tone:#9e432a}
-body:is([data-page=apps],[data-page=housing-guide],[data-page=local-life],[data-page=about],[data-page=feedback],[data-page=content-directory],[data-page=life-journey]){--scene:url("assets/scene-town.svg");--tone:#2b685c}
-body:is([data-page=my-life],[data-page=life-events],[data-page=favorites],[data-page=planner],[data-page=policy-updates],[data-page=releases],[data-page=install-app],[data-page=life-check],[data-page=date-tools]){--scene:url("assets/scene-day.svg");--tone:#94432b}
-:root[data-theme=aurora] body{--tone:#a5ded6}
+body:is([data-page=words],[data-page=phrases],[data-page=language-learning],[data-page=classical-poetry],[data-page=textbook-library],[data-page=family-school],[data-page=career-study],[data-page=career-skills],[data-page=schools],[data-page=knowledge],[data-page=surname-rankings]){--scene:url("assets/scene-study.svg")}
+body:is([data-page=tools],[data-page$="-tools"],[data-page=service-compare],[data-page=career-job],[data-page=career-parttime],[data-page=site-health]){--scene:url("assets/scene-tools.svg")}
+body:is([data-page=medical-help],[data-page=disaster-guide],[data-page^="support-"],[data-page=life-rights],[data-page=smart-life]){--scene:url("assets/scene-care.svg")}
+body:is([data-page=apps],[data-page=housing-guide],[data-page=local-life],[data-page=about],[data-page=feedback],[data-page=content-directory],[data-page=life-journey]){--scene:url("assets/scene-town.svg")}
+body:is([data-page=my-life],[data-page=life-events],[data-page=favorites],[data-page=planner],[data-page=policy-updates],[data-page=releases],[data-page=install-app],[data-page=life-check],[data-page=date-tools]){--scene:url("assets/scene-day.svg")}
 #main {
   --paper-mix:color-mix(in srgb,var(--tone) 8%,var(--ds-surface));
   --ink-mix:color-mix(in srgb,var(--tone) 65%,var(--ds-text));
@@ -83,11 +83,11 @@ body:is([data-page=my-life],[data-page=life-events],[data-page=favorites],[data-
   border:0!important;box-shadow:none!important;border-radius:var(--ds-radius)!important;background:var(--ds-surface)!important}
 #main #home-links .d2-quick-link .d2-icon{color:var(--ink-mix)!important;background:var(--paper-mix)!important}
 #main #home-links .v2300-home{
-  background: url("assets/scene-study.svg") right 4% center / auto 95% no-repeat,linear-gradient(105deg,#183846,#215c5c)!important;
+  background: url("assets/scene-study.svg") right 4% center / auto 95% no-repeat,var(--topic-cover)!important;
   border:0!important;box-shadow:none!important;padding:var(--pad) 40% var(--pad) var(--pad)!important;display:block!important}
 #main #home-links .v2300-home :is(h2,.muted){color:white!important;margin:6px 0 10px}
 #main #home-links .v2300-home .v1700-kicker{color:#ffda9a!important;letter-spacing:.15em}
-#main #home-links .v2300-home a{background:#fff9ea!important;color:#174349!important;border:none!important;font-weight:650}
+#main #home-links .v2300-home a{background:var(--ds-surface)!important;color:var(--ds-text)!important;border:none!important;font-weight:650}
 #main #home-links .d2-feature-grid .d2-feature{border:0!important;box-shadow:var(--lift)!important;border-radius:var(--edge)!important;overflow:hidden}
 #main #home-links .d2-feature .d2-feature-text{padding:16px}
 #main #home-links .d2-help{border:0!important;border-inline-start:4px solid var(--ds-action)!important;background:var(--lc-mix)!important}
@@ -117,7 +117,7 @@ body:is([data-page=my-life],[data-page=life-events],[data-page=favorites],[data-
 #main #v15-page>.eyebrow{letter-spacing:.08em;color:var(--ink-mix);font-weight:600}
 #main :is(.v1900-head,.project-heading,.v1400-page-head){display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
 #main #v15-page .v1700-head:not(.v213-head){
-  background:var(--scene) right 2% center / min(30%,300px) auto no-repeat,linear-gradient(120deg,#163746,#236161)!important;
+  background:var(--scene) right 2% center / min(30%,300px) auto no-repeat,var(--topic-cover)!important;
   min-height:var(--ui-heading-h);padding:16px min(35%,345px) 16px var(--ui-pad)!important;display:flex;flex-direction:column;justify-content:center}
 #main #v15-page .v1700-head:not(.v213-head):after{opacity:.09}
 #main #v15-page .v1700-head .v1700-kicker{font-size:.78rem!important}
@@ -209,7 +209,7 @@ body:is([data-page=my-life],[data-page=life-events],[data-page=favorites],[data-
 #main .v2310-catalog-overview .v2310-catalog-stat{border:0!important;background:var(--paper-mix)!important;border-radius:var(--ds-radius)}
 #main .v2310-catalog-overview .v2310-catalog-stat strong{color:var(--ink-mix)!important}
 #main :is(.v2300-book,.v2100-detail) .muted{line-height:1.6}
-#main #v15-page .v213-head{background:linear-gradient(120deg,#173747,#235a58)!important;min-height:0!important}
+#main #v15-page .v213-head{background:var(--topic-cover)!important;min-height:0!important}
 #main #v15-page .v213-head:after{opacity:.15}
 /* The disclosure and the library link share one compact row until text wraps. */
 #main #v15-page .v213-head{

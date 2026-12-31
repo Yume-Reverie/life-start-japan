@@ -139,6 +139,7 @@ function v25Title(r){
  return r.z||r.j;
 }
 const V25Search=(()=>{
+ const icon=group=>({procedures:'todo',guides:'stages',words:'chat',tools:'adjust',sites:'place',books:'book',poetry:'pen'})[group];
  const norm=s=>traditional(searchNorm(s||'')).normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC')
   .replace(/[đ]/g,'d').replace(/[，、,。！？?!:：/·\s]+/g,' ').trim();
  const groups=V25_TOPICS.map(([keys,names])=>({keys:keys.split(' '),names:names.split('|').map(norm)}));
@@ -242,7 +243,7 @@ const V25Search=(()=>{
   }
   return {rows:hits,related:related.slice(0,3)};
  }
- return {query,labels,category};
+ return {icon,query,labels,category};
 })();
 const v25Show=showEntry;
 showEntry=function(r){
@@ -332,6 +333,9 @@ function v25SearchPage(){
     card.append(v15Btn(L('打开 →','開く →','Open →','열기 →','Mở →','ဖွင့်ရန် →'),()=>showEntry(r)));grid.append(card);
    }else grid.append(resultCard(r));
    grid.lastChild.dataset.searchKey=r.key;
+   grid.lastChild.dataset.resultGroup=group;
+   const type=grid.lastChild.querySelector('.result-top .eyebrow');
+   if(type)type.prepend(Folio.mark(V25Search.icon(group)));
   }
   showAddress();
   if(!items.length&&(!progress.textContent||siteFilter!=='all'))grid.append(el('p','muted',L('没有找到匹配内容。试试更短的词或其他语言。','一致する項目がありません。短い語や他の言語をお試しください。','No matches. Try fewer words or another language.','검색어를 줄이거나 다른 언어를 사용해 보세요.','Hãy thử từ ngắn hơn hoặc ngôn ngữ khác.','စကားလုံးတို သို့မဟုတ် အခြားဘာသာဖြင့် ရှာပါ။')));

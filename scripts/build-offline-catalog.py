@@ -41,4 +41,4 @@ if sw.exists():
     # Worker logic changes must also create a fresh atomic shell generation.
     digest.update(re.sub(r"const BUILD='[^']*';", "const BUILD='';",src).encode('utf-8'))
     for f in core: digest.update(f.encode()); digest.update((ROOT/f).read_bytes())
-    sw.write_text(re.sub(r"const BUILD='[^']*';", "const BUILD='"+digest.hexdigest()[:16]+"';",src),encoding='utf-8')
+    sw.write_bytes(re.sub(r"const BUILD='[^']*';", "const BUILD='"+digest.hexdigest()[:16]+"';",src).encode('utf-8'))

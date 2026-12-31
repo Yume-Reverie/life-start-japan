@@ -9,12 +9,12 @@ function v15NormalizeSmart(raw){const r=raw&&typeof raw==='object'?raw:{},o=V15_
 const v15String=(x,n)=>typeof x==='string'?x.slice(0,n):'';
 const v15Date=x=>typeof x==='string'&&parseDay(x)?x:'';
 function v15Normalize(raw){const r=raw&&typeof raw==='object'?raw:{},o=V15_DEFAULT();o.center=LifeData.normalize(r.center);if(Array.isArray(r.contrast))o.contrast=[...new Set(r.contrast.filter(x=>typeof x==='string'&&/^\p{Script=Han}{1,12}$/u.test(x)))].slice(0,600);o.arrival=ArrivalModel.normalize(r.arrival);if(Array.isArray(r.plans))o.plans=ProcedurePlan.normalize(r.plans);o.expiry=v15Date(r.expiry);o.smart=v15NormalizeSmart(r.smart);const ids=new Set();o.tasks=(Array.isArray(r.tasks)?r.tasks:[]).slice(0,300).filter(t=>t&&typeof t==='object').map((t,i)=>({id:v15String(t.id,80)||'task-'+i,title:v15String(t.title,160).trim(),date:v15Date(t.date),done:t.done===true})).filter(t=>t.title&&!ids.has(t.id)&&ids.add(t.id));o.hours=(Array.isArray(r.hours)?r.hours:[]).slice(0,1500).filter(h=>h&&v15Date(h.date)&&Number.isInteger(h.minutes)&&h.minutes>0&&h.minutes<=1440).map(h=>({date:h.date,minutes:h.minutes}));const total={};o.hours=o.hours.filter(h=>{total[h.date]=(total[h.date]||0)+h.minutes;return total[h.date]<=1440;});for(const k of ['pins','recent'])o[k]=[...new Set((Array.isArray(r[k])?r[k]:[]).filter(x=>typeof x==='string'&&x.length<=120))].slice(0,k==='pins'?12:8);return o;}
-let v15State=V15_DEFAULT(),v15Storage=true;try{const raw=JSON.parse(localStorage.getItem(V15_KEY)||'{}');
+let v15State=V15_DEFAULT(),v15Storage=true;try{const raw=LifeRecords.read(V15_KEY);
  if(!raw||typeof raw!=='object'||Array.isArray(raw)||raw.schema>2)throw Error('Unrecognized personal data');
  v15State=v15Normalize(raw);
 }catch{v15Storage=false;}
 let v2400Locked=!v15Storage;
-function v15Save(){try{if(v2400Locked)throw Error('Storage locked');localStorage.setItem(V15_KEY,JSON.stringify(v15State));v15Storage=true;}catch{v15Storage=false;}const s=$('v15-storage');if(s)s.textContent=v15Storage?'':v15T('无法保存：请检查浏览器存储设置。','保存できません。ブラウザーの設定を確認。','Unable to save. Check browser storage settings.');return v15Storage;}
+function v15Save(){try{if(v2400Locked)throw Error('Storage locked');LifeRecords.write(V15_KEY,v15State);v15Storage=true;}catch{v15Storage=false;}const s=$('v15-storage');if(s)s.textContent=v15Storage?'':v15T('无法保存：请检查浏览器存储设置。','保存できません。ブラウザーの設定を確認。','Unable to save. Check browser storage settings.');return v15Storage;}
 function v15Today(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
 function v15Shift(d,n){const x=parseDay(d);return x&&new Date(+x+n*86400000).toISOString().slice(0,10);}
 function v15Diff(a,b){const x=parseDay(a),y=parseDay(b);return x&&y?Math.round((+y-+x)/86400000):null;}
@@ -120,7 +120,7 @@ function v15ItemLabel(key){if(typeof DiscoveryLab!=='undefined'&&DiscoveryLab.ro
 function v15KnownKey(k){return V15_ROUTES.some(r=>r[0]===k)||V15_GUIDES.some(g=>'knowledge-'+g[1]===k)||TOOL_INDEX.some(t=>'tool:'+t[0]===k);}
 function v15ItemLink(k){return k.startsWith('tool:')?v15Tool(k.slice(5),v15ItemLabel(k)):v15A(k,v15ItemLabel(k));}
 function v15Record(){const raw=location.hash.slice(1),k=page==='tools'?'tool:'+toolState.tab:raw;if(!v15KnownKey(k)||k==='my-life'||v15State.recent[0]===k)return;v15State.recent=[k,...v15State.recent.filter(x=>x!==k)].slice(0,8);v15Save();}
-function v15RenderDashboard(root){const today=v15Today(),h=el('div','v15-hero');h.append(el('span','eyebrow','MY LIFE'),el('h1','',v15T('我的日本生活','マイ生活管理','My life in Japan')),el('p','muted',v15T('日本时间 · 无需账户，记录只保存在当前浏览器。','期限・勤務時間・予定を管理。アカウント不要、端末内に保存。','Manage dates, hours and tasks without an account. Saved data stays in this browser.')));root.append(h);const status=el('p','tool-note');status.id='v15-storage';status.setAttribute('role','status');root.append(status);if(!v15Storage)status.textContent=v15T('本地存储不可用。','ローカル保存不可。','Local storage unavailable.');const module=v2330Module(v2320PersonalRoute());if(module.kind==='overview'){const cards=el('div','v15-metrics'),scope=state.profile?TASKS.filter(included):TASKS,n=scope.filter(t=>state.done.has(t.id)).length;for(const [label,value,href] of [[v15T('在留期限','在留期限','Residence expiry'),v15DaysLabel(v15Diff(today,v15State.expiry)),'#v15-expiry'],[v15T('最近7天已登记工时','直近7日の登録勤務','Logged hours: last 7 days'),v15Clock(v15Weekly(v15State.hours,today)),'#v15-hours'],[v15T('路线图进度','ロードマップ進捗','Roadmap progress'),`${n} / ${scope.length}`,'#planner'],[v15T('收藏项目','お気に入り','Bookmarks'),String(state.favorites.length),'#favorites']]){const a=el('a','v15-metric');a.href=href;if(href.startsWith('#v15-'))a.href='#'+v2320PersonalTarget(href.slice(1));a.append(el('span','muted',label),el('strong','',value));cards.append(a);}root.append(cards);}
+function v15RenderDashboard(root){const today=v15Today(),h=el('div','v15-hero');h.append(el('span','eyebrow','MY LIFE'),el('h1','',v15T('我的日本生活','マイ生活管理','My life in Japan')));root.append(h);const status=el('p','tool-note');status.id='v15-storage';status.setAttribute('role','status');root.append(status);if(!v15Storage)status.textContent=v15T('本地存储不可用。','ローカル保存不可。','Local storage unavailable.');const module=v2330Module(v2320PersonalRoute());if(module.kind==='overview'){const cards=el('div','v15-metrics'),scope=state.profile?TASKS.filter(included):TASKS,n=scope.filter(t=>state.done.has(t.id)).length;for(const [label,value,href] of [[v15T('在留期限','在留期限','Residence expiry'),v15DaysLabel(v15Diff(today,v15State.expiry)),'#v15-expiry'],[v15T('最近7天已登记工时','直近7日の登録勤務','Logged hours: last 7 days'),v15Clock(v15Weekly(v15State.hours,today)),'#v15-hours'],[v15T('路线图进度','ロードマップ進捗','Roadmap progress'),`${n} / ${scope.length}`,'#planner'],[v15T('收藏项目','お気に入り','Bookmarks'),String(state.favorites.length),'#favorites']]){const a=el('a','v15-metric');a.href=href;if(href.startsWith('#v15-'))a.href='#'+v2320PersonalTarget(href.slice(1));a.append(el('span','muted',label),el('strong','',value));cards.append(a);}root.append(cards);}
  if(module.kind==='expiry')v2330ExpiryPanel(root,today);
  if(module.kind==='tasks')v2330TasksPanel(root,today);
  if(module.kind==='hours')v2330HoursPanel(root,today);
@@ -130,11 +130,41 @@ function v2330ExpiryPanel(root,today){const date=v15Panel(v15T('在留期限','�
  record.querySelector('h2').textContent=v111T('登记到期日','満了日の登録','Set expiry date','만료일 등록','Đặt ngày hết hạn','သက်တမ်းကုန်ရက် ထည့်ရန်');
  date.append(record);root.append(date);
 }
+// Select a deadline without opening the native date picker. Use Japan civil dates.
+function taskWeek(today,input){
+ const week=el('div','task-week');
+ const language=activeLocale();
+ const weekday=new Intl.DateTimeFormat(language==='zh'?'zh-CN':language,{weekday:'short',timeZone:'UTC'});
+ const dates=Array.from({length:7},(_,i)=>v15Shift(today,i));
+ const sync=()=>{for(const b of week.children)b.setAttribute('aria-pressed',String(b.dataset.date===input.value));};
+ for(const date of dates){
+   const label=weekday.format(new Date(date));
+   const b=v15Btn('',()=>{input.value=input.value===date?'':date;sync();},'task-date');
+   b.dataset.date=date;
+   b.setAttribute('aria-label',date+' '+label);
+   b.append(el('span','',label),el('strong','',String(Number(date.slice(-2)))));
+   if(date===today)b.setAttribute('aria-current','date');
+   week.append(b);
+ }
+ input.addEventListener('input',sync);
+ sync();
+ return week;
+}
 let v2330TaskFilter='all';
-function v2330TasksPanel(root,today){const ts=v15Panel(v15T('待办与重要日期','予定・重要日','Tasks & dates'));ts.id='v1700-tasks';const form=el('form','v15-inline'),[tf,ti]=v15Field(v15T('事项','予定','Task')),[dd,dt]=v15Field(v15T('截止日（可选）','期限（任意）','Due date (optional)'),'date');ti.required=true;ti.maxLength=160;const add=el('button','primary',v15T('添加','追加','Add'));add.type='submit';form.append(tf,dd,add);form.onsubmit=e=>{e.preventDefault();if(!ti.value.trim()){ti.focus();return;}if(v15State.tasks.length>=300){$('v15-storage').textContent=LifeCenter.label('limit');return;}v15State.tasks.push({id:Date.now()+'-'+Math.random().toString(36).slice(2),title:ti.value.trim(),date:v15Date(dt.value),done:false});if(v2330TaskFilter==='done')v2330TaskFilter='active';v15Save();v15Render();};ts.append(form);const rows=[...v15State.tasks].sort((a,b)=>Number(a.done)-Number(b.done)||(a.date||'9999').localeCompare(b.date||'9999'));const filters=el('div','v2330-list-controls'),status=el('span','muted'),list=el('div','v2330-task-list');status.setAttribute('role','status');const empty=el('p','muted',v15T('没有符合条件的事项。','該当する予定はありません。','No matching tasks.'));const options=[['all',v15T('全部','すべて','All')],['active',v15T('未完成','未完了','Open')],['done',v15T('已完成','完了','Done')]];for(const [k,label] of options){const b=v15Btn(label,()=>{v2330TaskFilter=k;draw();});b.dataset.taskFilter=k;filters.append(b);}filters.append(status);
+function v2330TasksPanel(root,today){const ts=v15Panel(v15T('待办与重要日期','予定・重要日','Tasks & dates'));ts.id='v1700-tasks';const form=el('form','v15-inline'),[tf,ti]=v15Field(v15T('事项','予定','Task')),[dd,dt]=v15Field(v15T('截止日（可选）','期限（任意）','Due date (optional)'),'date');ti.required=true;ti.maxLength=160;const add=el('button','primary',v15T('添加','追加','Add'));add.type='submit';add.prepend(Folio.mark('add'));form.append(tf,dd,add);form.onsubmit=e=>{e.preventDefault();if(!ti.value.trim()){ti.focus();return;}if(v15State.tasks.length>=300){$('v15-storage').textContent=LifeCenter.label('limit');return;}v15State.tasks.push({id:Date.now()+'-'+Math.random().toString(36).slice(2),title:ti.value.trim(),date:v15Date(dt.value),done:false});if(v2330TaskFilter==='done')v2330TaskFilter='active';v15Save();v15Render();};const composer=el('div','task-composer');const week=taskWeek(today,dt);
+ const picker=el('div','task-picker');
+ const caption=el('span','',v26L('未来七天|今日から7日間|Next seven days|앞으로 7일|Bảy ngày tới|လာမည့် ခုနစ်ရက်'));
+ caption.prepend(Folio.mark('dates'));
+ picker.append(caption,week);add.before(picker);composer.append(form);ts.append(composer);const rows=[...v15State.tasks].sort((a,b)=>Number(a.done)-Number(b.done)||(a.date||'9999').localeCompare(b.date||'9999'));const filters=el('div','v2330-list-controls'),status=el('span','muted'),list=el('div','v2330-task-list');status.setAttribute('role','status');const empty=el('p','muted',v15T('没有符合条件的事项。','該当する予定はありません。','No matching tasks.'));const options=[['all',v15T('全部','すべて','All')],['active',v15T('未完成','未完了','Open')],['done',v15T('已完成','完了','Done')]];for(const [k,label] of options){const b=v15Btn(label,()=>{v2330TaskFilter=k;draw();});b.dataset.taskFilter=k;filters.append(b);}filters.append(status);
  if(!rows.length)empty.textContent=v111T('还没有待办。','まだ予定はありません。','No tasks yet.','아직 할 일이 없습니다.','Chưa có việc cần làm.','လုပ်စရာ မရှိသေးပါ။');
  else {
-  ts.append(filters,list);
+  const done=rows.filter(t=>t.done).length;
+  const progress=el('progress','task-progress');
+  progress.max=rows.length;progress.value=done;
+  progress.setAttribute('aria-label',options[2][1]);
+  const heading=el('div','task-summary');
+  heading.append(el('strong','',options[2][1]+'  '+done+' / '+rows.length),progress);
+  ts.append(heading,filters,list);
   const showAll=v15Btn(v26L('查看全部待办|すべての予定を見る|Show all tasks|모든 할 일 보기|Xem mọi việc|အားလုံးကြည့်ရန်'),()=>{
    const first=filters.querySelector('[data-task-filter=all]');
    first.click();first.focus();
@@ -144,7 +174,19 @@ function v2330TasksPanel(root,today){const ts=v15Panel(v15T('待办与重要日�
  empty.setAttribute('role','status');
  ts.append(empty);
  function draw(){let count=0;for(const row of list.children){row.hidden=v2330TaskFilter!=='all'&&row.dataset.taskState!==v2330TaskFilter;if(!row.hidden)count++;}for(const b of filters.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.taskFilter===v2330TaskFilter));status.textContent=rows.length?count+' / '+rows.length:'';empty.hidden=count>0;}
- for(const t of rows){const row=el('div','v15-row');row.dataset.taskState=t.done?'done':'active';const l=el('label','v15-task'),check=el('input');check.type='checkbox';check.checked=t.done;check.onchange=()=>{t.done=check.checked;v15Save();v15Render();};l.append(check,el('span',t.done?'v15-done':'',t.title));row.append(l,el('span','muted',t.date?t.date+' · '+v15DaysLabel(v15Diff(today,t.date)):''));row.append(v15Btn(LifeCenter.label('edit'),()=>LifeCenter.editTask(t)));if(t.date)row.append(v15Btn('ICS',()=>v15Download('lifestart-task.ics',icsEvent(t.date,t.title),'text/calendar;charset=utf-8')));row.append(v15Btn(v15T('删除','削除','Delete'),()=>{if(!LifeCenter.confirmDelete())return;v15State.tasks=v15State.tasks.filter(x=>x.id!==t.id);v15Save();v15Render();}));list.append(row);}draw();root.append(ts);
+ for(const t of rows){const row=el('div','v15-row');row.dataset.taskState=t.done?'done':'active';if(t.date&&!t.done&&t.date<today)row.classList.add('past-due');const l=el('label','v15-task'),check=el('input');check.type='checkbox';check.checked=t.done;check.onchange=()=>{
+    // Keep an unfinished new task and keyboard focus when a row changes group.
+    const draft=ti.value,date=dt.value;
+    const position=[...list.querySelectorAll('.v15-row:not([hidden]) input')].indexOf(check);
+    t.done=check.checked;v15Save();v15Render();
+    const panel=$('v1700-tasks');
+    if(!panel)return;
+    panel.querySelector('form input').value=draft;
+    const due=panel.querySelector('form input[type=date]');
+    due.value=date;due.dispatchEvent(new Event('input'));
+    const visible=panel.querySelectorAll('.v15-row:not([hidden]) input');
+    (visible[Math.min(position,visible.length-1)]||panel.querySelector('[data-task-filter][aria-pressed=true]'))?.focus({preventScroll:true});
+   };l.append(check,el('span',t.done?'v15-done':'',t.title));row.append(l,el('span','muted',t.date?(t.date===today?v26L('今天|今日|Today|오늘|Hôm nay|ယနေ့'):t.done?t.date:t.date+' · '+v15DaysLabel(v15Diff(today,t.date))):''));row.append(v15Btn(LifeCenter.label('edit'),()=>LifeCenter.editTask(t)));if(t.date)row.append(v15Btn('ICS',()=>v15Download('lifestart-task.ics',icsEvent(t.date,t.title),'text/calendar;charset=utf-8')));row.append(v15Btn(v15T('删除','削除','Delete'),()=>{if(!LifeCenter.confirmDelete())return;v15State.tasks=v15State.tasks.filter(x=>x.id!==t.id);v15Save();v15Render();}));list.append(row);}draw();root.append(ts);
 }
 function v2330HoursPanel(root,today){const hs=v15Panel(v15T('兼职工时记录','勤務時間の記録','Work-hour log'),v15T('登记所有工作地点合计实际工时（扣除休息）；按日本日期拆分跨午夜班次。最近7天仅统计已登记记录，不是合法性判定。','全勤務先の実働合計（休憩除く）。日をまたぐ勤務は分割。直近7日は記録のみで適法性判定ではありません。','Log actual hours across jobs excluding breaks, splitting overnight shifts by date. Logged totals are not a legal determination.'));hs.id='v15-hours';const hf=el('form','v15-inline'),[hd,hi]=v15Field(v15T('工作日期','勤務日','Date'),'date',today),[hm,mi]=v15Field(v15T('实际分钟','実働分','Minutes'),'number');mi.min=1;mi.max=1440;mi.step=1;hi.required=true;mi.required=true;const hb=el('button','primary',v15T('登记','記録','Log'));hb.type='submit';
  const note=el('p','shift-feedback');
@@ -190,9 +232,124 @@ function v2330HoursPanel(root,today){const hs=v15Panel(v15T('兼职工时记录'
  hs.append(log,past);
  const entries=v15State.hours.map((x,i)=>({...x,i})).sort((a,b)=>b.date.localeCompare(a.date));const history=el('div','v2330-hours-history'),summary=el('div','v2330-list-controls'),count=el('span','muted');count.setAttribute('role','status');let limit=30;const more=v15Btn(v15T('显示更多记录','さらに表示','Show more records'),()=>{limit+=30;drawHistory();});summary.append(count,more);function drawHistory(){history.replaceChildren();for(const x of entries.slice(0,limit)){const r=el('div','v15-row');r.append(el('span','',x.date),el('strong','',v15Clock(x.minutes)),v15Btn(v15T('删除','削除','Delete'),()=>{if(!LifeCenter.confirmDelete())return;v15State.hours.splice(x.i,1);v15Save();v15Render();}));history.append(r);}count.textContent=Math.min(limit,entries.length)+' / '+entries.length;more.hidden=limit>=entries.length;if(!entries.length)history.append(el('p','muted',v15T('还没有工时记录。','勤務記録はまだありません。','No logged hours yet.')));}past.append(history,summary);summary.hidden=entries.length<=30;drawHistory();past.append(v15Btn(v15T('将最近14天导入工时检查器','直近14日を時間チェッカーへ','Copy last 14 days to checker'),()=>{if(toolState.work.rows.some(r=>r.some(Boolean))&&!confirm(v15T('覆盖当前检查器中的临时工时？','現在の入力を上書きしますか？','Replace current checker inputs?')))return;toolState.work.rows=Array.from({length:14},(_,i)=>{const d=v15Shift(today,i-13),m=v15State.hours.filter(h=>h.date===d).reduce((s,h)=>s+h.minutes,0);return [m?Math.floor(m/60)+':'+String(m%60).padStart(2,'0'):'','',''];});toolState.work.mode='mixed';toolState.tab='work';goWithFocus('tools');},'secondary'));root.append(hs);
 }
-function v2400Pins(root){const ps=v15Panel(v15T('常用工具与最近使用','よく使う機能・最近の利用','Pinned & recent'));ps.id='v2320-pinned';const pinrow=el('div','v15-links');for(const k of v15State.pins.filter(v15KnownKey)){const r=el('span','v15-pin');r.append(v15ItemLink(k),v15Btn('×',()=>{v15State.pins=v15State.pins.filter(x=>x!==k);v15Save();v15Render();}));pinrow.append(r);}const select=el('select');select.setAttribute('aria-label',v15T('选择置顶工具','固定する機能','Choose a tool'));for(const k of [...V15_ROUTES.filter(r=>r[0]!=='my-life').map(r=>r[0]),...TOOL_INDEX.map(r=>'tool:'+r[0])]){const o=el('option','',v15ItemLabel(k));o.value=k;select.append(o);}ps.append(pinrow,select,v15Btn(v15T('置顶','固定','Pin'),()=>{if(v15State.pins.length<12&&!v15State.pins.includes(select.value)){v15State.pins.push(select.value);v15Save();v15Render();}}));const rec=el('div','v15-links');for(const k of v15State.recent.filter(v15KnownKey))rec.append(v15ItemLink(k));ps.append(el('h3','',v15T('最近使用','最近利用','Recent')),rec);root.append(ps);}
-function v2330SettingsPanel(root,today){const backup=v15Panel(v15T('本地数据备份','ローカルデータのバックアップ','Local backup'),v15T('JSON 包含个人日期、待办、工时、预算、账本、防灾、地区、路线图、收藏、材料清单、生字本和学习计划；请私下保存。导入会替换相应本地数据。临时材料清单、计算器输入与外部数据库不包含在备份中。更换网站域名之前请导出 JSON，在新网址导入；不同域名的端末数据不会自动同步。','JSONには期限・予定・勤務・予算・防災・地域・計画・お気に入り・単語帳が含まれます。安全に保管。読込時は上書き。一時チェック、計算入力、外部辞書は対象外。ドメイン変更前にJSONを出力し、新しいURLで読み込んでください。異なるドメイン間で端末内データは自動同期されません。 ','JSON contains dates, tasks, hours, budget, preparedness, area, roadmap, bookmarks and notebook. Keep it private. Import replaces corresponding local data. Temporary checklists, calculator inputs and external dictionaries are excluded. Before changing domains, export JSON and import it at the new address; local data does not sync across origins.'));backup.id='v220-backup';const input=el('input');input.type='file';input.accept='.json,application/json';input.setAttribute('aria-label',v220Label('import'));input.hidden=true;const importButton=v15Btn(v220Label('import'),()=>input.click());const fileName=el('p','tool-note v220-file-name',v220Label('none'));fileName.setAttribute('role','status');const msg=el('p','tool-note');msg.setAttribute('role','status');const backupActions=el('div','v220-actions');backup.append(backupActions,input,fileName,msg);backupActions.append(v15Btn(v220Label('export'),()=>{const data={format:'LifeStart Japan backup',version:2,reading:LifeCenter.readingBackup(),personal:v15State,site:{...state,done:[...state.done]},notebook:hanNotebook()};v15Download('lifestart-backup-'+today+'.json',JSON.stringify(data,null,2),'application/json');},'primary'),importButton,v15Btn(v220Label('clear'),()=>{if(confirm(LifeCenter.label('clear')+'\n'+v15T('删除个人中心日期、工时、待办、预算、地区与防灾记录？','生活管理の期限・勤務・予定を削除？','Delete dashboard dates, hours, tasks, budget, area and preparedness?'))){v15State=V15_DEFAULT();v2400Locked=false;v15Save();v15Render();}},'secondary v220-danger'));input.onchange=async()=>{const f=input.files[0];if(!f)return;fileName.textContent=f.name;input.value='';msg.textContent='';try{if(f.size>12e6)throw Error('size');const d=JSON.parse(await f.text());const personal=LifeData.validateImport(d);const reading=LifeCenter.readingRestore(d);if(!confirm((d.version===2?LifeCenter.label('replace'):LifeCenter.label('legacy'))+'\n'+v15T('导入会覆盖当前个人中心、路线图、收藏及生字本，继续？','現在の管理・計画・お気に入り・単語帳を上書きしますか？','Replace dashboard, roadmap, bookmarks and notebook?')))return;const old={};for(const k of [KEY,HAN_NOTEBOOK_KEY,V15_KEY,...Object.keys(reading)])old[k]=localStorage.getItem(k);const s=d.site,p={reading:['hira','kata','off'].includes(s.reading)?s.reading:'hira',locale:LOCALE_CODES.includes(s.locale)?s.locale:'zh',stage:STAGES.some(x=>x.id===s.stage)?s.stage:'before',done:s.done.filter(id=>TASKS.some(t=>t.id===id)),favorites:Array.isArray(s.favorites)?s.favorites.filter(x=>typeof x==='string').slice(0,1000):[],profile:s.profile?normalizeProfile(s.profile):null,view:s.view==='personal'?'personal':'all',overrides:Object.fromEntries(Object.entries(s.overrides||{}).filter(([k,v])=>TASKS.some(t=>t.id===k)&&typeof v==='boolean'))};try{localStorage.setItem(KEY,JSON.stringify(p));localStorage.setItem(HAN_NOTEBOOK_KEY,JSON.stringify([...new Set(d.notebook.filter(x=>typeof x==='string'&&[...x].length===1&&isHan(x)))].slice(0,500)));for(const [key,value] of Object.entries(reading))localStorage.setItem(key,JSON.stringify(value));localStorage.setItem(V15_KEY,JSON.stringify(personal));}catch(e){for(const k of Object.keys(old)){try{old[k]===null?localStorage.removeItem(k):localStorage.setItem(k,old[k]);}catch{}}throw e;}location.reload();}catch{msg.textContent=v220Label('fail');}};root.append(backup);}
-function v15GuidePage(root){const raw=location.hash.slice(1),g=V15_GUIDES.find(x=>raw==='knowledge-'+x[1]);if(g){const [cat,id,z,j,en,when,prep,steps,warn,phrase,url,related]=g;root.append(v15A('knowledge',v15T('← 全部生活知识','← 生活ナレッジ一覧','← All guides')),el('h1','',v15T(z,j,en)),el('p','eyebrow',v15L(V15_CATS.find(x=>x[0]===cat).slice(1))));for(const [title,value] of [[v15T('适用对象与时间','対象・時期','Who & when'),when],[v15T('材料、费用与准备','書類・費用・準備','Documents, fees & preparation'),prep],[v15T('办理步骤','手順','Steps'),steps],[v15T('容易忽略的问题','注意点','Common pitfalls'),warn]]){const s=v15Panel(title);if(value===steps){const list=el('ol');const stepsText=v15L(value);if(stepsText===value[2])list.lang='en';for(const t of stepsText.split(/[；;]/))list.append(el('li','',t.trim()));s.append(list);}else s.append(el('p','',v15L(value)));root.append(s);}const s=v15Panel(v15T('实用日语','使える日本語','Useful Japanese'));const p=el('p','',phrase);p.lang='ja';s.append(p);root.append(s,link(url,v15T('官方资料与最新条件 ↗','公式情報・最新条件 ↗','Official source & current conditions ↗'),'guide-link'),el('p','muted',v15T('具体材料、费用和地方规则以办理机关现行说明为准。','書類・費用・地域ルールは窓口の最新案内を確認。','Verify documents, fees and local rules with the authority.')));const actions=el('div','v15-links');const r=portalIndex().find(x=>x.key===related);if(r)actions.append(v15Btn(v15T('打开相关指南或工具','関連ガイド・ツール','Related guide or tool'),()=>showEntry(r)));else if(related.startsWith('tool:'))actions.append(v15Tool(related.slice(5),v15ItemLabel(related)));else if(!related.startsWith('task:'))actions.append(v15A(related,v15T('打开相关功能','関連機能へ','Related feature')));actions.append(v15Btn(v15T('加入个人待办','マイ予定に追加','Add to my tasks'),()=>{if(v15State.tasks.length>=300)return;const title=v15T(z,j,en);if(!v15State.tasks.some(t=>t.title===title&&!t.done)){v15State.tasks.push({id:Date.now()+'-'+id,title,date:'',done:false});v15Save();}navigate('my-life');},'primary'),bookmarkButton('knowledge:'+id));root.append(actions);return;}root.append(el('h1','',v15T('生活知识库','生活ナレッジ','Life knowledge')),el('p','muted',v15T('从办理顺序到常见失误，按主题查找。与原有路线图、工具和官方资料联动。','テーマ別に手順・注意点を確認。ロードマップ、ツール、公式情報へ。','Explore procedures and pitfalls by topic; connected to the roadmap, tools and official sources.')));const [f,i]=v15Field(v15T('搜索指南','ガイド検索','Search guides'),'search');v15GuideDirectory(root,f,i);
+function v2400Pins(root){
+ const pinText=v26L('置顶|固定|Pin|고정|Ghim|ပင်ထိုးရန်');
+ const remove=v26L('取消置顶|固定を解除|Unpin|고정 해제|Bỏ ghim|ပင်ဖြုတ်ရန်');
+ const recent=v26L('最近使用|最近使った項目|Recently used|최근 사용|Gần đây|မကြာသေးမီ');
+ const all=v26L('选择工具|ツールを選ぶ|Choose a tool|도구 선택|Chọn công cụ|ကိရိယာရွေးရန်');
+ const full=v26L('已置顶 12 项，请先取消一项。|上限は12件です。先に1件解除してください。|Unpin one of your 12 shortcuts first.|최대 12개입니다. 하나를 먼저 해제하세요.|Bỏ ghim một mục trước khi thêm mục mới.|၁၂ ခု ပြည့်နေပါသည်။ တစ်ခုဖြုတ်ပါ။');
+ const ps=v15Panel(LifeCenter.label('pins')),pins=el('div','pin-grid'),history=el('div','pin-grid');
+ ps.id='v2320-pinned';
+ const count=el('small'),status=el('span','pin-status');
+ ps.firstChild.prepend(Folio.mark('pin'));ps.firstChild.append(count);
+ status.setAttribute('role','status');
+ const q=el('input','pin-search'),select=el('select');
+ q.type='search';q.placeholder=v26L('输入工具名筛选|ツール名で検索|Find a tool|도구 이름 검색|Tìm tên công cụ|ကိရိယာရှာရန်');
+ q.setAttribute('aria-label',q.placeholder);select.setAttribute('aria-label',all);
+ const keys=[...new Set([...V15_ROUTES.map(r=>r[0]).filter(k=>k!=='my-life'),...TOOL_INDEX.map(r=>'tool:'+r[0])])];
+ const items=keys.map(k=>[k,v15ItemLabel(k)]);
+ const pending=el('div','tool-options');
+ const save=v15Btn(pinText,()=>toggle(select.value),'primary');
+ const pinned=()=>v15State.pins.filter(v15KnownKey);
+ function filter(){
+   const previous=select.value,term=searchNorm(q.value.trim());
+   const available=items.filter(([k,name])=>!v15State.pins.includes(k)&&searchNorm(name).includes(term));
+   select.replaceChildren(...available.map(([k,name])=>new Option(name,k)));
+   if(available.some(([k])=>k===previous))select.value=previous;
+   select.disabled=!available.length;
+   save.disabled=select.disabled||v15State.pins.length>=12;
+   if(!available.length)select.add(new Option(v15State.pins.length>=12?full:v26L('没有匹配的工具|該当なし|No matches|일치하는 도구 없음|Không có kết quả|မတွေ့ပါ'),''));
+   pending.replaceChildren();
+   pending.hidden=!term;
+   save.hidden=select.hidden=!!term;
+   if(term&&!available.length)pending.append(el('p','muted',select.options[0].textContent));
+   if(term)for(const [k,name] of available){
+     const b=v15Btn(name,()=>toggle(k));
+     b.prepend(Folio.mark('add'));b.setAttribute('aria-label',pinText+' · '+name);
+     pending.append(b);
+   }
+ }
+ function toggle(key){
+   const last=v15State.pins,off=last.includes(key);
+   if(!v15KnownKey(key))return;
+   if(!off&&last.length>=12){status.textContent=full;return;}
+   v15State.pins=off?last.filter(k=>k!==key):[...last,key];
+   if(!v15Save()){v15State.pins=last;status.textContent=UI[state.lang].storageFail;return;}
+   q.value='';draw();
+   status.textContent=v15State.pins.length>=12?full:(off?remove:pinText)+' · '+v15ItemLabel(key);
+   q.focus({preventScroll:true});
+ }
+ function item(key,on){
+   const r=el('div','tool-pin'),b=v15Btn('',()=>toggle(key));
+   const label=(on?remove:pinText)+' · '+v15ItemLabel(key);
+   b.append(Folio.mark('pin'));b.title=label;b.setAttribute('aria-label',label);
+   b.setAttribute('aria-pressed',String(on));
+   r.append(v15ItemLink(key),b);return r;
+ }
+ const h=el('h3','',recent);h.prepend(Folio.mark('hours'));
+ function draw(){
+   const list=pinned(),rest=v15State.recent.filter(k=>v15KnownKey(k)&&!list.includes(k));
+   count.textContent=list.length+' / 12';
+   pins.replaceChildren(...list.map(k=>item(k,true)));
+   pins.hidden=!list.length;
+   history.replaceChildren(...rest.map(k=>item(k,false)));
+   h.hidden=history.hidden=!rest.length;
+   filter();
+ }
+ q.oninput=filter;
+ q.onkeydown=e=>{
+   if(e.key==='Enter'&&!e.isComposing&&select.options.length===1&&!save.disabled){e.preventDefault();save.click();}
+ };
+ const label=el('label','pin-label',all);q.id='pin-search';label.htmlFor=q.id;
+ ps.append(pins,label,q,pending,select,save,status,h,history);root.append(ps);draw();if(v15State.pins.length>=12)status.textContent=full;
+}
+function v2330SettingsPanel(root,today){const backup=v15Panel(v15T('本地数据备份','ローカルデータのバックアップ','Local backup'),v15T('JSON 包含个人日期、待办、工时、预算、账本、防灾、地区、路线图、收藏、材料清单、生字本和学习计划；请私下保存。导入会替换相应本地数据。临时材料清单、计算器输入与外部数据库不包含在备份中。更换网站域名之前请导出 JSON，在新网址导入；不同域名的端末数据不会自动同步。','JSONには期限・予定・勤務・予算・防災・地域・計画・お気に入り・単語帳が含まれます。安全に保管。読込時は上書き。一時チェック、計算入力、外部辞書は対象外。ドメイン変更前にJSONを出力し、新しいURLで読み込んでください。異なるドメイン間で端末内データは自動同期されません。 ','JSON contains dates, tasks, hours, budget, preparedness, area, roadmap, bookmarks and notebook. Keep it private. Import replaces corresponding local data. Temporary checklists, calculator inputs and external dictionaries are excluded. Before changing domains, export JSON and import it at the new address; local data does not sync across origins.'));backup.id='v220-backup';
+ const scope=el('details','backup-scope');
+ scope.append(el('summary','',v26L('备份范围与换机说明|対象と移行手順|Contents and transfer|백업 범위 및 이전|Nội dung và chuyển máy|အရန်သိမ်းခြင်း')),backup.querySelector('p'));
+ const stats=el('dl','record-stats');
+ for(const [label,count] of LifeRecords.counts(v15State,state)){
+   const entry=el('div');
+   entry.append(el('dt','',label),el('dd','',String(count)));
+   stats.append(entry);
+ }
+ backup.append(stats,el('p','backup-hint',v26L('备份包含个人信息，请妥善保管。导入前可核对记录数量。|個人情報を含みます。読込前に件数を確認できます。|Keep your backup private. Review record counts before replacing data.|개인정보가 포함됩니다. 가져오기 전 건수를 확인하세요.|Giữ tệp riêng tư. Kiểm tra số mục trước khi nhập.|ကိုယ်ရေးအချက်အလက် ပါဝင်သည်။ မသွင်းမီ စစ်ဆေးပါ။')),scope);
+ const input=el('input');
+ input.type='file';
+ input.accept='.json,application/json';
+ input.setAttribute('aria-label',v220Label('import'));
+ input.hidden=true;
+ const importButton=v15Btn(v220Label('import'),()=>input.click());
+ const fileName=el('p','tool-note v220-file-name',v220Label('none'));
+ fileName.setAttribute('role','status');
+ const msg=el('p','tool-note');
+ msg.setAttribute('role','status');
+ const backupActions=el('div','v220-actions');backup.append(backupActions,input,fileName,msg);
+ fileName.hidden=true;
+ backupActions.append(v15Btn(v220Label('export'),()=>{const data={format:'LifeStart Japan backup',version:2,exportedAt:new Date().toISOString(),reading:LifeCenter.readingBackup(),personal:v15State,site:{...state,reading:readingPreference,done:[...state.done]},notebook:hanNotebook()};
+ v15Download('lifestart-backup-'+today+'.json',JSON.stringify(data,null,2),'application/json');},'primary'),importButton,v15Btn(v220Label('clear'),()=>{if(confirm(LifeCenter.label('clear')+'\n'+v15T('删除个人中心日期、工时、待办、预算、地区与防灾记录？','生活管理の期限・勤務・予定を削除？','Delete dashboard dates, hours, tasks, budget, area and preparedness?'))){const empty=V15_DEFAULT();try{LifeRecords.write(V15_KEY,empty);}catch{msg.textContent=v220Label('fail');return;}v15State=empty;v15Storage=true;v15Render();}},'secondary v220-danger'));
+ const [download,,remove]=backupActions.children;
+ if(v2400Locked||!storageOK){remove.disabled=true;
+ if(v2400Locked)download.disabled=true;}
+ input.onchange=async()=>{const f=input.files[0];
+ if(!f)return;
+ fileName.hidden=false;
+ fileName.textContent=f.name;
+ input.value='';
+ msg.textContent='';try{if(f.size>12e6)throw Error('size');
+ const d=JSON.parse(await f.text());
+ const personal=LifeData.validateImport(d);
+ const reading=LifeCenter.readingRestore(d);
+ if(!confirm(LifeRecords.preview(f.name,personal,d.site)+(d.version===2?LifeCenter.label('replace'):LifeCenter.label('legacy'))+'\n'+v15T('导入会覆盖当前个人中心、路线图、收藏及生字本，继续？','現在の管理・計画・お気に入り・単語帳を上書きしますか？','Replace dashboard, roadmap, bookmarks and notebook?')))return;
+ const s=d.site,p={reading:['hira','kata','off'].includes(s.reading)?s.reading:'hira',locale:LOCALE_CODES.includes(s.locale)?s.locale:'zh',stage:STAGES.some(x=>x.id===s.stage)?s.stage:'before',done:s.done.filter(id=>TASKS.some(t=>t.id===id)),favorites:Array.isArray(s.favorites)?s.favorites.filter(x=>typeof x==='string').slice(0,1000):[],profile:s.profile?normalizeProfile(s.profile):null,view:s.view==='personal'?'personal':'all',overrides:Object.fromEntries(Object.entries(s.overrides||{}).filter(([k,v])=>TASKS.some(t=>t.id===k)&&typeof v==='boolean'))};
+ const words=[...new Set(d.notebook.filter(x=>typeof x==='string'&&[...x].length===1&&isHan(x)))].slice(0,500);
+ LifeRecords.commit([[KEY,JSON.stringify(p)],[HAN_NOTEBOOK_KEY,JSON.stringify(words)],
+ ...Object.entries(reading).map(([key,value])=>[key,JSON.stringify(value)]),[V15_KEY,JSON.stringify(personal)]]);
+ location.reload();
+ }catch(err){
+ msg.textContent=err.message==='partial'?v15T('恢复中断，部分数据可能已更改，请保留原备份。','復元が中断されました。元のバックアップを保管してください。','Restore interrupted. Some records may have changed. Keep the original backup.'):
+ err.message==='stale'?v15T('其他页面已更新记录，请刷新后再导入。','別タブに更新があります。再読込してください。','Records changed in another tab. Reload before importing.'):v220Label('fail');}};
+ root.append(backup);}
+function v15GuidePage(root){const raw=location.hash.slice(1),g=V15_GUIDES.find(x=>raw==='knowledge-'+x[1]);if(g){const [cat,id,z,j,en,when,prep,steps,warn,phrase,url,related]=g;root.append(v15A('knowledge',v15T('← 全部生活知识','← 生活ナレッジ一覧','← All guides')),el('h1','',v15T(z,j,en)),el('p','eyebrow',v15L(V15_CATS.find(x=>x[0]===cat).slice(1))));for(const [title,value] of [[v15T('适用对象与时间','対象・時期','Who & when'),when],[v15T('材料、费用与准备','書類・費用・準備','Documents, fees & preparation'),prep],[v15T('办理步骤','手順','Steps'),steps],[v15T('容易忽略的问题','注意点','Common pitfalls'),warn]]){const s=v15Panel(title);if(value===steps){const list=el('ol');const stepsText=v15L(value);if(stepsText===value[2])list.lang='en';for(const t of stepsText.split(/[；;]/))list.append(el('li','',t.trim()));s.append(list);}else s.append(el('p','',v15L(value)));root.append(s);}const s=v15Panel(v15T('实用日语','使える日本語','Useful Japanese'));const p=el('p','',phrase);p.lang='ja';s.append(p);root.append(s,link(url,v15T('官方资料与最新条件 ↗','公式情報・最新条件 ↗','Official source & current conditions ↗'),'guide-link'),el('p','muted',v15T('具体材料、费用和地方规则以办理机关现行说明为准。','書類・費用・地域ルールは窓口の最新案内を確認。','Verify documents, fees and local rules with the authority.')));const actions=el('div','v15-links');const r=portalIndex().find(x=>x.key===related);if(r)actions.append(v15Btn(v15T('打开相关指南或工具','関連ガイド・ツール','Related guide or tool'),()=>showEntry(r)));else if(related.startsWith('tool:'))actions.append(v15Tool(related.slice(5),v15ItemLabel(related)));else if(!related.startsWith('task:'))actions.append(v15A(related,v15T('打开相关功能','関連機能へ','Related feature')));actions.append(v15Btn(v15T('加入个人待办','マイ予定に追加','Add to my tasks'),()=>{if(v15State.tasks.length>=300)return;const title=v15T(z,j,en);if(!v15State.tasks.some(t=>t.title===title&&!t.done)){v15State.tasks.push({id:Date.now()+'-'+id,title,date:'',done:false});v15Save();}navigate('my-life');},'primary'),bookmarkButton('knowledge:'+id));root.append(actions);return;}root.append(el('h1','',v15T('生活知识库','生活ナレッジ','Life knowledge')));const [f,i]=v15Field(v15T('搜索指南','ガイド検索','Search guides'),'search');v15GuideDirectory(root,f,i);
 }
 function v15GuideDirectory(root,field,input){
  const bar=el('div','journey-catalog'),filters=el('div','journey-filters');
@@ -245,7 +402,7 @@ function v15Dates(root){root.append(el('h1','',v15ItemLabel('date-tools')));cons
 function v15Address(root){root.append(el('h1','',v15ItemLabel('address-tools')),el('p','tool-note',v15T('仅在页面内整理地址，不自动罗马字化；请按官方地址、邮编和收件人确认。','画面内の整形のみ。ローマ字自動変換なし。公式住所・郵便番号を確認。','Format locally; no automatic romanization. Confirm actual address and postal code.')));const fields=[['收件人','宛名','Recipient'],['邮编','郵便番号','Postal code'],['都道府县','都道府県','Prefecture'],['市区町村','市区町村','Municipality'],['町名、丁目番地','町名・番地','Street / block'],['建筑、房间','建物・部屋','Building / room']].map(x=>v15Field(v15L(x)));const g=el('div','v15-grid'),out=el('textarea');out.rows=6;out.readOnly=true;g.append(...fields.map(x=>x[0]));const select=el('select');for(const [k,t] of [['ja',v15T('日本国内格式','国内書式','Domestic format')],['en',v15T('国际邮寄至日本（请填写英文或罗马字）','日本宛国際郵便（英字入力）','International to Japan (enter Latin text)')]]){const o=el('option','',t);o.value=k;select.append(o);}select.setAttribute('aria-label','Format');const update=()=>{const [name,zip,pref,city,street,building]=fields.map(x=>x[1].value.trim());out.value=select.value==='ja'?[zip?'〒'+zip:'',pref+city+street,building,name?name+' 様':''].filter(Boolean).join('\n'):[name,building,street,[city,pref,zip].filter(Boolean).join(', '),'JAPAN'].filter(Boolean).join('\n');};for(const [,i] of fields)i.oninput=update;select.onchange=update;const workspace=el('div','lsj-secondary-workspace'),inputs=el('section','v15-panel lsj-secondary-input'),result=el('section','v15-panel lsj-secondary-result');inputs.append(el('h2','',v15T('地址信息','住所情報','Address details')),select,g);out.setAttribute('aria-label',v15T('格式化地址','整形した住所','Formatted address'));result.append(el('h2','',v15T('邮寄格式预览','宛名書式プレビュー','Postal format preview')),out,v15Btn(v15T('复制','コピー','Copy'),()=>{out.select();try{document.execCommand('copy');}catch{}}));workspace.append(inputs,result);root.append(workspace,v15A('extra-tools-postal',v15T('全国邮编查询','郵便番号検索','Postal code lookup')),link('https://www.post.japanpost.jp/service/send/oversea/use/label/howto.html',v15T('日本邮便：国际邮寄官方格式 ↗','日本郵便：国際郵便の宛名 ↗','Japan Post international addressing ↗'),'guide-link'));update();}
 const V15_DOCS=[['申请学校证明','証明書申請','Request a school certificate','お世話になっております。\n〇〇証明書を発行していただきたいのですが、申請方法と受取可能日を教えていただけますでしょうか。\nよろしくお願いいたします。'],['兼职请假','勤務の休み相談','Request time off','お疲れ様です。\n〇月〇日の勤務について、都合によりお休みをいただくことは可能でしょうか。\nご迷惑をおかけしますが、よろしくお願いいたします。'],['设备报修','設備修理の依頼','Request a repair','お世話になっております。\n室内の〇〇が故障し、使用できない状態です。修理についてご相談したく、ご連絡いたしました。\nご確認をお願いいたします。'],['退租咨询','解約手続の確認','Ask about ending a lease','お世話になっております。\n〇月〇日頃の退去を検討しております。解約通知の方法、必要な書類及び退去立会いについて教えていただけますでしょうか。'],['面试时间确认','面接日程確認','Confirm interview','お世話になっております。\n面接の日程につきまして、〇月〇日〇時からでお間違いないでしょうか。\n何卒よろしくお願いいたします。'],['工资单咨询','給与明細の確認','Ask about payslip','お疲れ様です。\n〇月分の給与明細について確認したい点がございます。勤務時間と支給額の内訳をご教示いただけますでしょうか。']];
 function v15Docs(root){root.append(el('h1','',v15ItemLabel('document-tools')),el('p','muted',v15T('选择模板，替换〇〇等内容。仅生成文字，不自动发送；退租模板仅为咨询，不代替正式解约通知。','文例を選び〇〇を置換。送信しません。解約文例は相談用で正式通知ではありません。','Choose and edit a template. Nothing is sent. Lease example is an inquiry, not formal termination.')));const s=el('select');for(let i=0;i<V15_DOCS.length;i++){const o=el('option','',v15L(V15_DOCS[i].slice(0,3)));o.value=i;s.append(o);}s.setAttribute('aria-label','Template');const out=el('textarea');out.rows=8;out.value=V15_DOCS[0][3];out.lang='ja';s.onchange=()=>{out.value=V15_DOCS[Number(s.value)][3];};const workspace=el('section','v15-panel lsj-document-editor'),actions=el('div','lsj-editor-actions');out.setAttribute('aria-label',v15T('编辑日语文书','日本語文例を編集','Edit Japanese template'));actions.append(v15Btn(v15T('复制文书','コピー','Copy'),()=>{out.select();try{document.execCommand('copy');}catch{}}),v15Btn(v15T('下载 TXT','TXT保存','Download TXT'),()=>v15Download('lifestart-japanese.txt',out.value,'text/plain;charset=utf-8')));workspace.append(el('h2','',v15T('选择与编辑文书','文例の選択・編集','Choose and edit a template')),s,out,actions);root.append(workspace);}
-function v15Waste(root){root.append(el('h1','',v15ItemLabel('waste-tools')),el('p','muted',v15T('日本垃圾分类由自治体规定，同一种物品可能在不同地区属于不同类别。本工具帮助定位官方信息，不自动推定分类。','分別は自治体別。同じ物でも異なる場合があります。公式情報への案内であり、自動判定はしません。','Waste rules vary by municipality. This tool helps locate official guidance, not classify items automatically.')));const [f,i]=v15Field(v15T('市区町村（日语，例如 練馬区）','市区町村名','Municipality (Japanese)'));const [q,item]=v15Field(v15T('物品（日语，例如 電池）','品目','Item (Japanese)'));const form=el('form','v15-inline');i.required=true;const b=el('button','primary',v15T('搜索自治体官方信息','自治体の公式情報を検索','Search official local guidance'));b.type='submit';form.append(f,q,b);form.onsubmit=e=>{e.preventDefault();if(!i.value.trim())return;const u='https://www.google.com/search?q='+encodeURIComponent('site:lg.jp '+i.value.trim()+' ごみ 分別 '+item.value.trim());window.open(u,'_blank','noopener,noreferrer');};const workspace=el('section','v15-panel lsj-secondary-input');workspace.append(el('h2','',v15T('按地区查询','地域から検索','Search by municipality')),form);root.append(workspace,v15A('support-0',v15T('按地区寻找官方自治体网站','地域別自治体サイト','Find official municipality websites')),el('p','tool-note',v15T('请以自治体页面的收集日、袋子、预约及费用规定为准。电池、小家电、粗大垃圾等尤其需要单独核对。搜索将把输入发送给外部搜索服务。','収集日・袋・予約・料金は自治体案内に従う。電池・小型家電・粗大ごみは特に確認。検索語は外部検索サービスへ送信。','Verify collection days, bags, bookings and fees. Check batteries, electronics and bulky waste separately. Search terms are sent to an external search service.')));}
+function v15Waste(root){root.append(el('h1','',v15ItemLabel('waste-tools')),el('p','muted',v15T('同一物品的分类因自治体而异。','同じ品目でも自治体によって分別が異なります。','Waste rules vary by municipality. This tool helps locate official guidance, not classify items automatically.')));const [f,i]=v15Field(v15T('市区町村（日语，例如 練馬区）','市区町村名','Municipality (Japanese)'));const [q,item]=v15Field(v15T('物品（日语，例如 電池）','品目','Item (Japanese)'));const form=el('form','v15-inline');i.required=true;const b=el('button','primary',v15T('搜索自治体官方信息','自治体の公式情報を検索','Search official local guidance'));b.type='submit';form.append(f,q,b);form.onsubmit=e=>{e.preventDefault();if(!i.value.trim())return;const u='https://www.google.com/search?q='+encodeURIComponent('site:lg.jp '+i.value.trim()+' ごみ 分別 '+item.value.trim());window.open(u,'_blank','noopener,noreferrer');};const workspace=el('section','v15-panel lsj-secondary-input');workspace.append(el('h2','',v15T('按地区查询','地域から検索','Search by municipality')),form);root.append(workspace,v15A('support-0',v15T('按地区寻找官方自治体网站','地域別自治体サイト','Find official municipality websites')),el('p','tool-note',v15T('请以自治体页面的收集日、袋子、预约及费用规定为准。电池、小家电、粗大垃圾等尤其需要单独核对。搜索将把输入发送给外部搜索服务。','収集日・袋・予約・料金は自治体案内に従う。電池・小型家電・粗大ごみは特に確認。検索語は外部検索サービスへ送信。','Verify collection days, bags, bookings and fees. Check batteries, electronics and bulky waste separately. Search terms are sent to an external search service.')));}
 function v15Render(){const root=$('v15-page');if(!root)return;DiscoveryLab.stop();root.replaceChildren();if(DiscoveryLab.routes.includes(page))DiscoveryLab.mount(root);else if(Science.routes.includes(page))Science.mount(root);else if(page==='arrival-prep')Arrival.mount(root);else if(page==='procedure-planner')V28.mount(root);else if(page==='word-contrast')WordContrast.mount(root);else if(page==='life-db')v26Render(root);else if(page==='my-life')v15RenderDashboard(root);else if(page==='knowledge')v15GuidePage(root);else if(page==='money-tools')v15Money(root);else if(page==='date-tools')v15Dates(root);else if(page==='address-tools')v15Address(root);else if(page==='document-tools')v15Docs(root);else if(page==='waste-tools')v15Waste(root);}
 function v15Hub(){const s=el('section','v15-hub');const head=el('div','v15-hub-head');head.append(el('h2','',v15T('生活助手','生活アシスタント','Life assistant')),v15A('my-life',v15T('打开我的日本生活 →','マイ生活管理 →','Open My life →')));s.append(head);const grid=el('div','v15-hub-grid');for(const [id,z,j,e] of V15_ROUTES){if(id==='life-db'||Science.routes.includes(id)||DiscoveryLab.routes.includes(id))continue;if(page==='home'&&['life-events','local-life','life-rights','smart-life'].includes(id))continue;const a=v15A(id,v15T(z,j,e));grid.append(a);}for(const id of ['budget','rent','work','deadline'])grid.append(v15Tool(id,v15ItemLabel('tool:'+id)));s.append(grid);return s;}
 // Add new routes to existing router without changing original navigation indices.

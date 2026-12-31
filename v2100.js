@@ -1111,11 +1111,26 @@ const v2100Render=v15Render;v15Render=function(){v2100Render();if(page==='classi
 const v2100Index=portalIndex;portalIndex=function(){return [...v2100Index().map(r=>r.id==='classical-poetry'?{...r,hay:r.hay+' 古诗词 古诗文 古文 文言文 唐诗 宋词 漢詩 漢文 訓読 poetry prose literature kundoku'}:r),...v25PoetryRows()];};
 const v2100Show=showEntry;showEntry=function(r){if(r.key.startsWith('poem:')){v2100Selected=r.key.slice(5);v2100Filter='all';v2100Query='';v2100Status='all';v2100Era='all';v2100Author='all';v2100Kind='all';v2100Recite=false;navigate('classical-poetry');return;}return v2100Show(r);};
 function v2100Home(){
- const links=$('home-links'),categories=links.querySelector('.d2-quick-grid');if(categories){for(const a of [...categories.children].slice(4))a.remove();for(const [route,icon,label] of [['language-learning','words',v1700L('language')],['knowledge','apps',v172L(['生活知识','生活ガイド','Life guides','생활 정보','Kiến thức đời sống','နေထိုင်မှု လမ်းညွှန်'])]]){const a=v15A(route,'');a.className='d2-quick-link '+icon;a.append(d2Icon(icon),el('span','',label));categories.append(a);}}
+ const links=$('home-links'),categories=links.querySelector('.d2-quick-grid');if(categories){for(const a of [...categories.children].slice(4))a.remove();for(const [route,icon,label] of [['language-learning','words',v1700L('language')],['knowledge','apps',v172L(['生活知识','生活ガイド','Life guides','생활 정보','Kiến thức đời sống','နေထိုင်မှု လမ်းညွှန်'])]]){const a=v15A(route,'');a.className='d2-quick-link '+icon;a.append(d2Icon(route==='knowledge'?'knowledge':icon),el('span','',label));categories.append(a);}}
  links.querySelector('.v141-tools-bar')?.remove();
  const root=$('ds-quick-slot');if(!root)return;const title=el('div','ds-section-title');title.append(el('h2','',v2100L('quick')),v15A('tools',v172L(['全部工具 →','すべてのツール →','All tools →','모든 도구 →','Tất cả →','ကိရိယာအားလုံး →'])));
  const grid=el('div','ds-quick-grid v2100-quick-grid');
  const entries=[['compare',v15A('service-compare',v1900L('service-compare'))],['work',ls13ToolLink('work',v172L(['兼职工时检查','バイト時間の確認','Check work hours','근무시간 확인','Kiểm tra giờ làm','အလုပ်ချိန် စစ်ဆေးရန်']))],['era',v141DirectTool('era')],['era',v141DirectTool('calendar')],['postal',v141DirectTool('postal')],['check',v15A('my-life-tools',v1700L('tools24'))],['han',ls13ToolLink('han',v172L(['汉字古今中外','漢字音比較','Han readings','한자음 비교','Âm đọc chữ Hán','တရုတ်စာလုံး အသံ']))],['name',ls13ToolLink('name',v172L(['中文姓名读音','中国語氏名の読み方','Chinese name readings','중국 이름 읽기','Đọc tên Trung Quốc','တရုတ်နာမည် ဖတ်ပုံ']))],['poem',v15A('classical-poetry',v2100L('poetry'))],['kana',v141DirectTool('kana',v2100L('kana'))],['han',v141DirectTool('forms')],['width',v15A('width-tools',v172L(['全半角转换','全角・半角変換','Width converter','전각·반각 변환','Đổi độ rộng','စာလုံးအကျယ် ပြောင်းရန်']))]];
- for(const [icon,a] of entries){const label=a.textContent;a.className='ds-quick-tile';a.replaceChildren(dsIcon(icon),el('span','',label));grid.append(a);}root.replaceChildren(title,grid);const categoryBox=links.querySelector('.d2-quick');if(categoryBox&&root.nextElementSibling!==categoryBox){} // retain existing main layout
+ const language=el('div','ds-section-title'),words=el('div','ds-quick-grid v2100-quick-grid');
+ language.append(el('h2','',v26L('语言与文字|言葉と文字|Language & writing|언어와 문자|Ngôn ngữ và chữ viết|ဘာသာစကားနှင့် စာလုံးများ')),v15A('language-learning',v1700L('language')+' →'));
+ const signs=['compare','work','era','calendar','postal','kit','han','name','poem','kana','forms','width'];
+ for(const [i,[,a]] of entries.entries()){
+   const label=a.textContent,sign=el('span','shop-sign');
+   sign.setAttribute('aria-hidden','true');
+   sign.style.backgroundImage='url("assets/folio/stationery.svg#'+signs[i]+'")';
+   a.className='ds-quick-tile';a.replaceChildren(sign,el('span','',label));
+   (i<6?grid:words).append(a);
+ }
+ for(const head of [title,language]){
+   const a=head.querySelector('a');
+   a.replaceChildren(el('span','',a.textContent.replace(/\s*→$/u,'')),Folio.mark('arrow'));
+ }
+ const daily=el('section','tool-shelf'),study=el('section','tool-shelf');
+ daily.append(title,grid);study.append(language,words);root.replaceChildren(daily,study);
 }
 const v2100Chrome=renderReleaseChrome;renderReleaseChrome=function(){v2100Chrome();if(page==='home')v2100Home();if(activeLocale()==='zh-Hant')translateTraditionalDOM($('main'));};

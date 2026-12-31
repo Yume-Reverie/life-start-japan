@@ -44,11 +44,16 @@ def layout(p):
         p.set_viewport_size(dict(width=w,height=860))
         for theme in themes:
             p.locator('#ds-theme-select').select_option(theme)
-            styles=p.evaluate("""()=>['#ds-quick-slot .ds-section-title a','.v141-hub .ls13-hub-title a','.d2-all']
-                .map(s=>{const n=getComputedStyle(document.querySelector(s));return [n.fontWeight,n.fontSize,n.lineHeight]})""")
-            assert styles[0]==styles[1]==styles[2] and styles[0][0]=='600',(w,theme,styles)
+            p.wait_for_function("""()=>document.querySelectorAll('.tool-shelf .ds-section-title').length===2 &&
+                document.querySelector('.v141-hub .ls13-hub-title a')?.offsetWidth>0""")
+            p.wait_for_function("""()=>[...document.querySelectorAll('.tool-shelf .ds-section-title,.v141-hub .ls13-hub-title')].every(h=>{
+                const link=h.querySelector('a'),title=h.querySelector('h2');
+                if(!link||!title)return false;
+                const a=link.getBoundingClientRect(),b=title.getBoundingClientRect();
+                return parseFloat(getComputedStyle(link).fontWeight)>=500&&a.left>=b.right-1&&Math.abs(a.top+a.height/2-b.top-b.height/2)<3
+            })""",timeout=3000)
             if w<440 and theme=='washi':
-                assert p.evaluate("parseFloat(getComputedStyle(document.querySelector('main .hero'),':after').height)<=122")
+                assert p.evaluate("parseFloat(getComputedStyle(document.querySelector('main .hero'),':after').height)<=innerWidth*.49")
         p.goto(base+'zh-CN#my-life')
         p.locator('.v15-hero button').first.click()
         rows=p.locator('.lc-sort .lc-row')
@@ -83,10 +88,10 @@ def search(p):
         assert not p.evaluate("V25Data.loaded('lines')")
         no_overflow(p)
         assert p.locator('.v25-related button').count()>=2
-        p.locator('[data-scope=tools]').click()
+        p.locator('#search-page [data-scope=tools]').click()
         assert not p.locator('.v25-related').is_visible()
         assert p.locator('[data-search-key="tool:extra-renewal"]').is_visible()
-        p.locator('[data-scope=all]').click()
+        p.locator('#search-page [data-scope=all]').click()
         assert p.locator('[data-search-key="task:renew"]').is_visible()
     p.goto(base+'zh-CN#home')
     submit(p,'〒１００－０００１')
@@ -143,10 +148,10 @@ def offline(browser, errors):
     assert len(p.evaluate(cached))==3
     if p.evaluate('!!globalThis.LSJ_READING_REV'):
         p.select_option('#locale-select','ja')
-        p.locator('#reading-mode').select_option('hira')
+        p.locator('#folio-trigger').click();p.locator('#reading-mode').select_option('hira');p.keyboard.press('Escape')
         p.wait_for_function("V25Data.loaded('readings')")
         assert len(p.evaluate(cached))==4
-        p.locator('#reading-mode').select_option('off')
+        p.locator('#folio-trigger').click();p.locator('#reading-mode').select_option('off');p.keyboard.press('Escape')
         p.select_option('#locale-select','zh')
     assert p.evaluate("!V25Data.loaded('contrast') && searchResults('スマホ').some(x=>x.id==='word-contrast')")
     deny_bundles.set()

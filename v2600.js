@@ -238,14 +238,17 @@ function v26Directory(root,area){
     let lastGroup;
     for(const row of rows){
       if(grouped && lastGroup!==row.group){
-        list.append(el('h2','v26-group-title',v26Group(row.group)));
+        const heading=el('h2','v26-group-title',v26Group(row.group));
+        heading.prepend(Folio.mark({address:'house',status:'expiry',health:'safety',pension:'living',tax:'pay',proof:'todo',work:'hours',family:'book'}[row.group]));
+        list.append(heading);
         lastGroup=row.group;
       }
       const a=v26Link(row.id,''),copy=el('span','');
       if(!grouped && v26Filters.group==='all')a.append(el('small','',v26Group(row.group)));
       const name=el('strong','',v26L(row.title));
       copy.append(name,el('span','muted',v26L(row.timing)));
-      a.append(copy,el('span','v26-arrow','→'));list.append(a);
+      const arrow=Folio.mark('arrow');arrow.classList.add('v26-arrow');
+      a.append(copy,arrow);list.append(a);
     }
   }
   input.oninput=()=>{v26Filters.query=input.value;draw();};
@@ -263,6 +266,7 @@ function v26Plan(row){
   const update=()=>{
     meter.max=checks.length;
     meter.value=checks.filter(c=>c.checked).length;
+    section.classList.toggle('prepared',checks.length>0&&meter.value===checks.length);
     progress.textContent=meter.value+' / '+checks.length;
   };
   const i=({zh:0,'zh-Hant':0,ja:1,en:2,ko:3,vi:4,my:5})[activeLocale()]??2;
@@ -297,13 +301,39 @@ function v26Plan(row){
   section.append(form,v15A('my-life-tasks',v26L('查看我的待办 →|予定一覧 →|My tasks →|내 할 일 →|Việc của tôi →|လုပ်စရာများ →')));
   return section;
 }
+function v26ShowPhrase(row,host){
+  const dialog=el('dialog','counter-card'),title=el('h2','',row.title[1]),phrase=el('p','',row.phrase);
+  title.id='counter-title';title.lang=phrase.lang='ja';
+  dialog.setAttribute('aria-labelledby',title.id);
+  const close=v15Btn(v26L('关闭|閉じる|Close|닫기|Đóng|ပိတ်ရန်'),()=>dialog.close());
+  const step=el('div','counter-size');
+  const adjust=(sign,label,delta)=>{
+    const b=v15Btn(sign,()=>{
+      size+=delta;phrase.style.setProperty('--size',size+'rem');
+      smaller.disabled=size<=1.5;larger.disabled=size>=3.5;
+    });
+    b.setAttribute('aria-label',v26L(label));return b;
+  };
+  let size=2;
+  const smaller=adjust('A−','缩小|縮小|Smaller|축소|Thu nhỏ|သေးရန်',-.25);
+  const larger=adjust('A+','放大|拡大|Larger|확대|Phóng to|ကြီးရန်',.25);
+  step.append(smaller,larger,close);
+  dialog.append(step,title,phrase);
+  host.append(dialog);
+  dialog.onclose=()=>dialog.remove();
+  dialog.showModal();close.focus({preventScroll:true});
+}
 function v26Detail(root,row){
   const body=el('div','v26-layout'),left=el('div',''),side=el('aside',''),facts=el('dl','v26-facts');
   const pairs=[
     ['适用对象|対象者|Who|대상|Đối tượng|သက်ဆိုင်သူ',row.audience],['办理时间|時期|When|신청 시기|Thời điểm|အချိန်',row.timing],
     ['办理窗口|窓口|Where|접수처|Nơi làm|နေရာ',v26Office[row.office]],['费用与缴费|費用|Costs|비용·납부|Chi phí|ကုန်ကျစရိတ်',v26Fees[row.fee]]
   ];
-  for(const [label,value] of pairs)facts.append(el('dt','',v26L(label)),el('dd','',v26L(value)));
+  pairs.forEach(([label,value],i)=>{
+    const term=el('dt','',v26L(label));
+    term.prepend(Folio.mark(['person','dates','place','living'][i]));
+    facts.append(term,el('dd','',v26L(value)));
+  });
   const guide=el('section','v26-box');
   guide.append(facts,el('h2','',v26L('办理要点|手続きのポイント|How to proceed|절차 안내|Cách thực hiện|လုပ်နည်း')),el('p','',v26L(row.steps)));
   const phrase=el('blockquote','',row.phrase);phrase.lang='ja';
@@ -326,13 +356,23 @@ function v26Detail(root,row){
   guide.append(v15A('procedure-planner',V28.t('procedure-planner')+' →'));
   left.append(guide,sources);
   const plan=v26Plan(row),planHeading=plan.querySelector('h2');
-  const jump=v15Btn(planHeading.textContent+' ↓',()=>{
+  const actions=el('div','counter-actions');
+  const show=()=>v26ShowPhrase(row,root);
+  const label=v26L('出示日语|日本語を見せる|Show in Japanese|일본어 보여주기|Hiện tiếng Nhật|ဂျပန်လို ပြရန်');
+  const showButton=()=>{
+    const b=v15Btn(label,show,'show-phrase');b.setAttribute('aria-haspopup','dialog');
+    b.prepend(Folio.mark('show'));return b;
+  };
+  const inline=showButton();phrase.previousElementSibling.append(inline);
+  const jump=v15Btn(planHeading.textContent,()=>{
     planHeading.focus({preventScroll:true});
     plan.scrollIntoView({block:'start'});
   });
   planHeading.tabIndex=-1;
   jump.classList.add('v26-jump');
-  root.querySelector('.v26-head').append(jump);
+  jump.prepend(Folio.mark('todo'));
+  actions.append(jump,showButton());
+  root.querySelector('.v26-head').append(actions);
   side.append(plan,related);
   if(['city','education','pension'].includes(row.office))side.append(v26AreaPicker(row));
   body.append(left,side);root.append(body);
@@ -352,7 +392,6 @@ function v26Render(root){
   }else{
     head.append(el('p','muted',v26L('各地要求可能不同，请核对当地官网。|手続きの詳細は自治体の公式サイトでご確認ください。|Check local requirements on your municipality’s website.|지역별 요건은 지자체 공식 사이트에서 확인하세요.|Kiểm tra yêu cầu trên trang chính thức của địa phương.|ဒေသအလိုက် စည်းကမ်းများကို ဒေသဆိုင်ရာ တရားဝင်ဝက်ဘ်ဆိုက်တွင် စစ်ဆေးပါ။')));
   }
-  const art=el('img','v26-art');art.src='assets/scene-town.svg';art.alt='';head.append(art);
   view.append(head);
   if(row)v26Detail(view,row);else v26Directory(view,area);
   root.append(view);
@@ -363,7 +402,25 @@ function v26Gateway(root){
   nav.setAttribute('aria-label',v26Title());
   const a=v26Link('',v26Title()+' →');
   a.prepend(d2Icon('guide'));nav.append(a);
-  if(related.length)for(const id of related.slice(0,3))nav.append(v26Link(id,v26Name(id)));
+  if(page==='life-journey'){
+    const search=el('form','folio-procedures'),input=el('input');
+    search.setAttribute('role','search');
+    input.type='search';input.maxLength=100;
+    input.placeholder=v26L('搜索手续、材料或日语名称|手続き・書類を検索|Search procedures or documents|절차·서류 검색|Tìm thủ tục hoặc giấy tờ|လုပ်ထုံးလုပ်နည်း ရှာရန်');
+    input.setAttribute('aria-label',input.placeholder);
+    const button=el('button','primary',v26L('查询|検索|Search|검색|Tìm|ရှာရန်'));
+    button.type='submit';
+    search.append(input,button);
+    search.onsubmit=e=>{
+      e.preventDefault();
+      v26Filters.group='all';v26Filters.query=input.value.trim();
+      location.hash=v26URL('');
+    };
+    nav.append(search);
+    const links=el('div','folio-topics');
+    for(const id of ['copy','renew','nhi','permission'])links.append(v26Link(id,v26Name(id)));
+    nav.append(links);
+  }else if(related.length)for(const id of related.slice(0,3))nav.append(v26Link(id,v26Name(id)));
   else nav.append(el('span','muted',v26L('查材料与办理时间|必要書類・手続き時期|Documents and deadlines|준비물과 신청 시기|Hồ sơ và thời điểm|စာရွက်နှင့်အချိန်')));
   if(page==='life-journey')nav.append(v15A('procedure-planner',V28.t('procedure-planner')+' →'));
   if(page==='life-rights'){
@@ -372,6 +429,10 @@ function v26Gateway(root){
   }
   const anchor=root.querySelector(':scope > .v1700-head,:scope > h1,:scope > .v15-hero,:scope > .v1700-subnav:last-child');
   if(anchor)anchor.after(nav);else root.append(nav);
+  if(page==='life-journey'){
+    const desk=el('div','route-desk');
+    nav.before(desk);desk.append(nav,Folio.routes());
+  }
 }
 function v26ContextLinks(route){
   return ({

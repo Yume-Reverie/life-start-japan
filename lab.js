@@ -32,7 +32,7 @@ const DiscoveryLab=(()=>{
    const meter=el('progress');meter.max=LabData.length;meter.value=passed.size;
    meter.setAttribute('aria-label',v26L('答对的小测|正解したクイズ|Quizzes passed|맞힌 퀴즈|Câu đúng|မှန်ကန်သည့် ပဟေဠိ'));
    count.append(el('span','',meter.getAttribute('aria-label')+'   '+passed.size+' / '+meter.max),meter);
-   intro.append(el('h1','',label(hub)),el('p','',v26L('调一调参数，用一道题检验你的发现。|気になるテーマを選び、動かして、最後にクイズで確かめよう。|Pick a model, change a variable and test your discovery with a quiz.|모형을 조작하고 퀴즈로 확인하세요.|Thử thay đổi mô hình rồi trả lời câu hỏi.|ပုံစံတစ်ခုကို စမ်းသပ်ပြီး မေးခွန်းဖြေပါ။')));
+   intro.append(el('h1','',label(hub)));
    top.append(intro,count);
    const bar=el('div','lab-filters'),grid=el('div','lab-grid');
    const cards=LabData.map((l,i)=>{
@@ -59,12 +59,20 @@ const DiscoveryLab=(()=>{
  function experiment(panel,i,l,previousValues){
    const stage=el('div','lab-stage'),view=el('div','lab-view'),art=el('div','lab-art'),svg=diagram(),stats=el('div','lab-stats');
    const guide=el('details','lab-guide');
+   const observation=el('div','lab-reading'),eye=Folio.mark('eye');
+   observation.append(eye,stats);
+   observation.setAttribute('role','group');
+   observation.setAttribute('aria-label',T('观察结果|観察結果|Observations'));
    guide.append(el('summary','',T('读图提示|図の見方|Reading the diagram')),el('p','',T(l.guide)));
    stats.setAttribute('aria-live','off');
-   art.append(svg);view.append(art,stats);
+   art.append(svg);view.append(art,observation);
    const ctrl=el('div','lab-controls'),actions=el('div','lab-actions'),defs=M.controls[i];
    let values=previousValues||init(i),tick=0,frame=0,previous=0;
-   const inputList=[],outputs=[];
+   const inputList=[],outputs=[],phases=[];
+   const controlTitle=el('h2','lab-adjust',T('调整参数|条件を変える|Adjust the model'));
+   controlTitle.prepend(Folio.mark('adjust'));
+   ctrl.append(controlTitle);
+   if(defs.length===1)ctrl.classList.add('lab-single');
    const playText=()=>T('播放|再生|Play'),pauseText=()=>T('暂停|一時停止|Pause');
    const player=button(playText(),()=>frame?halt():start());
    function halt(){
@@ -75,8 +83,12 @@ const DiscoveryLab=(()=>{
    function draw(){
      const result=M.renderers[i](values,tick,T);
      svg.innerHTML=result.svg;
-     const summary=result.stats.join('   ·   ');
-     if(stats.textContent!==summary)stats.textContent=summary;
+     if(!stats.childElementCount)stats.append(...result.stats.map(()=>el('span')));
+     result.stats.forEach((value,k)=>{
+       const target=stats.children[k];
+       if(target.textContent!==value)target.textContent=value;
+     });
+     phases.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===values[0])));
      inputList.forEach((input,j)=>{
        const [,,options,,,unit='']=defs[j];
        if(input.tagName==='SELECT')input.value=values[j];
@@ -124,10 +136,32 @@ const DiscoveryLab=(()=>{
        draw();
      });
      row.append(head,input);ctrl.append(row);
+     if(i===10){
+       const strip=el('div','lab-phases');
+       M.phases.forEach((phase,k)=>{
+         const b=button('',()=>{
+           input.value=k;input.dispatchEvent(new Event('input'));
+         });
+         b.title=T(phase);b.setAttribute('aria-label',b.title);
+         const phaseIcon=diagram();
+         phaseIcon.setAttribute('viewBox','-12 -12 24 24');
+         // Project the illuminated half of a sphere, matching the large diagram.
+         const x=Math.cos(k*Math.PI/4),r=Math.abs(x)*10;
+         const face='M0 -10A10 10 0 0 1 0 10A'+r+' 10 0 0 '+(x>0?0:1)+' 0 -10Z';
+         phaseIcon.innerHTML='<circle r="10" fill="#203956" stroke="#87a0b4"/>'+
+           (k?'<path transform="scale('+(k>4?-1:1)+' 1)" fill="#ffdc8d" d="'+face+'"/>':'');
+         b.append(phaseIcon);strip.append(b);phases.push(b);
+       });
+       ctrl.append(strip);
+     }
    });
    if([2,3,8,9,10].includes(i))actions.append(player);
    actions.append(button(T('重置|リセット|Reset'),()=>{halt();tick=0;values=init(i);draw()}));
-   ctrl.append(actions);stage.append(view,ctrl);panel.append(stage,guide,el('p','lab-note',T(l.note)));draw();return ()=>values.slice();
+   ctrl.append(actions);
+   stage.append(view,ctrl);
+   const caption=el('div','lab-caption');
+   caption.append(guide,el('p','lab-note',T(l.note)));
+   panel.append(stage,caption);draw();return ()=>values.slice();
  }
  function study(panel,i,l){
    const foot=el('div','lab-study'),theory=el('div','lab-theory'),quiz=el('div','lab-quiz');
@@ -169,8 +203,10 @@ const DiscoveryLab=(()=>{
    ['中文','日本語','English'].forEach((s,n)=>{const opt=el('option','',s);opt.value=n;lang.append(opt)});
    lang.value=courseLang;
    lang.onchange=()=>{stop();courseLang=Number(lang.value);panel.replaceChildren();lesson(panel,i,current());panel.querySelector('select').focus({preventScroll:true})};
-   nav.append(link(hub,'← '+label(hub)),lang);
-   panel.append(nav,el('div','lab-tag',num(i)+'  /  '+T(groups[l.group])),el('h1','',T(l.title)),el('p','lab-lead',T(l.prompt)));
+   const path=el('div','lab-breadcrumb');
+   path.append(link(hub,'← '+label(hub)),el('span','lab-tag',num(i)+'  /  '+T(groups[l.group])));
+   nav.append(path,lang);
+   panel.append(nav,el('h1','',T(l.title)),el('p','lab-lead',T(l.prompt)));
    const current=experiment(panel,i,l,previousValues);study(panel,i,l);
    const bottom=el('div','lab-path');
    bottom.append(link(hub,'← '+label(hub)));

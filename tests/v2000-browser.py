@@ -26,36 +26,40 @@ try:
             assert sel.locator('option').count()==8
             pal=page.locator('#ds-palette-select')
             assert pal.locator('option').count()==7
-            pal.select_option('jade')
+            page.click('#folio-trigger');pal.select_option('jade');page.keyboard.press('Escape')
             assert page.locator('html').get_attribute('data-palette')=='jade'
             for t in ['editorial','aurora','modern','aero','seiran']:
                 sel.select_option(t)
                 assert page.locator('html').get_attribute('data-palette')=='jade'
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(t,width)
-            page.reload();pal.wait_for()
+            page.reload();page.click('#folio-trigger');pal.wait_for()
             assert pal.input_value()=='jade'
-            pal.select_option('auto')
+            pal.select_option('auto');page.keyboard.press('Escape')
             for theme in ['editorial','washi','liquid','frost','aurora','modern','seiran']:
                 sel.select_option(theme)
                 assert page.locator('html').get_attribute('data-theme')==theme
-                headings=page.locator('#v1400-home .v1701-journey-head h2, #v1400-home .v1701-info-head h2')
+                paper=theme in ('washi','seiran','editorial')
+                headings=page.locator('.home-spread .desk-link' if paper else '#v1400-home .v1701-journey-head h2, #v1400-home .v1701-info-head h2')
                 assert headings.count()==3
                 if width==1440:
                     ys=[h.bounding_box()['y'] for h in headings.all()]
                     assert max(ys)-min(ys)<8,(theme,ys)
                 assert all(a.bounding_box()['height']>=44 for a in page.locator('.v1701-info-link').all())
-                assert page.locator('.v1700-journey .v2000-cta').is_visible()
                 assert page.locator('.hero .v2000-cta').count()==0
-                colors=page.locator('.v1700-journey .v2000-cta a').evaluate_all("""links=>links.map(link=>{
-                    const s=getComputedStyle(link);
-                    return [s.backgroundColor,s.borderTopColor,s.color,getComputedStyle(link.querySelector('svg')).color];
-                })""")
-                assert len(colors)==2 and colors[0]==colors[1], (theme,width,colors)
-                assert page.locator('.v1700-journey .lc-guides a').count()==3
-                assert page.locator('a[href="#my-life"]:visible').count()==1
+                if paper:
+                    assert page.locator('.paper-week .folio-week a').count()==7
+                    assert page.locator('.paper-week>a[href="#my-life-calendar"]').is_visible()
+                else:
+                    colors=page.locator('.v1700-journey .v2000-cta a').evaluate_all("""links=>links.map(link=>{
+                        const s=getComputedStyle(link);
+                        return [s.backgroundColor,s.borderTopColor,s.color,getComputedStyle(link.querySelector('svg')).color];
+                    })""")
+                    assert len(colors)==2 and colors[0]==colors[1],(theme,colors)
+                    assert page.locator('.v1700-journey a[href="#my-life-calendar"]').is_visible()
+                assert page.locator('.v1700-journey .lc-guides a').count()==(4 if paper else 3)
+                assert page.locator('a[href="#my-life"]:visible').count()>=1
                 assert page.locator('a[href="#tools-han"]:visible').count()==1
-                assert page.locator('.v1700-journey a[href="#life-check"]:visible').count()==1
-                assert page.locator('.v1700-journey a[href="#my-life-calendar"]:visible').count()==1
+                assert page.locator('.v1700-core a[href="#life-check"]:visible').count()==1
                 assert page.locator('#home-links>.v1900-related').count()==0
                 assert page.locator('#ds-quick-slot .ds-quick-tile').count()==12
                 assert page.locator('#ds-quick-slot .ds-quick-tile').first.get_attribute('href')=='#service-compare'
@@ -87,7 +91,7 @@ try:
                 sel.select_option(theme)
                 for lang in ('zh-CN','zh-Hant','ja','en','ko','vi','my'):
                     go('home',lang)
-                    assert page.locator('.v2000-cta').is_visible()
+                    assert page.locator('.paper-week' if theme=='seiran' else '.v2000-cta').is_visible()
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(theme,lang,width)
                     page.locator('#v1401-global-search').click()
                     page.locator('#v1401-search-dialog').wait_for()

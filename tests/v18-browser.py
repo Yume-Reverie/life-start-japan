@@ -10,7 +10,7 @@ def exercise(page,url):
         page.goto(url+'?lang=zh-CN#'+route,wait_until='load');page.wait_for_function('(r)=>document.body.dataset.page===r',arg='knowledge' if route.startswith('knowledge-') else route)
     go('home');assert page.locator('#site-search-form:visible').count()==0;assert page.locator('#site-search-form').count()==1;assert page.locator('.v172-search-form').count()==0;assert page.locator('#v1401-global-search').is_visible()
     assert page.locator('.v18-more-problems,.v172-examples').count()==0
-    assert page.locator('.v1700-core').is_visible() and page.locator('#ds-quick-slot h2').is_visible()
+    assert page.locator('.v1700-core').is_visible() and page.locator('#ds-quick-slot h2:visible').count()==2
     for theme in ['editorial','washi','liquid','frost','aurora']:
         page.locator('#ds-theme-select').select_option(theme);assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2');assert page.locator('#site-search-form:visible').count()==0
     page.locator('#ds-theme-select').select_option('editorial');page.locator('#v1401-global-search').click();page.locator('#v1401-dialog-query').fill('房东不退押金怎么办');page.locator('#v1401-dialog-query').press('Enter');page.wait_for_selector('.v172-problem-card');assert '房东不退押金' in page.locator('.v172-problem-card').first.inner_text()

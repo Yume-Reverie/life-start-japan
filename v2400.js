@@ -65,7 +65,7 @@ const LifeCenter=(()=>{
   function erase(list,item){
     if(confirmDelete()){list.splice(list.indexOf(item),1);save();}
   }
-  function dialog(title,fields,commit,extra=[]){
+  function dialog(title,fields,commit,extra=[],homeHost=null){
     const trigger=document.activeElement;
     const d=el('dialog','lc-dialog'),f=el('form','lc-form'),id='lc-dialog-title',h=el('h2','',title);
     h.id=id;d.setAttribute('aria-labelledby',id);const submit=el('button','primary',T('save'));submit.type='submit';
@@ -76,19 +76,61 @@ const LifeCenter=(()=>{
         i.setCustomValidity(T('name'));i.reportValidity();return;
       }
       if(commit(...fields.map(x=>x.input.value.trim()))===false)return;
+      if(homeHost){
+        d.close();
+        trigger?.focus({preventScroll:true});
+        return;
+      }
       const cls=trigger?.closest('[id]')?.id, name=trigger?.textContent;
       d.close();save();
       const replacement=cls&&Array.from($(cls)?.querySelectorAll('button')||[]).find(b=>b.textContent===name);
       (replacement||$('main')).focus({preventScroll:true});
     };
-    d.append(f);$('v15-page').append(d);d.onclose=()=>d.remove();d.showModal();fields[0]?.input.focus();
+    d.append(f);(homeHost||$('v15-page')).append(d);d.onclose=()=>d.remove();d.showModal();fields[0]?.input.focus();
+  }
+  function quickAdd(){
+    const label=T('newTask'),add=btn('',open,'week-add');
+    add.append(Folio.mark('add'),el('span','',label));
+    add.title=label;add.setAttribute('aria-label',label);add.setAttribute('aria-haspopup','dialog');
+    function open(){
+      const host=add.parentElement;
+      const status=host.querySelector('.week-feedback')||el('span','week-feedback');
+      status.setAttribute('role','status');
+      if(!status.parentNode)host.append(status);
+      clearTimeout(status.timer);
+      status.textContent='';
+      if(v15State.tasks.length>=300){status.textContent=T('limit');return;}
+      const error=el('p','week-error');error.setAttribute('role','alert');
+      dialog(label,taskFields(),(title,date)=>{
+        v15State.tasks.push(newTask(title,date));
+        if(!v15Save()){
+          v15State.tasks.pop();
+          error.textContent=UI[state.lang].storageFail;
+          return false;
+        }
+        selected=date;mode='month';filter='all';
+        host.querySelector('.folio-week').replaceWith(weekStrip());
+        const caption=document.querySelector('.home-spread .v1700-personal .desk-link small');
+        if(caption)caption.textContent=v1701L('todo')+' · '+v15State.tasks.filter(t=>!t.done).length;
+        status.textContent=T('saved')+' · '+date;
+        status.timer=setTimeout(()=>{status.textContent='';},3400);
+        reminder();
+      },[error],host);
+    }
+    return add;
+  }
+  function newTask(title,date){
+    return {id:'lc-'+Date.now()+'-'+Math.random().toString(36).slice(2),title,date,done:false};
+  }
+  function taskFields(item,day=today()){
+    return [field(T('task'),'text',item?.title||'',{required:true,maxLength:160}),
+      field(T('date'),'date',item?item.date:day,{required:!item})];
   }
   function editTask(item=null){
     if(!item&&v15State.tasks.length>=300)return notice(T('limit'));
-    dialog(item?T('edit'):T('newTask'),[field(T('task'),'text',item?.title||'',{required:true,maxLength:160}),
-      field(T('date'),'date',item?item.date:selected||today(),{required:!item})],(title,date)=>{
+    dialog(item?T('edit'):T('newTask'),taskFields(item,selected||today()),(title,date)=>{
       if(item)Object.assign(item,{title,date});
-      else v15State.tasks.push({id:'lc-'+Date.now()+'-'+Math.random().toString(36).slice(2),title,date,done:false});
+      else v15State.tasks.push(newTask(title,date));
       if(date)selected=date;filter='all';
     },item?[btn(T('del'),e=>{if(confirmDelete()){v15State.tasks.splice(v15State.tasks.indexOf(item),1);e.target.closest('dialog').close();save();}})]:[]);
   }
@@ -106,7 +148,7 @@ const LifeCenter=(()=>{
     line.append(a);
     if(!e.done&&e.date<today())line.append(el('span','lc-overdue',T('late')));
     if(e.source){
-      const done=btn(e.done?T('undo'):T('complete'),()=>{
+      const done=btn(e.done?T('undo'):L('完成','完了にする','Mark done','완료 처리','Hoàn tất','ပြီးပြီ'),()=>{
         e.source.done=!e.source.done;save();
         if(!interactive){
           const undo=btn(T('undo'),()=>{e.source.done=false;save();});
@@ -138,7 +180,8 @@ const LifeCenter=(()=>{
       for(let i=0;i<7;i++)grid.append(small(dateLabel(v15Shift(start,i),{weekday:'narrow'})));
       for(let i=0;i<length;i++){
         const d=v15Shift(start,i),entries=list.filter(e=>e.date===d);
-        const day=navButton(String(+d.slice(-2)),()=>change(d),d===selected);
+        const day=navButton('',()=>change(d),d===selected);
+        day.append(el('span','lc-number',String(+d.slice(-2))));
         day.onkeydown=e=>{
           const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];
           if(step){e.preventDefault();change(v15Shift(d,step));}
@@ -147,14 +190,23 @@ const LifeCenter=(()=>{
         day.dataset.day=d;day.className='lc-day';day.setAttribute('aria-label',d+' · '+entries.length);
         if(d===today())day.setAttribute('aria-current','date');
         if(!weekly&&d.slice(0,7)!==selected.slice(0,7))day.classList.add('outside');
-        if(entries.length)day.append(el('span','lc-count',String(entries.length)));
+        if(entries.length){
+          day.append(el('span','lc-count',String(entries.length)));
+          if(entries.every(e=>e.done))day.classList.add('lc-finished');
+        }
         grid.append(day);
       }
-      const detail=section(dateLabel(selected,{month:'long',day:'numeric',weekday:'short'}));
-      detail.classList.add('lc-detail');
-      const rows=list.filter(e=>e.date===selected);detail.append(...rows.map(e=>eventRow(e,true)));
-      if(!rows.length)detail.append(small(T('no')));
-      detail.append(btn(T('newTask'),()=>editTask(),'primary'));
+      const detail=el('section','lc-block lc-detail'),date=el('h2','lc-selected');
+      const stamp=el('time','',String(Number(selected.slice(-2))));
+      stamp.dateTime=selected;
+      date.append(stamp,el('span','',dateLabel(selected,{month:'long'})+' · '+dateLabel(selected,{weekday:'long'})));
+      date.setAttribute('aria-label',dateLabel(selected,{month:'long',day:'numeric',weekday:'long'}));
+      const add=btn(T('newTask'),()=>editTask(),'primary');
+      add.prepend(Folio.mark('add'));
+      detail.append(date,add);
+      const rows=list.filter(e=>e.date===selected);
+      if(rows.length)detail.append(...rows.map(e=>eventRow(e,true)));
+      else detail.append(small(filter==='all'?T('no'):L('当天没有这类安排。','この種類の予定はありません。','No events of this type.','해당 유형의 일정이 없습니다.','Không có lịch thuộc loại này.','ဤအမျိုးအစား အစီအစဉ် မရှိပါ။')));
       const split=el('div','lc-split');split.append(grid,detail);
       const active=document.activeElement;
       const focus=active?.dataset.day?'[aria-pressed=true].lc-day':null;
@@ -218,10 +270,18 @@ const LifeCenter=(()=>{
     if(past.length>3)items.push(...past.slice(3));
     const due=items.filter(e=>e.date<=d);
     const lead=due.length?L('今天及逾期','本日・期限超過','Due or overdue')+' '+due.length:L('未来 30 天','今後30日','Next 30 days');
-    agenda.replaceChildren(row(el('h2','',T('agenda')),link('my-life-calendar',T('calendar'))),small(lead),
-      ...items.slice(0,5).map(e=>eventRow(e)));
+    const title=el('div','agenda-title');
+    title.append(el('h2','',T('agenda')),small(lead));
+    const calendarLink=link('my-life-calendar',T('calendar'));
+    calendarLink.prepend(Folio.mark('events'));
+    agenda.replaceChildren(title,...items.slice(0,5).map(e=>eventRow(e)));
+    agenda.classList.toggle('free-day',!items.length);
     if(!items.length)agenda.append(el('p','lc-empty',L('还没有日程。添加一件要做的事，或从日历选择日期。','最初の予定を追加するか、カレンダーで日付を選んでください。','Add your first task or select a day on the calendar.')));
-    agenda.append(row(btn(T('newTask'),()=>{selected=today();editTask();},'primary'),link('my-life-tasks',T('task')+' · '+v15State.tasks.filter(t=>!t.date&&!t.done).length+L(' 未定日期',' 日付未定',' undated'))));
+    const add=btn(T('newTask'),()=>{selected=today();editTask();},'primary');
+    add.prepend(Folio.mark('add'));
+    const actions=row(add,calendarLink,link('my-life-tasks',T('task')));
+    actions.classList.add('agenda-actions');
+    agenda.append(actions);
     const pins=section(T('pins'));pins.classList.add('v15-panel','desk-pins');
     const manage=link('my-life-tools',v1700L('tools24'));
     const head=row(pins.firstChild,manage);head.classList.add('desk-pin-head');pins.append(head);
@@ -240,6 +300,20 @@ const LifeCenter=(()=>{
     const modules={metrics,agenda,shortcuts,library:$('lsj-personal-library-summary'),pins};
     const nodes=c.layout.map(k=>modules[k]);for(const n of Object.values(modules))n.remove();
     box.replaceChildren(...nodes);
+    if(box.contains(agenda))agenda.before(weekStrip());
+    // Keep a user-arranged dashboard in its chosen order.
+    const standard=c.layout.join()===D.groups.join()&&!c.compact;
+    if(standard&&items.length&&box.contains(metrics)&&box.contains(agenda)){
+      const split=el('div','agenda-spread'),totals=el('section','agenda-totals');
+      totals.append(el('h2','',L('生活概览','暮らしの概要','Life overview','생활 개요','Tổng quan','ခြုံငုံကြည့်ရန်')),metrics);
+      agenda.before(split);split.append(agenda,totals);
+    }
+    if(!items.length&&box.contains(metrics)&&box.contains(agenda)){
+      const fold=el('details','folio-summary');
+      fold.append(el('summary','',L('生活概览','暮らしの概要','Life overview','생활 개요','Tổng quan','ခြုံငုံကြည့်ရန်')));
+      metrics.replaceWith(fold);fold.append(metrics);
+      if(c.layout.join()===D.groups.join())agenda.after(fold);
+    }
     for(const n of [...root.children])if(!n.matches('.v1700-subnav,.v15-hero,#v15-storage,#v2330-overview'))n.remove();
     const journey=el('section','v1400-dashboard desk-directory');
     const heading=el('h2','');
@@ -250,7 +324,7 @@ const LifeCenter=(()=>{
     journey.append(heading,SiteUI.jumpList(links));
     const services=el('div','overview-services');
     services.append(V27.shortcut(),V28.dashboard());
-    box.before(services);
+    box.after(services);
     root.append(journey);
     if(c.layout.includes('agenda')&&!c.compact){
       const next=el('div','lc-next'),text=el('span','');
@@ -258,9 +332,10 @@ const LifeCenter=(()=>{
       const later=v15State.tasks.filter(t=>!t.done&&!items.some(e=>e.source===t)).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'))[0];
       const action=todo?link('my-life-calendar',T('calendar')):later?link('my-life-tasks',T('task')):link('life-check',v1700L('check'));
       text.append(small(todo?.date||later?.date||L('下一步','次のステップ','Next step')),
-        strong(todo?.title||later?.title||L('根据当前生活阶段，挑选适合你的待办。','暮らしの段階に合う予定を選びましょう。','Choose tasks for your current stage in Japan.')));
+        strong(todo?.title||later?.title||L('暂无待办','予定はありません','No upcoming tasks')));
       if(todo)action.onclick=()=>{selected=todo.date;mode='month';filter='all';};
-      next.append(text,action);box.before(next);
+      next.append(text,action);
+      if(!todo||!standard){if(todo||later)box.before(next);else services.after(next);}
     }
   }
 
@@ -289,6 +364,24 @@ const LifeCenter=(()=>{
         period=date.slice(0,7);visible=20;
       });
   }
+  function statement(total){
+    const overview=el('div','statement');
+    const summary=stats([[T('in'),yen(total.in)],[T('out'),yen(total.out)],[T('balance'),yen(total.in-total.out)]]);
+    overview.append(summary);
+    const categories=el('div','expense-chart');
+    categories.append(strong(L('支出分布','支出の内訳','Spending by category','지출 내역','Cơ cấu chi tiêu','သုံးစွဲမှု')));
+    for(const [key,value] of Object.entries(total.byCategory).sort((a,b)=>b[1]-a[1])){
+      const item=el('div','expense-item');
+      const amount=strong(yen(value)),portion=el('span','expense-track');
+      const pct=value/total.out;
+      portion.style.setProperty('--spent',pct*100+'%');
+      item.append(el('span','',T(key)),portion,small(Math.round(pct*100)+'%'),amount);
+      categories.append(item);
+    }
+    if(!total.out)categories.append(small(L('本月尚未记录支出','今月の支出記録はありません','No spending recorded this month','이번 달 지출 기록 없음','Tháng này chưa có chi tiêu','ယခုလ အသုံးစရိတ်မရှိပါ')));
+    overview.append(categories);
+    return overview;
+  }
   function finance(box){
     const ledger=section(L('月度账本','月の家計簿','Monthly ledger'),
       L('只统计实际录入的收支。下方预算和固定费用仅作计划。','記録した収支のみ集計。予算と固定費は計画です。','Only recorded amounts are counted. Budgets and bills below are plans.'));
@@ -307,14 +400,17 @@ const LifeCenter=(()=>{
         }
         const line=row(small(m),bars,small('+'+yen(x.in)+' / −'+yen(x.out)));line.classList.add('lc-trend');trend.append(line);
       }
-      const categories=row(...Object.entries(total.byCategory).map(([k,n])=>small(T(k)+' '+yen(n))));
-      content.replaceChildren(monthBar(draw),stats([[T('in'),yen(total.in)],[T('out'),yen(total.out)],[T('balance'),yen(total.in-total.out)]]),
-        categories,row(btn(T('ledger'),()=>ledgerEntry(),'primary'),link('my-life-hours',v1700L('personalHours'))));
+      const toolbar=monthBar(draw);
+      toolbar.classList.add('statement-tools');
+      toolbar.append(btn(T('ledger'),()=>ledgerEntry(),'primary'));
+      const transactions=el('div','transaction-head');
+      transactions.append(strong(L('收支明细','入出金明細','Transactions','거래 내역','Giao dịch','ငွေစာရင်း')),link('my-life-hours',v1700L('personalHours')));
+      content.replaceChildren(toolbar,statement(total),transactions);
       if(!rows.length)content.append(small(T('empty')));
       for(const e of rows.slice(0,visible)){
         const line=row(small(e.date.slice(5)),strong(T(e.category)+(e.note?' · '+e.note:'')),
           strong((e.type==='in'?'+':'−')+yen(e.amount)),btn(T('edit'),()=>ledgerEntry(e)),btn(T('del'),()=>erase(data,e)));
-        line.classList.add('lc-record');content.append(line);
+        line.classList.add('lc-record');line.dataset.flow=e.type;content.append(line);
       }
       if(rows.length>visible)content.append(btn(T('more'),()=>{visible+=20;draw();}));
       if(series.some(([,x])=>x.in||x.out))content.append(trend);
@@ -409,7 +505,6 @@ const LifeCenter=(()=>{
   }
   function learning(box){
     const c=S(),s=section(T('goal')),reading=v2300ReadProgress();
-    if(!c.goals.length)s.append(small(L('设定阅读页数或练习次数，也可以关联教材进度。','ページ数や練習回数を決め、教科書の進捗と連動できます。','Set a page or practice target, or link a textbook.')));
     s.append(row(btn(T('add'),()=>goalDialog(null),'primary'),link('my-life-calendar',T('calendar'))));
     for(const g of c.goals){
       const n=D.progress(g,reading),p=el('progress','lc-progress');p.max=g.target;p.value=n;p.setAttribute('aria-label',g.name);
@@ -453,7 +548,6 @@ const LifeCenter=(()=>{
   function toolbox(box){
     v2400Pins(box);
     box.append(row(link('my-life-hours',v1700L('personalHours')),link('my-life-finance',v1700L('finance24')),link('my-life-calendar',T('calendar'))));
-    box.querySelectorAll('.v15-pin button').forEach(b=>b.setAttribute('aria-label',T('del')+' '+b.previousElementSibling.textContent));
   }
   function workspace(root,module){
     root.classList.remove('lc-compact');
@@ -468,11 +562,12 @@ const LifeCenter=(()=>{
     if(module.kind!=='overview'){
       const h=root.querySelector('.v15-hero');
       h.querySelector('.eyebrow').textContent=v1700L('personal');
-      h.querySelector('p').textContent=L('日本时间 · 仅保存在当前浏览器','日本時間・このブラウザーにのみ保存','Japan time · saved in this browser');
     }
-    if(module.kind==='tasks')$(module.panel).querySelector('h2').textContent=T('newTask');
+    if(module.kind==='tasks')$(module.panel).querySelector('h2').textContent=L('添加待办','予定を追加','Add task','할 일 추가','Thêm việc','လုပ်စရာ ထည့်ရန်');
     if(module.kind==='settings'){
       const box=$(module.panel),files=el('section','desk-files');
+      const note=box.lastElementChild;
+      box.querySelector('.backup-scope').append(note);
       files.append(...Array.from(box.children).filter(n=>!n.matches('.lc-block')));
       box.append(files);
     }
@@ -532,5 +627,20 @@ const LifeCenter=(()=>{
     }
 
   }
-  return {workspace,chrome,reminder,editTask,label:T,confirmDelete,readingBackup,readingRestore};
+  function weekStrip(){
+    const d=today(),start=D.week(d),row=el('nav','folio-week');
+    row.setAttribute('aria-label',dateLabel(d,{month:'long',year:'numeric'}));
+    const busy=new Set(events(start,v15Shift(start,6)).filter(e=>!e.done).map(e=>e.date));
+    for(let i=0;i<7;i++){
+      const date=v15Shift(start,i),day=link('my-life-calendar','');
+      day.append(el('small','',dateLabel(date,{weekday:'narrow'})),el('strong','',String(Number(date.slice(-2)))));
+      if(date===d)day.setAttribute('aria-current','date');
+      if(busy.has(date))day.classList.add('scheduled');
+      day.setAttribute('aria-label',dateLabel(date,{month:'long',day:'numeric',weekday:'long'})+(busy.has(date)?' · '+T('task'):''));
+      day.onclick=()=>{selected=date;mode='month';filter='all';};
+      row.append(day);
+    }
+    return row;
+  }
+  return {weekStrip,quickAdd,workspace,chrome,reminder,editTask,label:T,confirmDelete,readingBackup,readingRestore};
 })();

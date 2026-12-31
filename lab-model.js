@@ -90,7 +90,9 @@ const LabModels=(()=>{
  }
  function lever([f,l,g,r],_,T){
    const x=240-l*37,z=240+r*37;
-   let s=join([[240,144],[217,188],[263,188]],teal,2,'#b4e3d8')+box(33,130,414,14,ink)+dot(240,144,6,gold,ink);
+   let s=box(182,187,116,6,'#597b83')+join([[240,144],[217,188],[263,188]],teal,2,'#b4e3d8');
+   s+=join([[240,144],[240,188],[263,188]],teal,1,'#5cafa1')+box(33,130,414,14,ink)+dot(240,144,6,gold,ink);
+   s+=line(39,140,441,140,'#557b81',1.6);
    s+=each(11,i=>line(55+i*37,130,55+i*37,136,light))+line(185,190,295,190);
    for(const [u,v,d,c] of [[x,f,l,coral],[z,g,r,blue]])s+=arrow(u,120-9*v,u,126,c,4)+text(u,100-9*v,v+' N',c)+line(u,154,u,212,c,1,'3 4')+line(u,212,240,212,c)+text((u+240)/2,233,d+' m',c);
    return result(s,f*l+' N·m '+(f*l===g*r?'=':f*l>g*r?'>':'<')+' '+g*r+' N·m',T(f*l===g*r?'平衡|つり合い|Balanced':f*l>g*r?'左端下沉|左が下がる|Left down':'右端下沉|右が下がる|Right down'));
@@ -149,28 +151,39 @@ const LabModels=(()=>{
    });
    return result(s,'N = 32');
  }
+ // A constant sky keeps the stars still when the orbit model redraws.
+ const stars=each(72,i=>dot((i*137+11)%480,(i*i*23+i*31+19)%264,i%5===0?1.05:.55,i%3?'#83acc4':'#ffdfa3'));
+ const night=stars+each(5,i=>{
+   const x=[33,162,311,447,56][i],y=[34,221,40,199,158][i];
+   return path('M'+x+' '+(y-4)+'l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z','none',0,'#fcf2c7');
+ });
+ const sunGlow=(x,y,r)=>dot(x,y,r*1.6,'#fdac3530')+dot(x,y,r*1.25,'#ffbd4844')+dot(x,y,r,gold,'#ffda81',2);
  function solar([index,days],_,T){
-   let s=dot(240,132,15,gold,coral,1);
-   const colors=['#596873','#bc6d18',blue,coral,'#b56634','#af8233','#028880','#4b4da1'];
+   let s=night+sunGlow(240,132,15);
+   const colors=['#bbc4d0','#e5b16f','#54c3dd','#f08368','#f0a970','#e4ce91','#6fd6c4','#79a2e2'];
    // Horizontal ellipse is a projection of a circular orbit.
    periods.forEach((p,i)=>{
      const r=32+i*22;
-     s+='<ellipse cx="240" cy="132" rx="'+r+'" ry="'+r*.62+'" fill="none" stroke="'+(i===index?ink:rule)+'" stroke-width="'+(i===index?2:1)+'"/>';
+     s+='<ellipse cx="240" cy="132" rx="'+r+'" ry="'+r*.62+'" fill="none" stroke="'+(i===index?'#a1c9dc':'#41607d')+'" stroke-width="'+(i===index?2:1)+'"/>';
    });
    periods.forEach((p,i)=>{
      const r=32+i*22,a=2*Math.PI*days/p,x=240+r*cos(a),y=132-.62*r*sin(a);
-     if(i===index)s+=dot(x,y,11,'none',ink,2);
-     s+=dot(x,y,[4,5,6,5,9,8,6,6][i],colors[i],light,1);
+     if(i===index)s+=dot(x,y,11,'none','#ffdc78',2);
+     s+=dot(x,y,[4,5,6,5,9,8,6,6][i],colors[i],'#0e2036',1);
+     if(i===5)s+='<ellipse cx="'+x+'" cy="'+y+'" rx="12" ry="3" fill="none" stroke="#fff1cc" transform="rotate(-21 '+x+' '+y+')"/>';
    });
    return result(s,T(planets[index])+' · '+T('周期|周期|Period')+' '+periods[index]+' d',T('公转圈数|公転回数|Orbits')+' ≈ '+fmt(days/periods[index],3));
  }
  function moon([i],_,T){
    const a=i*45,[x,y]=pt(139,132,88,a);
-   let s=each(5,j=>arrow(266,52+j*40,243,52+j*40,'#c78612',2))+dot(139,132,88,'none',rule,1.5)+dot(139,132,20,ink);
+   let s=night+each(5,j=>arrow(268,52+j*40,247,52+j*40,'#ffcf77',2));
+   s+=dot(139,132,88,'none','#789ab6',1)+each(8,k=>dot(...pt(139,132,88,k*45),3,'#86a9c3'));
+   s+=line(139,132,x,y,'#c9e3f3',1,'3 4')+dot(139,132,25,'#67b3d229')+dot(x,y,18,'none','#ffda8d',1);
    for(const [u,v,r,c] of [[139,132,20,'#57b7cc'],[x,y,15,gold]]){
-     s+=dot(u,v,r,ink)+path('M'+u+','+(v-r)+' a'+r+','+r+' 0 0 1 0,'+(2*r)+'Z',c,1,c);
+     s+=dot(u,v,r,'#33496c','#bddbef',1)+path('M'+u+','+(v-r)+' a'+r+','+r+' 0 0 1 0,'+(2*r)+'Z',c,1,c);
    }
-   s+=line(139,132,x,y,light,1,'2 4')+line(282,24,282,240,rule,1)+dot(378,132,72,ink);
+   s+=path('M140 114l7 4 2 5-6 4 4 6 8-1-4 8-6 7-2-9-4-3Z','none',0,'#ace2bd');
+   s+=line(282,24,282,240,'#66869e',1)+dot(378,132,82,'#bcd6f00c')+dot(378,132,72,'#304366','#7393af',1);
    if(i){
      const R=72,pts=[];
      for(let k=0;k<=180;k+=2)pts.push([378+R*sin(k*rad),132-R*cos(k*rad)]);
@@ -178,16 +191,21 @@ const LabModels=(()=>{
      if(i>4)pts.forEach(p=>p[0]=756-p[0]);
      s+=join(pts,'none',0,'#ffe1a0');
    }
-   return result(s,T('左图为轨道位置，右图为地球所见|左は位置、右は地球からの姿|Orbit on left · Earth view on right'));
+   for(const [cx,cy,r] of [[347,105,16],[336,125,8],[381,91,11],[410,112,14],[406,140,6],[365,169,10],[351,162,4],[423,162,5],[390,179,4]]){
+     s+=dot(cx,cy,r,'#17254524')+arc(cx,cy,r,212,310,'#fff4c324');
+   }
+   return result(s,T(phases[i]),T('左图为轨道位置，右图为地球所见|左は位置、右は地球からの姿|Orbit on left · Earth view on right'));
  }
  function seasons([i,tilted],_,T){
    // Looking across the incoming rays. At equinox the axis is tipped out of the page.
    const a=tilted?[0,23.4,0,-23.4][i]:0,x=294,y=132;
-   let s=dot(-32,132,91,gold)+each(5,j=>arrow(77,46+j*43,167,46+j*43,'#c98314'));
-   s+=dot(x,y,91,ink)+path('M294,41 a91,91 0 0 0 0,182 Z','#8dd8d1',1,'#8dd8d1');
+   let s=night+sunGlow(-32,132,91)+each(5,j=>arrow(77,46+j*43,167,46+j*43,'#ffd585'));
+   s+=dot(x,y,96,'#8abbfa20')+dot(x,y,91,'#365779','#94cde1',1)+path('M294,41 a91,91 0 0 0 0,182 Z','#8dd8d1',1,'#8dd8d1');
+   s+='<g transform="rotate('+(-a)+' 294 132)" fill="none" stroke="#20324848" stroke-width="1.5">'+
+      '<ellipse cx="294" cy="132" rx="51" ry="91"/><path d="M215 87h158M215 177h158"/></g>';
    s+=line(x,17,x,247,rule,1,'5 5')+line(...pt(x,y,91,a),...pt(x,y,91,a+180),light,3,'5 4');
-   s+=line(...pt(x,y,107,90+a),...pt(x,y,107,270+a),coral,3);
-   s+=text(...pt(x,y,119,90+a),'N',ink,18)+text(...pt(x,y,119,270+a),'S',ink,18);
+   s+=line(...pt(x,y,107,90+a),...pt(x,y,107,270+a),'#ec6746',3);
+   s+=text(...pt(x,y,119,90+a),'N',light,18)+text(...pt(x,y,119,270+a),'S',light,18);
    return result(s,T(!tilted?'无季节性倾斜|傾きなし|No tilt':a>0?'北半球夏季 · 南半球冬季|北は夏・南は冬|North summer · South winter':a<0?'北半球冬季 · 南半球夏季|北は冬・南は夏|North winter · South summer':'太阳直射赤道|赤道に垂直な日差し|Sun overhead at equator'));
  }
  const renderers=[triangle,quadratic,trig,fall,lever,refraction,atom,molecule,matter,solar,moon,seasons];

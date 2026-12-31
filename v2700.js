@@ -157,7 +157,7 @@ const V27=(()=>{
     const box=el('div','v27-shortcut'),a=v15A('local-life','');
     const visible=pref&&city&&(!home||v15State.center.homeSummary);
     a.append(icon('city'),el('strong','',title()));
-    if(visible)a.append(el('span','',name({pref,city})));
+    if(visible)a.append(el('span','city-address',home?pref+' '+city:name({pref,city})));
     if(!pref||!city)a.append(el('span','',L('设置居住地区|居住地域を設定|Set your area|거주 지역 설정|Chọn nơi ở|နေထိုင်ရာဒေသရွေးပါ')));
     a.append(el('span','v27-chevron','›'));box.append(a);
     const code=V27Plan.area(pref,city)?.code;

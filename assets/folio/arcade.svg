@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 660 150" fill="none">
+ <defs>
+  <pattern id="tiles" width="12" height="8" patternUnits="userSpaceOnUse">
+   <path fill="#ae573e" d="M0 0h12v8H0z"/><path d="M0 2h12M0 6h12M3 2v4m6-6v2m0 4v2" stroke="#733823" stroke-opacity=".35"/>
+  </pattern>
+  <g id="shop">
+   <path d="M0 150v-18a37 37 0 1 1 74 0v18" fill="#583d33"/>
+   <path d="M6 150v-18a31 31 0 0 1 62 0v18" fill="#f2c188"/>
+   <path d="M6 150v-19h62v19m-31-19v-30m-21 30v-21m42 21v-21" fill="#604335" stroke="#604335" stroke-width="3"/>
+   <path d="M11 135h14v12H11zm38 0h14v12H49zm-20-1h16v16H29z" fill="#c18c54"/>
+   <path d="M5 131l5-10h54l5 10" fill="#ffeed1"/><path d="M14 131l3-10m8 10 2-10m10 10v-10m12 10-2-10m13 10-3-10" stroke="#c8432c" stroke-width="6"/>
+  </g>
+  <g id="car">
+   <path d="M2 43h106l6 5v26H0V48z" fill="#b13828"/>
+   <path d="M6 42h100l4 3H2zM0 50h114v14H0z" fill="#f5dfb4"/>
+   <path d="M4 51h12v11H4zm17 0h10v11H21zm13 0h11v11H34zm14 0h10v11H48zm13 0h10v11H61zm13 0h10v11H74zm13 0h10v11H87zm14 0h10v11h-10z" fill="#30484a"/>
+   <path d="M6 62l7-11m23 11 7-11m19 11 7-11m19 11 7-11" stroke="#f9ede4" opacity=".25" stroke-width="4"/>
+   <path d="M0 70h114" stroke="#ffd794" stroke-width="2"/>
+   <path d="M3 48h14v25H3zm97 0h12v25h-12" stroke="#783625"/>
+   <path d="M10 75h22m46 0h22" stroke="#352f2b" stroke-width="5"/>
+  </g>
+  <g id="maple">
+   <path d="M-5 0l3-45-21-26 21 17 5-40 1 54 19-18L4-32 7 0" fill="#594233"/>
+   <path d="M-12-94q6-30 26-11 12 0 15 18 17 21-1 27-1 15-17 12-13 15-30 2-25 1-20-23-10-10 10-20z" fill="#bf5936"/>
+   <path d="M-34-65q-22-15-1-28-4-17 13-18 6-23 24-14 20 7 12 21 20 18 1 29-12-8-16 6-11-10-13 7z" fill="#e29047"/>
+   <path d="M-32-92l9-8m-14 20 7-3m14-29 8 6m-6 20 6-4m25-1-6-4m14 21 6-6" stroke="#ffcb79" stroke-width="3"/>
+  </g>
+ </defs>
+ <circle cx="275" cy="56" r="44" fill="#f5c883"/>
+ <path fill="#e6d2b4" d="M0 58h105V35h26V17h27v16h36v18h47v-8h41v14h67V34h27V12h28v45h39V40h50V20h23v22h60v22h84v51H0z"/>
+ <path d="M284 15h63m-185 7h71m-10 4h38m139 1h80" stroke="#fff8e6" stroke-width="3"/>
+ <path fill="url(#tiles)" d="M0 81h660v69H0z"/>
+ <g stroke="#6c4c42"><path d="M84 19q78 18 175 7t186-1q119 15 156-3M105 36h425M135 14v63m206-58v58m148-60v60" stroke-width="1.5"/>
+ <path d="M331 42l-12-6 15-6 10 6-13 6m60 0 10-6-10-6-13 6 13 6"/></g>
+ <use xlink:href="#car" x="190"/><use xlink:href="#car" x="306"/><use xlink:href="#car" x="422"/>
+ <path d="M0 78h660v9H0" fill="#7b5441"/><path d="M0 82h660" stroke="#f6c089" stroke-width="3"/>
+ <use xlink:href="#shop" x="107"/><use xlink:href="#shop" x="201"/><use xlink:href="#shop" x="295"/><use xlink:href="#shop" x="389"/><use xlink:href="#shop" x="483"/>
+ <use xlink:href="#maple" transform="translate(101 152) scale(.84)"/><use xlink:href="#maple" transform="translate(162 152) scale(.58)"/>
+ <use xlink:href="#maple" transform="translate(536 150)"/><use xlink:href="#maple" transform="translate(590 150) scale(.7)"/>
+ <path d="M191 150V88m189 62V88" stroke="#313c39" stroke-width="4"/><path d="M183 90h16l-4 14h-8zm189 0h16l-4 14h-8z" fill="#ffd591" stroke="#313c39" stroke-width="2"/>
+</svg>

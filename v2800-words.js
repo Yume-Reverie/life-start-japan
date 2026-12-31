@@ -16,7 +16,7 @@ const WordContrast=(()=>{
     const types=['全部|すべて|All|전체|Tất cả|အားလုံး','日常词语|日常語|Everyday words|일상어|Từ thường dùng|နေ့စဉ်စကား','四字成语|四字熟語|Four-character idioms|사자성어|Thành ngữ bốn chữ|စာလုံးလေးလုံးစကားပုံ'];
     types.forEach((x,i)=>kind.add(new Option(L(x),String(i))));
     kind.setAttribute('aria-label',types.slice(1).map(L).join(' / '));total.setAttribute('role','status');
-    const note=L('对照常见用法，部分词义有重叠。点开词条，比较读音和例句。|代表的な用法を比較します。意味が重なる語もあります。開いて読みと例文を確認。|Compare common uses. Meanings can overlap. Expand for readings and examples.|대표 용례를 비교합니다. 뜻이 겹칠 수도 있습니다. 펼쳐서 발음과 예문을 확인하세요.|So sánh cách dùng phổ biến, nghĩa có thể trùng nhau. Mở để xem cách đọc và ví dụ.|အသုံးများသော အဓိပ္ပာယ်များကို နှိုင်းယှဉ်ပါ။ တချို့တူနိုင်သည်။ အသံထွက်နှင့် ဥပမာများကို ဖွင့်ကြည့်ပါ။');
+    const note=L('部分词义有重叠。|意味が重なる語もあります。|Meanings can overlap.|뜻이 겹칠 수 있습니다.|Một số nghĩa có thể trùng nhau.|အဓိပ္ပာယ်အချို့ ထပ်တူကျနိုင်သည်။');
     bar.append(search,kind,total);box.append(header,el('p','muted',note),bar,out);root.append(box);
     const source=(tag,lang,s)=>{const node=el(tag,'notranslate',s);node.lang=lang;node.translate=false;return node;};
     const labels={

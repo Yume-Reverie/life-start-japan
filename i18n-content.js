@@ -53,7 +53,6 @@ App / 网站|App / website|앱 / 사이트|Ứng dụng / trang web|အက်ပ
 确定清空所有任务的完成状态吗？|Reset all completed tasks?|모든 완료 표시를 지울까요?|Xóa trạng thái hoàn thành của mọi mục?|ပြီးစီးမှု အားလုံး ရှင်းမည်လား။
 查看办理指南、材料及情景日语|View guide|절차 보기|Xem hướng dẫn|လမ်းညွှန် ကြည့်ရန်
 定制我的留学路线图|Customize my roadmap|나의 유학 로드맵 설정|Tùy chỉnh lộ trình du học|ကိုယ်ပိုင် ပညာသင် အစီအစဉ်
-选择你的情况，只显示当前需要关注的任务。随时可以调整。|Select your situation to see relevant tasks. You can change it anytime.|상황을 선택하면 필요한 항목을 표시합니다. 언제든 변경할 수 있습니다.|Chọn hoàn cảnh để xem việc cần làm. Có thể thay đổi bất cứ lúc nào.|လိုအပ်သည့် လုပ်ငန်းများကို ကြည့်ရန် အခြေအနေရွေးပါ။ အချိန်မရွေး ပြောင်းနိုင်သည်။
 修改我的情况|Edit my situation|상황 수정|Sửa hoàn cảnh|အခြေအနေ ပြင်ရန်
 选择我的情况|Select my situation|상황 선택|Chọn hoàn cảnh|အခြေအနေ ရွေးရန်
 生成我的路线图 →|Generate my roadmap →|로드맵 만들기 →|Tạo lộ trình →|အစီအစဉ် ဖန်တီးရန် →
@@ -246,7 +245,7 @@ return|Plan lease notice and service cancellations early. Obtain school document
 withdrawal|Check pension contribution history and eligibility before departure. Eligible people generally apply within 2 years after no longer having an address in Japan. Check consequences for future pension rights.|출국 전 연금 납부 이력과 대상 요건을 확인하세요. 대상자는 일본 주소가 없어진 후 원칙적으로 2년 이내 신청합니다. 향후 연금 권리에 미치는 영향을 확인하세요.|Trước rời Nhật, kiểm tra lịch sử đóng và điều kiện. Người đủ điều kiện thường nộp trong 2 năm sau khi không còn địa chỉ tại Nhật. Kiểm tra ảnh hưởng đến quyền lương hưu sau này.|မထွက်မီ ပင်စင်ပေးချေမှုမှတ်တမ်းနှင့် အရည်အချင်း စစ်ဆေးပါ။ အရည်အချင်းရှိသူများ ဂျပန်လိပ်စာ မရှိတော့ပြီး ပုံမှန် ၂ နှစ်အတွင်း လျှောက်ပါ။ နောင်ပင်စင်အခွင့်အရေးအပေါ် သက်ရောက်မှု စစ်ဆေးပါ။
 payment|Check accepted payment methods for each bill: cash, bank debit, card or barcode. Keep receipts and confirm successful payments.|청구서마다 현금, 계좌이체, 카드, 바코드 결제 여부를 확인하세요. 영수증을 보관하고 결제 완료를 확인하세요.|Kiểm tra phương thức thanh toán từng hóa đơn: tiền mặt, trích tài khoản, thẻ hoặc mã vạch. Giữ biên lai và xác nhận đã thanh toán.|ဘေလ်တစ်ခုချင်းအတွက် ငွေသား၊ ဘဏ်မှ အလိုအလျောက်နုတ်မှု၊ ကတ် သို့မဟုတ် ဘားကုဒ် ပေးချေမှု စစ်ဆေးပါ။ ပြေစာ သိမ်း၍ ပေးချေပြီးမှု စစ်ဆေးပါ။`;
 const LOCAL_GUIDES=new Map(GUIDE_ROWS.split('\n').map(r=>{const [id,...v]=r.split('|');return [id,v]}));
-const MORE_TEXT=`所有金额由你输入，默认不预设地区均价。学费按年输入，兼职收入按52周÷12估算。|Enter your own amounts. Tuition is annual; job income uses 52 weeks ÷ 12.|금액은 직접 입력합니다. 학비는 연간, 근로수입은 52주÷12로 추산합니다.|Tự nhập số tiền. Học phí theo năm; thu nhập làm thêm tính 52 tuần ÷ 12.|ပမာဏကို ကိုယ်တိုင် ထည့်ပါ။ ကျောင်းလခသည် နှစ်စဉ်၊ အလုပ်ဝင်ငွေသည် ၅၂ ပတ် ÷ ၁၂ ဖြစ်သည်။
+const MORE_TEXT=`学费按年填写，兼职月收入按每周收入 × 52 ÷ 12 估算。|Enter your own amounts. Tuition is annual; job income uses 52 weeks ÷ 12.|금액은 직접 입력합니다. 학비는 연간, 근로수입은 52주÷12로 추산합니다.|Tự nhập số tiền. Học phí theo năm; thu nhập làm thêm tính 52 tuần ÷ 12.|ပမာဏကို ကိုယ်တိုင် ထည့်ပါ။ ကျောင်းလခသည် နှစ်စဉ်၊ အလုပ်ဝင်ငွေသည် ၅၂ ပတ် ÷ ၁၂ ဖြစ်သည်။
 未自动扣除所得税、住民税等；如有需要请将其计入其他支出。兼职工时是否合法需另行核实。|Income and resident taxes are not deducted. Include them in other costs as needed. Check work eligibility separately.|소득세·주민세 등은 자동 공제하지 않습니다. 기타 지출에 포함하고 근로 적법성은 별도 확인하세요.|Chưa trừ thuế thu nhập, thuế cư trú. Thêm vào chi phí khác nếu cần. Kiểm tra điều kiện làm thêm riêng.|ဝင်ငွေခွန်နှင့် ဒေသခွန် မနုတ်ပါ။ လိုလျှင် အခြားစရိတ်ထည့်ပါ။ အလုပ်လုပ်ခွင့် သီးခြားစစ်ဆေးပါ။
 按照房源报价输入，已包含税费的金额直接填写。押金、礼金用房租月数填写，其余费用按日元填写。|Use the rental quote, including tax. Enter deposit and key money in months of rent; other costs in yen.|견적서의 세금 포함 금액을 입력하세요. 보증금·사례금은 월세 개월 수, 나머지는 엔 단위입니다.|Dùng báo giá gồm thuế. Cọc và tiền lễ theo số tháng thuê; chi phí khác bằng yên.|အခွန်ပါ ဈေးနှုန်းစာရင်းအတိုင်း ထည့်ပါ။ အာမခံငွေနှင့် အိမ်ရှင်ပေးငွေကို လအရေအတွက်၊ အခြားစရိတ်ကို ယန်းဖြင့် ထည့်ပါ။
 预付月份已经包含在初期费用中，不要重复计算。押金是否退还、更新费及保证公司的后续费用以合同为准。|Do not count prepaid rent twice. Check the contract for deposit refunds, renewal and ongoing guarantor fees.|선납 월세를 중복 계산하지 마세요. 보증금 반환·갱신료·보증회사 계속 비용은 계약을 확인하세요.|Không tính hai lần tiền thuê trả trước. Xem hợp đồng về hoàn cọc, phí gia hạn và phí bảo lãnh sau này.|ကြိုပေးအိမ်ငှားခကို နှစ်ကြိမ် မတွက်ပါနှင့်။ အာမခံငွေပြန်ရမှု၊ သက်တမ်းတိုးခနှင့် အာမခံကုမ္ပဏီခကို စာချုပ်တွင် စစ်ဆေးပါ။
@@ -496,7 +495,7 @@ const LSJ_EXTRA_UI=`安装应用与离线|앱 설치 및 오프라인|Cài đặ
 待办、期限与工时|할 일·기한·근무시간|Việc, hạn và giờ làm|လုပ်စရာ၊ ရက်နှင့် အလုပ်ချိန်
 深入了解手续与制度|절차와 제도 상세 안내|Chi tiết thủ tục và chế độ|လုပ်ငန်းစဉ် အသေးစိတ်
 防灾准备清单|방재 준비 목록|Danh sách phòng thiên tai|ဘေးအန္တရာယ်ပြင်ဆင်ရန်
-义务教育教材：小学、初中 · 官方阅读与版本目录|초·중학교 교과서와 공식 판본 목록|Sách tiểu học, THCS và danh mục chính thức|မူလတန်း၊ အလယ်တန်းစာအုပ်နှင့် တရားဝင်စာရင်း
+小学、初中教材目录与官方阅读入口|초·중학교 교과서와 공식 판본 목록|Sách tiểu học, THCS và danh mục chính thức|မူလတန်း၊ အလယ်တန်းစာအုပ်နှင့် တရားဝင်စာရင်း
 进入教材图书馆 →|교과서 도서관 →|Mở thư viện sách →|စာအုပ်တိုက် →
 生活实用工具|생활 도구|Công cụ đời sống|လူနေမှုကိရိယာ
 生活费计算器|생활비 계산|Tính sinh hoạt phí|နေထိုင်စရိတ်တွက်ရန်
@@ -773,7 +772,7 @@ for(const line of LSJ_EXTRA_UI.split('\n')){
  const current=TEXT_MAP.get(key)||[];
  TEXT_MAP.set(key,[current[0],...labels.map((s,i)=>current[i+1]||s)]);
 }
-for(const line of `日期、文字与地址工具。输入不保存。|Date, text and address tools. Inputs are not saved.|날짜·문자·주소 도구입니다. 입력값은 저장되지 않습니다.|Công cụ ngày, chữ và địa chỉ. Không lưu dữ liệu nhập.|ရက်၊ စာနှင့် လိပ်စာကိရိယာ။ ထည့်သွင်းမှုကို မသိမ်းပါ။
+for(const line of `输入内容不保存。|Date, text and address tools. Inputs are not saved.|날짜·문자·주소 도구입니다. 입력값은 저장되지 않습니다.|Công cụ ngày, chữ và địa chỉ. Không lưu dữ liệu nhập.|ရက်၊ စာနှင့် လိပ်စာကိရိယာ။ ထည့်သွင်းမှုကို မသိမ်းပါ။
 事项|Task|할 일|Việc|လုပ်စရာ
 已完成|Done|완료|Đã xong|ပြီးပါပြီ
 从初版任务清单到日本生活综合平台的开发记录。|From the first checklist to a guide to daily life in Japan.|첫 체크리스트부터 일본 생활 종합 플랫폼까지의 개발 기록입니다.|Từ danh sách ban đầu tới nền tảng hỗ trợ đời sống tại Nhật.|ပထမစာရင်းမှ ဂျပန်လူနေမှုဆိုက်အထိ မှတ်တမ်း။

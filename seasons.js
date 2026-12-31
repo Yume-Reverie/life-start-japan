@@ -49,6 +49,15 @@ const Seasons=(()=>{
     return {season,light,paper,scene:season+'-'+light+(festival?'-'+festival:'')};
   }
   let timer;
+  // Four rows per sheet. Inset each edge by 1% of a row to hide the seam at any zoom.
+  function artwork(node,scene){
+    const [season,light,holiday]=scene.split('-');
+    const row=choices.season.indexOf(season)-1;
+    const sheet=light==='night'?'seasons-night':'seasons';
+    node.style.setProperty('--washi-row',(1+102*row)/308*100+'%');
+    node.style.setProperty('--washi-sheet','url("assets/folio/'+sheet+'.webp")');
+    node.style.setProperty('--landscape',holiday?'url("assets/lake-morning.svg#'+scene+'")':'none');
+  }
   function paint(){
     const root=document.documentElement;
     clearTimeout(timer);
@@ -57,7 +66,7 @@ const Seasons=(()=>{
       root.dataset.washiSeason=season;
       root.dataset.scene=scene;
       root.dataset.light=light;
-      root.style.setProperty('--landscape','url("assets/lake-morning.svg#'+scene+'")');
+      artwork(root,scene);
     }
     root.dataset.paper=paper;
     root.dataset.typesize=state.size;
@@ -75,7 +84,7 @@ const Seasons=(()=>{
     function preview(){
       const {scene,paper}=resolve(new Date(),draft);
       if(reading){sample.dataset.paper=paper;sample.dataset.typesize=draft.size}
-      else sample.style.backgroundImage='url("assets/lake-morning.svg#'+scene+'")';
+      else artwork(sample,scene);
     }
     d.append(title,sample);
     for(const k of reading?['paper','size']:['season','light']){

@@ -149,9 +149,12 @@ def check(p):
         p.goto(base + lang + "#favorites")
         q("#ds-theme-select").select_option(themes[i])
         if lang == "ja":
+            q("#folio-trigger").click()
             q("#reading-mode").select_option("hira")
             expect(q("#reading-label rt:visible")).to_have_count(0)
         assert ev("document.querySelector('#reading-label').scrollWidth<=document.querySelector('#reading-label').clientWidth+1"),lang
+        if lang == "ja":
+            p.keyboard.press("Escape")
         q(".section-more").click()
         assert ev("""()=>[...document.querySelectorAll('.sheet-links a')].every(a=>
             a.offsetHeight>=44&&a.scrollWidth<=a.clientWidth+2)"""), lang
@@ -161,9 +164,9 @@ def check(p):
         q(".v1701-journey-hub").wait_for()
         assert ev("document.documentElement.scrollWidth<=innerWidth+2"), lang
         assert ev("""()=>document.querySelector('#primary-menu').getBoundingClientRect().right
-             <=document.querySelector('header .languages').getBoundingClientRect().left+1"""), lang
+             <=document.querySelector('header #locale-select').getBoundingClientRect().left+1"""), lang
         assert ev("document.querySelectorAll('.section-index').length===0")
-        assert ev("getComputedStyle(document.querySelector('.v1700-head')).backgroundImage.includes('scene-town')"),lang
+        assert ev("getComputedStyle(document.querySelector('.v1700-head')).backgroundImage.includes('folio/atlas.svg')"),lang
     assert not errors, errors
     print("Seven mobile language/theme pairs passed")
 
@@ -172,7 +175,9 @@ def check(p):
         for route, count, sprite in (("life-journey", 8, "journey"), ("language-learning", 8, "study")):
             p.goto(base + "ja#" + route)
             q("#ds-theme-select").select_option("washi")
+            q("#folio-trigger").click()
             q("#reading-mode").select_option("hira")
+            p.keyboard.press("Escape")
             marks = q(".v1700-hub > a > .d2-icon")
             expect(marks).to_have_count(count)
             positions = marks.evaluate_all("""async nodes => Promise.all(nodes.map(async n => {

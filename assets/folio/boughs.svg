@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 530">
+<style>g.edition{display:none}g.edition:target{display:block}</style>
+<defs>
+ <g id="tuft">
+  <path fill="currentColor" opacity=".7" d="M-43 0q-3-6 6-8-2-8 9-6 5-10 12-7 8-8 16-4 9-5 16 2 8-1 14 9 13-1 17 9 12 6 1 7L22 0 6 3-1 1-21 3Z"/>
+  <path d="M0 8l-42-10 28 4-20-12 23 10-12-16 19 16-9-20 13 18-3-24 9 24 4-19 1 20 11-17-5 17 13-13-6 12 18-6-14 10 19-4" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".88" stroke-linejoin="round"/>
+ </g>
+ <g id="branch">
+  <path d="M-12 0C17 26 32 108 71 137L98 152 113 177 151 194 176 220 204 217 234 233 251 226 233 237 205 222 176 226 147 201 109 184 93 158 65 144C27 115 3 49-8 41Z" fill="#293f37"/>
+  <path d="M45 117Q62 101 58 76M61 133l5-17 38-18 18-24M98 158l36-5 32-24 28-3M125 189l42-13 18-18M146 199l17 29-15 27M176 222l37 30 46 9 29-7M82 154l6 44 34 43M47 126l-6 47-32 62" fill="none" stroke="#374d42" stroke-width="3"/>
+  <use href="#tuft" transform="translate(51 72) rotate(10) scale(.9)"/>
+  <use href="#tuft" transform="translate(124 76) rotate(-7) scale(1.1)"/>
+  <use href="#tuft" transform="translate(98 103) rotate(10)"/>
+  <use href="#tuft" transform="translate(156 124) rotate(-7)"/>
+  <use href="#tuft" transform="translate(194 125) scale(.66)"/>
+  <use href="#tuft" transform="translate(187 152) rotate(8) scale(.85)"/>
+  <use href="#tuft" transform="translate(131 154) rotate(15) scale(.7)"/>
+  <use href="#tuft" transform="translate(228 211) rotate(-4)"/>
+  <use href="#tuft" transform="translate(265 227) rotate(10) scale(.72)"/>
+  <use href="#tuft" transform="translate(296 253) rotate(4) scale(.8)"/>
+  <use href="#tuft" transform="translate(233 254) scale(.85)"/>
+  <use href="#tuft" transform="translate(144 248) rotate(15) scale(.84)"/>
+  <use href="#tuft" transform="translate(68 215) rotate(-18)"/>
+  <use href="#tuft" transform="translate(22 233) rotate(20) scale(1.1)"/>
+ </g>
+ <path id="leaf" d="M0 0Q2-8 10-16l-3 8 13-4-10 8 9 2L6 1 9 9 2 5l-4 12-1-12-9 7 2-10-13 3 11-8-8-7 14 3-7-14Z"/>
+ <path id="petal" d="M0 0C-8-4-12-15-4-20L0-17 3-20C11-14 8-5 0 0Z"/>
+ <g id="flower"><use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/><circle r="4" fill="#d98947"/></g>
+</defs>
+<g id="pines" class="edition" color="#2b594b"><use href="#branch"/></g>
+<g id="winter" class="edition" color="#537480">
+ <use href="#branch"/>
+ <path d="M8 56Q29 34 60 47M83 64Q110 31 158 55M125 113Q159 83 205 113M198 199Q234 163 268 198M118 232q19-16 50 5M273 238q26-20 50 6M26 210q9-25 59-28" fill="none" stroke="#fffefa" stroke-width="11" stroke-linecap="round"/>
+ <g fill="#fff"><circle cx="66" cy="288" r="5"/><circle cx="175" cy="320" r="4"/><circle cx="229" cy="84" r="5"/><circle cx="123" cy="306" r="3"/></g>
+</g>
+<g id="spring" class="edition" fill="#eaa8ae">
+ <use href="#flower" transform="translate(37 95) rotate(48)"/><use href="#flower" transform="translate(69 114) rotate(68) scale(.76)"/>
+ <use href="#petal" transform="translate(95 176) rotate(68)"/><use href="#petal" transform="translate(121 195) rotate(-33) scale(.66)"/>
+ <use href="#petal" transform="translate(46 314) rotate(138) scale(.8)"/><use href="#petal" transform="translate(99 453) rotate(195)"/>
+</g>
+<g id="summer" class="edition" fill="#679e50">
+ <use href="#leaf" transform="translate(45 156) rotate(-41)"/><use href="#leaf" transform="translate(88 193) rotate(36) scale(.7)"/>
+ <g fill="none" stroke="#549aa2" stroke-width="2">
+ <path d="M-20 389Q55 374 92 396T223 404M-15 405Q45 387 87 407T183 418M-8 415Q38 400 69 415"/>
+ <ellipse cx="46" cy="444" rx="27" ry="4"/><ellipse cx="46" cy="444" rx="41" ry="8"/>
+ </g>
+</g>
+<g id="autumn" class="edition" fill="#c35b2d">
+ <use href="#leaf" transform="translate(37 73) rotate(47)"/><use href="#leaf" transform="translate(84 148) rotate(97) scale(.76)"/>
+ <use href="#leaf" transform="translate(49 284) rotate(132) scale(.84)" fill="#d79537"/>
+ <use href="#leaf" transform="translate(89 437) rotate(62) scale(.72)"/>
+</g>
+</svg>

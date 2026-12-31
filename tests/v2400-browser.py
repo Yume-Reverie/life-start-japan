@@ -150,7 +150,12 @@ def exercise(page,width):
     assert preview.bounding_box()['y']>=0
     assert opened.first.bounding_box()['y']<opened.last.bounding_box()['y']
     panel=q('.v141-resource-preview:visible')
-    assert panel.evaluate("e=>e.parentElement.matches('.v141-core-card') && e.offsetWidth<=e.parentElement.offsetWidth")
+    # Phone previews span the two columns. Desktop popovers fit inside their own card.
+    assert panel.evaluate("""e=>{
+      const grid=e.closest('.v141-core-grid').getBoundingClientRect(), r=e.getBoundingClientRect();
+      return e.parentElement.matches('.v141-core-card') && r.left>=grid.left-1 && r.right<=grid.right+1 &&
+        (innerWidth===390 ? r.width>=grid.width-2 : r.width<=e.parentElement.offsetWidth+1);
+    }""")
     if width==1440:
         assert panel.evaluate("e=>getComputedStyle(e).position==='absolute'")
         q('.v141-hub h2').click()

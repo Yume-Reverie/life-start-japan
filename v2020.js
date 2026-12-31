@@ -8,11 +8,11 @@ function v2020Header(){
  if(v2020Narrow.matches){
   header.classList.add('v2020-mobile-header');if(search.parentElement!==header)header.append(search);
   if(locale.parentElement!==header||locale.nextElementSibling!==search)header.insertBefore(locale,search);
-  if(reading.parentElement!==row||reading!==row.firstElementChild)row.prepend(reading);
+  if(!reading.closest("#folio-options")&&(reading.parentElement!==row||reading!==row.firstElementChild))row.prepend(reading);
  }else{
   if(locale.parentElement!==row)row.prepend(locale);
   header.classList.remove('v2020-mobile-header');if(search.parentElement!==row)row.append(search);
-  if(reading.parentElement!==row||reading.nextElementSibling!==locale)row.insertBefore(reading,locale);
+  if(!reading.closest("#folio-options")&&(reading.parentElement!==row||reading.nextElementSibling!==locale))row.insertBefore(reading,locale);
  }
 }
 if(v2020Narrow?.addEventListener)v2020Narrow.addEventListener('change',v2020Header);

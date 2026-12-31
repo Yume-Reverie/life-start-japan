@@ -26,14 +26,14 @@ def run(p, base):
 
     expect(q('#reading-mode')).to_be_hidden()
     p.select_option('#locale-select','ja')
-    p.select_option('#reading-mode','kata')
+    p.locator('#folio-trigger').click();p.locator('#reading-mode').select_option('kata');p.keyboard.press('Escape')
     p.select_option('#locale-select','zh')
     expect(q('.reading-controls')).to_be_hidden()
     assert p.evaluate('state.reading')=='off'
     p.reload()
     p.select_option('#locale-select','ja')
     expect(q('#reading-mode')).to_have_value('kata')
-    p.select_option('#reading-mode','off')
+    p.locator('#folio-trigger').click();p.locator('#reading-mode').select_option('off');p.keyboard.press('Escape')
     p.select_option('#locale-select','zh')
     expect(q('header #theme-guide')).to_have_count(0)
     expect(q('#ds-theme-select option[value=seiran]')).to_have_text('青岚松影')
@@ -45,10 +45,10 @@ def run(p, base):
     p.goto(base+'?lang=zh-CN#home')
     expect(q('html')).to_have_attribute('data-aero-motion','off')
     expect(q('.aero-scene')).to_have_count(1)
-    expect(q('.aero-sail')).to_be_visible()
-    expect(q('.aero-fish')).to_have_count(4)
+    expect(q('.bay-water')).to_be_visible()
+    expect(q('.bay-sky')).to_be_visible()
     expect(q('.support-home .v161-disaster-link')).to_have_attribute('href','#my-life-safety')
-    expect(q('.aero-track .aero-train')).to_be_visible()
+    expect(q('.bay-rail')).to_be_visible()
     p.evaluate("v15State.smart.pref='東京都';v15State.smart.city='新宿区';v15State.center.homeSummary=true;v15Save()")
     p.reload()
     expect(q('#v27-home .v27-jump svg')).to_have_count(4)
@@ -65,6 +65,7 @@ def run(p, base):
     p.set_viewport_size(dict(width=320, height=800))
     assert q('#v27-home .v27-jump svg').evaluate_all("icons=>icons.every(s=>getComputedStyle(s).color==='rgb(255, 255, 255)')")
     expect(q('[data-info=todo] .personal-count')).to_have_count(0)
+    if q('#aero-poem').get_attribute('aria-expanded')=='true':p.click('#aero-poem')
     expect(q('#hero-description')).to_be_hidden()
     p.click('#aero-poem')
     expect(q('#hero-description')).to_be_visible()
@@ -86,13 +87,17 @@ def run(p, base):
     p.keyboard.press('Escape')
     p.emulate_media(reduced_motion='no-preference')
     expect(q('html')).to_have_attribute('data-aero-motion','on')
-    assert q('.aero-scene').evaluate("n=>['aero-bob','aero-ride','aero-glide','aero-pass','aero-swim','aero-beat'].every(k=>n.getAnimations({subtree:true}).some(a=>a.animationName===k && a.playState==='running'))")
+    p.wait_for_function("""()=>{const c=document.querySelector('.bay-rail'),v=c.toDataURL();
+      if(window.previousTrain&&window.previousTrain!==v)return true;
+      window.previousTrain=v;return false}""",polling=160)
     p.click('#aero-settings')
     p.check('.aero-controls input')
     p.select_option('.aero-controls select','day')
     p.keyboard.press('Escape')
     expect(q('html')).to_have_attribute('data-aero-motion','off')
-    assert q('.aero-scene').evaluate("n=>n.getAnimations({subtree:true}).every(a=>a.playState!=='running')")
+    still=q('.bay-rail').evaluate('c=>c.toDataURL()')
+    p.wait_for_timeout(250)
+    assert q('.bay-rail').evaluate('c=>c.toDataURL()')==still
     p.goto(base+'?lang=zh-CN#local-life')
     expect(q('.v27-active .v27-office')).to_be_visible()
     for width, columns in [(390, 1), (1420, 2)]:
@@ -104,7 +109,9 @@ def run(p, base):
     for lang in ['zh-CN','ja','en','my','vi','ko','zh-Hant']:
         p.goto(base+'?lang='+lang+'#home')
         expect(q('#aero-settings')).to_be_visible()
+        p.click('#folio-trigger')
         assert q('#reading-mode').is_visible()==(lang=='ja')
+        p.keyboard.press('Escape')
         assert p.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),lang
     p.set_viewport_size(dict(width=1280,height=900))
     expect(q('.v1701-info-link:visible')).to_have_count(8)

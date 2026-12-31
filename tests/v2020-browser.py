@@ -21,57 +21,42 @@ try:
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(theme,width)
                 if width<761:
                     brand=page.locator('header .brand').bounding_box();search=page.locator('#v1401-global-search').bounding_box();lang=page.locator('header > #locale-select').bounding_box()
-                    row=page.locator('header .languages');r=row.bounding_box()
-                    read=row.locator('.reading-controls');label=read.locator('label').bounding_box()
-                    q=read.locator('#reading-mode').bounding_box();t=row.locator('#ds-theme-select').bounding_box();c=row.locator('#ds-palette-select').bounding_box()
-                    center=lambda n:n['y']+n['height']/2
-                    assert brand['x']+brand['width']<=lang['x']+2 and lang['x']+lang['width']<=search['x']+2,(theme,width,brand,lang,search)
-                    assert abs(center(brand)-center(search))<=2 and abs(center(lang)-center(search))<=2,(theme,width,brand,lang,search)
-                    assert r['y']>=max(brand['y']+brand['height'],lang['y']+lang['height'],search['y']+search['height'])-2,(theme,width,r)
-                    assert abs(center(label)-center(q))<=2 and label['x']+label['width']<=q['x']+2,(theme,width,label,q)
-                    assert q['x']+q['width']<=t['x']+2 and t['x']+t['width']<=c['x']+2,(theme,width,q,t,c)
-                    assert max(center(q),center(t),center(c))-min(center(q),center(t),center(c))<=2,(theme,width,q,t,c)
-                    assert abs(c['x']+c['width']-search['x']-search['width'])<=2,(theme,width,c,search)
-                    assert q['width']<=81 and read.evaluate('(n)=>getComputedStyle(n).flexDirection')=='row'
-                    assert row.locator('select').count()==3 and page.locator('#reading-mode').count()==1 and page.locator('#locale-select').count()==1
-                    assert row.evaluate('(n)=>n.scrollWidth<=n.clientWidth+2'),(theme,width)
-                    assert all(n['height']>=40 for n in [lang,q,t,c])
-                    assert page.locator('header .brand strong').evaluate('(n)=>n.getBoundingClientRect().right<=document.querySelector("header > #locale-select").getBoundingClientRect().left+2'),(theme,width,'brand text overlap')
+                    controls=[page.locator(k).bounding_box() for k in ('header .brand','#locale-select','#folio-editions','#v1401-global-search','#folio-trigger')]
+                    controls.sort(key=lambda n:n['x'])
+                    assert all(a['x']+a['width']<=b['x']+2 for a,b in zip(controls,controls[1:])),controls
+                    centers=[n['y']+n['height']/2 for n in controls]
+                    assert max(centers)-min(centers)<=3 and min(n['height'] for n in controls[1:])>=40,controls
+                    page.click('#folio-trigger')
+                    for k in ('#reading-mode','#ds-palette-select'):
+                        rect=page.locator(k).bounding_box()
+                        assert rect['height']>=40 and 0<=rect['x']<=width-rect['width']+1,rect
+                    page.keyboard.press('Escape')
                     if theme=='washi':
                         shots=root/'ui-review';shots.mkdir(exist_ok=True)
                         page.locator('header').screenshot(path=str(shots/f'{width}-washi-header.png'),animations='disabled')
                 if theme=='modern':
                     a=page.locator('#hero-title').bounding_box();d=page.locator('#hero-description').bounding_box()
                     assert abs(a['x']-d['x'])<3,(a,d)
-                art=page.locator('#v2020-modern-art')
-                assert art.is_visible()==(theme=='modern'),(theme,width,art.evaluate('(n)=>getComputedStyle(n).display'))
                 assert not page.locator('#hero-search-slot').is_visible(),(theme,width)
                 if theme=='modern':
-                    img=art.locator('img')
-                    page.wait_for_function("()=>{const i=document.querySelector('#v2020-modern-art img');return i.complete&&i.naturalWidth>0}")
-                    assert img.get_attribute('src')=='assets/hero-modern.svg'
-                    ab=art.bounding_box()
-                    assert ab['width']>100 and ab['height']>=100,(width,ab)
-                    text_box=page.locator('.hero>div:first-child').bounding_box()
-                    if width>760:assert ab['x']>=text_box['x']+text_box['width']-2,(width,ab,text_box)
-                    else:assert ab['y']>=text_box['y']+text_box['height']-2,(width,ab,text_box)
+                    ab=page.locator('.hero').evaluate("""n=>{const s=getComputedStyle(n,':before');return {url:s.backgroundImage,width:parseFloat(s.width),height:parseFloat(s.height)}}""")
+                    assert 'tram.svg' in ab['url'] and ab['width']>100 and ab['height']>=100,(width,ab)
+                    assert page.evaluate("async()=>{const i=new Image();i.src='assets/folio/tram.svg';await i.decode();return i.naturalWidth>0}")
                     print(f'Modern artwork {width}px: {ab}',flush=True)
                     shots=root/'ui-review';shots.mkdir(exist_ok=True)
                     page.screenshot(path=str(shots/f'{width}-modern-v2020-art.png'),animations='disabled')
             if width<761:
                 for lang in ('zh-CN','zh-Hant','ja','en','ko','vi','my'):
                     page.goto(base+'?lang='+lang+'#home')
-                    assert page.locator('header .languages > .reading-controls #reading-mode').is_visible()==(lang=='ja')
-                    assert page.locator('header .languages select').count()==3
-                    assert page.locator('header > #locale-select + #v1401-global-search').count()==1
-                    assert page.locator('header .languages').evaluate('(n)=>{const a=[...n.querySelectorAll("select")].filter(s=>s.offsetWidth).map(s=>s.getBoundingClientRect());return a.every(r=>r.width>0)&&Math.max(...a.map(r=>r.top))-Math.min(...a.map(r=>r.top))<=2}')
+                    page.click('#folio-trigger')
+                    assert page.locator('#folio-options #reading-mode').is_visible()==(lang=='ja')
+                    assert page.locator('#folio-options #ds-palette-select').is_visible()
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(lang,width)
-                    assert page.locator('header .languages').evaluate('(n)=>n.scrollWidth<=n.clientWidth+2'),(lang,width)
-                    if lang!='ja':continue
-                    page.locator('#reading-mode').select_option('hira')
-                    assert page.locator('#reading-mode').input_value()=='hira'
+                    if lang=='ja':page.locator('#reading-mode').select_option('hira')
+                    page.keyboard.press('Escape')
                 page.select_option('#locale-select','ja')
                 assert page.input_value('#reading-mode')=='hira'
+                page.click('#folio-trigger')
                 page.locator('#reading-mode').select_option('off')
             page.goto(base+'?lang=zh-CN#language-learning')
             grid=page.locator('.v1701-language-hub')

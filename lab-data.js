@@ -166,7 +166,7 @@ const LabData = (() => {
   '从内向外数 K、L、M 层的圆点，检查总数是否等于 Z。|内側から K、L、M 殻の点を数え、合計が Z か確かめます。|Count the dots from the innermost shell outward. The total should match Z.',
   '沿着两条键看向中心原子。转动整幅图，两条键之间的夹角不变。|中心原子に集まる結合を見ます。全体を回しても結合角は変わりません。|Find the angle where the two bonds meet. Rotate the drawing and check that it stays the same.',
   '追踪橙色粒子。观察它是否离开原位，以及周围粒子间的空隙。|橙色の粒子が元の位置を離れるか、粒子間にどれだけ隙間があるかを見ます。|Track the orange particle. Does it leave its original spot? How far apart are its neighbors?',
-  '深色圆环标出选中的行星。用经过的地球日数除以公转周期，得到公转圈数。|黒い輪が選んだ惑星です。経過日数を公転周期で割ると周回数になります。|The dark ring follows the selected planet. Divide elapsed Earth days by its period to count orbits.',
+  '金色圆环标出选中的行星。用经过的地球日数除以公转周期，得到公转圈数。|金色の輪が選んだ惑星です。経過日数を公転周期で割ると周回数になります。|The gold ring follows the selected planet. Divide elapsed Earth days by its period to count orbits.',
   '左图中心是地球。想象自己站在地球上看向月球，只能看到朝向自己的一面。|左の中央は地球です。地球からは月の手前の半球だけが見えます。|Earth is at the center on the left. Imagine looking out from Earth. Only the near hemisphere is visible.',
   '红线是地轴，虚线是赤道。观察北极 N 靠近受光面还是暗面。|赤線は地軸、破線は赤道です。北極 N が明るい側か暗い側かを見ます。|Red marks the axis, dashes the equator. Look for the north pole N on the lit or dark side.'
  ];

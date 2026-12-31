@@ -6,7 +6,9 @@ const ls163OldChrome=renderReleaseChrome;renderReleaseChrome=function(){ls163Old
  if(page==='tools'){const root=$('tools-content');const nav=$('life-tools').querySelector('.v161-tool-nav');if(nav&&!root.querySelector('.ls163-tool-head')){const h=el('div','ls163-tool-head');const row=V161_PRIMARY.find(t=>t[0]===toolState.tab);if(row){
    const glyph={budget:'wallet',rent:'home',work:'work',deadline:'schedule',han:'book',name:'card'}[row[0]];
    const title=el('h2',''),name=row[0]==='name'?hanT(1):ls13Label(...row.slice(1));
-   title.append(V27.icon(glyph),el('span','',name));h.append(title);
+   const heading=['work','deadline'].includes(row[0])&&root.querySelector(':scope > h3');
+   title.append(V27.icon(glyph),el('span','',heading?heading.textContent:name));h.append(title);
+   if(heading)heading.hidden=true;
    const bookmark=root.querySelector('.tool-bookmark-bar');
    if(bookmark)h.append(bookmark);
    h.append(ls163Back(nav));

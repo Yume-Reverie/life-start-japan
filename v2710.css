@@ -1,22 +1,22 @@
-/* Life navigation. Keep the shared hero illustrations and give every section its own ink. */
+/* Life navigation. Keep the shared hero illustrations and derive ink from the selected theme. */
 body:is([data-page^=life-],[data-page=knowledge],[data-page=guide],[data-page=planner],[data-page=local-life],[data-page=tools],[data-page=extra-tools]) #main {
-  --jr-ink:#174e50;--jr-art:url("assets/scene-route.svg");
-  --jr-color:color-mix(in srgb,var(--jr-ink) 58%,var(--ds-text));
-  --jr-tint:color-mix(in srgb,var(--jr-ink) 8%,var(--ds-surface));
+  --jr-ink:var(--ds-action);--jr-art:url("assets/scene-route.svg");
+  --jr-color:color-mix(in srgb,var(--ds-accent) 58%,var(--ds-text));
+  --jr-tint:color-mix(in srgb,var(--ds-accent) 8%,var(--ds-surface));
   --jr-stroke:1px solid var(--ds-line);
 }
-body[data-page=knowledge] #main{--jr-ink:#304f79;--jr-art:url("assets/scene-study.svg")}
-body[data-page=life-rights] #main{--jr-ink:#663e39;--jr-art:url("assets/scene-care.svg")}
-body[data-page=life-events] #main{--jr-ink:#235064;--jr-art:url("assets/scene-day.svg")}
+body[data-page=knowledge] #main{--jr-art:url("assets/scene-study.svg")}
+body[data-page=life-rights] #main{--jr-art:url("assets/scene-care.svg")}
+body[data-page=life-events] #main{--jr-art:url("assets/scene-day.svg")}
 body[data-page=life-journey] #main{--jr-art:url("assets/scene-town.svg")}
-body[data-page=planner] #main{--jr-ink:#64452e;--jr-art:url("assets/scene-day.svg")}
-body[data-page=life-check] #main{--jr-ink:#305366;--jr-art:url("assets/scene-day.svg")}
+body[data-page=planner] #main{--jr-art:url("assets/scene-day.svg")}
+body[data-page=life-check] #main{--jr-art:url("assets/scene-day.svg")}
 body:is([data-page=life-start],[data-page=life-check],[data-page=life-journey],[data-page=life-rights],[data-page=life-events],[data-page=knowledge],[data-page=guide],[data-page=planner],[data-page=tools],[data-page=extra-tools]) #main
 :is(#extra-tools-page>h1,#v15-page>h1:not(.v111-sr),#v15-page>.v1400-page-head,#v15-page>.v1700-head,#page-heading.inner-hero) {
   --art-w:clamp(182px,22vw,300px);
   background:var(--jr-art) right 2% bottom 40% / var(--art-w) auto no-repeat,
     url("assets/foothills.svg") right bottom / min(90%,760px) 100% no-repeat,
-    linear-gradient(115deg,color-mix(in srgb,var(--jr-ink) 75%,#0e2133),var(--jr-ink) 64%,color-mix(in srgb,var(--jr-ink) 84%,#ffeab9))!important;
+    var(--topic-cover)!important;
   margin-block:0 16px!important;border:none!important;border-radius:16px!important;
   padding:18px calc(var(--art-w) + 5%) 18px clamp(18px,2.3vw,36px)!important;
   min-height:var(--ui-heading-h)!important;height:auto!important;box-sizing:border-box;
@@ -88,7 +88,7 @@ body[data-page=life-rights] #main #v15-page>section:has(>.v17-number)>:not(label
   display:flex;align-items:center;justify-content:start;gap:12px;text-align:start;width:100%;min-width:0;min-height:54px;
   padding:8px 10px;border:1px solid transparent;box-shadow:none;font-size:.98rem;line-height:1.55;background:transparent;color:var(--ds-text);white-space:normal;overflow-wrap:anywhere;
 }
-#main #v15-page .journey-events .v17-event[aria-pressed=true]{background:var(--jr-ink)!important;color:#fff!important;border-color:var(--jr-ink)!important}
+#main #v15-page .journey-events .v17-event[aria-pressed=true]{background:var(--jr-ink)!important;color:var(--ds-on-action)!important;border-color:var(--jr-ink)!important}
 #main #v15-page .v17-event[aria-pressed=true] .v27-icon{background:#ffffff1f;color:white}
 #main #v15-page .journey-events .v17-event:hover{border-color:var(--jr-color)}
 #main #v15-page .lsj-event-workspace{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 14px;padding:0;margin:0;box-shadow:none;border:none;background:transparent;min-width:0}
@@ -114,7 +114,7 @@ body[data-page=life-rights] #main #v15-page>section:has(>.v17-number)>:not(label
 #main #v15-page .journey-search input{padding-inline-start:44px;width:100%;box-sizing:border-box;background:var(--ds-surface);margin:0;min-height:46px}
 #main .journey-filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
 #main #v15-page .journey-filters button{margin:0;min-height:42px;font-size:.95rem;font-weight:600;padding:7px 14px;line-height:1.6;color:var(--ds-text);background:var(--ds-surface)!important;border:var(--jr-stroke);border-radius:10px}
-#main #v15-page .journey-filters button[aria-pressed=true]{background:var(--jr-ink)!important;color:#fff!important;border-color:var(--jr-ink)}
+#main #v15-page .journey-filters button[aria-pressed=true]{background:var(--jr-ink)!important;color:var(--ds-on-action)!important;border-color:var(--jr-ink)}
 #main #v15-page .journey-filters button:hover{border-color:var(--jr-color)}
 #main #v15-page .v15-knowledge{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
 #main #v15-page .v15-knowledge .v15-panel{background:none!important;border:none!important;box-shadow:none!important;padding:0;margin:0;min-width:0}
@@ -149,7 +149,7 @@ body:is([data-page=guide],[data-page=planner]) #main #stages .stage .stage-icon{
 }
 body:is([data-page=guide],[data-page=planner]) #main #stages .stage-icon::before{content:counter(step,decimal-leading-zero)}
 body:is([data-page=guide],[data-page=planner]) #main #stages .stage-icon svg{display:none}
-body:is([data-page=guide],[data-page=planner]) #main #stages .stage.active{background:var(--jr-ink)!important;color:white!important}
+body:is([data-page=guide],[data-page=planner]) #main #stages .stage.active{background:var(--jr-ink)!important;color:var(--ds-on-action)!important}
 body:is([data-page=guide],[data-page=planner]) #main #stages .stage.active :is(strong,.stage-progress){color:#fff!important;opacity:1}
 body:is([data-page=guide],[data-page=planner]) #main #stages .stage:hover{box-shadow:inset 0 0 0 1px var(--jr-color)}
 body:is([data-page=guide],[data-page=planner]) #main .workspace{align-items:start;gap:22px}
@@ -184,7 +184,7 @@ body[data-page=planner] #main .progress-card strong{color:var(--jr-color)}
 #main #v15-page .v1400-stages{gap:6px;counter-reset:segment}
 #main #v15-page .v1400-stage{counter-increment:segment;display:block;white-space:normal;line-height:1.5;padding:9px 10px;min-height:54px;border:var(--jr-stroke);border-radius:10px}
 #main .v1400-stage::before{content:counter(segment,decimal-leading-zero);font-weight:700;margin-right:8px;opacity:.8}
-#main #v15-page .v1400-stage[aria-pressed=true]{background:var(--jr-ink)!important;color:white!important}
+#main #v15-page .v1400-stage[aria-pressed=true]{background:var(--jr-ink)!important;color:var(--ds-on-action)!important}
 #main #v15-page .v1400-result{margin:16px 0;padding:6px 0;border:0;background:transparent;box-shadow:none}
 #main #v15-page .v1400-result:has(>p.muted:only-child){display:none}
 #main #v15-page .v1400-task{border:0;border-bottom:var(--jr-stroke);border-radius:0;box-shadow:none;padding:10px 0}
@@ -215,7 +215,7 @@ body[data-page=planner] #main .progress-card strong{color:var(--jr-color)}
 @media(max-width:700px){
   body:is([data-page=life-start],[data-page=life-check],[data-page=life-journey],[data-page=life-rights],[data-page=life-events],[data-page=knowledge],[data-page=guide],[data-page=planner],[data-page=tools],[data-page=extra-tools]) #main
   :is(#extra-tools-page>h1,#v15-page>h1:not(.v111-sr),#v15-page>.v1400-page-head,#v15-page>.v1700-head,#page-heading.inner-hero){
-    --art-w:var(--ui-art);min-height:var(--ui-heading-h)!important;padding:12px calc(var(--art-w) + 4%) 12px 14px!important;font-size:var(--ui-title)!important;background-position:right 1% center,center,center!important;
+    --art-w:var(--ui-art);min-height:var(--ui-heading-h)!important;padding:12px calc(var(--art-w) + 4%) 12px 14px!important;font-size:var(--ui-title)!important;background-position:right 1% center,right bottom,center!important;
   }
   body:is([data-page=life-start],[data-page=life-check],[data-page=life-journey],[data-page=guide],[data-page=planner],[data-page=tools]) #main :is(.v1400-page-head,.v1700-head,#page-heading.inner-hero) h1{font-size:var(--ui-title)!important}
   body:is([data-page=life-start],[data-page=life-check],[data-page=life-journey]) #main :is(.v1400-page-head,.v1700-head) p{font-size:.84rem!important;line-height:1.6}
@@ -307,7 +307,7 @@ body[data-page=local-life] #main #v15-page :is(.v110-details,.v27-more)[open]>:n
   #main .v27 .local-actions .local-field:has(input),#main .v27 .local-actions .v27-find button.primary{grid-column:1/-1}
 }
 /* Tool navigation, calculators and text tools */
-body:is([data-page=tools],[data-page=extra-tools]) #main{--jr-ink:#235554;--jr-art:url("assets/scene-tools.svg")}
+body:is([data-page=tools],[data-page=extra-tools]) #main{--jr-art:url("assets/scene-tools.svg")}
 #main .v161-tool-nav .v111-tool-fold{border:1px solid var(--ds-line);box-shadow:none;margin:0;border-radius:12px}
 #main .v161-tool-nav .v111-tool-fold>summary{background:var(--ds-soft);font-size:.98rem;padding:12px 14px}
 #main .v161-tool-nav .v161-tool-group h3{color:var(--ds-muted);font:700 .86rem/1.55 var(--ds-font);margin:0;padding:4px 8px}
@@ -327,7 +327,7 @@ body:is([data-page=tools],[data-page=extra-tools]) #main{--jr-ink:#235554;--jr-a
   background:none!important;border-radius:0;border-bottom:1px solid var(--ds-line);
 }
 #main #tools-content .ls163-tool-head h2{margin:0 auto 0 0;display:flex;align-items:center;gap:10px;font-size:1.4rem;color:var(--ds-text);overflow-wrap:anywhere}
-#main #tools-content .ls163-tool-head h2 svg{box-sizing:border-box;width:40px;height:40px;flex:none;padding:9px;background:#235554;color:#fff;border-radius:12px}
+#main #tools-content .ls163-tool-head h2 svg{box-sizing:border-box;width:40px;height:40px;flex:none;padding:9px;background:var(--ds-action);color:var(--ds-on-action);border-radius:12px}
 #main #tools-content .ls163-tool-head .tool-bookmark-bar{display:flex;gap:4px;padding:0;align-items:center;margin:0 0 0 auto;border:none!important;min-height:0}
 #main #tools-content .ls163-tool-head .ls163-directory-back{margin:0;padding:7px 10px;font-size:.88rem;color:var(--ds-action);background:var(--ds-soft);border:0}
 #main #life-tools #tools-content>.tool-note,#main #tools-content .han-person>.tool-note{margin:8px 0 14px;line-height:1.65;padding:0;color:var(--ds-muted);font-size:.91rem;background:none!important;border:0!important}

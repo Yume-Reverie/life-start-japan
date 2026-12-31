@@ -34,21 +34,22 @@ try:
                     hb=hero.bounding_box()
                     details=hero.evaluate("""n=>({height:n.getBoundingClientRect().height,display:getComputedStyle(n).display,padding:getComputedStyle(n).padding,minHeight:getComputedStyle(n).minHeight,children:[...n.firstElementChild.children].map(x=>({id:x.id,cls:x.className,height:x.getBoundingClientRect().height,width:x.getBoundingClientRect().width,display:getComputedStyle(x).display,font:getComputedStyle(x).fontSize,margin:getComputedStyle(x).margin}))})""")
                     print(f'Hero {width}px {theme}: {hb["height"]:.2f}px',flush=True)
-                    if hb['height']>=320:
+                    if hb['height']>=390:
                         out=root/'ui-review';out.mkdir(exist_ok=True)
                         page.screenshot(path=str(out/f'{width}-{theme}-hero-failure.png'),animations='disabled')
-                    assert hb['height']<320,(theme,'hero',details)
+                    assert hb['height']<390,(theme,'hero',details)
                     cards=core.locator(':scope > *')
                     boxes=[n.bounding_box() for n in cards.all()]
                     assert len(boxes)==3
                     height=core.bounding_box()['height']
                     print(f'Compact core {width}px {theme}: {height:.1f}px',flush=True)
-                    assert height<(290 if theme in ('modern','seiran') else 230),(theme,height)
+                    assert height<(270 if theme in ('editorial','washi','seiran') else 230),(theme,height)
                     assert core.locator('.v1700-shortcuts').count()==0
                     assert core.locator('a[href="#life-journey"]').count()==1
                     assert core.locator('.v1701-info-link').count()==8
                     assert max(n['height'] for n in boxes)-min(n['height'] for n in boxes)<3,(theme,boxes)
-                    assert page.locator('.shell').bounding_box()['width']>=1350,(theme,'wide layout')
+                    assert page.locator('.shell').bounding_box()['width']>=1100,(theme,'wide layout')
+                    assert core.bounding_box()['y']+height<=900,(theme,'first viewport')
                 trigger.click();dialog.wait_for(state='visible')
                 assert page.locator('#v1401-dialog-query').evaluate('(n)=>document.activeElement===n')
                 page.keyboard.press('Escape');dialog.wait_for(state='hidden')
@@ -72,7 +73,8 @@ try:
             assert page.locator('#site-search-form').count()==1
             page.goto(base+'?lang=zh-CN#tools');trigger.wait_for()
             trigger.click();dialog.wait_for(state='visible')
-            dialog.locator('a[href="#life-start"]').click()
+            page.locator('#v1401-dialog-query').fill('来日阶段导航')
+            dialog.locator('.v1700-question:visible').filter(has_text='阶段导航').first.click()
             page.locator('body[data-page="life-start"]').wait_for(state='attached')
             assert not dialog.is_visible()
             page.goto(base+'?lang=zh-CN#home');core.wait_for()

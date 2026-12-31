@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 230"><defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9ecf4"/><stop offset="1" stop-color="#eef5e7"/></linearGradient></defs><rect width="440" height="230" fill="url(#b)"/><circle cx="400" cy="17" r="92" fill="#fff" opacity=".38"/><path d="M0 188H440V230H0" fill="#a9c6b8"/><path d="M38 175V54H300V175" fill="#f6faf9" stroke="#99b7b7" stroke-width="2"/><path d="M27 54H311L169 17Z" fill="#578b8a"/><path d="M62 70H87V145H62ZM116 70H141V145H116ZM197 70H222V145H197ZM251 70H276V145H251Z" fill="#badbdc"/><path d="M157 90H183V175H157" fill="#456b78"/><path d="M23 175H319V187H23Z" fill="#d3e4e2"/><path d="M345 166V86" stroke="#55776a" stroke-width="6"/><circle cx="345" cy="76" r="35" fill="#7db29b"/><circle cx="373" cy="101" r="29" fill="#99c3ad"/><path d="M329 188h91" stroke="#7da698" stroke-width="3"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 230" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs><g id="tree"><ellipse cy="-48" rx="28" ry="46" fill="#779681"/><ellipse cx="13" cy="-38" rx="20" ry="29" fill="#497468"/><path stroke="#513e2c" d="M0 0v-42l12-13M0-25l-14-18" stroke-width="4"/></g></defs>
+<circle cx="303" cy="97" r="80" fill="#f4c598"/>
+<path fill="#9fbfb8" opacity=".5" d="M22 178Q106 61 185 112T325 104Q367 89 415 178Z"/>
+<path stroke="#537777" stroke-width="3" d="M34 192h360m-310 9h86m127-100h110m-317-33h-47" opacity=".6"/>
+<path fill="#678d83" d="M24 181h392v10H24z"/>
+<path fill="#e5c6a0" d="M87 92h258v86H87z"/><path fill="#faf3dc" d="M95 92h209v85H95zM147 44h105v132H147z"/>
+<path fill="#ad5a40" d="M252 45h25v131h-25zM170 126h58v51h-58Z"/>
+<path fill="#274958" d="M74 96l25-25h48v25zm201-25h60l24 25h-84zM135 47l65-29 64 29zM199 18h27l61 29h-23ZM181 135h36v42h-36z"/>
+<path stroke="#b75b3e" stroke-width="6" d="M80 96h67m130 0h75M140 48h140m-124 77h87"/>
+<path stroke="#436972" stroke-dasharray="12 6" stroke-width="17" d="M104 117h31m-31 30h31m155-30h43m-43 30h43M160 102h78"/>
+<circle fill="#295064" cx="199" cy="71" r="18"/><circle fill="#faf6da" cx="199" cy="71" r="15"/><path stroke="#264954" stroke-width="3" d="M199 58v13l10 3" fill="none"/>
+<path fill="#bfab97" d="M152 170h97v6h-97zm-8 6h113v6H144Z"/>
+<use href="#tree" transform="translate(68 187) scale(1.16)"/><use href="#tree" transform="translate(371 188) scale(.93)"/><path d="M50 31q13-2 21 8 4-12 18-13m4 22q10-3 17 5 3-10 13-11" stroke="#304e59" stroke-width="3"/>
+</svg>

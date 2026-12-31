@@ -1,5 +1,5 @@
 'use strict';
-// Theme guide and the optional Frutiger Aero scene. No change to route or form state.
+// Theme guide and the optional bay scene. No change to route or form state.
 const Aero=(()=>{
   if(typeof window==='undefined'||!window.matchMedia)return;
   const root=document.documentElement, key='lifestart-aero-v1';
@@ -11,12 +11,12 @@ const Aero=(()=>{
     aurora:'深蓝夜幕衬着极光和浅色文字，适合在暗处阅读。|深い紺にオーロラと明るい文字。暗い場所での読書に。|Pale text and northern lights on deep navy for reading in dim rooms.|짙은 남색 위에 오로라와 밝은 글씨를 더해 어두운 곳에 어울려요.|Chữ sáng và cực quang trên nền xanh đêm khi đọc ở nơi ít sáng.|နက်ပြာရောင်ပေါ်တွင် မြောက်အလင်းတန်းနှင့် စာလုံးဖျော့ဖြင့် ညဘက်ဖတ်ရန်။',
     modern:'白底、清晰的分隔线和简洁的字形，方便快速查找和填表。|白地にシンプルな文字と区切り線。検索やフォーム入力に。|Clean white surfaces and crisp dividers for scanning lists and filling forms.|흰 바탕과 선명한 구분선으로 검색과 입력이 편해요.|Nền trắng, đường phân cách rõ để tra cứu và điền biểu mẫu.|အဖြူရောင်နှင့် ပိုင်းခြားမျဉ်းများကြောင့် ရှာဖွေရန်နှင့် ဖောင်ဖြည့်ရန် လွယ်ကူသည်။',
     seiran:'松绿、米白和细网格，像一册留有页边的笔记本，适合查资料、排日程。|松葉色と生成りに細い方眼を重ねたノート風。調べ物や予定の整理に。|Pine green, ivory and fine grid lines give your reading and planning space the feel of a notebook.|솔잎색과 미색에 가는 격자를 더해 일정과 자료를 정리하는 노트 같은 테마입니다.|Xanh thông, trắng ngà và ô kẻ mảnh như một cuốn sổ tra cứu và lên lịch.|ထင်းရှူးစိမ်း၊ ဆင်စွယ်ဖြူနှင့် ကွက်စိတ်မျဉ်းများက အချိန်ဇယားရေးရန် မှတ်စုစာအုပ်နှင့် တူသည်။',
-    aero:'透过水蓝玻璃，眺望千禧年想象中的未来城市。可切换晨昏，暂停气泡、水光和列车。|水色のガラス越しに眺める、2000年頃に夢見た未来都市。時間帯を選び、泡や水面、列車の動きを止められます。|A turn-of-the-millennium vision of tomorrow, seen through blue glass. Pick the light or pause the bubbles, ripples and train.|물빛 유리 너머로 펼쳐지는 2000년대의 미래 도시. 시간대를 고르고 물방울과 물결, 열차를 멈출 수 있어요.|Thành phố tương lai trong mơ đầu thiên niên kỷ sau khung kính xanh. Chọn thời điểm hoặc tạm dừng bong bóng, sóng nước và tàu.|ရေပြာမှန်မှမြင်ရသော ထောင်စုနှစ်အစက စိတ်ကူးယဉ် အနာဂတ်မြို့။ အချိန်ရွေးနိုင်ပြီး ပူဖောင်း၊ ရေလှိုင်းနှင့် ရထားကို ရပ်ထားနိုင်သည်။'
+    aero:'海湾的光线随时间变化。可切换时段，或暂停列车与帆船。|時刻とともに移ろう湾岸。時間帯の変更や列車と帆船の一時停止ができます。|Watch the light change over the bay. Choose a time or pause the train and sailboat.|시간에 따라 변하는 만의 풍경. 시간대를 바꾸거나 열차와 돛단배를 멈출 수 있습니다.|Vịnh biển đổi sắc theo giờ. Chọn thời điểm hoặc tạm dừng tàu và thuyền buồm.|အချိန်အလိုက် ပြောင်းလဲနေသော ပင်လယ်အော်။ အချိန်ရွေးပြီး ရထားနှင့် ရွက်လှေကို ခေတ္တရပ်နိုင်သည်။'
   };
   const guideTitle=()=>v26L('主题说明|テーマガイド|Theme guide|테마 안내|Giới thiệu giao diện|အပြင်အဆင် လမ်းညွှန်');
   const sceneTitle=()=>v26L('城市光影与动效|街の光と動き|City light and motion|도시의 빛과 움직임|Ánh sáng và chuyển động|မြို့၏အလင်းနှင့် လှုပ်ရှားမှု');
   const describe=id=>v26L(descriptions[id]);
-  const name=([id,z,j,e])=>id==='aero'?v26L('水色未来 · Frutiger Aero|水色の未来 · Frutiger Aero|Frutiger Aero|물빛 미래 · Frutiger Aero|Tương lai xanh · Frutiger Aero|ရေပြာအနာဂတ် · Frutiger Aero'):dsText(z,j,e);
+  const name=([id,z,j,e])=>id==='aero'?v26L('海湾星轨|星と海の鉄道|Starlit Bay|별빛 해안선|Vịnh sao|ကြယ်ရောင်ပင်လယ်အော်'):dsText(z,j,e);
   function iconButton(id,path,click){
     const b=v15Btn('',click,'secondary');
     b.id=id;b.setAttribute('aria-haspopup','dialog');
@@ -93,117 +93,21 @@ const Aero=(()=>{
   }
   function paint(){
     clearTimeout(timer);
-    if(root.dataset.theme!=='aero')return;
+    if(root.dataset.theme!=='aero'){syncScene=undefined;return;}
     const now=Date.now(),hour=(new Date(now).getUTCHours()+9)%24;
     root.dataset.aeroTime=period==='auto'?(hour<5?'night':hour<8?'dawn':hour<17?'day':hour<19?'dusk':'night'):period;
     updateLight();
     root.dataset.aeroMotion=paused||reduce.matches||navigator.connection?.saveData||document.hidden?'off':'on';
+    syncScene?.(root.dataset.aeroTime,root.dataset.aeroMotion==='on'&&page==='home');
     if(!document.hidden&&period==='auto')timer=setTimeout(paint,3600000-now%3600000+100);
   }
-  // Inline vector parts share paint definitions, so the train and fish can
-  // change lighting and articulate independently without redrawing the lake.
-  function express(){
-    const train=el('div','aero-train');
-    train.innerHTML=`<svg viewBox="0 0 632 40" width="100%" height="100%">
-      <defs>
-        <linearGradient id="ae-hull" x2="0" y2="1">
-          <stop stop-color="#8baec4"/><stop offset=".14" stop-color="#fff"/>
-          <stop offset=".58" stop-color="#f1f8fc"/><stop offset=".81" stop-color="#bcd8e4"/><stop offset="1" stop-color="#4d6579"/>
-        </linearGradient>
-        <linearGradient id="ae-cab" x2="0" y2="1"><stop stop-color="#2d6e8a"/><stop offset="1" stop-color="#081e35"/></linearGradient>
-        <pattern id="ae-windows" width="13" height="40" patternUnits="userSpaceOnUse">
-          <rect x="1" y="11" width="9" height="8" rx="2" fill="var(--ae-window)"/>
-        </pattern>
-        <g id="ae-coach">
-          <rect x="0" y="2" width="145" height="33" rx="4" fill="url(#ae-hull)"/>
-          <path d="M0 9H145V21H0Z" fill="#163551"/>
-          <path d="M7 9H139V21H7Z" fill="url(#ae-windows)"/>
-          <path d="M0 25H145" stroke="#007aa4" stroke-width="3"/>
-          <path d="M7 35h23m85 0h23" stroke="#122c40" stroke-width="5"/>
-          <path d="M137 6v26h-11V6Z" stroke="#547088" fill="none"/>
-          <path d="M10 5H135" stroke="white" opacity=".9"/>
-        </g>
-        <g id="ae-nose">
-          <path d="M0 3Q72 -1 105 5Q123 8 136 17Q164 22 168 29Q169 35 153 35H0Z" fill="url(#ae-hull)"/>
-          <path d="M0 9H86V21H0Z" fill="#163551"/><path d="M6 9H80V21H6Z" fill="url(#ae-windows)"/>
-          <path d="M94 6Q119 5 139 18Q113 20 94 14Z" fill="url(#ae-cab)"/>
-          <path d="M0 24H83Q128 24 155 30Q85 26 0 28Z" fill="#007aa4"/>
-          <path d="M86 6h-9v25h9Z" stroke="#647f97" fill="none"/>
-          <path d="M8 35h21m54 0h26" stroke="#122c40" stroke-width="5"/>
-          <path d="M146 22l12 3" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-        </g>
-      </defs>
-      <path d="M143 17H490" stroke="#243a4a" stroke-width="24"/>
-      <use href="#ae-nose" transform="translate(168 0) scale(-1 1)" color="#ed7758"/>
-      <use href="#ae-coach" x="170"/><use href="#ae-coach" x="317"/>
-      <use href="#ae-nose" x="464" color="#fffcd3"/>
-    </svg>`;
-    return train;
-  }
-  function aquarium(){
-    const pool=el('div','aero-aquarium');
-    // Side profiles. Each silhouette keeps a single visible eye and a level dorsal fin.
-    const reef=[
-      {color:'#ff8729',stripe:'#fffbea',bars:'M76 3Q63 24 77 46M51 2Q43 15 53 19Q44 29 51 48M32 11Q27 25 32 35'},
-      {color:'#ffe45b',stripe:'#16405a',bars:'M84 5Q93 23 78 46M57 2Q64 21 51 48M38 4Q43 16 36 36',deep:true},
-      {color:'#fffbd6',stripe:'#183850',bars:'M86 2Q91 20 77 47M58 1Q70 28 47 49M35 6Q47 22 34 42',deep:true},
-      {color:'#ffab39',stripe:'#f9ffef',bars:'M79 3Q64 24 78 46M50 2Q58 15 49 28L47 46M31 10L31 36'}
-    ];
-    for(const [i,{color,stripe,bars,deep}] of reef.entries()){
-      const path=el('div','fish-lane'),fish=el('div','aero-fish');
-      const shape=deep?'M22 22C42 21 41 6 62 5Q80 4 92 21L99 24Q97 27 93 27C73 55 45 44 34 31L22 28Z'
-        :'M21 22C41 22 47 9 69 10Q88 10 98 23Q100 27 94 29C77 44 55 37 36 30L21 28Z';
-      fish.innerHTML=`<svg viewBox="0 0 100 48" width="100%" height="100%">
-        <defs>
-          <linearGradient id="fish-light-${i}" x2="0" y2="1">
-            <stop stop-color="#005c75" stop-opacity=".48"/><stop offset=".22" stop-color="#fffece" stop-opacity=".42"/>
-            <stop offset=".43" stop-color="#fff" stop-opacity="0"/><stop offset=".83" stop-color="#005879" stop-opacity=".42"/>
-            <stop offset="1" stop-color="#8ae6ef" stop-opacity=".75"/>
-          </linearGradient>
-          <clipPath id="fish-clip-${i}"><path d="${shape}"/></clipPath>
-        </defs>
-        <g fill="${deep?'#ffcf27':color}" stroke="#184952" stroke-width="1.7" opacity=".86">
-          <path d="${deep?'M77 12C62 0 44 1 32 -6L43 12L34 21L62 17ZM72 35Q60 52 38 45L40 31Z':'M78 12Q60 0 50 9L40 10L36 21ZM65 32Q50 45 36 37L42 26Z'}"/>
-          <g class="aero-tail">
-            <path d="M32 22Q19 24 9 13Q3 11 2 23Q1 38 7 37Q19 27 32 28Z"/>
-            <path d="M21 25L6 18M21 25H5M21 25L6 33" stroke="#fff8c5" opacity=".65"/>
-          </g>
-        </g>
-        <path d="${shape}" fill="${color}"/>
-        <g clip-path="url(#fish-clip-${i})">
-          ${deep?'<path d="M23 12H51L66 47H24Z" fill="#ffd520"/>':'<path d="'+bars+'" fill="none" stroke="#512f24" stroke-width="12"/>'}
-          <path d="${bars}" fill="none" stroke="${stripe}" stroke-width="${deep?10:7}"/>
-          <path d="${shape}" fill="url(#fish-light-${i})"/>
-          <path d="M79 21Q74 30 83 32M92 25L99 26" fill="none" stroke="#144858" stroke-width="1.4" opacity=".65"/>
-          <path class="fish-glint" d="M36 7Q62 23 72 1L67 16L81 26" fill="none" stroke="#deffff" stroke-width="2.7"/>
-        </g>
-        <path class="fish-paddles" d="M73 24Q51 21 56 35Q67 36 73 24" stroke="#947a45" fill="#ffda68" opacity=".8"/>
-        <circle cx="87" cy="20" r="3.8" fill="#102b3c" stroke="#fff7c1" stroke-width="1.4"/>
-        <circle cx="88" cy="19" r="1.2" fill="#fff"/>
-      </svg>`;
-      path.append(fish);pool.append(path);
-    }
-    return pool;
-  }
+  let syncScene;
   function scenery(){
     const scene=el('div','aero-scene');
     scene.setAttribute('aria-hidden','true');
-    const track=el('div','aero-track'),crossing=el('div','aero-crossing');
-    track.append(express());
-    crossing.append(track);
-    const voyage=el('div','aero-voyage'),launch=el('div','aero-launch');
-    voyage.append(el('div','aero-sail'));
-    launch.innerHTML=`<svg viewBox="0 0 100 36" width="100%" height="100%">
-      <path d="M0 28Q34 24 58 27L9 30" fill="#e6fdff" opacity=".7"/>
-      <path d="M48 20L60 13H76L83 20M65 13V5" fill="#203e57" stroke="#fff" stroke-width="2"/>
-      <path d="M35 19Q64 21 97 16L84 26H44Z" fill="#f6feff"/>
-      <path d="M41 24H88L82 27H45Z" fill="#114569"/>
-      <path d="M52 30h34m-28 3h18" stroke="#e0fbff" stroke-width="1.4" opacity=".65"/>
-      <circle cx="65" cy="6" r="2" fill="#ffb053"/>
-    </svg>`;
-    scene.append(el('div','aero-ripples'),crossing,voyage,launch,aquarium(),el('div','aero-starlight'));
-    for(let i=0;i<7;i++)scene.append(el('i','aero-bubble'));
     document.body.prepend(scene);
+    syncScene=createBay(scene);
+    paint();
   }
   // Local, two-tone symbols. Keep the original SVG for instant theme changes.
   const glyphs={
@@ -284,6 +188,12 @@ const Aero=(()=>{
       }
       const city=$('v27-home');
       if(city&&city.parentElement!==stack)stack.append(city);
+      const {pref,city:district}=v15State.smart;
+      if(city&&pref&&district&&!city.querySelector('.city-address')){
+        const address=el('span','city-address',pref+' '+district);
+        address.dataset.aeroOnly='';
+        city.querySelector('.v27-chevron').before(address);
+      }
     }
     if(page==='home')icons();
     const hero=$('hero-description')?.parentElement;
@@ -295,7 +205,7 @@ const Aero=(()=>{
       const poem=iconButton('aero-poem','<path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14"/>',
         ()=>poem.setAttribute('aria-expanded',String(poem.getAttribute('aria-expanded')!=='true')));
       poem.removeAttribute('aria-haspopup');
-      poem.setAttribute('aria-expanded','false');
+      poem.setAttribute('aria-expanded','true');
       poem.setAttribute('aria-controls','hero-title hero-description');
       poem.append(el('span'));
       actions.insertBefore(poem,actions.lastChild);

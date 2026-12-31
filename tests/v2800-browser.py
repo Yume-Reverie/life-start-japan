@@ -138,7 +138,10 @@ def check(p):
         q('#ds-theme-select').select_option(themes[i])
         q('.pp-choices').wait_for()
         if lang=='ja':
+            q('#folio-trigger').click()
             q('#reading-mode').select_option('hira')
+            assert q('#reading-mode').input_value()=='hira'
+            p.keyboard.press('Escape')
         geometry((lang,'choices'))
         for k in ['moving','graduation','employment']:
             q(f'.pp-choices input[value={k}]').check()
