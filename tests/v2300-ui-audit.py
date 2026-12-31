@@ -170,17 +170,20 @@ try:
                         title=page.locator('.v2310-library-title')
                         assert base_text(title).replace('\n','')=='中国教科書オンラインライブラリー'
                         assert title.locator('.v2310-title-phrase').count()==3
-                        # A ruby annotation adds its own rect above the base text.
-                        # Check each unbroken phrase and its baseline, not the number of glyph runs.
-                        phrases=title.locator('.v2310-title-phrase').evaluate_all("""spans=>spans.map(s=>({
-                            noWrap:getComputedStyle(s).whiteSpace==='nowrap',
-                            fits:s.scrollWidth<=s.clientWidth+1 && s.offsetWidth<=s.parentElement.clientWidth+1,
-                            bottom:s.getBoundingClientRect().bottom
-                        }))""")
-                        assert all(p['noWrap'] and p['fits'] for p in phrases),phrases
+                        # Compare the text line, since ruby raises the containing span.
+                        phrases=title.locator('.v2310-title-phrase').evaluate_all("""spans=>spans.map(s=>{
+                            const walker=document.createTreeWalker(s,NodeFilter.SHOW_TEXT);
+                            const lines=new Set(),range=document.createRange();
+                            for(let t=walker.nextNode();t;t=walker.nextNode()){
+                                if(t.parentElement.closest('rt,rp'))continue;
+                                range.selectNodeContents(t);
+                                for(const box of range.getClientRects())lines.add(Math.round(box.top));
+                            }
+                            return {lines:[...lines],fits:s.scrollWidth<=s.clientWidth+1 && s.offsetWidth<=s.parentElement.clientWidth+1};
+                        })""")
+                        assert all(len(p['lines'])==1 and p['fits'] for p in phrases),phrases
                         if width>=1200:
-                            bottoms=[p['bottom'] for p in phrases]
-                            assert max(bottoms)-min(bottoms)<=1,phrases
+                            assert len({p['lines'][0] for p in phrases})==1,phrases
                         page.screenshot(path=str(out/f'ja-library-title-{width}.png'),animations='disabled')
             completed=[r for r in report if r['width']==width]
             assert len(completed)==len(routes)+13*len(representative),(width,len(completed),len(routes))

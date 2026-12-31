@@ -1,4 +1,5 @@
 import pathlib,os,http.server,threading,functools
+from reading_text import base_text
 from playwright.sync_api import sync_playwright
 root=pathlib.Path(__file__).resolve().parent.parent
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -31,7 +32,7 @@ def exercise(page,url):
     for code,needle in [('zh-CN','搬家'),('zh-Hant','搬家'),('ja','引っ越し'),('en','For a move'),('ko','이사할 때'),('vi','chuyển nhà'),('my','အိမ်ပြောင်း')]:
         page.goto(url+'?lang='+code+'#about',wait_until='load')
         philosophy=page.locator('#project-page .project-section').nth(1)
-        assert needle in philosophy.inner_text(),code
+        assert needle in base_text(philosophy),code
         philosophy.locator('.theme-directory summary').click()
         assert philosophy.locator('.theme-choice:visible').count()==6,code
         assert philosophy.locator('.theme-choice[aria-pressed=true]').count()==1,code

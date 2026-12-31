@@ -84,7 +84,7 @@ try:
                     }'''),(lang,width,expanded)
                 toggle.click()
                 expected_author={'zh-CN':'名家专题','zh-Hant':'名家專題','ja':'名家特集','en':'Author collections','ko':'작가별 작품','vi':'Tác phẩm theo tác giả','my':'စာရေးသူအလိုက် လက်ရာများ'}[lang]
-                assert page.locator('.v220-knowledge-card').first.locator('summary').inner_text()==expected_author,(lang,width)
+                assert base_text(page.locator('.v220-knowledge-card').first.locator('summary')).strip()==expected_author,(lang,width)
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(lang,width)
             page.goto(base+'?lang=zh-CN#classical-poetry')
             page.locator('.v2100-controls input[type=search]').fill('登高')
