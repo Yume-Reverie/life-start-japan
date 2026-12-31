@@ -63,7 +63,9 @@ const LifeCenter=(()=>{
     root.querySelector('.lc-saved')?.remove();
     if(ok){
       const feedback=el('output','lc-saved');
+      feedback.popover='manual';
       root.append(feedback);
+      feedback.showPopover?.();
       feedback.textContent=T('saved');
       setTimeout(()=>feedback.remove(),2200);
     }else notice(L('保存失败，刷新后会丢失更改。','保存できません。再読込で変更が失われます。','Storage failed. Changes will be lost on reload.'));

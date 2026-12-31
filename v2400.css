@@ -63,8 +63,8 @@ body[data-page=my-life] #v15-page .v15-hero p{grid-column:1/-1;font-size:.89rem;
 body[data-page=my-life] #v15-page .v15-hero button{grid-column:2;grid-row:1/3}
 #v15-storage:empty{display:none}
 #v15-page>.lc-saved{
-  position:fixed;z-index:120;inset-inline:0;bottom:calc(92px + env(safe-area-inset-bottom));
-  width:fit-content;max-width:80vw;margin-inline:auto;padding:8px 18px;pointer-events:none;
+  position:fixed;z-index:120;inset:auto 0 calc(92px + env(safe-area-inset-bottom));
+  width:fit-content;max-width:80vw;margin:0 auto;padding:8px 18px;pointer-events:none;
   color:var(--ds-text);background:var(--ds-surface);border:1px solid var(--ds-line);
   border-radius:var(--ds-radius);box-shadow:0 4px 18px #152b3926
 }

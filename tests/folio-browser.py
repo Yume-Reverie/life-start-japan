@@ -375,6 +375,17 @@ def run(page, base):
         visit(route,header+' h1')
         ink = 'rgb(255, 255, 255)' if route in ('my-life-tools','apps') else 'rgb(8, 54, 80)'
         expect(q(header+' h1')).to_have_css('color',ink)
+    visit('my-life-finance','#life-finance')
+    for key,width in [('washi',390),('editorial',1440),('seiran',1440),('aurora',1440),('frost',390),('aero',390)]:
+        page.set_viewport_size({'width':width,'height':860})
+        theme(key)
+        q('#life-finance .lc-content button.primary').click()
+        q('.lc-dialog input[type=number]').fill('520')
+        q('.lc-dialog [type=submit]').click()
+        q('.lc-record').first.scroll_into_view_if_needed()
+        feedback = q('.lc-saved')
+        expect(feedback).to_be_in_viewport(ratio=1)
+        expect(feedback).to_have_css('pointer-events','none')
     assert not errors, errors
     print('Folio navigation, guide, cost comparisons, week, resource, lab, six themes and bay passed')
 
