@@ -1,14 +1,14 @@
 # LifeStart Japan｜日本生活スタートナビ
 
-[![LifeStart Japan，富士山下驶过湖畔的红色电车](assets/github-cover.png)](https://lifestartjapan.com/)
+[![LifeStart Japan 2.0 · 和纸物语，富士山与湖畔春樱](assets/github-cover.png)](https://lifestartjapan.com/)
 
 [打开网站](https://lifestartjapan.com/) · [日本語](https://lifestartjapan.com/?lang=ja) · [English](https://lifestartjapan.com/?lang=en) · [全部语言](https://lifestartjapan.com/about/) · [更新记录](CHANGELOG.md)
 
-LifeStart Japan 是一个面向在日外国居民和留学生的个人项目。你可以在这里查办事手续、找当地服务，也可以记排班、算生活费、学日语。免费使用，无需注册。
+LifeStart Japan 是一个面向在日外国居民和留学生的个人项目。你可以在这里查办事手续、找当地服务，也可以记排班、算生活费。免费使用，无需注册。
 
 日本で暮らす外国人や留学生のための生活ガイドです。引っ越しの手続きや自治体の窓口を調べたり、アルバイトの勤務時間や毎月の支出を記録したりできます。登録は不要です。
 
-LifeStart Japan is a free, independent guide for international residents and students in Japan. Find local services, plan a move, track work hours and practice Japanese without an account.
+LifeStart Japan is a free, independent guide for international residents and students in Japan. Find local services, plan a move, track work hours and budget for monthly expenses without an account.
 
 ## 从一件要办的事开始
 
@@ -19,7 +19,6 @@ LifeStart Japan is a free, independent guide for international residents and stu
 | 第一次来日本，按自己的情况整理准备清单 | [我的路线图](https://lifestartjapan.com/#planner) |
 | 记下在留期限，核对这个月的工时和收支 | [我的生活](https://lifestartjapan.com/#my-life) |
 | 估算房租和生活费，换算日期，查询邮编 | [实用工具](https://lifestartjapan.com/#tools) |
-| 给日语文章标假名，查汉字和姓名读音，读中日古诗文 | [语言学习](https://lifestartjapan.com/#language-learning) |
 | 查小学、初中教材版本，找出版社的阅读入口 | [教材图书馆](https://lifestartjapan.com/#textbook-library) |
 | 找交通、购物、银行和学习类网站或 App | [实用资源](https://lifestartjapan.com/#apps) |
 
