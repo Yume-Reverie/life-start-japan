@@ -417,8 +417,10 @@ const LifeCenter=(()=>{
       content.replaceChildren(toolbar,statement(total),transactions);
       if(!rows.length)content.append(small(T('empty')));
       for(const e of rows.slice(0,visible)){
+        const actions=el('div','lc-record-actions');
+        actions.append(btn(T('edit'),()=>ledgerEntry(e,null,draw)),btn(T('del'),()=>erase(data,e,draw)));
         const line=row(small(e.date.slice(5)),strong(T(e.category)+(e.note?' · '+e.note:'')),
-          strong((e.type==='in'?'+':'−')+yen(e.amount)),btn(T('edit'),()=>ledgerEntry(e,null,draw)),btn(T('del'),()=>erase(data,e,draw)));
+          strong((e.type==='in'?'+':'−')+yen(e.amount)),actions);
         line.classList.add('lc-record');line.dataset.flow=e.type;content.append(line);
       }
       if(rows.length>visible)content.append(btn(T('more'),()=>{visible+=20;draw();}));

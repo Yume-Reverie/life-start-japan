@@ -85,7 +85,9 @@ def exercise(page,width):
     assert '500' in expense.inner_text()
     edit=expense.get_by_role('button',name='编辑',exact=True)
     edit.evaluate("n=>n.scrollIntoView({block:'center',behavior:'instant'})")
-    before=edit.bounding_box()['y']
+    before=edit.bounding_box()
+    edit.hover()
+    assert edit.bounding_box()==before
     edit.click()
     assert q('.lc-dialog[open]').count()==1,(width,errors,ev('document.activeElement.outerHTML.slice(0,160)'))
     amount=q('.lc-dialog input[type=number]')
@@ -93,7 +95,7 @@ def exercise(page,width):
     amount.fill('400')
     submit()
     assert '1,400' in q('.lc-stats').inner_text() and '400' in expense.inner_text()
-    assert abs(edit.bounding_box()['y']-before)<2
+    assert abs(edit.bounding_box()['y']-before['y'])<2
     expense.get_by_role('button',name='删除',exact=True).click()
     assert ev('v15State.center.ledger.length')==1
     assert budget.input_value()=='64000'

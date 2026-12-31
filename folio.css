@@ -451,8 +451,15 @@ body:not([data-page=home]) #main :is(.v15-hero,.v26-head,.inner-hero,.lab-top){b
 #main .v2330-task-list .v15-row{padding:12px 0!important;gap:10px!important;border:0!important;border-bottom:var(--folio-rule)!important;background:none!important}
 #main .v2330-task-list .v15-task{font-size:1.04rem!important}
 #main .v2330-task-list .past-due>.muted{color:var(--ds-accent)!important;font-weight:700!important}
-#main :is(.lc-record,.v2330-task-list .v15-row) button:not(:hover){background:transparent!important;box-shadow:none!important;border:0!important;color:var(--folio-ink)!important}
-#main :is(.lc-record,.v2330-task-list .v15-row) button:last-child:not(:hover){color:var(--ds-muted)!important;font-weight:500!important}
+#main :is(.lc-record,.v2330-task-list .v15-row) button{border:0!important;min-width:44px}
+#main :is(.lc-record,.v2330-task-list .v15-row) button:last-child{font-weight:500!important}
+#main :is(.lc-record,.v2330-task-list .v15-row) button:not(:hover){background:transparent!important;box-shadow:none!important;color:var(--folio-ink)!important}
+#main :is(.lc-record,.v2330-task-list .v15-row) button:last-child:not(:hover){color:var(--ds-muted)!important}
+#main .lc-record-actions{display:flex;justify-content:flex-end;gap:8px;margin-inline-start:auto}
+@container (max-width:36rem){
+  #main .lc-record-actions{flex-basis:100%}
+  #main .lc-record>strong:first-of-type{flex-basis:0}
+}
 #main #life-finance .statement-tools{align-items:end!important;gap:8px!important;margin-bottom:14px!important}
 #main #life-finance .statement-tools label{max-width:14rem!important;flex:1 1 120px!important;min-width:0!important}
 #main #life-finance .statement-tools .primary{margin-inline-start:auto!important}
