@@ -34,7 +34,7 @@ def run(page, base):
     trigger = q('#folio-editions')
     samples = q('#folio-samples')
     trigger.click()
-    expect(samples.locator('button[data-sample]')).to_have_count(8)
+    expect(samples.locator('button[data-sample]')).to_have_count(6)
     expect(samples.locator('[aria-pressed=true]')).to_be_focused()
     page.keyboard.press('End')
     expect(samples.locator('[data-sample=aero]')).to_be_focused()
@@ -149,9 +149,9 @@ def run(page, base):
     q('input[data-amount=tuition]').fill('360000')
     expect(q('.cost-share strong')).to_have_text(['70%', '30%'])
     trigger.click()
-    samples.locator('[data-sample=modern]').click()
+    samples.locator('[data-sample=frost]').click()
     expect(samples).not_to_be_visible()
-    expect(q('html')).to_have_attribute('data-theme','modern')
+    expect(q('html')).to_have_attribute('data-theme','frost')
     expect(rent).to_have_value('70000')
     visit('tools-rent', '#tool-label-deposit')
     rent.fill('80000')
@@ -242,12 +242,22 @@ def run(page, base):
     page.keyboard.press('Escape')
     for width in (360, 1440):
         page.set_viewport_size({'width': width, 'height': 870})
-        for name in ('washi', 'seiran', 'editorial', 'liquid', 'frost', 'modern', 'aurora', 'aero'):
+        for name in ('washi', 'seiran', 'editorial', 'frost', 'aurora', 'aero'):
             trigger.click()
             expect(samples).to_be_visible()
+            opened=trigger.evaluate('n=>getComputedStyle(n).backgroundColor')
+            assert opened!='rgba(0, 0, 0, 0)',(name,opened)
             assert samples.evaluate('n=>n.getBoundingClientRect().right <= innerWidth && n.scrollWidth<=n.clientWidth+1')
             samples.locator(f'[data-sample={name}]').click()
             expect(q('html')).to_have_attribute('data-theme',name)
+            page.mouse.move(2,2)
+            expect(trigger).to_have_css("background-color","rgba(0, 0, 0, 0)")
+            assert '#'+name in q('.brand img').first.evaluate("n=>getComputedStyle(n).content")
+            assert q('.shop-sign').count()==12
+            if name in ('washi','seiran'):
+                for art in ('.home-spread .desk-link','.d2-help','.v2300-home'):
+                    expected='shops.webp' if art.startswith('.home') else 'brush.webp'
+                    assert expected in q(art).first.evaluate("n=>getComputedStyle(n,':before').backgroundImage"),(name,art)
             expect(samples.locator('[aria-pressed=true]')).to_have_attribute('data-sample',name)
             if name not in ('aero','seiran'):
                 street = q('#v27-home>a').first.evaluate("n=>getComputedStyle(n,'::after').backgroundImage")
@@ -256,7 +266,7 @@ def run(page, base):
                 paint = q('main > .hero').evaluate("n=>getComputedStyle(n,innerWidth>760?'::before':'::after').backgroundImage")
                 assert 'assets/folio/seasons' in paint,paint
             expect(q('#v1401-global-search')).to_be_visible()
-            expect(q('.folio-strip')).to_have_count(int(name in ('liquid','frost','modern','aurora')))
+            expect(q('.folio-strip')).to_have_count(int(name in ('frost','aurora')))
             expect(q('#main .d2-featured')).to_have_count(0)
             assert q('.d2-quick-link').evaluate_all('''ns=>ns.length===6 && ns.every(n=>{
                 const [icon,label]=[n.querySelector("svg"),n.lastChild].map(x=>x.getBoundingClientRect());
@@ -291,14 +301,27 @@ def run(page, base):
                 }''') for card in ('v2300-home','d2-help')]
                 assert pair[0] == pair[1], (width, name, tag, pair)
             assert q('.v1700-journey > .v2000-cta:first-child').count() == int(illustrated)
-            if name in ('modern','liquid','frost'):
+            if name=='frost':
                 map_icon = q('.v1701-journey-head .d2-icon svg')
                 expect(map_icon).to_be_visible()
                 expect(map_icon).not_to_have_css('color', 'rgb(255, 255, 255)')
+            links = q('a.folio-more')
+            expect(links).to_have_count(3)
+            expect(links.last).to_have_attribute('href','#apps')
+            assert links.evaluate_all("""ns=>ns.every(n=>n.offsetHeight>=44 && n.querySelector('svg') &&
+                getComputedStyle(n).fontSize===getComputedStyle(ns[0]).fontSize)""")
+            if name in ('washi','editorial'):
+                assert q('#main').evaluate("""root=>{
+                    const headings=['.tool-shelf h2','.v141-hub h2','.d2-quick h2','.support-home h2','.v2300-home h2','.d2-help h2'].map(k=>root.querySelector(k))
+                    return new Set(headings.map(h=>getComputedStyle(h).fontSize)).size===1 &&
+                        (innerWidth>760 || new Set(headings.map(h=>Math.round(h.getBoundingClientRect().x))).size===1)
+                }"""),(name,width)
             summary = q('.front-other>summary')
             expect(summary).to_have_css('color', shortcut_color())
             summary.click()
             expect(q('.front-other')).to_have_attribute('open', '')
+            expect(q('.front-other .v141-small-category')).to_have_count(15)
+            assert q('.front-other').evaluate('n=>n.scrollWidth<=n.clientWidth+1')
             expect(summary.locator('.category-count')).not_to_have_css('color', 'rgba(0, 0, 0, 0)')
             summary.click()
             page.evaluate('window.scrollTo(0,0)')
@@ -353,7 +376,7 @@ def run(page, base):
         ink = 'rgb(255, 255, 255)' if route in ('my-life-tools','apps') else 'rgb(8, 54, 80)'
         expect(q(header+' h1')).to_have_css('color',ink)
     assert not errors, errors
-    print('Folio navigation, guide, cost comparisons, week, resource, lab, eight themes and bay passed')
+    print('Folio navigation, guide, cost comparisons, week, resource, lab, six themes and bay passed')
 
 
 root = pathlib.Path(__file__).resolve().parents[1]

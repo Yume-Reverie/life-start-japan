@@ -39,7 +39,7 @@ def run(p, base):
     expect(q('#ds-theme-select option[value=seiran]')).to_have_text('青岚松影')
     p.goto(base+'?lang=zh-CN#about')
     p.click('.theme-directory summary')
-    expect(q('.theme-choice')).to_have_count(8)
+    expect(q('.theme-choice')).to_have_count(6)
     p.click('.theme-choice[data-sample=aero]')
     expect(q('.theme-choice[aria-pressed=true]')).to_have_count(1)
     p.goto(base+'?lang=zh-CN#home')

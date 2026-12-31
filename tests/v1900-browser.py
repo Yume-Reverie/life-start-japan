@@ -55,14 +55,14 @@ try:
             assert 'Test feedback' in page.locator('#v1900-feedback textarea[readonly]').input_value()
             assert 'github.com/Yume-Reverie/life-start-japan/issues/new?' in page.locator('#v1900-feedback a[target=_blank]').get_attribute('href')
             go('home')
-            for theme in ['editorial','washi','liquid','frost','aurora','modern','seiran']:
+            for theme in ['editorial','washi','frost','aurora','seiran']:
                 page.locator('#ds-theme-select').select_option(theme)
                 assert page.locator('.d2-help-links a[href="#medical-help"]').is_visible()
                 assert page.locator('.d2-help-links a[href="#disaster-guide"]').is_visible()
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(theme,width)
-                if theme in ('modern','seiran'):
+                if theme=='seiran':
                     accent=page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--ds-accent').trim()")
-                    assert accent=={'modern':'#2858ad','seiran':'#276a52'}[theme],(theme,accent)
+                    assert accent=='#276a52',(theme,accent)
             assert not errors,errors
             ctx.close()
         b.close()

@@ -18,39 +18,6 @@
 .v1900-toc button{font-size:.84rem}.v1900-panel[id^=v1900-safety]{scroll-margin-top:130px}
 .v1900-feedback-form{display:grid;gap:10px}.v1900-field{display:grid;gap:4px}.v1900-feedback-form textarea{min-height:80px}.v1900-panel[hidden],.v1900-directory+button[hidden]{display:none!important}
 @media(max-width:760px){.v1900-directory{grid-template-columns:repeat(2,minmax(0,1fr))}.v1900-compare-grid{grid-template-columns:1fr}.v1900-related a,.v1900-source{min-height:44px}.v1900-surname-table th:first-child{width:35px}.v1900-surname-table th,.v1900-surname-table td{padding:7px 4px}.v1900-panel{padding:12px}}
-/* Modern only: independent warm white editorial / civic-tech style.
-   Other five themes retain their styles and layout. */
-:root[data-theme=modern]{--ds-bg:#f8f9fc;--ds-body-bg:#f8f9fc;--ds-surface:#fff;--ds-panel:#fff;--ds-nav:#fff;--ds-soft:#edf1f9;--ds-tint:#e3e9f6;--ds-text:#162034;--ds-muted:#58657a;--ds-accent:#315ba5;--ds-action:#264f99;--ds-on-action:#fff;--ds-line:#e0e5ee;--ds-radius:8px;--ds-large:14px;--ds-shadow:none;--ds-heading:var(--ds-font)}
-:root[data-theme=modern] body[data-page=home] .hero{border-bottom:1px solid var(--ds-line)!important;padding:26px 0 24px!important;gap:16px 50px!important}
-:root[data-theme=modern] body[data-page=home] .hero h1{font-size:clamp(2.1rem,3.55vw,3.5rem)!important;font-weight:690!important;letter-spacing:-.045em;line-height:1.2}
-:root[data-theme=modern] .v1400-brandline{line-height:1.7}
-:root[data-theme=modern] #v1400-home .v1700-core{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px 26px}
-:root[data-theme=modern] #v1400-home .v1700-journey{background:#202f49;border-radius:10px}
-:root[data-theme=modern] #v1400-home .v1700-journey-main{background:linear-gradient(0deg,#12223cf5,#15274088 52%,#192b4220),url('assets/life-spring.webp') 72% center/cover;min-height:145px;padding:20px 24px;justify-content:flex-end}
-:root[data-theme=modern] #v1400-home .v1700-journey-main h2{color:#fff;font-size:clamp(1.35rem,2.3vw,2rem)}
-:root[data-theme=modern] #v1400-home .v1700-journey-main :is(p,.v1700-kicker,.v1700-arrow){color:#f1f5fc}
-:root[data-theme=modern] #v1400-home .v1701-info{border:0;border-bottom:1px solid var(--ds-line);border-radius:0;background:transparent;box-shadow:none;padding:9px 4px 10px;gap:4px}
-:root[data-theme=modern] #v1400-home .v1701-info-head>.d2-icon{background:transparent;color:var(--ds-accent);padding:2px}
-:root[data-theme=modern] #v1400-home .v1701-info-link{border-bottom-color:var(--ds-line);font-weight:500}
-:root[data-theme=modern] #ds-quick-slot{border:0;border-block:1px solid var(--ds-line);border-radius:0;background:none;box-shadow:none;padding-inline:0}
-:root[data-theme=modern] #ds-quick-slot .ds-quick-tile{background:transparent;border:0;border-radius:0;box-shadow:none}
-:root[data-theme=modern] #home-links .d2-help{border-color:var(--ds-line);background:var(--ds-soft)}
-:root[data-theme=modern] #v15-page .v1700-hub .v1700-card{border:1px solid var(--ds-line);background:#fff;box-shadow:none}
-:root[data-theme=modern] #v15-page .v1700-hub .v1700-highlight{background:var(--ds-soft)}
-@media(max-width:760px){
- :root[data-theme=modern] body[data-page=home] .hero{padding:16px 0!important;gap:8px!important;grid-template-columns:minmax(0,1fr)!important}
- :root[data-theme=modern] body[data-page=home] .hero h1{font-size:clamp(1.85rem,7vw,2.6rem)!important;grid-column:1;grid-row:auto}
- :root[data-theme=modern] body[data-page=home] .hero :is(#hero-description,.v1400-brandline,.privacy){grid-column:1;grid-row:auto}
- :root[data-theme=modern] #v1400-home .v1700-core{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- :root[data-theme=modern] #v1400-home .v1700-journey-main{min-height:145px;padding:15px}
- :root[data-theme=modern] #v1400-home .v1701-info{padding:7px 4px}
-}
-@media(prefers-contrast:more),(forced-colors:active){:root[data-theme=modern] #v1400-home .v1700-journey-main{background:var(--ds-surface);color:var(--ds-text)}:root[data-theme=modern] #v1400-home .v1700-journey-main :is(h2,p,.v1700-kicker,.v1700-arrow){color:var(--ds-text)}}
-
-:root[data-theme=modern] #v1400-home .v1700-journey-main{min-height:0}
-:root[data-theme=modern] #v1400-home .v1700-journey{min-height:0}
-:root[data-theme=modern] #v1400-home .v1701-info-head h2{font-weight:650;letter-spacing:-.015em}
-:root[data-theme=modern] #v1400-home .v1701-info-link:hover{background:var(--ds-soft)}
 
 /* Surname directory: allow long historical names and localised source labels. */
 .surname-tabs,.surname-sources{display:flex;gap:7px;flex-wrap:wrap}

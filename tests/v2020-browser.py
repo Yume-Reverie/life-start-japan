@@ -16,7 +16,7 @@ try:
             page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
             page.goto(base+'?lang=ja#home');sel=page.locator('#ds-theme-select');sel.wait_for()
             assert sel.input_value()=='washi'
-            for theme in ('washi','editorial','liquid','frost','aurora','modern','seiran'):
+            for theme in ('washi','editorial','frost','aurora','seiran'):
                 sel.select_option(theme)
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(theme,width)
                 if width<761:
@@ -34,17 +34,9 @@ try:
                     if theme=='washi':
                         shots=root/'ui-review';shots.mkdir(exist_ok=True)
                         page.locator('header').screenshot(path=str(shots/f'{width}-washi-header.png'),animations='disabled')
-                if theme=='modern':
-                    a=page.locator('#hero-title').bounding_box();d=page.locator('#hero-description').bounding_box()
-                    assert abs(a['x']-d['x'])<3,(a,d)
                 assert not page.locator('#hero-search-slot').is_visible(),(theme,width)
-                if theme=='modern':
-                    ab=page.locator('.hero').evaluate("""n=>{const s=getComputedStyle(n,':before');return {url:s.backgroundImage,width:parseFloat(s.width),height:parseFloat(s.height)}}""")
-                    assert 'tram.svg' in ab['url'] and ab['width']>100 and ab['height']>=100,(width,ab)
-                    assert page.evaluate("async()=>{const i=new Image();i.src='assets/folio/tram.svg';await i.decode();return i.naturalWidth>0}")
-                    print(f'Modern artwork {width}px: {ab}',flush=True)
-                    shots=root/'ui-review';shots.mkdir(exist_ok=True)
-                    page.screenshot(path=str(shots/f'{width}-modern-v2020-art.png'),animations='disabled')
+                if theme=='seiran':
+                    assert 'pine-lake.webp' in page.evaluate("getComputedStyle(document.body,':before').backgroundImage")
             if width<761:
                 for lang in ('zh-CN','zh-Hant','ja','en','ko','vi','my'):
                     page.goto(base+'?lang='+lang+'#home')

@@ -96,8 +96,8 @@ def run(p, base):
         expect(q('#search-page')).to_contain_text(name)
     print('Search passed',flush=True)
     themes=q('#ds-theme-select option').evaluate_all("items=>items.map(x=>x.value)")
-    assert len(themes)>=8
-    for i,theme in enumerate(themes):
+    assert len(themes)==6
+    for i,theme in enumerate(themes+themes[:2]):
         lang=['zh-CN','ja','en','zh-Hant','ko','vi','my','zh-CN'][i%8]
         width=[1440,390,768,320,430,375,360,390][i%8]
         p.set_viewport_size(dict(width=width,height=860))
@@ -123,7 +123,7 @@ def run(p, base):
     q('.s-bar input').fill('求根公式')
     expect(q('.s-frac')).to_contain_text('2a')
     assert not errors, errors
-    print('All eight themes and seven interface languages passed')
+    print('All six themes and seven interface languages passed')
 
 
 root = pathlib.Path(__file__).resolve().parents[1]

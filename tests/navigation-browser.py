@@ -34,22 +34,25 @@ def check(p, base):
               a.getBoundingClientRect().right>innerWidth+1).map(a=>a.hash)]
         }""")
 
-    themes = ['washi','frost','liquid','modern','aurora','editorial','seiran']
+    themes = ['washi','frost','washi','aero','aurora','editorial','seiran']
     for i, lang in enumerate(['ja','zh-CN','en','my','ko','vi','zh-Hant']):
         width = [390,1440,320,360,768,1024,430][i]
         p.set_viewport_size({'width':width, 'height':900})
         p.goto(base+'?lang='+lang+'#home')
+        q('#folio-trigger').click()
         if lang=='ja':
             q('#reading-mode').select_option('hira')
         q('#ds-theme-select').select_option(themes[i])
         colors = set()
         for option in ['auto','indigo','jade','rose','amber','violet','slate']:
             q('#ds-palette-select').select_option(option)
-            colors.add(q('.v1700-core>.v1700-journey').evaluate('n=>getComputedStyle(n).backgroundColor'))
+            colors.add(q('.d2-quick-grid .d2-icon svg').first.evaluate('n=>getComputedStyle(n).color'))
         assert len(colors)==7, (lang, colors)
         p.reload()
+        q('#folio-trigger').click()
         expect(q('#ds-palette-select')).to_have_value('slate')
         q('#ds-palette-select').select_option('auto')
+        p.keyboard.press('Escape')
         q('.verse-next').focus()
         p.keyboard.press('Enter')
         assert q('.verse-line').inner_text()

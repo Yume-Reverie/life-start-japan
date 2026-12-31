@@ -45,8 +45,9 @@ def run(p, base):
             expect(q("html")).to_have_attribute("data-scene", season + "-" + light)
             expect(q("html")).to_have_attribute("data-washi-season", season)
             image = p.evaluate("getComputedStyle(document.body, '::before').backgroundImage")
-            suffix = "" if season == "autumn" else "-" + season
-            assert f"scenery-washi{suffix}.webp" in image, image
+            assert "paper-lakes.webp" in image, image
+            pos = p.evaluate("getComputedStyle(document.body, '::before').backgroundPosition.split(',').at(-1).trim()")
+            assert pos == {"spring":"0.5% 0.5%", "summer":"99.5% 0.5%", "autumn":"0.5% 99.5%", "winter":"99.5% 99.5%"}[season],pos
             expect(button).to_be_focused()
     button.click()
     q("#view-season").select_option("summer")
@@ -55,7 +56,7 @@ def run(p, base):
     expect(q("html")).to_have_attribute("data-scene", "winter-day")
     expect(q("html")).to_have_attribute("data-paper","theme")
     for lang, theme in zip(["en","my","ja","ko","vi","zh-Hant","zh-CN"],
-                           ["frost","liquid","modern","aurora","editorial","seiran","washi"]):
+                           ["frost","editorial","washi","aurora","editorial","seiran","washi"]):
         p.goto(base+"?lang="+lang+"#home")
         q("#ds-theme-select").select_option(theme)
         assert button.is_visible() == (theme=="washi")

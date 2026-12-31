@@ -237,11 +237,11 @@ const Folio=(()=>{
   wideTools?.addEventListener('change',fitTools);
   function mount(){
     const html=document.documentElement;
-    const family=html.dataset.family=html.dataset.theme==='aero'?'c':['modern','liquid','frost','aurora'].includes(html.dataset.theme)?'b':'a';
+    const family=html.dataset.family=html.dataset.theme==='aero'?'c':['frost','aurora'].includes(html.dataset.theme)?'b':'a';
     toolbar();
     // A single, non-interactive foreground. The scenery and motion are CSS driven.
     const air=$('folio-air');
-    if(['washi','seiran','liquid','aurora'].includes(html.dataset.theme)){
+    if(['washi','seiran','aurora'].includes(html.dataset.theme)){
       if(!air){
         const layer=el('div');
         layer.id='folio-air';

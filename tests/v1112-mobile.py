@@ -15,7 +15,7 @@ try:
             ctx=b.new_context(viewport={'width':width,'height':844},service_workers='block');page=ctx.new_page();errors=[]
             page.on('pageerror',lambda e:errors.append(str(e)))
             page.goto(base+'?lang=zh-CN#home')
-            for theme in ['editorial','washi','liquid','frost','aurora']:
+            for theme in ['editorial','washi','frost','aurora','seiran']:
                 page.evaluate('(t)=>localStorage.setItem("lifestart-theme-v1",t)',theme)
                 page.reload();page.wait_for_selector('#mobile-dock a[href="#my-life"]')
                 assert page.locator('html').get_attribute('data-theme')==theme

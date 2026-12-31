@@ -276,7 +276,7 @@ const LifeCenter=(()=>{
     calendarLink.prepend(Folio.mark('events'));
     agenda.replaceChildren(title,...items.slice(0,5).map(e=>eventRow(e)));
     agenda.classList.toggle('free-day',!items.length);
-    if(!items.length)agenda.append(el('p','lc-empty',L('还没有日程。添加一件要做的事，或从日历选择日期。','最初の予定を追加するか、カレンダーで日付を選んでください。','Add your first task or select a day on the calendar.')));
+    if(!items.length)agenda.append(el('p','lc-empty',L('暂无日程。','予定はありません。','No events yet.')));
     const add=btn(T('newTask'),()=>{selected=today();editTask();},'primary');
     add.prepend(Folio.mark('add'));
     const actions=row(add,calendarLink,link('my-life-tasks',T('task')));
@@ -384,7 +384,7 @@ const LifeCenter=(()=>{
   }
   function finance(box){
     const ledger=section(L('月度账本','月の家計簿','Monthly ledger'),
-      L('只统计实际录入的收支。下方预算和固定费用仅作计划。','記録した収支のみ集計。予算と固定費は計画です。','Only recorded amounts are counted. Budgets and bills below are plans.'));
+      L('预算与固定费用不计入实际收支。','記録した収支のみ集計。予算と固定費は計画です。','Only recorded amounts are counted. Budgets and bills below are plans.'));
     const content=el('div','lc-content');
     const draw=()=>{
       const data=S().ledger,month=ym(),total=D.totals(data,month);
@@ -464,7 +464,7 @@ const LifeCenter=(()=>{
   }
   function prepare(box){
     const c=S(),s=section(L('更新准备清单','更新準備リスト','Renewal checklist'),
-      L('自己设定准备日期，按实际要求整理材料。此日期不是法定期限。','準備日と必要書類を自分で設定。法定期限ではありません。','Choose a personal start date and list your documents. This is not a legal deadline.'));
+      L('准备日由你设定，不能替代法定期限。','準備日と必要書類を自分で設定。法定期限ではありません。','Choose a personal start date and list your documents. This is not a legal deadline.'));
     const start=field(T('prepare'),'date',c.prepare);
     s.append(row(start.label,btn(T('save'),()=>{if(start.input.reportValidity()){c.prepare=start.input.value;save();}},'primary')));
     const n=field(L('材料或步骤','書類・手順','Document or step'),'text','',{maxLength:80,required:true});
@@ -512,7 +512,7 @@ const LifeCenter=(()=>{
       const name=g.book?btn(g.name,()=>showEntry({key:'textbook:'+g.book})):strong(g.name);
       s.append(row(name,small(g.date),strong(n+' / '+g.target),add,btn(T('edit'),()=>goalDialog(g)),btn(T('del'),()=>erase(c.goals,g))),p);
     }
-    const review=section(T('review'),L('按生字本复习。选择“记住了”可逐步延长复习间隔。','単語帳から復習。「覚えた」で間隔が延びます。','Review notebook entries. Remembered characters return at longer intervals.'));
+    const review=section(T('review'),L('标记「记住了」会延长复习间隔。','単語帳から復習。「覚えた」で間隔が延びます。','Review notebook entries. Remembered characters return at longer intervals.'));
     const all=hanNotebook(),due=all.filter(x=>!c.words[x]||c.words[x].due<=today());
     review.append(row(strong(all.length?T('review')+' · '+due.length+' / '+all.length:T('empty')),link('tools-han',L('汉字工具','漢字ツール','Character tools'))));
     for(const ch of due.slice(0,10)){

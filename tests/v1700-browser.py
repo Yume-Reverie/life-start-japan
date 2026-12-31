@@ -22,7 +22,7 @@ try:
                 page.goto(base+'?lang='+lang+'#'+route)
                 page.locator('#v1401-global-search').wait_for()
             go('home')
-            for theme in ['editorial','washi','liquid','frost','aurora','modern','seiran']:
+            for theme in ['editorial','washi','frost','aurora','seiran']:
                 page.locator('#ds-theme-select').select_option(theme)
                 page.locator('html[data-theme="'+theme+'"]').wait_for(state='attached')
                 page.screenshot(path=str(shots/f'{width}-{theme}-home.png'),animations='disabled')
@@ -45,7 +45,7 @@ try:
             go('life-journey')
             hub=page.locator('.v1701-journey-hub')
             expected=['life-check','life-start','planner','life-events','guide','knowledge','local-life','life-rights']
-            for theme in ['editorial','washi','liquid','frost','aurora','modern','seiran']:
+            for theme in ['editorial','washi','frost','aurora','seiran']:
                 page.locator('#ds-theme-select').select_option(theme)
                 assert hub.locator(':scope > a').count()==8
                 assert hub.locator('.v1700-highlight').count()==1
@@ -170,4 +170,4 @@ try:
             ctx.close()
         b.close()
 finally:server.shutdown()
-print('Unified navigation, seven themes, seven languages, search, legacy URLs and data passed; screenshots captured.')
+print('Unified navigation, five themes, seven languages, search, legacy URLs and data passed; screenshots captured.')

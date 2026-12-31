@@ -22,7 +22,7 @@ try:
             trigger=page.locator('#v1401-global-search')
             dialog=page.locator('#v1401-search-dialog')
             core.wait_for()
-            for theme in ['editorial','washi','liquid','frost','aurora','modern','seiran']:
+            for theme in ['editorial','washi','frost','aurora','seiran']:
                 page.locator('#ds-theme-select').select_option(theme)
                 assert core.is_visible() and trigger.is_visible() and not page.locator('#site-search').is_visible()
                 assert page.locator('#hero-search-slot #site-search').count()==0
@@ -93,4 +93,4 @@ try:
             ctx.close()
         b.close()
 finally:server.shutdown()
-print('v1.14.1 compact home, global search, keyboard, quick links, actual results, seven themes and seven locales passed.')
+print('v1.14.1 compact home, global search, keyboard, quick links, actual results, five themes and seven locales passed.')

@@ -29,7 +29,7 @@ def exercise(page,url):
     assert balance.inner_text()=='¥180,000'
     go('site-health');assert not page.locator('.v17-health a[href*="/actions"]').count();assert page.locator('.v17-health .tool-note').is_hidden();page.wait_for_selector('.v172-quality')
     go('home');page.locator('.v172-access summary').click();page.locator('.v172-access input').first.check();assert page.evaluate('document.documentElement.classList.contains("v172-large")');page.reload(wait_until='load');assert page.evaluate('document.documentElement.classList.contains("v172-large")');page.locator('.v172-access summary').click();page.locator('.v172-access input').first.uncheck()
-    for theme in ['editorial','washi','liquid','frost','aurora']:
+    for theme in ['editorial','washi','frost','aurora','seiran']:
         page.locator('#ds-theme-select').select_option(theme);assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
     assert not errors,errors
 if __name__=='__main__':

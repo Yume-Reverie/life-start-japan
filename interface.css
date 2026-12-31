@@ -283,8 +283,7 @@ body #main .v111-nav-label{margin-inline-end:8px;color:var(--ds-muted);font-size
   --ds-action:#ad4029;--ds-large:16px;--ds-radius:10px;--ds-shadow:var(--folio-lift)
 }
 :root[data-theme=editorial]{--folio-ink:#383736}
-:root[data-theme=modern]{--folio-ink:#303843}
-:root[data-theme=liquid]{--folio-ink:#30416e}
+
 :root[data-theme=frost]{--folio-ink:#51466e}
 :root[data-theme=seiran]{--folio-ink:#204f43}
 :root[data-theme=aurora]{--folio-ink:#192e46}
@@ -499,7 +498,6 @@ body header .brand small{letter-spacing:.065em}
   #main .verse-next:hover svg{transform:rotate(45deg)}
 }
 
-
 /* A tablet has enough room for two rows, including the reading preference. */
 @media(min-width:761px) and (max-width:999px){
   :root[data-theme] body header .portal-utilities:empty{display:none!important}
@@ -674,8 +672,7 @@ body header .brand small{letter-spacing:.065em}
 @layer scenery {
  @media screen and (forced-colors:none){
   :root[data-theme=seiran]{--bar:#eff7eff2;--bar-active:#d6eadc;--bar-round:12px}
-  :root[data-theme=modern]{--bar:#fffffffa;--bar-active:#edf0f4;--bar-round:12px}
-  :root[data-theme=liquid]{--bar:linear-gradient(135deg,#f5faffdb,#e8eeffcc 48%,#f3ecffde);--bar-active:#ffffffdd;--bar-blur:14px}
+
   :root[data-theme=frost]{--bar:linear-gradient(105deg,#fff0f6db,#f2f2ffda);--bar-active:#fffaffda;--bar-blur:18px}
   :root[data-theme=aurora]{--bar:linear-gradient(115deg,#101c34f5,#123241ec);--bar-active:#21505a;--bar-blur:10px}
   :root[data-theme]:not([data-theme=aero]) body :is(header:has(.header-inner),#mobile-dock){

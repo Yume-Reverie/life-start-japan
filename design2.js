@@ -1,7 +1,7 @@
 'use strict';
 // Design-only layer. Reuses existing routing, task data, locale and storage.
 const D2_TEXT={
- zh:['在日本，开启新的生活。','生活手续、留学与日常实用信息。','探索生活','按自己的情况规划来日与生活','41项手续与生活指南','常用功能','推荐指南','查看全部','遇到困难？','医疗、生活咨询与防灾指南','医疗与咨询','防灾指南','日本生活指南','行政手续','住房与生活','留学与升学','工作与打工','情景日语','生活工具','生活辞典','实用资源','快捷导航'],
+ zh:['在日本，开启新的生活。','生活手续、留学与日常实用信息。','探索生活','按自己的情况规划来日与生活','41项手续与生活指南','常用功能','推荐指南','查看全部','遇到困难？','就医、求助与避难信息','医疗与咨询','防灾指南','日本生活指南','行政手续','住房与生活','留学与升学','工作与打工','情景日语','生活工具','生活辞典','实用资源','快捷导航'],
  'zh-Hant':['在日本，開啟新的生活。','生活手續、留學與日常實用資訊。','探索生活','依自己的情況規劃赴日與生活','41項手續與生活指南','常用功能','推薦指南','查看全部','遇到困難？','醫療、生活諮詢與防災指南','醫療與諮詢','防災指南','日本生活指南','行政手續','住房與生活','留學與升學','工作與打工','情境日語','生活工具','生活辭典','實用資源','快捷導覽'],
  ja:['日本で、新しい暮らしを。','生活の手続き、留学、日常の情報をひとつに。','暮らしを知る','自分の状況に合った準備を進める','41件の手続き・生活ガイド','よく使う機能','おすすめガイド','すべて見る','困ったときは','医療・生活相談・防災の案内','医療・相談','防災ガイド','日本の生活ガイド','行政手続き','住まい・生活','留学・進学','仕事・アルバイト','場面別日本語','便利ツール','生活用語','アプリ・サイト','クイックナビ'],
  en:['A new life in Japan starts here.','Practical guidance for daily life, procedures and study.','Explore life in Japan','Plan your next steps at your own pace','41 guides to procedures and daily life','Quick access','Recommended guides','View all','Need help?','Health, everyday support and disaster information','Health & advice','Disaster guide','Life in Japan guide','Procedures','Housing & living','Study & education','Work & jobs','Practical Japanese','Life tools','Dictionary','Resources','Quick navigation'],

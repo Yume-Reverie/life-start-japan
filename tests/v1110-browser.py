@@ -19,7 +19,7 @@ try:
                 for route in ['discover/index.html','discover/zh-CN/regions/tokyo.html','discover/en/guides/arrival.html','discover/my/regions/saitama.html','discover/ja/data/annual.html','discover/zh-CN/data/surnames-china.html','discover/ja/data/surnames-japan.html','discover/zh-CN/data/surnames.html']:
                     resp=page.goto(base+prefix+route,wait_until='load');assert resp.status==200;assert page.locator('h1').is_visible();assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(route,width);assert page.locator('a.seo-action').is_visible()
                 page.goto(base+prefix+'discover/en/guides/arrival.html');page.locator('a.seo-action').click();page.locator('body[data-page="knowledge"]').wait_for(state='attached');page.locator('#v15-page h1').wait_for(state='visible');assert page.locator('#v15-page h1').is_visible()
-            for theme in ['editorial','washi','liquid','frost','aurora','seiran','modern','aero']:
+            for theme in ['editorial','washi','frost','aurora','seiran','aero']:
                 page.evaluate('(t)=>localStorage.setItem("lifestart-theme-v1",t)',theme);page.goto(base+'discover/zh-CN/regions/tokyo.html');assert page.locator('html').get_attribute('data-theme')==theme;assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),theme
             for l in ['ja','zh-CN','zh-Hant','en','ko','vi','my']:
                 for route in ['about','schools','privacy-policy','disclaimer']:
@@ -29,4 +29,4 @@ try:
             assert not errors,errors;ctx.close()
         b.close()
 finally:server.shutdown()
-print('SEO reading pages, two URL bases, eight themes and seven-language project paragraphs passed.')
+print('SEO reading pages, two URL bases, six themes and seven-language project paragraphs passed.')

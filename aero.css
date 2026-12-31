@@ -53,10 +53,10 @@
   }
   [data-sample=washi]{--sample:#fff7e5 36%,#b9462e 37% 46%,#15534d 47%}
   [data-sample=editorial]{--sample:#f0e9dc 45%,#2d2926 46% 49%,#fffdf7 50% 74%,#b5372b 75%}
-  [data-sample=liquid]{--sample:#94aae8,#edf8ff 48%,#b39ae8}
+
   [data-sample=frost]{--sample:#f4cddd,#f1eefa 60%,#afa3c8}
   [data-sample=aurora]{--sample:#0b1832,#383f7c 42%,#39ac9e 55%,#172541 75%}
-  [data-sample=modern]{--sample:#fff 47%,#e5eaf1 48% 80%,#2e68ac 81%}
+
   [data-sample=seiran]{--sample:#fffefa 30%,#d6e6d7 31% 58%,#235b46 59%}
   [data-sample=aero]{--sample:#036bd8,#4de5ff 48%,white 53%,#16bbc9 65%,#83cf29}
   .theme-directory .theme-choice{width:100%!important;min-width:0;min-height:0!important;height:auto!important}
@@ -452,7 +452,6 @@
    [data-theme=aero] #v27-home .v27-jumps button svg:has(.aero-glyph){
      width:22px!important;height:22px!important;flex:none!important
    }
-
 
  }
  @media screen and (max-width:850px){

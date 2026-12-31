@@ -23,19 +23,19 @@ try:
                 page.locator(f'body[data-page="{route}"]').wait_for(state='attached')
             go()
             sel=page.locator('#ds-theme-select')
-            assert sel.locator('option').count()==8
+            assert sel.locator('option').count()==6
             pal=page.locator('#ds-palette-select')
             assert pal.locator('option').count()==7
             page.click('#folio-trigger');pal.select_option('jade');page.keyboard.press('Escape')
             assert page.locator('html').get_attribute('data-palette')=='jade'
-            for t in ['editorial','aurora','modern','aero','seiran']:
+            for t in ['editorial','aurora','frost','aero','seiran']:
                 sel.select_option(t)
                 assert page.locator('html').get_attribute('data-palette')=='jade'
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(t,width)
             page.reload();page.click('#folio-trigger');pal.wait_for()
             assert pal.input_value()=='jade'
             pal.select_option('auto');page.keyboard.press('Escape')
-            for theme in ['editorial','washi','liquid','frost','aurora','modern','seiran']:
+            for theme in ['editorial','washi','frost','aurora','seiran']:
                 sel.select_option(theme)
                 assert page.locator('html').get_attribute('data-theme')==theme
                 paper=theme in ('washi','seiran','editorial')
@@ -68,7 +68,7 @@ try:
                 assert not page.locator('#site-search').is_visible()
                 assert page.locator('#v1401-global-search').is_visible()
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(theme,width)
-                if theme in ('modern','seiran'):
+                if theme=='seiran':
                     assert page.locator('.v1701-info-link').count()==8
                     if width==390:assert all(a.bounding_box()['height']>=44 for a in page.locator('.v1701-info-link').all())
                     page.screenshot(path=str(shots/f'{width}-{theme}-v2000-home.png'),animations='disabled')
@@ -87,7 +87,7 @@ try:
             go('my-life')
             assert page.locator('#v15-page a[href="#policy-updates"]').is_visible()
             go()
-            for theme in ('modern','seiran'):
+            for theme in ('frost','seiran'):
                 sel.select_option(theme)
                 for lang in ('zh-CN','zh-Hant','ja','en','ko','vi','my'):
                     go('home',lang)
@@ -101,4 +101,4 @@ try:
             ctx.close()
         b.close()
 finally:server.shutdown()
-print('Eight theme choices, relocated shortcuts, global search, saved preference and mobile checks passed.')
+print('Six theme choices, relocated shortcuts, global search, saved preference and mobile checks passed.')

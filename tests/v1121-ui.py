@@ -52,7 +52,7 @@ try:
             assert page.locator('#reading-mode').input_value()=='hira'
         page.click('#folio-trigger');page.locator('#reading-mode').select_option('off');page.keyboard.press('Escape')
         page.set_viewport_size({'width':390,'height':844});mobile()
-        for theme in ['editorial','washi','liquid','frost','aurora']:
+        for theme in ['editorial','washi','frost','aurora','seiran']:
             page.evaluate('(t)=>localStorage.setItem("lifestart-theme-v1",t)',theme)
             page.goto(base+'?lang=zh-CN#home')
             page.reload()

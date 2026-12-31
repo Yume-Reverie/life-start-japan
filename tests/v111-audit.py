@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parent.parent
-THEMES=['editorial','washi','liquid','frost','aurora']
+THEMES=['editorial','washi','frost','aurora','seiran']
 REPRESENTATIVE=['home','planner','guide','tools','tools-han','apps-bank','my-life','smart-life','life-rights','life-events','local-life','tax-tools','knowledge','support-1','career-job','site-health','schools']
 def audit_routes(page):
     raw=(ROOT/'index.html').read_text(encoding='utf-8')

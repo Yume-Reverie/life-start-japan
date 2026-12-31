@@ -2,7 +2,7 @@
 
 ![LifeStart Japan — 日本生活スタートナビ](assets/github-cover.png)
 
-**v2.0.0 · Seasonal illustrations, a weekly agenda and eight redesigned themes**
+**v2.0.0 · Seasonal illustrations, a weekly agenda and six redesigned themes**
 
 [项目介绍](https://lifestartjapan.com/about/zh-CN.html) · [プロジェクトについて](https://lifestartjapan.com/about/ja.html) · [About LifeStart Japan](https://lifestartjapan.com/about/en.html) · [7 languages](https://lifestartjapan.com/about/)
 

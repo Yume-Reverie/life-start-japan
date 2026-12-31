@@ -11,7 +11,7 @@ def exercise(page,url):
     go('home');assert page.locator('#site-search-form:visible').count()==0;assert page.locator('#site-search-form').count()==1;assert page.locator('.v172-search-form').count()==0;assert page.locator('#v1401-global-search').is_visible()
     assert page.locator('.v18-more-problems,.v172-examples').count()==0
     assert page.locator('.v1700-core').is_visible() and page.locator('#ds-quick-slot h2:visible').count()==2
-    for theme in ['editorial','washi','liquid','frost','aurora']:
+    for theme in ['editorial','washi','frost','aurora','seiran']:
         page.locator('#ds-theme-select').select_option(theme);assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2');assert page.locator('#site-search-form:visible').count()==0
     page.locator('#ds-theme-select').select_option('editorial');page.locator('#v1401-global-search').click();page.locator('#v1401-dialog-query').fill('房东不退押金怎么办');page.locator('#v1401-dialog-query').press('Enter');page.wait_for_selector('.v172-problem-card');assert '房东不退押金' in page.locator('.v172-problem-card').first.inner_text()
     go('home');page.locator('#v1401-global-search').click();page.locator('#v1401-dialog-query').fill('全半角转换');page.locator('#v1401-dialog-query').press('Enter');page.wait_for_selector('.result-card');assert '全半角转换' in page.locator('#search-page').inner_text()
@@ -33,7 +33,7 @@ def exercise(page,url):
         philosophy=page.locator('#project-page .project-section').nth(1)
         assert needle in philosophy.inner_text(),code
         philosophy.locator('.theme-directory summary').click()
-        assert philosophy.locator('.theme-choice:visible').count()==8,code
+        assert philosophy.locator('.theme-choice:visible').count()==6,code
         assert philosophy.locator('.theme-choice[aria-pressed=true]').count()==1,code
     for code in ['zh-CN','zh-Hant','ja','en','ko','vi','my']:
         page.goto(url+'?lang='+code+'#schools',wait_until='load');project_page=page.locator('#project-page');assert project_page.locator('.project-section').count()==4,code;assert 'PWA' in project_page.inner_text(),code;assert project_page.locator('a[href="#life-events"]').count()==1;assert project_page.locator('a[href="#feedback"]').count()==1;assert project_page.locator('.project-section').nth(1).inner_text();assert '与学校指导配合' not in project_page.inner_text()

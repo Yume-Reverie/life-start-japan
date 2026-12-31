@@ -1110,6 +1110,7 @@ function v2100Poetry(root){
 const v2100Render=v15Render;v15Render=function(){v2100Render();if(page==='classical-poetry'){const root=$('v15-page');const nav=root.querySelector('.v1700-subnav');root.replaceChildren();if(nav)root.append(nav);v2100Poetry(root);}};
 const v2100Index=portalIndex;portalIndex=function(){return [...v2100Index().map(r=>r.id==='classical-poetry'?{...r,hay:r.hay+' 古诗词 古诗文 古文 文言文 唐诗 宋词 漢詩 漢文 訓読 poetry prose literature kundoku'}:r),...v25PoetryRows()];};
 const v2100Show=showEntry;showEntry=function(r){if(r.key.startsWith('poem:')){v2100Selected=r.key.slice(5);v2100Filter='all';v2100Query='';v2100Status='all';v2100Era='all';v2100Author='all';v2100Kind='all';v2100Recite=false;navigate('classical-poetry');return;}return v2100Show(r);};
+let v2100ShelfObserver;
 function v2100Home(){
  const links=$('home-links'),categories=links.querySelector('.d2-quick-grid');if(categories){for(const a of [...categories.children].slice(4))a.remove();for(const [route,icon,label] of [['language-learning','words',v1700L('language')],['knowledge','apps',v172L(['生活知识','生活ガイド','Life guides','생활 정보','Kiến thức đời sống','နေထိုင်မှု လမ်းညွှန်'])]]){const a=v15A(route,'');a.className='d2-quick-link '+icon;a.append(d2Icon(route==='knowledge'?'knowledge':icon),el('span','',label));categories.append(a);}}
  links.querySelector('.v141-tools-bar')?.remove();
@@ -1122,15 +1123,32 @@ function v2100Home(){
  for(const [i,[,a]] of entries.entries()){
    const label=a.textContent,sign=el('span','shop-sign');
    sign.setAttribute('aria-hidden','true');
-   sign.style.backgroundImage='url("assets/folio/stationery.svg#'+signs[i]+'")';
+   sign.style.setProperty('--sign','var(--pic-sign-'+signs[i]+')');
+   sign.style.setProperty('--stamp-x',(i%4)*100/3+'%');
+   sign.style.setProperty('--stamp-y',[4,35,66.5][Math.floor(i/4)]+'%');
    a.className='ds-quick-tile';a.replaceChildren(sign,el('span','',label));
    (i<6?grid:words).append(a);
  }
  for(const head of [title,language]){
    const a=head.querySelector('a');
+   a.classList.add('folio-more');
    a.replaceChildren(el('span','',a.textContent.replace(/\s*→$/u,'')),Folio.mark('arrow'));
  }
  const daily=el('section','tool-shelf'),study=el('section','tool-shelf');
  daily.append(title,grid);study.append(language,words);root.replaceChildren(daily,study);
+ // Both shelves follow the tallest translated label, including after a font swap.
+ v2100ShelfObserver?.disconnect();
+ const tiles=[...root.querySelectorAll('.ds-quick-tile')];
+ const fit=()=>{
+   if(!root.isConnected){observer.disconnect();return;}
+   const height=Math.max(...tiles.map(tile=>{
+     const style=getComputedStyle(tile);
+     return Math.max(tile.firstChild.offsetHeight,tile.lastChild.offsetHeight)+parseFloat(style.paddingTop)+parseFloat(style.paddingBottom);
+   }));
+   root.style.setProperty('--shelf-height',Math.ceil(height)+'px');
+ };
+ const observer=v2100ShelfObserver=new ResizeObserver(fit);
+ for(const tile of tiles)for(const child of tile.children)observer.observe(child);
+ fit();
 }
 const v2100Chrome=renderReleaseChrome;renderReleaseChrome=function(){v2100Chrome();if(page==='home')v2100Home();if(activeLocale()==='zh-Hant')translateTraditionalDOM($('main'));};

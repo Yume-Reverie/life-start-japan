@@ -38,7 +38,7 @@ def exercise(page,url):
     page.goto(url+'?lang=ja#home',wait_until='load')
     page.wait_for_selector('.v1700-journey')
     assert page.locator('#reading-mode').input_value()=='off'
-    for theme in ['editorial','washi','liquid','frost','aurora']:
+    for theme in ['editorial','washi','frost','aurora','seiran']:
         page.locator('#ds-theme-select').select_option(theme)
         assert page.evaluate('document.documentElement.dataset.theme')==theme
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
@@ -56,7 +56,7 @@ def exercise(page,url):
     page.goto(url+'?lang=zh-CN#apps-academic',wait_until='load');page.wait_for_selector('#ls163-resource-results');assert page.locator('.ls13-res-grid .ls13-card').count()==28
     page.goto(url+'?lang=zh-CN#apps-online-tools',wait_until='load');page.wait_for_selector('#ls163-resource-results');assert page.locator('.ls13-res-grid .ls13-card').count()==18
     page.goto(url+'?lang=ja#life-events',wait_until='load');page.wait_for_selector('.v17-event');assert page.locator('.v17-event').count()==9
-    for theme in ['editorial','washi','liquid','frost','aurora']:
+    for theme in ['editorial','washi','frost','aurora','seiran']:
         page.locator('#ds-theme-select').select_option(theme)
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
         color=page.locator('.v17-event').first.evaluate('(e)=>getComputedStyle(e).backgroundColor');assert color!='rgba(0, 0, 0, 0)'

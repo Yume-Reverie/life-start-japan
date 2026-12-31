@@ -44,7 +44,7 @@ try:
         q('.lab-filters button').first.click()
         routes = q('.lab-link').evaluate_all('els => els.map(a => a.hash)')
         themes = q('#ds-theme-select option').evaluate_all('els => els.map(a => a.value)')
-        assert len(themes) >= 8
+        assert len(themes) == 6
         p.set_viewport_size({'width': 320, 'height': 840})
         for i, route in enumerate(routes):
             p.evaluate('h => { location.hash = h }', route)

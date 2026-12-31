@@ -205,7 +205,7 @@ try:
             assert 'invalid.json' in page.locator('#v220-backup .v220-file-name').inner_text()
             page.locator('#v220-backup p[role=status]').last.wait_for(state='visible')
             assert '読込に失敗' in page.locator('#v220-backup p[role=status]').last.inner_text()
-            for theme in ('editorial','washi','liquid','frost','aurora','modern','seiran'):
+            for theme in ('editorial','washi','frost','aurora','seiran'):
                 page.locator('#ds-theme-select').select_option(theme)
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(theme,width)
                 page.locator('.v1700-subnav a[href="#my-life-expiry"]').click()

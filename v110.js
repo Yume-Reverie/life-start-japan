@@ -24,7 +24,7 @@ function v110LinkCard(title,url,kind,note,id){
 function v110PrefOptions(){return [['','—'],...PREFS.map(x=>[x[0],x[0]])];}
 function v110LocaleName(){return v110T('资料主要提供中日英；其他语言使用英文辅助，外部官方网页语言各异。','主に中・日・英で提供。他の言語は英語補助。外部公式サイトの言語は異なります。','New text is in Chinese, Japanese and English; other locales use English fallback. External sites vary.');}
 function v110Local(root){
- v17Head(root,'local-life',v110T('选择居住地区，一次查看当地生活服务。无需定位或详细住址。','居住地域を選んで生活情報をまとめて確認。位置情報や詳細住所は不要です。','Choose your area to find local services. No GPS or street address needed.'));
+ v17Head(root,'local-life',v110T('无需定位或详细住址。','位置情報や詳細住所は不要です。','No GPS or street address needed.'));
  const data=v15State.smart,[pw,ps]=v17Select(v110T('都道府县','都道府県','Prefecture'),v110PrefOptions(),data.pref),[cw,ci]=v15Field(v110T('市区町村（日语）','市区町村','Municipality (Japanese)'),'text',data.city);ps.id='v110-pref';ci.id='v110-city';ci.setAttribute('list','v17-cities');ci.autocomplete='off';const dl=el('datalist');dl.id='v17-cities';const form=el('div','v15-inline v110-area-controls'),out=el('section','v15-panel v110-local-result'),msg=el('p','tool-note');msg.setAttribute('role','status');
  const save=v15Btn(v110T('保存地区','地域を保存','Save area'),null,'primary');form.append(pw,cw,save);root.append(form,dl,msg,out);
  V27.selector(form,ps,ci,msg,save,draw);
@@ -39,7 +39,7 @@ function v110Local(root){
    if(!url)card.dataset.search='true';
    grid.append(card);
  }
- out.append(el('p','muted',v110T('未收录的项目会打开外部搜索，并发送所选地区与关键词；不代表已核实当地规则。费用、受理时间及预约条件请以官方最新说明为准。','未収録項目は地域と検索語を外部検索に送信します。個別ルール確認済みではありません。料金・受付・予約は公式情報で確認。','Unlisted items open an external search with the area and keywords; they are not verified local rules. Confirm fees, hours and booking with the official provider.')));
+ out.append(el('p','muted',v110T('外部搜索会发送所选地区和关键词。费用、受理时间和预约条件以官方说明为准。','未収録項目は地域と検索語を外部検索に送信します。個別ルール確認済みではありません。料金・受付・予約は公式情報で確認。','Unlisted items open an external search with the area and keywords; they are not verified local rules. Confirm fees, hours and booking with the official provider.')));
  if(!V27Plan.area(pref,city)){
    const refs=out.querySelector('.v26-region');
    if(!refs.querySelector('.v26-local'))h.append(refs);

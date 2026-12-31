@@ -23,7 +23,7 @@ try:
             ctx=b.new_context(viewport={'width':width,'height':900},service_workers='block');page=ctx.new_page();errors=[]
             page.on('pageerror',lambda e:errors.append(str(e)))
             page.goto(base+'?lang=zh-CN#home')
-            for theme in ['editorial','washi','liquid','frost','aurora']:
+            for theme in ['editorial','washi','frost','aurora','seiran']:
                 page.evaluate('(t)=>localStorage.setItem("lifestart-theme-v1",t)',theme)
                 page.reload();page.locator('body[data-page="home"]').wait_for()
                 assert page.locator('html').get_attribute('data-theme')==theme
@@ -35,7 +35,7 @@ try:
                 if width==1440:
                     brand=page.locator('header .brand').bounding_box()
                     nav=page.locator('#portal-nav').bounding_box()
-                    if theme in ('frost','liquid','aurora'):
+                    if theme in ('frost','aurora'):
                         assert nav['width'] <= (128 if theme=='frost' else 200)
                         assert nav['y']>=brand['y']+brand['height']
                     else:assert abs(brand['y']-nav['y'])<45

@@ -246,15 +246,15 @@ withdrawal|Check pension contribution history and eligibility before departure. 
 payment|Check accepted payment methods for each bill: cash, bank debit, card or barcode. Keep receipts and confirm successful payments.|청구서마다 현금, 계좌이체, 카드, 바코드 결제 여부를 확인하세요. 영수증을 보관하고 결제 완료를 확인하세요.|Kiểm tra phương thức thanh toán từng hóa đơn: tiền mặt, trích tài khoản, thẻ hoặc mã vạch. Giữ biên lai và xác nhận đã thanh toán.|ဘေလ်တစ်ခုချင်းအတွက် ငွေသား၊ ဘဏ်မှ အလိုအလျောက်နုတ်မှု၊ ကတ် သို့မဟုတ် ဘားကုဒ် ပေးချေမှု စစ်ဆေးပါ။ ပြေစာ သိမ်း၍ ပေးချေပြီးမှု စစ်ဆေးပါ။`;
 const LOCAL_GUIDES=new Map(GUIDE_ROWS.split('\n').map(r=>{const [id,...v]=r.split('|');return [id,v]}));
 const MORE_TEXT=`学费按年填写，兼职月收入按每周收入 × 52 ÷ 12 估算。|Enter your own amounts. Tuition is annual; job income uses 52 weeks ÷ 12.|금액은 직접 입력합니다. 학비는 연간, 근로수입은 52주÷12로 추산합니다.|Tự nhập số tiền. Học phí theo năm; thu nhập làm thêm tính 52 tuần ÷ 12.|ပမာဏကို ကိုယ်တိုင် ထည့်ပါ။ ကျောင်းလခသည် နှစ်စဉ်၊ အလုပ်ဝင်ငွေသည် ၅၂ ပတ် ÷ ၁၂ ဖြစ်သည်။
-未自动扣除所得税、住民税等；如有需要请将其计入其他支出。兼职工时是否合法需另行核实。|Income and resident taxes are not deducted. Include them in other costs as needed. Check work eligibility separately.|소득세·주민세 등은 자동 공제하지 않습니다. 기타 지출에 포함하고 근로 적법성은 별도 확인하세요.|Chưa trừ thuế thu nhập, thuế cư trú. Thêm vào chi phí khác nếu cần. Kiểm tra điều kiện làm thêm riêng.|ဝင်ငွေခွန်နှင့် ဒေသခွန် မနုတ်ပါ။ လိုလျှင် အခြားစရိတ်ထည့်ပါ။ အလုပ်လုပ်ခွင့် သီးခြားစစ်ဆေးပါ။
-按照房源报价输入，已包含税费的金额直接填写。押金、礼金用房租月数填写，其余费用按日元填写。|Use the rental quote, including tax. Enter deposit and key money in months of rent; other costs in yen.|견적서의 세금 포함 금액을 입력하세요. 보증금·사례금은 월세 개월 수, 나머지는 엔 단위입니다.|Dùng báo giá gồm thuế. Cọc và tiền lễ theo số tháng thuê; chi phí khác bằng yên.|အခွန်ပါ ဈေးနှုန်းစာရင်းအတိုင်း ထည့်ပါ။ အာမခံငွေနှင့် အိမ်ရှင်ပေးငွေကို လအရေအတွက်၊ အခြားစရိတ်ကို ယန်းဖြင့် ထည့်ပါ။
+所得税、住民税未扣除，可计入其他支出。兼职工时限制请另行核实。|Income and resident taxes are not deducted. Include them in other costs as needed. Check work eligibility separately.|소득세·주민세 등은 자동 공제하지 않습니다. 기타 지출에 포함하고 근로 적법성은 별도 확인하세요.|Chưa trừ thuế thu nhập, thuế cư trú. Thêm vào chi phí khác nếu cần. Kiểm tra điều kiện làm thêm riêng.|ဝင်ငွေခွန်နှင့် ဒေသခွန် မနုတ်ပါ။ လိုလျှင် အခြားစရိတ်ထည့်ပါ။ အလုပ်လုပ်ခွင့် သီးခြားစစ်ဆေးပါ။
+押金和礼金按月租倍数填写，其他费用填含税日元金额。|Use the rental quote, including tax. Enter deposit and key money in months of rent; other costs in yen.|견적서의 세금 포함 금액을 입력하세요. 보증금·사례금은 월세 개월 수, 나머지는 엔 단위입니다.|Dùng báo giá gồm thuế. Cọc và tiền lễ theo số tháng thuê; chi phí khác bằng yên.|အခွန်ပါ ဈေးနှုန်းစာရင်းအတိုင်း ထည့်ပါ။ အာမခံငွေနှင့် အိမ်ရှင်ပေးငွေကို လအရေအတွက်၊ အခြားစရိတ်ကို ယန်းဖြင့် ထည့်ပါ။
 预付月份已经包含在初期费用中，不要重复计算。押金是否退还、更新费及保证公司的后续费用以合同为准。|Do not count prepaid rent twice. Check the contract for deposit refunds, renewal and ongoing guarantor fees.|선납 월세를 중복 계산하지 마세요. 보증금 반환·갱신료·보증회사 계속 비용은 계약을 확인하세요.|Không tính hai lần tiền thuê trả trước. Xem hợp đồng về hoàn cọc, phí gia hạn và phí bảo lãnh sau này.|ကြိုပေးအိမ်ငှားခကို နှစ်ကြိမ် မတွက်ပါနှင့်။ အာမခံငွေပြန်ရမှု၊ သက်တမ်းတိုးခနှင့် အာမခံကုမ္ပဏီခကို စာချုပ်တွင် စစ်ဆေးပါ။
 适用于在学中、持留学资格且获得通常的资格外活动包括许可的人。输入连续14天所有兼职的实际工作时间（扣除休息），同一天的跨午夜班次应按实际日期拆分。|For enrolled students with student status and ordinary comprehensive permission. Enter actual hours for all jobs over 14 consecutive days, excluding breaks. Split overnight shifts by date.|재학 중 유학 재류자격 및 일반 포괄허가 소지자 기준입니다. 연속 14일간 모든 근무처 실근무시간(휴게 제외)을 입력하고 자정을 넘는 근무는 날짜별로 나누세요.|Dành cho sinh viên đang học có tư cách du học và giấy phép chung thông thường. Nhập giờ làm thực tế của mọi việc trong 14 ngày liên tiếp, trừ nghỉ; chia ca qua đêm theo ngày.|ပညာသင်နေပြီး ပုံမှန် အထွေထွေအလုပ်ခွင့် ရှိသူများအတွက်။ ၁၄ ရက်ဆက်တိုက် အလုပ်အားလုံး၏ နားချိန်မပါ အလုပ်ချိန်ထည့်ပါ။ ညသန်းခေါင်ကျော် အလုပ်ကို ရက်အလိုက် ခွဲပါ။
-直接填写小时和分钟，冒号已固定；例如 4 : 30。分钟留空按00计算，两个框均留空按0计算。Tab键可切换输入框。请录入全部工时。|Enter hours and minutes directly, e.g. 4 : 30. Blank minutes mean 00; both blank mean zero. Use Tab to move. Enter all work hours.|시간과 분을 직접 입력(예: 4 : 30). 분이 비면 00, 모두 비면 0입니다. Tab으로 이동합니다. 모든 근무시간을 입력하세요.|Nhập giờ và phút trực tiếp, ví dụ 4 : 30. Phút trống là 00; cả hai trống là 0. Dùng Tab để chuyển. Nhập mọi giờ làm.|နာရီနှင့် မိနစ်ကို တိုက်ရိုက်ထည့်ပါ (ဥပမာ 4 : 30)။ မိနစ်လွတ်လျှင် 00၊ နှစ်ခုလုံးလွတ်လျှင် 0။ Tab ဖြင့် ရွှေ့ပါ။ အလုပ်ချိန်အားလုံး ထည့်ပါ။
+填总工时，空白按 0 计算。|Enter hours and minutes directly, e.g. 4 : 30. Blank minutes mean 00; both blank mean zero. Use Tab to move. Enter all work hours.|시간과 분을 직접 입력(예: 4 : 30). 분이 비면 00, 모두 비면 0입니다. Tab으로 이동합니다. 모든 근무시간을 입력하세요.|Nhập giờ và phút trực tiếp, ví dụ 4 : 30. Phút trống là 00; cả hai trống là 0. Dùng Tab để chuyển. Nhập mọi giờ làm.|နာရီနှင့် မိနစ်ကို တိုက်ရိုက်ထည့်ပါ (ဥပမာ 4 : 30)။ မိနစ်လွတ်လျှင် 00၊ နှစ်ခုလုံးလွတ်လျှင် 0။ Tab ဖြင့် ရွှေ့ပါ။ အလုပ်ချိန်အားလုံး ထည့်ပါ။
 通常期间检查窗口内每个连续7天（28小时）；长假检查每日8小时。窗口之外的工时、劳动法上的限制及许可条件未检查。普通周末或节假日不等于学校长期休业。|Regular term: each consecutive 7-day window (28 h). School long vacation: each day (8 h). Hours outside the window, labor law and other permission conditions are not assessed. Weekends and public holidays are not automatically long vacations.|통상기간은 입력 내 연속 7일(28시간), 장기휴업은 매일(8시간)을 확인합니다. 범위 밖 근무·노동법·기타 허가조건은 판정하지 않습니다. 주말·공휴일이 장기휴업인 것은 아닙니다.|Kỳ thường: từng 7 ngày liên tiếp (28 giờ); kỳ nghỉ dài: mỗi ngày (8 giờ). Không đánh giá giờ ngoài khoảng nhập, luật lao động và điều kiện khác. Cuối tuần và ngày lễ không tự động là kỳ nghỉ dài.|ပုံမှန်ကာလတွင် ဆက်တိုက် ၇ ရက်စီ (၂၈ နာရီ)၊ ရက်ရှည်ပိတ်ရက်တွင် တစ်ရက်စီ (၈ နာရီ) စစ်ပါသည်။ ပြင်ပအလုပ်ချိန်၊ အလုပ်သမားဥပဒေနှင့် အခြားခွင့်ပြုချက် မဆုံးဖြတ်ပါ။ စနေတနင်္ဂနွေသည် ရက်ရှည်ပိတ်ရက်ဟု အလိုအလျောက် မသတ်မှတ်ပါ။
-手动输入日期，仅在页面内计算；不会保存到浏览器存储。日历文件由你主动下载和导入，不会自动发送提醒。|Dates are calculated on this page, not saved. Download/import the calendar yourself; no automatic reminders.|날짜는 화면에서만 계산하고 저장하지 않습니다. 캘린더 파일을 직접 다운로드·등록해야 하며 자동 알림은 없습니다.|Ngày chỉ tính trong trang, không lưu. Tự tải và nhập lịch; không có nhắc tự động.|ရက်စွဲကို ဤစာမျက်နှာတွင်သာ တွက်၍ မသိမ်းပါ။ ပြက္ခဒိန်ဖိုင် ကိုယ်တိုင်ရယူထည့်ပါ။ အလိုအလျောက် သတိပေးချက်မရှိပါ။
+日期不保存。需要提醒时，请把日历文件导入日程应用。|Dates are calculated on this page, not saved. Download/import the calendar yourself; no automatic reminders.|날짜는 화면에서만 계산하고 저장하지 않습니다. 캘린더 파일을 직접 다운로드·등록해야 하며 자동 알림은 없습니다.|Ngày chỉ tính trong trang, không lưu. Tự tải và nhập lịch; không có nhắc tự động.|ရက်စွဲကို ဤစာမျက်နှာတွင်သာ တွက်၍ မသိမ်းပါ။ ပြက္ခဒိန်ဖိုင် ကိုယ်တိုင်ရယူထည့်ပါ။ အလိုအလျောက် သတိပေးချက်မရှိပါ။
 已获6个月以上在留期间者，通常可从到期前3个月申请更新；月末日期按日历月近似计算，实际受理日期、短期在留期间及特殊情况请咨询入管。|If granted at least 6 months of residence, renewal usually opens 3 months before expiry. Dates are calendar estimates; ask immigration about exact acceptance dates and exceptions.|6개월 이상 재류기간이면 통상 만료 3개월 전부터 신청 가능합니다. 날짜는 달력상 참고이며 실제 접수일·예외는 입관에 문의하세요.|Nếu được cấp thời hạn từ 6 tháng, thường nộp trước 3 tháng. Ngày chỉ ước tính theo lịch; hỏi cơ quan xuất nhập cảnh về ngày nhận và ngoại lệ.|နေထိုင်ခွင့် ၆ လနှင့်အထက်ဆိုလျှင် ပုံမှန် သက်တမ်းကုန်မီ ၃ လမှ လျှောက်နိုင်သည်။ ပြက္ခဒိန်ရက်သည် ခန့်မှန်းချက်သာဖြစ်၍ အတိအကျနှင့် ခြွင်းချက်ကို လူဝင်မှုကြီးကြပ်ရေးတွင် မေးပါ။
-输入仅在本页使用，刷新后清除，不会上传。|Inputs stay on this page and are cleared on reload.|입력값은 전송되지 않으며 새로고침하면 지워집니다.|Dữ liệu không được gửi đi và sẽ bị xóa khi tải lại trang.|ထည့်သွင်းချက်ကို မပို့ပါ။ စာမျက်နှာပြန်ဖွင့်လျှင် ရှင်းသွားပါမည်။
+输入不上传，刷新后清除。|Inputs stay on this page and are cleared on reload.|입력값은 전송되지 않으며 새로고침하면 지워집니다.|Dữ liệu không được gửi đi và sẽ bị xóa khi tải lại trang.|ထည့်သွင်းချက်ကို မပို့ပါ။ စာမျက်နှာပြန်ဖွင့်လျှင် ရှင်းသွားပါမည်။
 收藏只保存项目编号，不保存搜索内容或计算器输入。|Only item IDs are saved locally; search and calculator input are not saved.|항목 ID만 저장하며 검색어와 계산 입력은 저장하지 않습니다.|Chỉ lưu mã mục; không lưu từ tìm kiếm hay dữ liệu máy tính.|အကြောင်းအရာ ID သာ သိမ်း၍ ရှာဖွေမှုနှင့် တွက်စက် ထည့်သွင်းချက် မသိမ်းပါ။
 暂无收藏。点击各项目的 ☆ 加入收藏。|No favorites yet. Select ☆ to save an item.|즐겨찾기가 없습니다. ☆를 눌러 추가하세요.|Chưa có mục yêu thích. Chọn ☆ để lưu.|သိမ်းထားမှု မရှိသေးပါ။ ☆ ကိုနှိပ်၍ သိမ်းပါ။
 没有找到相关内容，请换一个关键词。|No matching content. Try another search term.|검색 결과가 없습니다. 다른 단어로 검색하세요.|Không tìm thấy. Thử từ khóa khác.|ကိုက်ညီမှု မရှိပါ။ အခြားစကားလုံး စမ်းပါ။
@@ -472,10 +472,8 @@ const LSJ_EXTRA_UI=`安装应用与离线|앱 설치 및 오프라인|Cài đặ
 外观主题|화면 테마|Giao diện|အသွင်အပြင်
 和纸物语|와시 이야기|Chuyện giấy Nhật|ဂျပန်စက္ကူ
 日式杂志|일본 잡지|Tạp chí Nhật|ဂျပန်မဂ္ဂဇင်း
-液态玻璃|리퀴드 글라스|Kính lỏng|မှန်ရည်
 玻璃拟态|반투명 유리|Kính mờ|မှန်မှုန်
 极光夜色|오로라의 밤|Đêm cực quang|ရောင်စဉ်ည
-现代简约|모던 미니멀|Tối giản|ရိုးရှင်း
 青岚松影|솔바람과 솔그늘|Gió núi bóng thông|တောင်လေနှင့် ထင်းရှူးရိပ်
 独立配色|색상 조합|Bảng màu|အရောင်စုံ
 默认配色|기본 색상|Mặc định|မူလအရောင်
@@ -495,7 +493,7 @@ const LSJ_EXTRA_UI=`安装应用与离线|앱 설치 및 오프라인|Cài đặ
 待办、期限与工时|할 일·기한·근무시간|Việc, hạn và giờ làm|လုပ်စရာ၊ ရက်နှင့် အလုပ်ချိန်
 深入了解手续与制度|절차와 제도 상세 안내|Chi tiết thủ tục và chế độ|လုပ်ငန်းစဉ် အသေးစိတ်
 防灾准备清单|방재 준비 목록|Danh sách phòng thiên tai|ဘေးအန္တရာယ်ပြင်ဆင်ရန်
-小学、初中教材目录与官方阅读入口|초·중학교 교과서와 공식 판본 목록|Sách tiểu học, THCS và danh mục chính thức|မူလတန်း၊ အလယ်တန်းစာအုပ်နှင့် တရားဝင်စာရင်း
+小学和初中教材 · 官方阅读入口|초·중학교 교과서와 공식 판본 목록|Sách tiểu học, THCS và danh mục chính thức|မူလတန်း၊ အလယ်တန်းစာအုပ်နှင့် တရားဝင်စာရင်း
 进入教材图书馆 →|교과서 도서관 →|Mở thư viện sách →|စာအုပ်တိုက် →
 生活实用工具|생활 도구|Công cụ đời sống|လူနေမှုကိရိယာ
 生活费计算器|생활비 계산|Tính sinh hoạt phí|နေထိုင်စရိတ်တွက်ရန်
@@ -535,7 +533,7 @@ const LSJ_EXTRA_UI=`安装应用与离线|앱 설치 및 오프라인|Cài đặ
 继续学习|학습 계속|Học tiếp|ဆက်လေ့လာရန်
 备份数据|데이터 백업|Sao lưu|အရန်သိမ်းရန်
 未来 30 天|향후 30일|30 ngày tới|လာမည့် ရက် ၃၀
-还没有日程。添加一件要做的事，或从日历选择日期。|일정이 없습니다. 할 일을 추가하거나 달력에서 날짜를 선택하세요.|Chưa có lịch. Thêm việc hoặc chọn ngày trên lịch.|အစီအစဉ်မရှိပါ။ လုပ်စရာထည့်ပါ သို့မဟုတ် ပြက္ခဒိန်တွင် ရက်ရွေးပါ။
+暂无日程。|일정이 없습니다. 할 일을 추가하거나 달력에서 날짜를 선택하세요.|Chưa có lịch. Thêm việc hoặc chọn ngày trên lịch.|အစီအစဉ်မရှိပါ။ လုပ်စရာထည့်ပါ သို့မဟုတ် ပြက္ခဒိန်တွင် ရက်ရွေးပါ။
  未定日期| 날짜 미정| chưa có ngày| ရက်မသတ်မှတ်
 下一步|다음 단계|Bước tiếp theo|နောက်အဆင့်
 根据当前生活阶段，挑选适合你的待办。|지금 상황에 맞는 할 일을 골라 보세요.|Chọn việc phù hợp với giai đoạn hiện tại ở Nhật.|လက်ရှိအခြေအနေအလိုက် လုပ်စရာရွေးပါ။
@@ -556,7 +554,7 @@ const LSJ_EXTRA_UI=`安装应用与离线|앱 설치 및 오프라인|Cài đặ
 在留卡到期日|재류카드 만료일|Ngày hết hạn thẻ cư trú|ကတ်သက်တမ်းကုန်ရက်
 当前记录|현재 기록|Bản ghi hiện tại|လက်ရှိမှတ်တမ်း
 更新准备清单|갱신 준비 목록|Danh sách gia hạn|သက်တမ်းတိုးစာရင်း
-自己设定准备日期，按实际要求整理材料。此日期不是法定期限。|준비일을 직접 정하고 실제 요건에 맞게 준비하세요. 법정 기한과 다릅니다.|Tự chọn ngày chuẩn bị theo yêu cầu thực tế. Đây không phải thời hạn luật định.|ကိုယ်တိုင်ပြင်ဆင်ရက်ရွေးပါ။ ဥပဒေအရ နောက်ဆုံးရက်မဟုတ်ပါ။
+准备日由你设定，不能替代法定期限。|준비일을 직접 정하고 실제 요건에 맞게 준비하세요. 법정 기한과 다릅니다.|Tự chọn ngày chuẩn bị theo yêu cầu thực tế. Đây không phải thời hạn luật định.|ကိုယ်တိုင်ပြင်ဆင်ရက်ရွေးပါ။ ဥပဒေအရ နောက်ဆုံးရက်မဟုတ်ပါ။
 材料或步骤|서류 또는 단계|Hồ sơ hoặc bước|စာရွက် သို့မဟုတ် အဆင့်
 兼职工时记录|아르바이트 근무 기록|Ghi giờ làm thêm|အချိန်ပိုင်းအလုပ်မှတ်တမ်း
 登记所有工作地点合计实际工时（扣除休息）；按日本日期拆分跨午夜班次。最近7天仅统计已登记记录，不是合法性判定。|모든 직장의 실제 근무시간에서 휴게를 빼고 자정을 넘으면 일본 날짜로 나누세요. 7일 합계는 입력한 기록일 뿐 적법성 판단이 아닙니다.|Ghi tổng giờ thực làm mọi nơi, trừ giờ nghỉ. Chia ca qua đêm theo ngày Nhật. Tổng 7 ngày chỉ dựa trên dữ liệu nhập, không kết luận tính hợp pháp.|နေရာအားလုံး၏ အလုပ်ချိန်မှ နားချိန်နုတ်ပြီး ညသန်းခေါင်ကျော်လျှင် ဂျပန်ရက်အလိုက် ခွဲပါ။ ၇ ရက်စုစုပေါင်းသည် မှတ်တမ်းသာဖြစ်ပြီး တရားဝင်မှုမဆုံးဖြတ်ပါ။
@@ -572,7 +570,7 @@ const LSJ_EXTRA_UI=`安装应用与离线|앱 설치 및 오프라인|Cài đặ
 记为收入|수입으로 기록|Ghi thu nhập|ဝင်ငွေမှတ်ရန်
 本周（周一起）|이번 주(월요일부터)|Tuần này (từ thứ Hai)|ယခုအပတ် (တနင်္လာမှ)
 月度账本|월별 가계부|Sổ thu chi tháng|လစဉ်ငွေစာရင်း
-只统计实际录入的收支。下方预算和固定费用仅作计划。|입력한 수입과 지출만 합산합니다. 예산과 고정비는 계획용입니다.|Chỉ cộng thu chi đã nhập. Ngân sách và phí cố định dùng để lập kế hoạch.|မှတ်ထားသော ဝင်ထွက်ငွေကိုသာ ပေါင်းသည်။ ဘတ်ဂျက်နှင့် ပုံမှန်စရိတ်သည် အစီအစဉ်အတွက်သာ။
+预算与固定费用不计入实际收支。|입력한 수입과 지출만 합산합니다. 예산과 고정비는 계획용입니다.|Chỉ cộng thu chi đã nhập. Ngân sách và phí cố định dùng để lập kế hoạch.|မှတ်ထားသော ဝင်ထွက်ငွေကိုသာ ပေါင်းသည်။ ဘတ်ဂျက်နှင့် ပုံမှန်စရိတ်သည် အစီအစဉ်အတွက်သာ။
 近六月收支|최근 6개월 수입·지출|Thu chi 6 tháng qua|၆ လစာဝင်ထွက်ငွေ
 带入生活费计算结果|생활비 계산 결과 가져오기|Nhập kết quả sinh hoạt phí|စရိတ်တွက်ချက်မှုထည့်ရန်
 定期复查|정기 점검|Kiểm tra định kỳ|ပုံမှန်စစ်ဆေး
@@ -591,7 +589,7 @@ const LSJ_EXTRA_UI=`安装应用与离线|앱 설치 및 오프라인|Cài đặ
 生活辞典|생활 사전|Từ điển đời sống|လူနေမှုအဘိဓာန်
 情景日语|상황별 일본어|Tiếng Nhật tình huống|အခြေအနေအလိုက် ဂျပန်စာ
 设定阅读页数或练习次数，也可以关联教材进度。|읽을 쪽수나 연습 횟수를 정하고 교과서 진도와 연결할 수 있습니다.|Đặt số trang hoặc lượt luyện tập, có thể liên kết tiến độ đọc.|စာမျက်နှာ သို့မဟုတ် လေ့ကျင့်အကြိမ် သတ်မှတ်ပြီး စာဖတ်မှတ်တမ်းနှင့် ချိတ်ပါ။
-按生字本复习。选择“记住了”可逐步延长复习间隔。|단어장을 복습하고 외운 단어의 복습 간격을 늘려 보세요.|Ôn theo sổ từ. Đánh dấu đã nhớ để tăng khoảng cách ôn.|ဝေါဟာရပြန်ကြည့်ပြီး မှတ်မိပြီဟုရွေးလျှင် ကြားကာလတိုးနိုင်သည်။
+标记「记住了」会延长复习间隔。|단어장을 복습하고 외운 단어의 복습 간격을 늘려 보세요.|Ôn theo sổ từ. Đánh dấu đã nhớ để tăng khoảng cách ôn.|ဝေါဟာရပြန်ကြည့်ပြီး မှတ်မိပြီဟုရွေးလျှင် ကြားကာလတိုးနိုင်သည်။
 汉字工具|한자 도구|Công cụ chữ Hán|တရုတ်စာကိရိယာ
 本地数据备份|로컬 데이터 백업|Sao lưu trên máy|စက်ထဲအရန်သိမ်းရန်
 JSON 包含个人日期、待办、工时、预算、账本、防灾、地区、路线图、收藏、材料清单、生字本和学习计划；请私下保存。导入会替换相应本地数据。临时材料清单、计算器输入与外部数据库不包含在备份中。更换网站域名之前请导出 JSON，在新网址导入；不同域名的端末数据不会自动同步。|JSON에는 개인 일정, 근무, 가계부, 방재, 지역, 학습, 목록과 즐겨찾기가 포함됩니다. 안전하게 보관하세요. 가져오면 해당 기록을 대체합니다. 임시 목록, 계산기 입력과 외부 데이터는 제외됩니다. 도메인 간 자동 동기화가 안 되므로 이전 전에 내보내세요.|JSON chứa lịch, việc, giờ làm, tài chính, phòng thiên tai, khu vực, học tập, danh sách và mục đã lưu. Giữ riêng tư. Nhập sẽ thay thế dữ liệu tương ứng. Không gồm danh sách tạm, dữ liệu nhập máy tính hay dữ liệu ngoài. Xuất trước khi đổi tên miền vì không tự đồng bộ.|JSON တွင် ကိုယ်ရေးရက်၊ လုပ်စရာ၊ အလုပ်ချိန်၊ ငွေ၊ ဘေးကင်းရေး၊ ဒေသ၊ လေ့လာမှု၊ စာရင်းနှင့် အကြိုက်ပါသည်။ သီးသန့်သိမ်းပါ။ ထည့်လျှင် မှတ်တမ်းဟောင်းအစားထိုးမည်။ ယာယီစာရင်း၊ တွက်ချက်မှုနှင့် ပြင်ပဒေတာ မပါပါ။ ဒိုမိန်းပြောင်းလျှင် အလိုအလျောက်မကူး၍ အရင်ထုတ်ပါ။

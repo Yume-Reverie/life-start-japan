@@ -18,14 +18,14 @@ try:
             ctx=b.new_context(viewport={'width':width,'height':900},service_workers='block');page=ctx.new_page();errors=[]
             page.on('pageerror',lambda ex:errors.append(str(ex)))
             page.goto(base+'?lang=zh-CN#home')
-            page.locator('#ds-theme-select').select_option('modern')
-            page.locator('html[data-theme="modern"]').wait_for(state='attached')
+            page.locator('#ds-theme-select').select_option('frost')
+            page.locator('html[data-theme="frost"]').wait_for(state='attached')
             assert page.locator('#v1400-home .v1400-need').count()==0
             assert page.locator('.v1700-core > *').count()==3
             assert page.locator('#v1401-global-search').is_visible()
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),width
             page.reload()
-            assert page.locator('html').get_attribute('data-theme')=='modern'
+            assert page.locator('html').get_attribute('data-theme')=='frost'
             assert page.locator('#v1400-home .v1700-shortcuts').count()==0
             page.locator('#v1400-home a[href="#life-journey"]').click()
             page.locator('body[data-page="life-journey"]').wait_for(state='attached')
@@ -54,7 +54,7 @@ try:
             assert page.locator('.v1400-dashboard a[href="#life-check"]').is_visible()
             assert page.locator('#v15-page').get_by_text(data[0]['title'],exact=True).count()>0
             if width==390:
-                for theme in ['editorial','washi','liquid','frost','aurora','modern']:
+                for theme in ['editorial','washi','frost','aurora','seiran']:
                     page.goto(base+'?lang=zh-CN#home');page.locator('#ds-theme-select').select_option(theme)
                     assert page.locator('#v1400-home a[href="#life-journey"]').is_visible()
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),theme
@@ -67,4 +67,4 @@ try:
             ctx.close()
         b.close()
 finally:server.shutdown()
-print('v1.14.0 modern home, stage navigation, diagnostic selection, personal task linkage, six themes and seven locales passed.')
+print('v1.14.0 frost home, stage navigation, diagnostic selection, personal task linkage, six themes and seven locales passed.')

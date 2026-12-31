@@ -70,7 +70,7 @@ def run(page, base):
         expect(q('.practice')).to_have_count(0)
         for route in ['phrases','words']:
             expect(q(f'.v1701-language-hub a[href="#{route}"]')).to_be_visible()
-        q('#ds-theme-select').select_option(['washi','seiran','editorial','aurora','frost','liquid','aero'][i])
+        q('#ds-theme-select').select_option(['washi','seiran','editorial','aurora','frost','washi','aero'][i])
         for route,sel in [('language-learning','.v1701-language-hub'),('life-journey','.route-menu'),
                           ('my-life-settings','.record-stats'),('my-life-tasks','.task-week'),
                           ('my-life-finance','.statement')]:

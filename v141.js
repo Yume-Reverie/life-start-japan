@@ -27,7 +27,10 @@ function v141DirectoryOverview(){
  document.addEventListener('focusin',dismissFrontPreview);
  const hub=el('section','ls13-home-hub v141-hub');
  const head=el('div','ls13-hub-title');
- head.append(el('h2','',ls13T('title')),ls13RouteLink('apps',ls13T('all')+' →'));
+ const all=ls13RouteLink('apps',ls13T('all'));
+ all.classList.add('folio-more');
+ all.replaceChildren(el('span','',ls13T('all')),Folio.mark('arrow'));
+ head.append(el('h2','',ls13T('title')),all);
  const rows=ls13Rows(),grid=el('div','v141-core-grid');
  const previewLabel=v172L(['预览网站','サイトをプレビュー','Preview sites','사이트 미리보기','Xem trước trang web','ဝဘ်ဆိုက်များ ကြည့်ရန်']);
  const moreLabel=v172L(['其他分类','その他の分類','Other categories','기타 분류','Danh mục khác','အခြားအမျိုးအစားများ']);
@@ -85,12 +88,7 @@ function v141DirectoryOverview(){
   a.append(el('small','',String(counts.get(id)||0)));tiles.append(a);
  }
  const summary=el('summary','v141-other-title');
- const action=el('span','');
- const sync=()=>{action.textContent=more.open
-  ?v172L(['收起','閉じる','Collapse','접기','Thu gọn','ခေါက်ရန်'])
-  :v172L(['展开','開く','Expand','펼치기','Mở rộng','ချဲ့ရန်']);};
- sync();more.addEventListener('toggle',sync);
- summary.append(document.createTextNode(moreLabel),el('span','category-count',String(groups.length)),action);
+ summary.append(document.createTextNode(moreLabel),el('span','category-count',String(groups.length)));
  more.append(summary,tiles);
  hub.append(head,grid,more);return hub;
 }

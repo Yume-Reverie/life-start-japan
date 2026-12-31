@@ -1,16 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 64">
- <circle fill="#a5ccc0" cx="52" cy="31" r="27"/>
- <path d="M10 58h100" stroke="#47675b" opacity=".36" stroke-linecap="round" stroke-width="2"/>
- <path fill="#42776c" d="M80 55Q82 19 93 16Q104 30 80 55M84 56Q92 30 110 32Q110 52 84 56"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 64"><!-- palette --><style>.washi:target~*{--c0:#273949;--c1:#475a73;--c2:#668199;--c3:#879d94;--c4:#b9cbce;--c5:#fff9e9;--c6:#99382c;--c7:#d95636;--c8:#f3ae5d;--c9:#f9d8af}.seiran:target~*{--c0:#173c37;--c1:#265548;--c2:#497769;--c3:#7b9d82;--c4:#b9cbb7;--c5:#fdfae8;--c6:#7d513c;--c7:#af7043;--c8:#d9ad65;--c9:#ead7a4}.editorial:target~*{--c0:#20282d;--c1:#30383c;--c2:#335761;--c3:#88a599;--c4:#bdcfc1;--c5:#fff9e9;--c6:#922a1c;--c7:#e33a1c;--c8:#f7aa31;--c9:#fdd499}.frost:target~*{--c0:#2d3654;--c1:#435377;--c2:#7290b2;--c3:#96bada;--c4:#cde6ef;--c5:#fdfdff;--c6:#70517a;--c7:#a472a2;--c8:#dba6be;--c9:#f5dceb}.aurora:target~*{--c0:#111e42;--c1:#293870;--c2:#486b9e;--c3:#48dfc4;--c4:#9df3ea;--c5:#eafaff;--c6:#885fc4;--c7:#e29ada;--c8:#ffb360;--c9:#ffe2a3}.aero:target~*{--c0:#072f56;--c1:#005184;--c2:#018cb1;--c3:#19c6bf;--c4:#8ce1ee;--c5:#f4fdff;--c6:#9d392c;--c7:#f56337;--c8:#ffbd27;--c9:#ffe19a}.editorial:target~:is(path,rect,circle,polygon):not([stroke]):not([fill="none"]){stroke:#29261e;stroke-width:.55;paint-order:stroke fill}.seiran:target~:is(path,rect,circle,g){stroke-linejoin:round;stroke-linecap:round}.frost:target~:is(path,rect,circle,g){fill-opacity:.89}.aero:target~:is(path,rect,circle,polygon):not([stroke]){stroke:#efffff;stroke-width:.45;paint-order:stroke fill}.washi:target~.print-finish,.seiran:target~.print-finish{filter:url(#pigment)}.aurora:target~.print-finish{filter:drop-shadow(0 0 4px #8fffe962)}.frost:target~.print-finish{filter:drop-shadow(0 3px 2px #53619339)}.editorial:target~.print-finish{filter:drop-shadow(2px 2px #6d351529)}</style><defs>
+<filter id="pigment" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".46" numOctaves="2" seed="37" result="grain"/>
+<feDisplacementMap in="SourceGraphic" in2="grain" scale="2" xChannelSelector="R" yChannelSelector="G" result="wash"/>
+<feComposite in="grain" in2="wash" operator="in" result="speckle"/>
+<feComposite in="wash" in2="speckle" operator="arithmetic" k2=".85" k3=".23"/>
+</filter></defs><desc class="washi" id="washi"/><desc class="seiran" id="seiran"/><desc class="editorial" id="editorial"/><desc class="frost" id="frost"/><desc class="aurora" id="aurora"/><desc class="aero" id="aero"/><!-- /palette -->
+<g class="print-finish">
+ <circle fill="var(--c4,#a5ccc0)" cx="52" cy="31" r="27"/>
+ <path d="M10 58h100" stroke="var(--c1,#47675b)" opacity=".36" stroke-linecap="round" stroke-width="2"/>
+ <path fill="var(--c2,#42776c)" d="M80 55Q82 19 93 16Q104 30 80 55M84 56Q92 30 110 32Q110 52 84 56"/>
  <g transform="rotate(10 62 31)">
- <rect x="42" y="6" width="39" height="50" rx="5" fill="#1c4050"/>
- <rect x="45" y="6" width="37" height="48" rx="4" fill="#337271"/>
- <rect x="50" y="12" width="27" height="11" rx="2" fill="#fff4d9"/>
- <path d="M59 19h15" stroke="#284960" stroke-width="2" stroke-dasharray="3 2"/>
- <path stroke="#ffefd6" d="M50 29h27M50 37h18M50 45h18" stroke-width="5" stroke-dasharray="7 3"/>
- <rect x="70" y="34" width="7" height="14" rx="2" fill="#ef804e"/>
+ <rect x="42" y="6" width="39" height="50" rx="5" fill="var(--c0,#1c4050)"/>
+ <rect x="45" y="6" width="37" height="48" rx="4" fill="var(--c1,#337271)"/>
+ <rect x="50" y="12" width="27" height="11" rx="2" fill="var(--c9,#fff4d9)"/>
+ <path d="M59 19h15" stroke="var(--c1,#284960)" stroke-width="2" stroke-dasharray="3 2"/>
+ <path stroke="var(--c9,#ffefd6)" d="M50 29h27M50 37h18M50 45h18" stroke-width="5" stroke-dasharray="7 3"/>
+ <rect x="70" y="34" width="7" height="14" rx="2" fill="var(--c7,#ef804e)"/>
  </g>
- <circle cx="34" cy="42" r="16" fill="#ad622c"/><circle cx="36" cy="41" r="16" fill="#f5b947"/>
- <circle cx="36" cy="41" r="12" fill="none" stroke="#ffe6a5" stroke-width="2"/>
- <path d="M31 34l5 7 5-7m-5 7v7m-5-7h10m-10 4h10" stroke="#95472c" stroke-width="2" fill="none"/>
-</svg>
+ <circle cx="34" cy="42" r="16" fill="var(--c7,#ad622c)"/><circle cx="36" cy="41" r="16" fill="var(--c8,#f5b947)"/>
+ <circle cx="36" cy="41" r="12" fill="none" stroke="var(--c9,#ffe6a5)" stroke-width="2"/>
+ <path d="M31 34l5 7 5-7m-5 7v7m-5-7h10m-10 4h10" stroke="var(--c6,#95472c)" stroke-width="2" fill="none"/>
+</g><!-- /finish --></svg>

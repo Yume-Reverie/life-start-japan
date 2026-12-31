@@ -1,4 +1,4 @@
-/* Shared task-driven navigation; new Modern theme gets an independent editorial-free layout. */
+
 #v1400-home{margin:18px 0 24px;min-width:0}
 .v1400-brandline{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 14px;margin:0 0 14px;color:var(--ds-muted);font-size:.86rem;line-height:1.55}
 .v1400-slogan{font-weight:650;color:var(--ds-text);letter-spacing:.015em}
@@ -46,38 +46,15 @@
 .v1400-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
 .v1400-actions button{min-height:44px}
 .v1400-status{font-size:.86rem;color:var(--ds-muted);min-height:1.2em}
-:root[data-theme=modern] body[data-page=home] .shell{max-width:1220px;padding-inline:clamp(18px,3vw,38px)!important}
-:root[data-theme=modern] body[data-page=home] .hero{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,.85fr)!important;align-items:center!important;gap:26px!important;min-height:0!important;padding:26px 0 22px!important;background:none!important;border:0!important;border-bottom:1px solid var(--ds-line)!important;border-radius:0!important;box-shadow:none!important}
-:root[data-theme=modern] body[data-page=home] .hero>div:first-child{max-width:100%!important;width:100%;min-width:0}
-:root[data-theme=modern] body[data-page=home] .hero h1{font-family:var(--ds-font)!important;font-size:clamp(2rem,4.4vw,3.6rem)!important;line-height:1.12;letter-spacing:-.048em;margin-bottom:12px!important}
-:root[data-theme=modern] body[data-page=home] .hero p{font-size:1rem;max-width:100%;font-weight:550}
-:root[data-theme=modern] #hero-search-slot{width:100%;max-width:none!important;align-self:center}
-:root[data-theme=modern] #hero-search-slot #site-search-form{max-width:none!important;box-shadow:none!important}
-:root[data-theme=modern] #v1400-home{margin:20px 0 30px}
-:root[data-theme=modern] .v1400-home-grid{gap:18px;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr)}
-:root[data-theme=modern] .v1400-feature{min-height:265px;background:linear-gradient(130deg,#183851,#2b5376);border:0;color:#fff;padding:26px}
-:root[data-theme=modern] .v1400-feature .v1400-kicker,:root[data-theme=modern] .v1400-feature p,:root[data-theme=modern] .v1400-feature .v1400-cta{color:#e2edf8}
-:root[data-theme=modern] .v1400-feature-art{color:#d4e9ff;opacity:.82}
-:root[data-theme=modern] .v1400-needs{background:transparent;border:0;padding:6px 0 0}
-:root[data-theme=modern] .v1400-needs h2{margin-bottom:10px;font-size:1.18rem}
-:root[data-theme=modern] .v1400-need{min-height:50px}
-:root[data-theme=modern] .v1400-bento{gap:14px;grid-template-columns:1.35fr 1.35fr 1fr 1fr}
-:root[data-theme=modern] .v1400-check{background:#e5edf7;border-color:transparent}
-:root[data-theme=modern] .v1400-personal{background:#e9f2ef;border-color:transparent}
-:root[data-theme=modern] .v1400-guidance,:root[data-theme=modern] .v1400-utilities{background:#fff;border-color:transparent}
-:root[data-theme=modern] #home-links .d2-quick,:root[data-theme=modern] #ds-quick-slot{border:0!important;background:transparent!important;box-shadow:none!important;padding-inline:0!important}
-:root[data-theme=modern] #home-links .d2-quick-link{border:0!important;box-shadow:none!important}
-:root[data-theme=modern] .d2-major-grid{gap:12px!important}
-:root[data-theme=modern] .d2-major{box-shadow:none!important}
-:root[data-theme=modern] header{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none!important}
-@media(max-width:1000px){.v1400-bento,:root[data-theme=modern] .v1400-bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media(max-width:1000px){.v1400-bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
  #v1400-home{margin:12px 0 20px}
- .v1400-home-grid,:root[data-theme=modern] .v1400-home-grid{grid-template-columns:minmax(0,1fr);gap:12px}
- .v1400-feature,:root[data-theme=modern] .v1400-feature{min-height:195px;padding:19px}
+ .v1400-home-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .v1400-feature{min-height:195px;padding:19px}
  .v1400-feature-copy{max-width:85%}
  .v1400-needs{padding:12px}
- .v1400-bento,:root[data-theme=modern] .v1400-bento{gap:8px}
+ .v1400-bento{gap:8px}
  .v1400-tile{padding:11px;gap:6px;flex-wrap:wrap}
  .v1400-tile .d2-icon{width:21px;height:21px}
  .v1400-tile h3{font-size:.9rem}
@@ -89,8 +66,6 @@
  .v1400-task{align-items:flex-start;flex-direction:column;gap:3px}
  .v1400-guide{margin-inline-start:27px;text-align:start}
  .v1400-result{padding:12px}
- :root[data-theme=modern] body[data-page=home] .hero{grid-template-columns:minmax(0,1fr)!important;gap:15px!important;padding:20px 0 15px!important}
- :root[data-theme=modern] body[data-page=home] .hero h1{font-size:clamp(1.85rem,7vw,2.8rem)!important}
- :root[data-theme=modern] .v1400-needs{padding:7px 0}
+
 }
-@media(prefers-contrast:more),(forced-colors:active){.v1400-feature,:root[data-theme=modern] .v1400-feature{background:var(--ds-surface);color:var(--ds-text);border:2px solid currentColor}.v1400-feature-art{display:none}}
+@media(prefers-contrast:more),(forced-colors:active){.v1400-feature{background:var(--ds-surface);color:var(--ds-text);border:2px solid currentColor}.v1400-feature-art{display:none}}

@@ -6,9 +6,9 @@
  <path id="bird" d="M0 0Q11-4 20 4Q28-6 41-7Q29-4 21 10Q12 1 0 0"/>
  <pattern id="wave" width="76" height="38" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff8e5" stroke-width="1.6">
  <circle cx="38" cy="38" r="36"/><circle cx="38" cy="38" r="30"/><circle cx="38" cy="38" r="24"/><circle cx="38" cy="38" r="18"/><circle cx="38" cy="38" r="12"/></g></pattern>
- <linearGradient id="ribbon" x2=".5" y2="1"><stop stop-color="#397cd5"/><stop offset=".35" stop-color="#86e4fe"/><stop offset=".6" stop-color="#fff"/><stop offset=".76" stop-color="#a1b8ee"/><stop offset="1" stop-color="#345ea2"/></linearGradient>
- <radialGradient id="glass" cx=".38" cy=".3" r=".71"><stop stop-color="#fff"/><stop offset=".24" stop-color="#e8ffff" stop-opacity=".16"/><stop offset=".64" stop-color="#76bbec" stop-opacity=".52"/><stop offset=".88" stop-color="#508ed9"/><stop offset="1" stop-color="#fff"/></radialGradient>
- <g id="orb"><circle r="100" fill="url(#glass)" stroke="#fff" stroke-width="2"/><path d="M-80-19Q-76-58-42-72" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+
+
+
  <linearGradient id="ice" x2=".65" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#d0bdea"/><stop offset="1" stop-color="#7978b0"/></linearGradient>
  <linearGradient id="veil" x2=".25" y2="1"><stop stop-color="#7352de" stop-opacity="0"/><stop offset=".53" stop-color="#957de4" stop-opacity=".63"/><stop offset=".9" stop-color="#59dfc1"/><stop offset="1" stop-color="#74efd8" stop-opacity="0"/></linearGradient>
  <linearGradient id="mist" x2=".2" y2="1"><stop stop-color="#507f7a"/><stop offset="1" stop-color="#b8d1bf"/></linearGradient>
@@ -25,11 +25,6 @@
  <path d="M318 242l13-134h18l-6 134zm154 0-7-134h18l14 134zM287 94h232l-13 17H300zM293 137h219v10H293zM395 100h17v43h-17Z" fill="#202d33"/>
  <path d="M265 78Q399 96 539 78L528 95H277Z" fill="#182635"/>
  <use href="#bird" x="147" y="54" fill="#223b47"/><use href="#bird" transform="translate(201 69) scale(.62)" fill="#223b47"/>
-</g>
-<g id="liquid">
- <path d="M-10 264 C131 263 196-89 375 111S625 98 626 42" stroke="url(#ribbon)" stroke-width="76" fill="none" opacity=".94"/>
- <use href="#orb" transform="translate(341 134) scale(1.18)"/><use href="#orb" transform="translate(506 71) scale(.43)"/><use href="#orb" transform="translate(155 194) scale(.54)"/>
- <path d="M54 277Q270 296 397 190T641 127" stroke="url(#ribbon)" stroke-width="41" fill="none"/>
 </g>
 <g id="frost">
  <circle cx="430" cy="103" r="88" fill="#fff" opacity=".82"/>

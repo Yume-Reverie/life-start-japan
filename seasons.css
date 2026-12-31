@@ -179,7 +179,6 @@ body[data-page=textbook-library] #main #v15-page .v1700-head.v2300-head button.v
   #main #v15-page .v2310-card-actions>*{padding:5px 6px!important;font-size:.8rem!important}
 }
 
-
 body[data-page=knowledge] #main{--jr-art:url("assets/chapters.svg#knowledge")}
 body[data-page=guide] #main{--jr-art:url("assets/chapters.svg#guide")}
 body:is([data-page=tools],[data-page=extra-tools]) #main{--jr-art:url("assets/chapters.svg#tools")}
@@ -229,14 +228,7 @@ body:is([data-page=tools],[data-page=extra-tools]) #main{--jr-art:url("assets/ch
   --edition:url("assets/editions.svg#editorial");--ed-paper:#faf6eb;--ed-radius:2px;--ed-edge:#ad9f89;
   --ed-accent:var(--ds-action);--ed-title:Georgia,"Yu Mincho","Songti SC",serif;--ed-weight:650;
 }
-:root[data-theme=modern]{
-  --ed-paper:#f1f6fd;--ed-radius:8px;--ed-edge:#d6e0ed;
-  --ed-accent:var(--ds-action);--ed-title:var(--ds-font);--ed-weight:800
-}
-:root[data-theme=liquid]{
-  --edition:url("assets/editions.svg#liquid");--ed-paper:#e3efff;--ed-radius:24px;--ed-edge:#ffffffe6;
-  --ed-title:var(--ds-font);--ed-weight:670;--ed-shadow:inset 1px 2px 1px white,0 9px 24px #305d9817;
-}
+
 :root[data-theme=frost]{
   --edition:url("assets/editions.svg#frost");--ed-paper:#f1eefb;--ed-radius:14px;--ed-edge:#fffe;
   --ed-title:var(--ds-font);--ed-weight:600;--ed-shadow:0 6px 18px #594e8d17;
@@ -255,12 +247,12 @@ body:is([data-page=tools],[data-page=extra-tools]) #main{--jr-art:url("assets/ch
   background:var(--ed-paper)!important;box-shadow:var(--ed-shadow,none)!important;
   min-height:clamp(218px,19.8vw,300px)!important;padding:24px clamp(22px,3vw,54px)!important
 }
-:root[data-theme]:not([data-theme=washi],[data-theme=modern]) body[data-page=home] main#main>.hero::before{
+:root[data-theme]:not([data-theme=washi]) body[data-page=home] main#main>.hero::before{
   display:block!important;content:"";position:absolute!important;inset:0 0 0 auto!important;
   width:49%!important;height:100%!important;pointer-events:none;opacity:1!important;transform:none!important;
   border:none!important;border-radius:0!important;background:var(--edition) right bottom/contain no-repeat!important;z-index:-1
 }
-:root[data-theme]:not([data-theme=washi],[data-theme=modern]) body[data-page=home] main#main>.hero::after{display:none!important}
+:root[data-theme]:not([data-theme=washi]) body[data-page=home] main#main>.hero::after{display:none!important}
 :root[data-theme]:not([data-theme=washi]) body[data-page=home] main#main>.hero>div:first-child{
   display:block!important;width:53%!important;max-width:53%!important;color:var(--ds-text);text-align:start
 }
@@ -270,17 +262,15 @@ body:is([data-page=tools],[data-page=extra-tools]) #main{--jr-art:url("assets/ch
   width:100%;max-width:none!important;margin:0 0 .32em!important;text-align:start;color:var(--ds-text)!important
 }
 :root[data-theme=editorial] body[data-page=home] main#main>.hero>div:first-child{border-inline-start:4px solid var(--ed-accent);padding-inline-start:22px}
-:root[data-theme=modern] body[data-page=home] main#main>.hero #hero-title{letter-spacing:-.04em!important}
+
 :root[data-theme]:not([data-theme=washi]) #main :is(.v15-panel,.section-index,.v1700-hub>a,.inner-hero,.v1700-head,.v1701-info,.v1700-journey,.ds-quick-grid,.result-card,.v141-core-card){
   border-radius:var(--ed-radius)!important;box-shadow:var(--ed-shadow,none)!important
 }
-:root:is([data-theme=liquid],[data-theme=frost]) #main :is(.v1700-hub>a,.v141-core-card,.v1701-info,.ds-quick-grid,.section-index,.v15-panel,.result-card){
+:root[data-theme=frost] #main :is(.v1700-hub>a,.v141-core-card,.v1701-info,.ds-quick-grid,.section-index,.v15-panel,.result-card){
   background:linear-gradient(125deg,#ffffffdb,color-mix(in srgb,var(--ds-surface) 70%,transparent))!important;
   border:1px solid var(--ed-edge)!important
 }
-:root[data-theme=liquid] #main :is(.v1700-hub>a,.v1701-info,.ds-quick-grid) .d2-icon{
-  background:linear-gradient(145deg,#fff,#c4e0ff)!important;box-shadow:inset 0 1px white,0 3px 6px #15478515!important;border-radius:50%!important
-}
+
 :root[data-theme=frost] #main :is(.v1700-hub>a,.v1701-info,.section-index){
   background:linear-gradient(135deg,#fffc 0 52%,#f2effacc 52% 74%,#fff9 74%)!important
 }
@@ -290,8 +280,7 @@ body:is([data-page=tools],[data-page=extra-tools]) #main{--jr-art:url("assets/ch
 :root[data-theme=editorial] #main :is(.ls13-hub-title,.d2-section-head,.v1701-info-head) h2{
   font-family:var(--ed-title)!important;letter-spacing:.045em
 }
-:root[data-theme=modern] #main :is(.v1700-hub>a,.v1701-info,.v15-panel,.result-card){border:1px solid var(--ed-edge)!important}
-:root[data-theme=modern] #main :is(.ls13-hub-title,.d2-section-head) h2{border-inline-start:5px solid var(--ed-accent);padding-inline-start:12px}
+
 :root[data-theme=seiran] #main :is(.ls13-hub-title,.d2-section-head) h2{font-family:var(--ed-title)!important;letter-spacing:.08em}
 :root[data-theme=seiran] #main :is(.v1700-hub>a,.v141-core-card,.v15-panel){border-color:var(--ed-edge)!important}
 :root[data-theme=aurora] #main :is(.v1700-hub>a,.v141-core-card,.section-index,.v15-panel,.result-card,.v1701-info){
@@ -306,8 +295,8 @@ body:is([data-page=tools],[data-page=extra-tools]) #main{--jr-art:url("assets/ch
     width:100%!important;max-width:none!important;box-sizing:border-box
   }
   :root[data-theme]:not([data-theme=washi]) body[data-page=home] main#main>.hero #hero-title{font-size:clamp(1.25rem,5.8vw,2rem)!important}
-  :root[data-theme]:not([data-theme=washi],[data-theme=modern]) body[data-page=home] main#main>.hero::before{display:none!important}
-  :root[data-theme]:not([data-theme=washi],[data-theme=modern]) body[data-page=home] main#main>.hero::after{
+  :root[data-theme]:not([data-theme=washi]) body[data-page=home] main#main>.hero::before{display:none!important}
+  :root[data-theme]:not([data-theme=washi]) body[data-page=home] main#main>.hero::after{
     content:"";display:block!important;position:relative!important;inset:auto!important;z-index:-1;
     width:calc(100% + 32px)!important;margin:0 -16px!important;height:clamp(88px,26vw,125px)!important;
     background:var(--edition) right bottom/auto 100% no-repeat!important;
@@ -315,22 +304,10 @@ body:is([data-page=tools],[data-page=extra-tools]) #main{--jr-art:url("assets/ch
   }
 }
 
-:root[data-theme=modern] body[data-page=home] main#main>.hero #v2020-modern-art{
-  background:none!important;border-radius:0!important;align-self:center!important;
-  height:clamp(157px,16vw,243px)!important;flex:1 1 43%
-}
-:root[data-theme=modern] #v2020-modern-art>img{object-fit:contain!important;object-position:right center!important}
-@media(max-width:760px){
-  :root[data-theme=modern] body[data-page=home] main#main>.hero #v2020-modern-art{height:clamp(106px,27vw,130px)!important}
-}
-@media(min-width:761px){
-  :root[data-theme=modern] body[data-page=home] main#main>.hero>div:first-child{flex:0 1 53%!important}
-}
 /* Keep the simulated cover label and grade visible, even for long subject names. */
 #main #v15-page .v2300-book .v2300-cover strong{font-size:.72rem!important;line-height:1.45!important}
 #main #v15-page .v2300-book .v2300-cover{justify-content:flex-start!important}
 #main #v15-page .v2300-book .v2300-cover strong:lang(zh){word-break:normal}
-
 
 @media(max-width:760px){
   :root[data-theme] body header.v2020-mobile-header .languages :is(#ds-theme-select,#ds-palette-select,#reading-mode){
@@ -338,7 +315,6 @@ body:is([data-page=tools],[data-page=extra-tools]) #main{--jr-art:url("assets/ch
   }
 }
 body .view-options button:not(.view-close){color:var(--ds-on-action)!important;background:var(--ds-action)!important}
-
 
 :root[data-theme=aurora] body[data-page=home] main#main>.hero:is(.hero)::before,
 :root[data-theme=aurora] body[data-page=home] main#main>.hero:is(.hero)::after{
@@ -460,7 +436,6 @@ body[data-page=smart-life] #main #v15-page>.v15-panel>button{justify-self:start;
   #main #v15-page .v2310-cost-form{padding:10px!important}
 }
 
-
 /* Keep the schedule, its total and refresh control together on wide screens. */
 body[data-page=smart-life] #main #v15-page>.v18-schedule{
   display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center
@@ -514,7 +489,6 @@ body[data-page=smart-life] #main #v15-page>.v18-schedule{
 #main #v15-page .lsj-library-metrics>*{gap:5px;background:none!important;padding:12px!important}
 #main #v15-page .lsj-library-metrics strong{font:650 1.35rem/1.3 system-ui,sans-serif!important;color:var(--ds-text)!important;font-variant-numeric:tabular-nums!important}
 #main #v15-page :is(.lsj-shelf-card,.v2300-oer-card,.v2300-platform-card,.v2300-portal) :is(h2,h3,h4){margin:0 0 6px!important;font-family:var(--ds-heading)!important;line-height:1.5!important}
-
 
 /* Text-only release notes. Keep archive search and older entries intact. */
 #main #project-page .release-notes>h3{

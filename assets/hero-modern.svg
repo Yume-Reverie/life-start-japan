@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 270">
-<g id="modern">
- <path d="M27 245H580M120 44H500M104 13V270M321 3V270M532 22V270" stroke="#bdcfe2" fill="none"/>
- <circle cx="394" cy="116" r="98" fill="#ff8657"/>
- <path d="M35 245h71v-60h69v60h38v-96h43v96h87v-94h70v94h25v-96h28v-42h48v138h56" fill="#2863c2"/>
- <path d="M174 245 285 65 396 245Z" fill="#113562"/><path fill="#e7f3ff" d="M251 120 285 65l39 63-39-20-20 20Z"/>
- <path d="M460 245q62-82 140-72v72M65 245q65-72 146 0" fill="#8fcad6"/><circle cx="105" cy="44" r="6" fill="#134382"/>
-</g>
-</svg>

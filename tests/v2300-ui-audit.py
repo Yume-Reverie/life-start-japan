@@ -149,8 +149,8 @@ try:
             page.screenshot(path=str(out/f'textbook-detail-{width}.png'),animations='disabled')
             page.keyboard.press('Escape')
             assert dialog.is_hidden()
-            # Check all seven themes across the representative final-pass interiors.
-            for theme in ('editorial','washi','liquid','frost','aurora','modern','seiran'):
+            # Check all six themes across the representative final-pass interiors.
+            for theme in ('editorial','washi','frost','aurora','seiran','aero'):
                 page.locator('#ds-theme-select').select_option(theme)
                 page.wait_for_function('(theme)=>document.documentElement.dataset.theme===theme',arg=theme)
                 for route in representative:
@@ -174,7 +174,7 @@ try:
                             assert title.evaluate("""n=>new Set([...n.querySelectorAll('span')].map(s=>Math.round(s.getBoundingClientRect().top))).size===1""")
                         page.screenshot(path=str(out/f'ja-library-title-{width}.png'),animations='disabled')
             completed=[r for r in report if r['width']==width]
-            assert len(completed)==len(routes)+14*len(representative),(width,len(completed),len(routes))
+            assert len(completed)==len(routes)+13*len(representative),(width,len(completed),len(routes))
             print(f'Interior audit: completed {width}px viewport ({len(completed)} screens)',flush=True)
             context.close()
         browser.close()
