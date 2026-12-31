@@ -59,7 +59,14 @@ const LifeCenter=(()=>{
   }
   function save(redraw=true){
     const ok=v15Save();if(redraw)v15Render();
-    if(ok)notice(T('saved'));else notice(L('保存失败，刷新后会丢失更改。','保存できません。再読込で変更が失われます。','Storage failed. Changes will be lost on reload.'));
+    const root=$('v15-page');
+    root.querySelector('.lc-saved')?.remove();
+    if(ok){
+      const feedback=el('output','lc-saved');
+      root.append(feedback);
+      feedback.textContent=T('saved');
+      setTimeout(()=>feedback.remove(),2200);
+    }else notice(L('保存失败，刷新后会丢失更改。','保存できません。再読込で変更が失われます。','Storage failed. Changes will be lost on reload.'));
     reminder();
   }
   function erase(list,item){

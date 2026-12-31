@@ -79,11 +79,19 @@ def exercise(page,width):
     q('.lc-dialog input[type=number]').fill('500')
     submit()
     assert '1,300' in q('.lc-stats').inner_text()
-    q('.lc-record').first.locator('button').first.click()
-    q('.lc-dialog input[type=number]').fill('400')
+    expense=q('#life-finance .lc-record[data-flow=out]')
+    assert '500' in expense.inner_text()
+    expense.scroll_into_view_if_needed()
+    edit=expense.get_by_role('button',name='编辑',exact=True)
+    before=edit.bounding_box()['y']
+    edit.click()
+    amount=q('.lc-dialog input[type=number]')
+    assert amount.input_value()=='500'
+    amount.fill('400')
     submit()
-    assert '1,400' in q('.lc-stats').inner_text()
-    q('.lc-record').first.locator('button').last.click()
+    assert '1,400' in q('.lc-stats').inner_text() and '400' in expense.inner_text()
+    assert abs(edit.bounding_box()['y']-before)<2
+    expense.get_by_role('button',name='删除',exact=True).click()
     assert ev('v15State.center.ledger.length')==1
     go('safety')
     assert q('.v2310-kit-checklist input').nth(1).is_checked()
