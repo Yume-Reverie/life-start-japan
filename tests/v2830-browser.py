@@ -147,7 +147,7 @@ def check(p):
     for i, lang in enumerate(["zh-CN", "zh-Hant", "ja", "en", "ko", "vi", "my"]):
         p.set_viewport_size({"width": 320, "height": 810})
         p.goto(base + lang + "#favorites")
-        q("#ds-theme-select").select_option(themes[i])
+        q("#ds-theme-select").select_option(themes[i % len(themes)])
         if lang == "ja":
             q("#folio-trigger").click()
             q("#reading-mode").select_option("hira")

@@ -135,7 +135,7 @@ def check(p):
     for i,lang in enumerate(['zh-CN','zh-Hant','ja','en','ko','vi','my']):
         p.set_viewport_size({'width':320,'height':810})
         p.goto(url+lang+'#procedure-planner')
-        q('#ds-theme-select').select_option(themes[i])
+        q('#ds-theme-select').select_option(themes[i % len(themes)])
         q('.pp-choices').wait_for()
         if lang=='ja':
             q('#folio-trigger').click()

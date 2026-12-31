@@ -91,7 +91,8 @@ def check(p):
     p.emulate_media(reduced_motion='reduce')
     for i,lang in enumerate(['zh-CN','zh-Hant','ja','en','ko','vi','my']):
         p.goto(url+lang+'#arrival-prep')
-        q('#ds-theme-select').select_option(q('#ds-theme-select option').nth(i).get_attribute('value'))
+        themes=q('#ds-theme-select option').evaluate_all('a=>a.map(n=>n.value)')
+        q('#ds-theme-select').select_option(themes[i % len(themes)])
         for width in [320,390,768,1024,1440]:
             p.set_viewport_size({'width':width,'height':850})
             for k in ['timeline','money','pack']:

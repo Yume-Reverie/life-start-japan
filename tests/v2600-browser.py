@@ -128,7 +128,7 @@ def run(p):
         p.set_viewport_size(dict(width=320,height=840))
         p.goto(url+lang+'#life-db')
         q('#v26-search').wait_for()
-        q('#ds-theme-select').select_option(themes[i])
+        q('#ds-theme-select').select_option(themes[i % len(themes)])
         geometry(p,lang)
         q('.v26-finder summary').focus()
         p.keyboard.press('Enter')
@@ -212,7 +212,7 @@ def run(p):
         colors=[q('.ls13-day'+suffix).first.evaluate('n=>getComputedStyle(n).backgroundColor') for suffix in ['.saturday','.sunday','[data-date="2027-03-01"]']]
         assert len(set(colors))==3,(lang,colors)
         geometry(p,(lang,'calendar'))
-    print('Seven themes and locales with all guides at 320px passed',flush=True)
+    print('All themes and seven locales with all guides at 320px passed',flush=True)
 
 def offline(b,errors):
     c=b.new_context(reduced_motion='reduce')

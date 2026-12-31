@@ -134,7 +134,7 @@ def check(p):
     for i,lang in enumerate(['zh-CN','zh-Hant','ja','en','ko','vi','my']):
         p.set_viewport_size(dict(width=320,height=840))
         p.goto(url+lang+'#local-life')
-        q('#ds-theme-select').select_option(themes[i])
+        q('#ds-theme-select').select_option(themes[i % len(themes)])
         if lang=='ja':
             p.locator('#folio-trigger').click();p.locator('#reading-mode').select_option('hira');p.keyboard.press('Escape')
         assert ev("document.querySelector('.v27-preset').offsetWidth < document.querySelector('.v27-presets').offsetWidth/2"),lang
