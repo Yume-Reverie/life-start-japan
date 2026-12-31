@@ -1637,9 +1637,9 @@ body[data-page=home] #main #ds-quick-slot{
 :root[data-theme=washi] body[data-page=home] #main>.hero:after,
 body .view-options .view-sample:not([data-paper]){
  --washi-painting:var(--landscape,none) var(--focus,89%) center/auto 102% no-repeat,
-                  var(--washi-sheet) var(--focus,89%) var(--washi-row)/auto 408% no-repeat
+                  var(--washi-sheet) var(--focus,89%) var(--washi-row)/auto var(--washi-height) no-repeat
 }
-body .view-options .view-sample:not([data-paper]){background:var(--washi-painting);aspect-ratio:2.77}
+body .view-options .view-sample:not([data-paper]){background:var(--washi-painting)!important;aspect-ratio:2.77}
 [data-theme=washi] #folio-air:before{inset:0;background:url(assets/folio/fiber.svg);opacity:.44}
 :root[data-theme=washi] #main>.hero{
  background-image:linear-gradient(90deg,transparent 52%,color-mix(in srgb,var(--season-glow) 6%,transparent))!important;

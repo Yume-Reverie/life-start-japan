@@ -4,8 +4,8 @@ function ls163Reveal(target){const node=typeof target==='string'?document.getEle
 function ls163Back(target){const b=el('button','ls163-directory-back',ls13Label('工具目录 ↑','ツール一覧 ↑','Tool directory ↑'));b.type='button';b.onclick=()=>ls163Reveal(target);return b;}
 const ls163OldChrome=renderReleaseChrome;renderReleaseChrome=function(){ls163OldChrome();
  if(page==='tools'){const root=$('tools-content');const nav=$('life-tools').querySelector('.v161-tool-nav');if(nav&&!root.querySelector('.ls163-tool-head')){const h=el('div','ls163-tool-head');const row=V161_PRIMARY.find(t=>t[0]===toolState.tab);if(row){
-   const glyph={budget:'wallet',rent:'home',work:'work',deadline:'schedule',han:'book',name:'card'}[row[0]];
-   const title=el('h2',''),name=row[0]==='name'?hanT(1):ls13Label(...row.slice(1));
+   const glyph={wifi:'wifi',budget:'wallet',rent:'home',work:'work',deadline:'schedule',han:'book',name:'card'}[row[0]];
+   const title=el('h2',''),name=row[0]==='wifi'?Wifi.title():row[0]==='name'?hanT(1):ls13Label(...row.slice(1));
    const heading=['work','deadline'].includes(row[0])&&root.querySelector(':scope > h3');
    title.append(V27.icon(glyph),el('span','',heading?heading.textContent:name));h.append(title);
    if(heading)heading.hidden=true;

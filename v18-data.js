@@ -14,6 +14,7 @@ const V18_DOCS=[
 ['健康保険資格喪失証明書','けんこうほけんしかくそうしつしょうめいしょ','資格喪失日／保険者／対象者','向原保险或雇主索取，按资格丧失日确认新保险衔接。不要把此文件当作新保险已生效的证明。','旧保険者等に確認し、喪失日を基に新保険への切替を確認。新資格の証明ではない。','Request from the former insurer/employer and confirm transition from the loss date; not proof of new coverage.','insurance'],
 ['雇用保険被保険者証','こようほけんひほけんしゃしょう','被保険者番号／氏名','换工作时按新单位要求提供；号码不同于个人编号，不应公开分享。','転職時に提出先の指示を確認。番号はマイナンバーとは別で、公開しない。','Follow the new employer’s instructions; this number is not My Number and should not be shared publicly.','hello']];
 const V18_GUIDE_DEPTH={
+wifi:['出门前联网打开网站，等查询页显示「可离线查询」。断网时仍能查地点和出示日语询问卡，查看官网需要联网。','出発前に「オフライン対応」の表示を確認。通信できなくても場所の検索と質問カードの表示ができます。外部サイトの閲覧には回線が必要です。','Before leaving, wait for “Available offline”. Search and phrase cards work offline. External sites require a connection.'],
 arrival:['先确认实际住所、姓名拼写和登记事项；区分住址申报与证明书申请；记录各手续的办理日期及回执。','実住所・氏名表記・届出事項を確認。住所届と証明書交付を区別し、受付日・控えを保管。','Verify address and name spelling; distinguish registration from certificate issuance; retain dates and receipts.'],
 renew:['先确认在留资格、到期日与申请渠道；按所属机构和个人分别核对材料；提交后保存受理凭证，补件时以入管通知为准。','在留資格・満了日・申請方法を確認。本人・所属機関の書類を分け、受付控えと追加書類の通知を保管。','Check status, expiry and application channel; separate applicant and institution documents; retain receipt and follow additional-document notices.'],
 change:['区分在留资格变更和所属机构届出，不能相互替代；在开始新活动前核实是否需要许可。','資格変更と所属機関届出を区別。新しい活動を始める前に許可の要否を確認。','Distinguish status change from affiliation notification; verify permission before starting new activities.'],

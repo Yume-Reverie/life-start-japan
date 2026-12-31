@@ -166,7 +166,10 @@ function matchesResource(q,r){
 }
 function ls13Directory(){const root=$('life-apps');if(!root||page!=='apps')return;let container=$('ls13-directory');if(!container){container=el('div','ls13-directory');container.id='ls13-directory';root.append(container);}$('apps-grid').hidden=true;$('apps-title').textContent=ls13T('title');$('apps-intro').textContent=ls13T('desc');const rows=ls13Rows();const filters=el('div','ls13-filters');const search=el('input','ls13-search');search.type='search';search.placeholder=ls13T('search');search.setAttribute('aria-label',search.placeholder);search.value=ls13Q;const chips=el('div','ls13-category-grid');const body=el('div','ls13-directory-body');const relations=el('div','ls13-relations');const status=el('p','muted');status.setAttribute('aria-live','polite');const grid=el('div','ls13-res-grid');const more=el('button','secondary',ls13T('next'));more.type='button';const type=el('select','ls13-type');type.setAttribute('aria-label',ls13Label('资源类型','種類','Resource type'));for(const [v,t] of [['all',v26L('全部类型|全種類|All types|모든 유형|Mọi loại|အားလုံး')],['app','App'],['web',ls13Label('网站','サイト','Web directory')],['saved',v26L('只看收藏|保存のみ|Saved only|저장만|Đã lưu|သိမ်းထားသည်')]]){const o=el('option','',t);o.value=v;type.append(o);}type.value=ls13Type;type.onchange=()=>{ls13Type=type.value;ls13Limit=ls13Batch();paint();};filters.append(search,type);const resultsHead=el('div','ls163-result-head');resultsHead.id='ls163-resource-results';const resultTitle=el('h2');const back=el('button','ls163-directory-back',ls13Label('分类目录 ↑','カテゴリー一覧 ↑','Categories ↑'));back.type='button';back.onclick=()=>ls163Reveal(chips);resultsHead.append(resultTitle,back);const sectionTitle=el('div','directory-heading');
  sectionTitle.append(resultTitle,status);resultsHead.prepend(sectionTitle);
- body.append(resultsHead,grid,more,relations);const shortcuts=el('div','directory-shortcuts');
+ const wifiLink=ls13ToolLink('wifi',Wifi.guide());
+ wifiLink.className='wf-directory';
+ wifiLink.prepend(V27.icon('wifi'));wifiLink.append(V27.icon('arrow'));
+ body.append(resultsHead,wifiLink,grid,more,relations);const shortcuts=el('div','directory-shortcuts');
  for(const id of ['all','visa','work','housing','medical']){
   const chip=el('button','secondary',id==='all'?ls13T('all'):ls13GroupName(id));chip.type='button';
   chip.dataset.group=id;chip.onclick=()=>chooseCategory(id,false);
@@ -187,6 +190,7 @@ function ls13Directory(){const root=$('life-apps');if(!root||page!=='apps')retur
    if(reveal)requestAnimationFrame(()=>ls163Reveal(resultsHead));
  }
  function paint(){const q=searchNorm(ls13Q);
+ wifiLink.hidden=ls13Cat!=='mobile'||!['all','web'].includes(ls13Type)||!!(q&&!v141Matches(q,Wifi.guide()+' wifi Wi-Fi 免费上网 机场网络'));
  const match=rows.filter(r=>(ls13Cat==='all'||r.cat===ls13Cat)&&(ls13Type==='all'||(ls13Type==='saved'?state.favorites.includes(r.key):(ls13Type==='app')===ls13IsApp(r)))&&(!q||matchesResource(q,r)));relations.replaceChildren();if(ls13Cat!=='all'){const g=ls13Group(ls13Cat);const rel=el('div','ls13-link-row');for(const route of g.slice(8))rel.append(ls13RouteLink(route));if(ls13Cat==='bank')rel.append(ls13ToolLink('budget','Budget / 生活費'));if(ls13Cat==='housing')rel.append(ls13ToolLink('rent','Rent / 初期費用'));if(ls13Cat==='visa')rel.append(ls13ToolLink('deadline',ls13T('renewal')));if(ls13Cat==='language')rel.append(ls13ToolLink('han','漢字音比較'),ls13RouteLink('extra-tools'));if(rel.childElementCount)relations.append(el('h3','',ls13T('linked')),rel);}else{relations.append(ls13RouteLink('extra-tools'),ls13RouteLink('family-school'));}resultTitle.textContent=ls13Cat==='all'?ls13Label('全部资源','すべてのリソース','All resources'):ls13GroupName(ls13Cat);status.textContent=String(match.length);grid.replaceChildren(...match.sort((a,b)=>{
  if(!q)return rank(a.name)-rank(b.name);
  return resourceRelevance(q,b)-resourceRelevance(q,a);

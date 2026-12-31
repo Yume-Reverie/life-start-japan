@@ -49,12 +49,14 @@ const Seasons=(()=>{
     return {season,light,paper,scene:season+'-'+light+(festival?'-'+festival:'')};
   }
   let timer;
-  // Four rows per sheet. Inset each edge by 1% of a row to hide the seam at any zoom.
+  // Day prints are individual files. Night sheets pair two seasons with a 1% inset.
   function artwork(node,scene){
     const [season,light,holiday]=scene.split('-');
-    const row=choices.season.indexOf(season)-1;
-    const sheet=light==='night'?'seasons-night':'seasons';
-    node.style.setProperty('--washi-row',(1+102*row)/308*100+'%');
+    const night=light==='night';
+    const sheet=night?(['spring','summer'].includes(season)?'moon-spring':'moon-autumn'):'sun-'+season;
+    const lower=season==='summer'||season==='winter';
+    node.style.setProperty('--washi-row',night?(lower?'99.03846%':'0.96154%'):'50%');
+    node.style.setProperty('--washi-height',night?'204%':'102%');
     node.style.setProperty('--washi-sheet','url("assets/folio/'+sheet+'.webp")');
     node.style.setProperty('--landscape',holiday?'url("assets/lake-morning.svg#'+scene+'")':'none');
   }

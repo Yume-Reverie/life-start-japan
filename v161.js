@@ -1,13 +1,13 @@
 'use strict';
 /* v1.6.1: tidy navigation and use verified local readings only. */
 const v161Text=(z,j,e)=>ls13Label(z,j,e);
-const V161_PRIMARY=[['budget','生活费计算器','生活費計算','Living costs'],['rent','租房初期费用','賃貸初期費用','Rental costs'],['work','兼职工时','勤務時間','Work hours'],['deadline','手续期限','手続き期限','Deadlines'],['han','汉字古今中外','漢字音比較','Han readings'],['name','中文姓名读音','中国語氏名の読み方','Name readings']];
-const V161_GROUPS=[['计算与管理','計算・管理','Calculations & planning'],['文字、日期与地址','文字・日付・住所','Text, dates & addresses'],['生活文书与回收','生活文例・ごみ','Templates & waste']];
+const V161_PRIMARY=[['budget','生活费计算器','生活費計算','Living costs'],['rent','租房初期费用','賃貸初期費用','Rental costs'],['work','兼职工时','勤務時間','Work hours'],['deadline','手续期限','手続き期限','Deadlines'],['han','汉字古今中外','漢字音比較','Han readings'],['name','中文姓名读音','中国語氏名の読み方','Name readings'],['wifi','免费 Wi-Fi 查询','無料Wi-Fi検索','Find free Wi-Fi']];
+const V161_GROUPS=[['计算与管理','計算・管理','Calculations & planning'],['文字、日期与地址','文字・日付・住所','Text, dates & addresses'],['生活服务','生活サービス','Local services']];
 function v161ToolNav(){
  const nav=el('nav','v161-tool-nav');nav.setAttribute('aria-label',v161Text('生活实用工具','生活便利ツール','Everyday life tools'));
  const route=location.hash.slice(1);const active=page==='tools'?toolState.tab:route;
  const glyphs={
-   budget:'wallet',rent:'home',work:'work',deadline:'clock','tax-tools':'office','money-tools':'card',
+   wifi:'wifi',budget:'wallet',rent:'home',work:'work',deadline:'clock','tax-tools':'office','money-tools':'card',
    han:'book',name:'family','extra-tools-kana':'sound','extra-tools-era':'clock','extra-tools-calendar':'schedule',
    'extra-tools-postal':'search','extra-tools-forms':'book','extra-tools-renewal':'card',
    'address-tools':'city','date-tools':'schedule','width-tools':'screen','document-tools':'guides',
@@ -25,15 +25,15 @@ function v161ToolNav(){
    }
    box.append(h,g);nav.append(box);
  };;
- const p=V161_PRIMARY.map(([id,z,j,e])=>[id,ls13ToolLink(id,v161Text(z,j,e))]);
+ const p=V161_PRIMARY.map(([id,z,j,e])=>[id,ls13ToolLink(id,id==='wifi'?Wifi.title():v161Text(z,j,e))]);
  const extra=V141_TOOLS.map(([id])=>['extra-tools-'+id,v141DirectTool(id)]);
  const destinations=(...ids)=>ids.map(id=>{
   const [,z,j,e]=V15_ROUTES.find(r=>r[0]===id);
   return [id,v15A(id,v161Text(z,j,e))];
  });
  group(0,[...p.slice(0,4),...destinations('tax-tools','money-tools')]);
- group(1,[...p.slice(4),...extra,...destinations('address-tools','date-tools','width-tools')]);
- group(2,[...destinations('document-tools','waste-tools'),['support-1',ls13RouteLink('support-1',ls13T('emergency'))]]);
+ group(1,[...p.slice(4,6),...extra,...destinations('address-tools','date-tools','width-tools')]);
+ group(2,[p[6],...destinations('document-tools','waste-tools'),['support-1',ls13RouteLink('support-1',ls13T('emergency'))]]);
  const fold=v111Fold(nav.children,V111_LABEL.tools(),['tools','extra-tools'].includes(route),'v111-tool-fold');
  SiteUI.toolFilter(fold);
  return nav;

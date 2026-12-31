@@ -91,6 +91,7 @@ jobs:
           python3 -m pip install playwright==1.51.0
           python3 -m playwright install --with-deps chromium
           python3 tests/v162-browser.py
+          python3 tests/wifi-browser.py
           python3 tests/v163-navigation.py
           python3 tests/v17-browser.py
           python3 tests/v171-browser.py

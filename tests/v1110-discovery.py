@@ -24,9 +24,9 @@ class Tags(HTMLParser):
         else:self.text.append(t)
 def check(root,base):
     m=json.loads((root/'discovery-index.json').read_text());assert m['base']==base
-    assert m['counts']=={'hub':8,'region':329,'guide':98,'document':84,'tool':42,'annual-data':7,'surname':21},m['counts']
+    assert m['counts']=={'hub':8,'region':329,'guide':105,'document':84,'tool':42,'annual-data':7,'surname':21},m['counts']
     loc=[x.text for x in ET.parse(root/'sitemap.xml').findall('.//'+NS+'loc')]
-    assert len(loc)==len(set(loc))==605
+    assert len(loc)==len(set(loc))==612
     expected={base,base+'about/',*(base+'about/'+l+'.html' for l in LANGS),*(base+'languages/'+l+'.html' for l in LANGS),*(base+f for f in m['pages'])};assert set(loc)==expected
     assert not any('#' in u for u in loc)
     assert (root/'robots.txt').read_text().endswith('Sitemap: '+base+'sitemap.xml\n')
@@ -61,7 +61,7 @@ def check(root,base):
         folder=root/'discover'/l
         hub=alltags[f'discover/{l}/index.html']
         details=[f for f,r in m['pages'].items() if r['language']==l and r['kind'] not in ('hub','region')]
-        assert len(details)==36
+        assert len(details)==37 and f'discover/{l}/guides/wifi.html' in details
         for f in details:
             assert f.split('/',2)[2] in hub.links,(l,f)
             assert any('?lang='+l+'#' in link for link in alltags[f].links),f
@@ -73,7 +73,7 @@ def check(root,base):
     assert m['pages']['discover/zh-CN/tools/postal-code.html']['title']=='日本邮编查询'
     # Re-running the generator must not duplicate URLs or entry links.
     assert (root/'index.html').read_text().count('id="seo-discover-link"')==1
-    print(f'SEO: {len(loc)} sitemap URLs, 589 generated pages, reciprocal translations and links: {base}',flush=True)
+    print(f'SEO: {len(loc)} sitemap URLs, 596 generated pages, reciprocal translations and links: {base}',flush=True)
 if __name__=='__main__':
     with tempfile.TemporaryDirectory() as d:
         root=pathlib.Path(d)

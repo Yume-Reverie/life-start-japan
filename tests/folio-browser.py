@@ -264,7 +264,8 @@ def run(page, base):
                 assert 'cities.svg#'+name in street,(name,street)
             if name=='washi':
                 paint = q('main > .hero').evaluate("n=>getComputedStyle(n,innerWidth>760?'::before':'::after').backgroundImage")
-                assert 'assets/folio/seasons' in paint,paint
+                prefix = 'moon-' if q('html').get_attribute('data-light') == 'night' else 'sun-'
+                assert 'assets/folio/'+prefix in paint,paint
             expect(q('#v1401-global-search')).to_be_visible()
             expect(q('.folio-strip')).to_have_count(int(name in ('frost','aurora')))
             expect(q('#main .d2-featured')).to_have_count(0)

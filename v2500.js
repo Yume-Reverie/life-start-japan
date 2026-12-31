@@ -85,6 +85,7 @@ function v25RequestReadings(){
 
 // Concept groups are matched as phrases before tokenization. Prefer explicit destinations over incidental mentions.
 const V25_TOPICS=[
+ ['tool:wifi knowledge:wifi','wifi|wi-fi|wi‑fi|wi fi|免费上网|机场网络|机场wifi|免费wifi|免费 wi-fi|无线网络|免费无线网|公共wifi|公共热点|ssid|日本免费 Wi-Fi 指南|無料wifi|フリーwi-fi|ワイファイ|free wifi|free wi-fi|airport wifi|무료 와이파이|wifi miễn phí'],
  ['task:renew knowledge:renew tool:extra-renewal scene:immigration directory:visa','续签|续签证|签证更新|在留更新|在留期间更新|在留期間更新|ビザ更新|visa renewal|renew visa|renew my visa|비자 갱신|체류 기간 연장|gia hạn visa|gia hạn lưu trú|ဗီဇာသက်တမ်းတိုး'],
  ['task:address knowledge:arrival scene:city v17:event:arrival','住址登记|地址登记|登记住址|住民登记|住民登録|転入届|住居地届出|address registration|register address|register my address|전입신고|주소 등록|đăng ký địa chỉ|လိပ်စာမှတ်ပုံတင်'],
  ['task:moving v17:event:moving knowledge:moveout v15:address-tools','搬家|迁出|转出|引越し|引っ越し|転出届|moving house|change address|moving|이사|chuyển nhà|အိမ်ပြောင်း'],
@@ -131,6 +132,7 @@ function v25Lookup(q){
  }
 }
 function v25Title(r){
+ if(r.key==='tool:wifi')return Wifi.title();
  if(r.direct)return r.z;
  if(r.kind==='knowledge'||r.key.startsWith('v15:'))return v15ItemLabel(r.id)||r.z;
  if(activeLocale()==='ja')return r.j||r.z;

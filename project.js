@@ -1,9 +1,10 @@
 'use strict';
 // Project information is separate from the study guides. Optional aggregate web analytics is configured only at publication.
 const PROJECT_PAGES=[['about','关于项目','プロジェクトについて'],['schools','学校及教育机构','学校関係者の方へ'],['privacy-policy','隐私说明','プライバシーについて'],['how-to-use','功能使用说明','使い方'],['disclaimer','免责声明','免責事項'],['feedback','意见反馈','ご意見・情報提供'],['releases','版本记录','更新履歴'],['install-app','安装应用与离线','アプリ・オフライン'],['site-health','网站状态','サイト・データ状況']];
-const LSJ_VERSION='2.0.0';
+const LSJ_VERSION='2.0.1';
 const RELEASES=[
-[LSJ_VERSION,'首页改版，新增周历和资源搜索，重新设计待办、账本和六套主题。','ホームに週間カレンダーとサイト・アプリ検索を追加し、やることリスト、家計簿、6つのテーマを一新しました。'],
+[LSJ_VERSION,'新增免费 Wi-Fi 查询和日语询问卡，更新和纸四季头图，恢复日语默认注音。','無料Wi-Fi検索と質問カードを追加。和紙の四季の風景を更新し、日本語表示のふりがなを初期設定で有効にしました。',2027],
+['2.0.0','首页改版，新增周历和资源搜索，重新设计待办、账本和六套主题。','ホームに週間カレンダーとサイト・アプリ検索を追加し、やることリスト、家計簿、6つのテーマを一新しました。'],
 ['1.32.1','三张地图移入实用资源，手机查手续更快，生活费和租房计算可撤销清空。','3つの地図をまとめ、スマホの手続き検索と計算ツールを改善しました。'],
 ['1.32.0','探索课堂新增 12 个互动模型、三语讲解与随堂小测。','まなびラボに12の体験型モデルと3言語の解説、確認クイズを追加。'],
 ['1.31.0','新增中日英数理学习，可查元素周期表，按学段检索化学辞典、数学公式和学科术语，并用化学式计算摩尔质量。','日中英の数学・理科に周期表、化学辞典、化学計算、数学の公式、教科の用語を追加。'],
@@ -185,7 +186,28 @@ function renderReleaseArchive(root){
  }
  const entries=RELEASES.map(([v,z,j,year=2026],i)=>{
   const item=el('section','release-entry');item.append(el('h2','','v'+v));
-  if(v==='2.0.0'){
+  if(v==='2.0.1'){
+   const body=el('div','v26-release release-notes');
+   for(const [heading,text] of [
+   [
+      "日本免费 Wi-Fi 指南|日本の無料Wi-Fiガイド|Free Wi-Fi in Japan|일본 무료 Wi-Fi 안내|Wi-Fi miễn phí ở Nhật|ဂျပန် အခမဲ့ Wi-Fi လမ်းညွှန်",
+      "「实用工具」新增了 61 条 Wi-Fi 记录。输入机场、车站或店名，就能查到连接方法。比如在东京站，东海道新干线检票口和 JR 东日本旅行服务中心分开列出。公开的网络名和密码可以复制，暂停或已结束的服务会在列表里标明。|便利ツールに無料Wi-Fi情報を61件掲載しました。空港名や駅名、店名で検索できます。東京駅では東海道新幹線の改札付近とJR東日本の旅行サービスセンターを分けました。公開されたSSIDやパスワードをコピーでき、休止・終了の情報も一覧で確認できます。|Search 61 entries by airport, station or store. Tokyo Station has separate listings for the Shinkansen gates and the JR East travel center. Copy published names and guest passwords, and check notices for suspended or discontinued services.|공항, 역, 매장 이름으로 61개 항목을 찾을 수 있습니다. 도쿄역의 신칸센 개찰구와 JR 동일본 여행 센터는 따로 표시합니다. 공개된 네트워크 이름과 비밀번호를 복사하고 중단 여부도 확인할 수 있습니다.|Tra 61 mục theo tên sân bay, ga hoặc cửa hàng. Ga Tokyo có mục riêng cho cổng Shinkansen và trung tâm JR East. Bạn có thể sao chép tên mạng, mật khẩu công khai và xem dịch vụ nào đã ngừng.|လေဆိပ်၊ ဘူတာ၊ ဆိုင်အမည်ဖြင့် ၆၁ ခု ရှာနိုင်သည်။ တိုကျိုဘူတာရှိ ရှင်ကန်ဆန်ဂိတ်နှင့် JR East ဧည့်စင်တာကို သီးခြားပြထားသည်။ အများသုံးကွန်ရက်အမည်နှင့် စကားဝှက်ကို ကူးနိုင်ပြီး ရပ်ဆိုင်းထားသည့် ဝန်ဆောင်မှုများကိုလည်း သိနိုင်သည်။"
+   ],
+   [
+      "离线查询与日语询问卡|オフライン検索と質問カード|Offline search and Japanese phrases|오프라인 검색과 일본어 질문 카드|Tra ngoại tuyến và thẻ câu hỏi|အော့ဖ်လိုင်း ရှာဖွေခြင်းနှင့် မေးခွန်းကတ်",
+      "出门前联网打开一次，等页面显示「可离线查询」。到了店里，即使手机还没开通流量，也能查网络名，或把日语询问卡给店员看。|出発前に「オフライン対応」の表示を確認しておけば、通信できないときにもネットワーク名を調べたり、店員に質問カードを見せたりできます。|Wait for “Available offline” before you leave. Without mobile data, you can still look up a network or show staff a question in Japanese.|출발 전에 오프라인 사용 가능 표시를 확인하세요. 데이터가 없어도 네트워크를 찾거나 일본어 질문 카드를 보여 줄 수 있습니다.|Chờ thông báo dùng được ngoại tuyến trước khi đi. Khi không có mạng, bạn vẫn có thể tra tên Wi-Fi hoặc đưa thẻ tiếng Nhật cho nhân viên.|မထွက်ခွာမီ အော့ဖ်လိုင်း သုံးနိုင်ကြောင်း စစ်ပါ။ ဖုန်းဒေတာမရှိလည်း ကွန်ရက်ရှာနိုင်ပြီး ဂျပန်မေးခွန်းကတ်ကို ဝန်ထမ်းအား ပြနိုင်သည်။"
+   ],
+   [
+      "和纸物语的四季|和紙の四季|Washi landscapes|화지의 사계절|Bốn mùa trên giấy washi|ဝါရှီ ရာသီလေးပါး",
+      "白天保留了原来的水彩画，提高了宽屏下的清晰度。四幅夜景重新画了，月色和湖面的倒影更淡。切换季节和昼夜时，设置窗口里也能看到对应的景色了。|昼の水彩画はそのままに解像度を上げ、夜は月明かりと湖面の反射を抑えて四季を描き直しました。設定画面のプレビューも直しました。|The original daytime watercolors are sharper on wide screens. All four nights have softer moonlight and reflections. The season picker now previews each scene.|낮 수채화는 그대로 두고 해상도를 높였습니다. 밤 풍경은 달빛과 반사를 부드럽게 다시 그렸고 계절 미리보기도 고쳤습니다.|Tranh ban ngày giữ nguyên nét vẽ và rõ hơn trên màn hình lớn. Bốn cảnh đêm có ánh trăng dịu hơn. Đã sửa phần xem trước theo mùa.|နေ့ခင်းရေဆေးပန်းချီများ ပိုမိုကြည်လင်လာသည်။ ညမြင်ကွင်းလေးခုကို လရောင်နုနုဖြင့် ပြန်ဆွဲပြီး ရာသီအကြိုကြည့်ရှုမှုကို ပြင်ထားသည်။"
+   ],
+   [
+      "日语假名标注|日本語のふりがな|Japanese readings|일본어 후리가나|Cách đọc chữ Hán|ဂျပန်စာဖတ်ပုံ",
+      "切换到日语时默认显示平假名。在「显示设置」里改用片假名或关闭标注后，下次切回日语会保留你的选择。|日本語に切り替えると、初期設定ではひらがなを表示します。表示設定でカタカナや「なし」を選ぶと次回も反映されます。|Japanese now shows hiragana by default. Choose katakana or turn readings off in Display settings. Your choice is remembered.|일본어로 바꾸면 히라가나가 기본으로 표시됩니다. 표시 설정에서 가타카나 또는 끄기를 선택하면 다음에도 유지됩니다.|Tiếng Nhật mặc định hiện hiragana. Lựa chọn katakana hoặc tắt chú âm trong cài đặt hiển thị sẽ được lưu lại.|ဂျပန်ဘာသာသို့ ပြောင်းလျှင် ဟိရဂနဖြင့် ဖတ်ပုံပြသည်။ ပြသမှု ဆက်တင်များတွင် ကတကန သို့မဟုတ် ပိတ်ရန် ရွေးထားမှုကို မှတ်ထားသည်။"
+   ]
+])body.append(el('h3','',v26L(heading)),el('p','',v26L(text)));
+   item.append(body);
+  }else if(v==='2.0.0'){
    const body=el('div','v26-release release-notes');
    const note=(heading,text)=>body.append(el('h3','',v26L(heading)),el('p','',v26L(text)));
    note("首页重新布局|ホーム画面の再設計|A new home page|홈 화면 개편|Trang chủ mới|ပင်မစာမျက်နှာ ပုံစံသစ်",

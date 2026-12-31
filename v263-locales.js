@@ -2,6 +2,36 @@
 // Shared by static discovery pages and interactive tools. Keys are source copy,
 // never DOM text or user input. Values are Korean, Vietnamese and Burmese.
 const TOPIC_COPY = {
+ "Using public Wi-Fi safely": [
+  "공공 Wi-Fi 연결과 보안",
+  "Kết nối Wi-Fi công cộng an toàn",
+  "အများသုံး Wi-Fi လုံခြုံစွာချိတ်ဆက်နည်း"
+ ],
+ "Free Wi-Fi at airports, stations and shops.": [
+  "공항, 역, 매장에서 무료 Wi-Fi를 사용할 때",
+  "Wi-Fi miễn phí tại sân bay, nhà ga và cửa hàng.",
+  "လေဆိပ်၊ ဘူတာနှင့် ဆိုင်များတွင် အခမဲ့ Wi-Fi အသုံးပြုနည်း။"
+ ],
+ "Check the full network name (SSID) against a posted sign. Ask staff if unsure.": [
+  "안내판의 네트워크 이름(SSID) 전체를 확인하고 헷갈리면 직원에게 물어보세요.",
+  "Đối chiếu toàn bộ tên mạng (SSID) với bảng thông báo. Hỏi nhân viên nếu chưa chắc.",
+  "ဆိုင်းဘုတ်ပေါ်ရှိ ကွန်ရက်အမည် (SSID) အပြည့်အစုံကို စစ်ပါ။ မသေချာပါက ဝန်ထမ်းကို မေးပါ။"
+ ],
+ "Select the verified network in Wi-Fi settings; enter the posted password if required; open your browser and check the provider and terms before signing in": [
+  "Wi-Fi 설정에서 확인한 네트워크 선택; 필요한 경우 안내된 암호 입력; 브라우저에서 운영자와 약관을 확인한 뒤 등록",
+  "Chọn mạng đã xác minh trong cài đặt Wi-Fi; nhập mật khẩu trên bảng nếu cần; mở trình duyệt và kiểm tra nhà cung cấp, điều khoản trước khi đăng nhập",
+  "စစ်ပြီးသည့် ကွန်ရက်ကို ရွေးပါ; လိုအပ်ပါက ဆိုင်းဘုတ်ပါ စကားဝှက်ထည့်ပါ; ဘရောက်ဇာတွင် ပံ့ပိုးသူနှင့် စည်းကမ်းများကို စစ်ပြီး မှတ်ပုံတင်ပါ"
+ ],
+ "Disconnect on certificate warnings. Use mobile data for banking or payments. Disable auto-join when leaving.": [
+  "인증서 경고가 뜨면 연결을 끊으세요. 은행 업무와 결제에는 모바일 데이터를 쓰고 떠날 때 자동 연결을 끄세요.",
+  "Ngắt kết nối khi có cảnh báo chứng chỉ. Dùng dữ liệu di động khi thanh toán hoặc giao dịch ngân hàng. Tắt tự động kết nối khi rời đi.",
+  "လက်မှတ်သတိပေးချက်ပေါ်လျှင် ချိတ်ဆက်မှုဖြတ်ပါ။ ငွေပေးချေစဉ် ဖုန်းဒေတာသုံးပါ။ ထွက်ခွာချိန်တွင် အလိုအလျောက်ချိတ်ဆက်မှု ပိတ်ပါ။"
+ ],
+ "Before leaving, wait for “Available offline”. Search and phrase cards work offline. External sites require a connection.": [
+  "출발 전 오프라인 사용 가능 표시를 확인하세요. 장소 검색과 질문 카드는 오프라인에서도 쓸 수 있습니다. 외부 사이트는 인터넷이 필요합니다.",
+  "Chờ thông báo dùng được ngoại tuyến trước khi đi. Bạn có thể tìm địa điểm và mở thẻ câu hỏi khi ngoại tuyến. Trang bên ngoài cần có mạng.",
+  "အော့ဖ်လိုင်း သုံးနိုင်သည်ဟု ပြသည်အထိ စောင့်ပါ။ နေရာရှာခြင်းနှင့် မေးခွန်းကတ်များ အော့ဖ်လိုင်းတွင် သုံးနိုင်သည်။ ပြင်ပဆိုက်များအတွက် အင်တာနက်လိုသည်။"
+ ],
  "Kuaishou’s AI video tool. Use Kling 4.5 Preview to prototype 2D animation, test character motion and camera moves, and check visual continuity across shots.": ["콰이쇼우의 AI 동영상 생성 도구입니다. 2D 애니메이션 시안을 만들고 캐릭터의 동작과 카메라 움직임, 장면 간 그림체의 일관성을 확인할 수 있습니다.", "Công cụ tạo video AI của Kuaishou. Dùng để dựng thử hoạt hình 2D, thử chuyển động nhân vật và máy quay, kiểm tra sự nhất quán về nét vẽ giữa các cảnh.", "Kuaishou ၏ AI ဗီဒီယိုဖန်တီးရေး ကိရိယာဖြစ်သည်။ 2D ကာတွန်း နမူနာဖန်တီးရန်၊ ဇာတ်ကောင်နှင့် ကင်မရာလှုပ်ရှားမှုများကို စမ်းသပ်ရန်နှင့် အခန်းဆက်များ၏ ပုံဆွဲဟန် ကိုက်ညီမှုကို စစ်ဆေးရန် အသုံးပြုနိုင်သည်။"],
  " (first 500 pages only)":["(첫 500페이지만)","(Chỉ có 500 trang đầu tiên)","(ပထမဦးဆုံး 500 စာမျက်နှာများသာ)"],
  " undated":["날짜 없음","Không có ngày","နေ့စွဲမရှိ"],

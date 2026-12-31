@@ -37,7 +37,11 @@ def exercise(page,url):
     errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto(url+'?lang=ja#home',wait_until='load')
     page.wait_for_selector('.v1700-journey')
-    assert page.locator('#reading-mode').input_value()=='off'
+    assert page.locator('#reading-mode').input_value()=='hira'
+    page.locator('#main ruby rt').first.wait_for(state='attached')
+    page.locator('#folio-trigger').click()
+    page.locator('#reading-mode').select_option('off')
+    page.keyboard.press('Escape')
     for theme in ['editorial','washi','frost','aurora','seiran']:
         page.locator('#ds-theme-select').select_option(theme)
         assert page.evaluate('document.documentElement.dataset.theme')==theme

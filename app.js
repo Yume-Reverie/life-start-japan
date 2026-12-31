@@ -3,10 +3,12 @@ const KEY='study-start-japan-v01';
 const $=id=>document.getElementById(id);
 let storageOK=true, saved={};
 try { saved=LifeRecords.read(KEY); } catch { storageOK=false; }
-let readingPreference=['hira','kata','off'].includes(saved.reading)?saved.reading:'off';
+// Older builds wrote 'off' even when the user had never opened the reading menu.
+let readingChosen=saved.readingChosen===true||['hira','kata'].includes(saved.reading);
+let readingPreference=readingChosen&&['hira','kata','off'].includes(saved.reading)?saved.reading:'hira';
 const state={
  get reading(){return this.locale==='ja'?readingPreference:'off'},
- set reading(mode){if(this.locale==='ja')readingPreference=mode},
+ set reading(mode){if(this.locale==='ja'){readingPreference=mode;readingChosen=true;}},
  lang:saved.lang==='ja'?'ja':'zh',stage:STAGES.some(s=>s.id===saved.stage)?saved.stage:'before',done:new Set(Array.isArray(saved.done)?saved.done.filter(id=>TASKS.some(t=>t.id===id)):[])};
 state.locale=window.LSJInitialLocale|| (LOCALE_CODES.includes(saved.locale)?saved.locale:state.lang);state.lang=['zh','zh-Hant'].includes(state.locale)?'zh':'ja';
 state.favorites=Array.isArray(saved.favorites)?saved.favorites.filter(x=>typeof x==='string').slice(0,1000):[];
@@ -15,7 +17,7 @@ state.view=state.profile&&saved.view!=='all'?'personal':'all';
 state.overrides=Object.fromEntries(Object.entries(saved.overrides||{}).filter(([k,v])=>TASKS.some(t=>t.id===k)&&typeof v==='boolean'));
 function included(t){return !state.profile||(Object.hasOwn(state.overrides,t.id)?state.overrides[t.id]:recommend(t.id,state.profile).level!=='later');}
 function visibleTasks(){return state.view==='personal'&&page!=='guide'?TASKS.filter(included):TASKS;}
-function save(){try{LifeRecords.write(KEY,{...state,reading:readingPreference,locale:window.LSJLocaleOverride?window.LSJSavedLocale:state.locale,lang:window.LSJLocaleOverride?(window.LSJSavedLocale==='ja'?'ja':window.LSJSavedLocale==='zh'?'zh':null):state.lang,done:[...state.done]});storageOK=true;}catch{storageOK=false;}$('storage-status').textContent=storageOK?'':UI[state.lang].storageFail;renderStorageNotice();}
+function save(){try{LifeRecords.write(KEY,{...state,reading:readingPreference,readingChosen,locale:window.LSJLocaleOverride?window.LSJSavedLocale:state.locale,lang:window.LSJLocaleOverride?(window.LSJSavedLocale==='ja'?'ja':window.LSJSavedLocale==='zh'?'zh':null):state.lang,done:[...state.done]});storageOK=true;}catch{storageOK=false;}$('storage-status').textContent=storageOK?'':UI[state.lang].storageFail;renderStorageNotice();}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
 function link(url,text,cls){const a=el('a',cls,text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
 function getSource(key){return key==='plan'?SOURCES[state.lang==='zh'?'planZh':'planJa']:SOURCES[key];}
