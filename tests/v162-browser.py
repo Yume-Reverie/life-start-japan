@@ -1,5 +1,6 @@
 import http.server, threading, functools, pathlib, os
 from playwright.sync_api import sync_playwright
+from reading_text import base_text
 root=pathlib.Path(__file__).resolve().parent.parent
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
@@ -18,7 +19,12 @@ with sync_playwright() as p:
             # independently, then check the following navigations and cold reload.
             page.wait_for_function('!!navigator.serviceWorker.controller',timeout=60000)
             page.locator('#locale-select').select_option('zh');page.reload(wait_until='load');assert page.locator('html').get_attribute('lang')=='zh-CN'
-            page.goto(url+'?lang=ja#about',wait_until='load');page.wait_for_selector('#project-page h1');assert page.locator('html').get_attribute('lang')=='ja';assert '自動メンテナンス' in page.locator('#project-page').inner_text();assert '認証は受けていません' not in page.locator('#project-page').inner_text()
+            page.goto(url+'?lang=ja#about',wait_until='load')
+            page.wait_for_selector('#project-page h1')
+            assert page.locator('html').get_attribute('lang')=='ja'
+            copy=base_text(page.locator('#project-page'))
+            assert '自動メンテナンス' in copy
+            assert '認証は受けていません' not in copy
             page.goto(url+'#install-app',wait_until='load');page.wait_for_selector('#ls162-install-button',state='attached')
             try:
                 page.wait_for_function('!!navigator.serviceWorker.controller',timeout=60000)

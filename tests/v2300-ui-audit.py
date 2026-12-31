@@ -1,6 +1,7 @@
 """Audit every registered page/deep-link at desktop and mobile sizes; capture actual page screenshots."""
 import functools,http.server,threading,pathlib,os,json,re
 from playwright.sync_api import sync_playwright
+from reading_text import base_text
 root=pathlib.Path(__file__).resolve().parent.parent
 out=root/'ui-review'/'interior'
 out.mkdir(parents=True,exist_ok=True)
@@ -167,11 +168,19 @@ try:
                     audit(page,route,width,errors,'locale-'+locale,locale=locale)
                     if locale=='ja' and route=='textbook-library':
                         title=page.locator('.v2310-library-title')
-                        assert title.inner_text().replace('\n','')=='中国教科書オンラインライブラリー'
+                        assert base_text(title).replace('\n','')=='中国教科書オンラインライブラリー'
                         assert title.locator('.v2310-title-phrase').count()==3
-                        assert title.evaluate("""n=>[...n.querySelectorAll('span')].every(s=>{const r=document.createRange();r.selectNodeContents(s);return r.getClientRects().length===1&&s.getBoundingClientRect().width<=n.clientWidth+1})""")
+                        # A ruby annotation adds its own rect above the base text.
+                        # Check each unbroken phrase and its baseline, not the number of glyph runs.
+                        phrases=title.locator('.v2310-title-phrase').evaluate_all("""spans=>spans.map(s=>({
+                            noWrap:getComputedStyle(s).whiteSpace==='nowrap',
+                            fits:s.scrollWidth<=s.clientWidth+1 && s.offsetWidth<=s.parentElement.clientWidth+1,
+                            bottom:s.getBoundingClientRect().bottom
+                        }))""")
+                        assert all(p['noWrap'] and p['fits'] for p in phrases),phrases
                         if width>=1200:
-                            assert title.evaluate("""n=>new Set([...n.querySelectorAll('span')].map(s=>Math.round(s.getBoundingClientRect().top))).size===1""")
+                            bottoms=[p['bottom'] for p in phrases]
+                            assert max(bottoms)-min(bottoms)<=1,phrases
                         page.screenshot(path=str(out/f'ja-library-title-{width}.png'),animations='disabled')
             completed=[r for r in report if r['width']==width]
             assert len(completed)==len(routes)+13*len(representative),(width,len(completed),len(routes))

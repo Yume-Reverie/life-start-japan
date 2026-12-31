@@ -1,5 +1,6 @@
 import functools,http.server,threading,pathlib,os,json,re
 from playwright.sync_api import sync_playwright
+from reading_text import base_text
 root=pathlib.Path(__file__).resolve().parent.parent
 # Read the release dataset independently of the rendered catalog.
 source=(root/'v2100-poems.js').read_text(encoding='utf-8')
@@ -195,16 +196,16 @@ try:
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(work_id,width)
                 mode.select_option('all')
             page.goto(base+'?lang=ja#my-life-expiry')
-            assert page.locator('#v15-expiry .v220-action-link').inner_text()=='更新ガイド →'
+            assert base_text(page.locator('#v15-expiry .v220-action-link'))=='更新ガイド →'
             page.goto(base+'?lang=ja#my-life-settings')
             assert page.locator('#v220-backup .v220-actions button').count()==3
-            assert page.locator('#v220-backup .v220-actions button').nth(1).inner_text()=='JSON読込'
+            assert base_text(page.locator('#v220-backup .v220-actions button').nth(1))=='JSON読込'
             assert page.locator('#v220-backup input[type=file]').is_hidden()
-            assert page.locator('#v220-backup .v220-file-name').inner_text()=='ファイルが選択されていません'
+            assert base_text(page.locator('#v220-backup .v220-file-name'))=='ファイルが選択されていません'
             page.locator('#v220-backup input[type=file]').set_input_files({'name':'invalid.json','mimeType':'application/json','buffer':b'{}'})
-            assert 'invalid.json' in page.locator('#v220-backup .v220-file-name').inner_text()
+            assert 'invalid.json' in base_text(page.locator('#v220-backup .v220-file-name'))
             page.locator('#v220-backup p[role=status]').last.wait_for(state='visible')
-            assert '読込に失敗' in page.locator('#v220-backup p[role=status]').last.inner_text()
+            assert '読込に失敗' in base_text(page.locator('#v220-backup p[role=status]').last)
             for theme in ('editorial','washi','frost','aurora','seiran'):
                 page.locator('#ds-theme-select').select_option(theme)
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(theme,width)
@@ -217,16 +218,16 @@ try:
             page.goto(base+'?lang=ja#extra-tools-calendar')
             year=page.locator('#ls13-calendar-year');year.select_option('2027')
             page.locator('#ls13-calendar-month').select_option('3')
-            assert '春分の日' in page.locator('.ls13-calendar [data-date="2027-03-21"]').inner_text()
-            assert '振替休日' in page.locator('.ls13-calendar [data-date="2027-03-22"]').inner_text()
+            assert '春分の日' in base_text(page.locator('.ls13-calendar [data-date="2027-03-21"]'))
+            assert '振替休日' in base_text(page.locator('.ls13-calendar [data-date="2027-03-22"]'))
             assert page.locator('.v2102-holiday-row').count()==17
             page.goto(base+'?lang=ja#home')
             entry=page.locator('#ds-quick-slot a[href="#extra-tools-kana"]')
-            assert 'ふりがな' in entry.inner_text()
+            assert 'ふりがな' in base_text(entry)
             entry.click()
             panel=page.locator('#ls13-tool-kana')
             panel.wait_for()
-            assert 'ふりがな振り' in panel.locator('h3').inner_text()
+            assert 'ふりがな振り' in base_text(panel.locator('h3'))
             old_input=panel.locator('textarea').first
             old_input.fill('コンニチハ')
             panel.get_by_role('button',name='→ ひらがな',exact=True).click()
