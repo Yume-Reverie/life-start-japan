@@ -57,8 +57,8 @@ const LifeCenter=(()=>{
   function notice(message){
     const node=$('v15-storage');if(node){node.textContent=message;node.classList.add('lc-status');}
   }
-  function save(redraw=true){
-    const ok=v15Save();if(redraw)v15Render();
+  function save(redraw=v15Render){
+    const ok=v15Save();if(redraw)redraw();
     const root=$('v15-page');
     root.querySelector('.lc-saved')?.remove();
     if(ok){
@@ -71,10 +71,10 @@ const LifeCenter=(()=>{
     }else notice(L('保存失败，刷新后会丢失更改。','保存できません。再読込で変更が失われます。','Storage failed. Changes will be lost on reload.'));
     reminder();
   }
-  function erase(list,item){
-    if(confirmDelete()){list.splice(list.indexOf(item),1);save();}
+  function erase(list,item,redraw){
+    if(confirmDelete()){list.splice(list.indexOf(item),1);save(redraw);}
   }
-  function dialog(title,fields,commit,extra=[],homeHost=null){
+  function dialog(title,fields,commit,extra=[],{homeHost,redraw}={}){
     const trigger=document.activeElement;
     const d=el('dialog','lc-dialog'),f=el('form','lc-form'),id='lc-dialog-title',h=el('h2','',title);
     h.id=id;d.setAttribute('aria-labelledby',id);const submit=el('button','primary',T('save'));submit.type='submit';
@@ -91,7 +91,7 @@ const LifeCenter=(()=>{
         return;
       }
       const cls=trigger?.closest('[id]')?.id, name=trigger?.textContent;
-      d.close();save();
+      d.close();save(redraw);
       const replacement=cls&&Array.from($(cls)?.querySelectorAll('button')||[]).find(b=>b.textContent===name);
       (replacement||$('main')).focus({preventScroll:true});
     };
@@ -124,7 +124,7 @@ const LifeCenter=(()=>{
         status.textContent=T('saved')+' · '+date;
         status.timer=setTimeout(()=>{status.textContent='';},3400);
         reminder();
-      },[error],host);
+      },[error],{homeHost:host});
     }
     return add;
   }
@@ -360,7 +360,7 @@ const LifeCenter=(()=>{
     for(const [text,value] of values){const node=el('div');node.append(small(text),strong(value));list.append(node);}
     return list;
   }
-  function ledgerEntry(e=null,preset=null){
+  function ledgerEntry(e=null,preset=null,redraw){
     if(!e&&S().ledger.length>=3000)return notice(T('limit'));
     const data=e||preset||{date:today(),type:'out',category:'food'};
     dialog(T('ledger'),[field(T('date'),'date',data.date,{required:true}),
@@ -371,7 +371,7 @@ const LifeCenter=(()=>{
         const item={date,type,category,amount:+amount,note};
         if(e)Object.assign(e,item);else S().ledger.unshift(item);
         period=date.slice(0,7);visible=20;
-      });
+      },[],{redraw});
   }
   function statement(total){
     const overview=el('div','statement');
@@ -411,14 +411,14 @@ const LifeCenter=(()=>{
       }
       const toolbar=monthBar(draw);
       toolbar.classList.add('statement-tools');
-      toolbar.append(btn(T('ledger'),()=>ledgerEntry(),'primary'));
+      toolbar.append(btn(T('ledger'),()=>ledgerEntry(null,null,draw),'primary'));
       const transactions=el('div','transaction-head');
       transactions.append(strong(L('收支明细','入出金明細','Transactions','거래 내역','Giao dịch','ငွေစာရင်း')),link('my-life-hours',v1700L('personalHours')));
       content.replaceChildren(toolbar,statement(total),transactions);
       if(!rows.length)content.append(small(T('empty')));
       for(const e of rows.slice(0,visible)){
         const line=row(small(e.date.slice(5)),strong(T(e.category)+(e.note?' · '+e.note:'')),
-          strong((e.type==='in'?'+':'−')+yen(e.amount)),btn(T('edit'),()=>ledgerEntry(e)),btn(T('del'),()=>erase(data,e)));
+          strong((e.type==='in'?'+':'−')+yen(e.amount)),btn(T('edit'),()=>ledgerEntry(e,null,draw)),btn(T('del'),()=>erase(data,e,draw)));
         line.classList.add('lc-record');line.dataset.flow=e.type;content.append(line);
       }
       if(rows.length>visible)content.append(btn(T('more'),()=>{visible+=20;draw();}));

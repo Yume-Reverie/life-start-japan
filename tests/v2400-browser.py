@@ -75,16 +75,19 @@ def exercise(page,width):
     submit()
     go('finance')
     assert '1,800' in q('.lc-stats').inner_text()
+    budget=q('#life-finance .v2310-budget-fields input').first
+    budget.fill('64000')
     q('#life-finance .lc-content button.primary').click()
     q('.lc-dialog input[type=number]').fill('500')
     submit()
     assert '1,300' in q('.lc-stats').inner_text()
     expense=q('#life-finance .lc-record[data-flow=out]')
     assert '500' in expense.inner_text()
-    expense.scroll_into_view_if_needed()
     edit=expense.get_by_role('button',name='编辑',exact=True)
+    edit.evaluate("n=>n.scrollIntoView({block:'center',behavior:'instant'})")
     before=edit.bounding_box()['y']
     edit.click()
+    assert q('.lc-dialog[open]').count()==1,(width,errors,ev('document.activeElement.outerHTML.slice(0,160)'))
     amount=q('.lc-dialog input[type=number]')
     assert amount.input_value()=='500'
     amount.fill('400')
@@ -93,6 +96,7 @@ def exercise(page,width):
     assert abs(edit.bounding_box()['y']-before)<2
     expense.get_by_role('button',name='删除',exact=True).click()
     assert ev('v15State.center.ledger.length')==1
+    assert budget.input_value()=='64000'
     go('safety')
     assert q('.v2310-kit-checklist input').nth(1).is_checked()
     assert q('.kit-group input').count()==16

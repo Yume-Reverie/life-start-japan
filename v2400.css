@@ -108,6 +108,8 @@ body[data-page=my-life] #v15-page .v15-hero button{grid-column:2;grid-row:1/3}
 .lc-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:8px}
 .lc-stats>div{background:var(--lc-mix);border-radius:var(--ds-radius);display:grid;gap:6px;padding:14px;overflow-wrap:anywhere}
 .lc-stats strong,.lc-amount{font-size:1.32rem;color:var(--ds-action);font-variant-numeric:tabular-nums}
+/* Replacing ledger rows must not anchor the viewport to the closing dialog. */
+#life-finance{overflow-anchor:none}
 .lc-record{padding:10px 0;border-bottom:1px solid var(--lc-sep)}
 .lc-bars{display:grid;gap:4px;flex:1 1 90px}
 .lc-trend{font-size:.9rem;line-height:1.5;font-variant-numeric:tabular-nums}
