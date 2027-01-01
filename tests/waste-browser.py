@@ -58,6 +58,12 @@ def check(browser, url):
     page.reload(wait_until="domcontentloaded",timeout=30000)
     q(".wc-fields select").first.wait_for()
     assert not q(".wc-grid").count()
+    for lang,expected in [('my','ဂါ'),('zh-Hant','廢紙')]:
+        page.goto(url.replace('zh-CN',lang),wait_until='domcontentloaded',timeout=30000)
+        pick(0,"練馬区")
+        pick(2,"練馬")
+        pick(3,"1丁目")
+        assert expected in q(".wc-detail").inner_text()
     assert not errors, errors
     page.close()
 

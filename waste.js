@@ -48,8 +48,11 @@ const WasteCalendar = (() => {
     const closed=city.closed.some(([from,to])=>day>=from && day<=to);
     return {day,closed,scheduled,items:closed?[]:scheduled};
   }
-  const weekdays = () => Array.from({length:7},(_,i)=>new Intl.DateTimeFormat(document.documentElement.lang,{weekday:'short',timeZone:'UTC'}).format(new Date(Date.UTC(2027,0,3+i))));
-  const dateLabel = day => Number(day.slice(5,7))+'/'+Number(day.slice(8))+' '+weekdays()[new Date(day).getUTCDay()];
+  function weekdays(){
+    if(activeLocale()==='my')return ['နွေ','လာ','ဂါ','ဟူး','တေး','ကြာ','စနေ'];
+    const fmt=new Intl.DateTimeFormat(document.documentElement.lang,{weekday:'short',timeZone:'UTC'});
+    return Array.from({length:7},(_,i)=>fmt.format(new Date(Date.UTC(2027,0,3+i))));
+  }
   const action = (label,run,cls='') => {
     const b=el('button','wc-btn '+cls,label);
     b.type='button';
@@ -96,6 +99,7 @@ const WasteCalendar = (() => {
     }
     const next=selected;
     const week=weekdays();
+    const dateLabel=day=>Number(day.slice(5,7))+'/'+Number(day.slice(8))+' '+week[new Date(day).getUTCDay()];
     const agenda=el('div','wc-agenda');
     const none=()=>L('无收集安排|収集なし|No collection|수거 없음|Không thu gom|သိမ်းရန်မရှိ');
     function entryCard(entry,caption) {
@@ -167,14 +171,13 @@ const WasteCalendar = (() => {
     changes.append(v17External(area.notice,L('年末年初公告|年末年始のお知らせ|New Year notice|연말연시 안내|Thông báo năm mới|နှစ်သစ်ကြေညာချက်')));
     const sorting=el('section','wc-sorting');
     sorting.append(el('h3','',L('分类与常规收集日|分別と通常の収集日|Sorting & regular days|분리배출과 정기 수거|Phân loại và lịch thường kỳ|အမျိုးအစားနှင့် ပုံမှန်ရက်')));
-    const days=week;
     for(const [key,value] of Object.entries(rule)){
       if(!value)continue;
       const row=el('div','wc-rule');
       const [d,nth]=value.split(':');
       const tag=item(key),jp=labels[key].split('|')[1];
       const nthText=nth?L('每月第|毎月第|Monthly #|매월 |Tuần |လစဉ် ')+nth.split('').join('、')+' ':'';
-      row.append(tag,el('strong','',nthText+d.split('').map(x=>days[x]).join(' / ')));
+      row.append(tag,el('strong','',nthText+d.split('').map(x=>week[x]).join(' / ')));
       const examples={bcp:'缶・びん・ペットボトル',osaka:'空き缶・空きびん・ペットボトル',resource:'古紙・びん・缶・ペットボトル・資源プラスチック',burn:'生ごみ',normal:'生ごみ',paper:'新聞・段ボール・古着',pack:'容器包装プラスチック・古紙'};
       const hint=examples[key]||jp;
       if(tag.textContent!==hint)row.append(el('small','',hint));
