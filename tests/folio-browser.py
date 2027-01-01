@@ -164,8 +164,8 @@ def run(page, base):
     assert not q('.lc-day[aria-pressed=true][aria-current=date]').count()
     visit('apps', '.ls13-filters input')
     picks = q('.ls13-res-grid > [data-pick]')
-    expect(picks).to_have_count(4)
-    assert picks.evaluate_all("nodes=>nodes.map(n=>n.dataset.pick)") == ['neighborhood','travel','noise','blog']
+    expect(picks).to_have_count(5)
+    assert picks.evaluate_all("nodes=>nodes.map(n=>n.dataset.pick)") == ['neighborhood','travel','noise','blog','coupon']
     assert q('.directory-entry').evaluate_all('''cards=>new Set(cards.slice(0,5).map(card=>
         [card,card.querySelector('.resource-visit')].map(n=>getComputedStyle(n).backgroundColor).join('|'))).size===1''')
     picks.first.locator('[data-bookmark]').click()
@@ -176,6 +176,7 @@ def run(page, base):
     q('#saved-note button').click()
     expect(q('.directory-entry')).to_have_count(1)
     q('.ls13-type').select_option('all')
+    expect(picks.nth(4).locator('.resource-visit')).to_have_attribute('href','https://otokuban.jp/')
     may = 'https://may-money.com/zh/'
     expect(picks.nth(3).locator('.resource-visit')).to_have_attribute('href',may)
     q('.ls13-filters input').first.fill('seichi')
@@ -222,6 +223,17 @@ def run(page, base):
     page.evaluate("()=>{Object.assign(v15State.smart,{pref:'東京都',city:'練馬区'});v15State.center.homeSummary=false;v15Save()}")
     page.reload()
     expect(q('#v27-home .city-address')).to_have_count(0)
+    theme('frost')
+    for width in (390, 820, 1440):
+        page.set_viewport_size({'width':width, 'height':860})
+        assert q('#v27-home').evaluate("""city=>{
+            const a=city.firstElementChild, pin=a.querySelector('svg'), label=a.querySelector('strong');
+            const jump=city.querySelector('.v27-jump');
+            const rect=n=>n.getBoundingClientRect(), x=n=>rect(n).left+rect(n).width/2, y=n=>rect(n).top+rect(n).height/2;
+            return [label,pin,a.querySelector('.v27-chevron')].every(el=>Math.abs(y(el)-y(a))<1)
+                && (innerWidth>960 || (Math.abs(x(pin)-x(jump.firstElementChild))<1
+                    && Math.abs(rect(label).left-rect(jump.lastElementChild).left)<1));
+        }"""),width
     theme('aero')
     expect(q('#v27-home .city-address')).to_have_text('東京都 練馬区')
     theme('washi')
@@ -289,6 +301,14 @@ def run(page, base):
                     '#life-check','#my-life','#tools']
                 for selector in ('.lc-guides','.v1700-personal .v1701-info-links','.v1700-tools .v1701-info-links'):
                     expect(q('.home-spread '+selector+' > a')).to_have_count(4)
+                if width <= 760 and name in ('washi','editorial'):
+                    assert q('.home-spread').evaluate('''n=>{
+                        const [route,daily,calc]=[...n.querySelectorAll(':scope > article')].map(e=>e.getBoundingClientRect());
+                        const links=n.querySelectorAll(':is(.lc-guides,.v1701-info-links)>a');
+                        return route.width===n.clientWidth && route.bottom<daily.top && daily.top===calc.top &&
+                          daily.right<calc.left && [...links].every(a=>a.offsetHeight>=44 && a.scrollWidth<=a.clientWidth+1);
+                    }'''),(width,name)
+
             else:
                 expect(q('.v2000-cta a[href="#my-life-calendar"]')).to_have_count(1)
             assert q('.d2-help').evaluate('''node=>{

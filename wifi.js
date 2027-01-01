@@ -2,6 +2,10 @@
 
 const Wifi = (() => {
   const labels = {
+    visitor:'非官方 · 待确认|非公式・要確認|Unverified|비공식 · 확인 필요|Chưa xác nhận|အတည်မပြုရသေး',
+    notes:'日文探店记录|訪問記録|Visitor report (JP)|일본어 방문기|Bài viết tiếng Nhật|ဂျပန်ဘာသာမှတ်တမ်း',
+    submitted:'来源网络未确认|ネット上の未確認情報|Unverified online listing|온라인 미확인 정보|Thông tin trên mạng chưa xác minh|အွန်လိုင်းမှ အတည်မပြုရသေးသော အချက်အလက်',
+    verify:'名称和密码均未核实，请先向现场工作人员确认。|ネットワーク名とパスワードは未確認です。現地のスタッフにご確認ください。|Check both the network name and password with staff before use.|이름과 비밀번호는 확인되지 않았습니다. 현장 직원에게 확인하세요.|Hãy xác nhận tên mạng và mật khẩu với nhân viên trước khi dùng.|ကွန်ရက်အမည်နှင့် စကားဝှက်ကို ဝန်ထမ်းထံ အရင်မေးပါ။',
     title:'免费 Wi-Fi 查询|無料Wi-Fi検索|Find free Wi-Fi|무료 Wi-Fi 찾기|Tìm Wi-Fi miễn phí|အခမဲ့ Wi-Fi ရှာရန်',
     guide:'日本免费 Wi-Fi 指南|日本の無料Wi-Fiガイド|Free Wi-Fi in Japan|일본 무료 Wi-Fi 안내|Wi-Fi miễn phí ở Nhật|ဂျပန် အခမဲ့ Wi-Fi လမ်းညွှန်',
     search:'搜索地点、车站、店铺或网络名|場所・駅・店舗・SSIDで検索|Search places, stations, shops or SSIDs|장소, 역, 매장, 네트워크 검색|Tìm địa điểm, ga, cửa hàng, SSID|နေရာ၊ ဘူတာ၊ ဆိုင်၊ SSID ရှာပါ',
@@ -19,6 +23,7 @@ const Wifi = (() => {
     copied:'已复制|コピー済み|Copied|복사됨|Đã chép|ကူးပြီး',
     manual:'请长按或用键盘复制|長押ししてコピーしてください|Select and copy manually|길게 눌러 복사하세요|Nhấn giữ để sao chép|ဖိထားပြီး ကူးပါ',
     name:'网络名称|ネットワーク名|Network name|네트워크 이름|Tên mạng|ကွန်ရက်အမည်',
+    listedPass:'密码|パスワード|Password|비밀번호|Mật khẩu|စကားဝှက်',
     password:'公开密码|公開パスワード|Public password|공개 비밀번호|Mật khẩu công khai|အများသုံး စကားဝှက်',
     source:'官方说明|公式案内|Official guide|공식 안내|Hướng dẫn chính thức|တရားဝင်လမ်းညွှန်',
     shopLink:'品牌官网|公式サイト|Brand website|브랜드 사이트|Trang của hãng|ကုမ္ပဏီဝက်ဘ်ဆိုက်',
@@ -30,6 +35,7 @@ const Wifi = (() => {
     askName:'请问应该选哪个网络？|ネットワーク名|Which network should I choose?|어떤 네트워크를 선택하면 되나요?|Tôi nên chọn mạng nào?|ဘယ်ကွန်ရက် ရွေးရမလဲ။',
     safety:'连接与安全|接続と安全|Connection & safety|연결과 보안|Kết nối an toàn|လုံခြုံစွာ ချိတ်ဆက်ရန်',
     offline:'离线查询中|オフライン|Offline|오프라인|Ngoại tuyến|အော့ဖ်လိုင်း',
+    offlineHow:'离线查询准备|オフライン利用の準備|Before going offline|오프라인 이용 준비|Chuẩn bị dùng ngoại tuyến|အော့ဖ်လိုင်း အသုံးပြုရန် ပြင်ဆင်ခြင်း',
     cached:'可离线查询|オフライン対応|Available offline|오프라인 사용 가능|Dùng được ngoại tuyến|အော့ဖ်လိုင်း သုံးနိုင်သည်',
     published:'公开密码|パスワード公開|Public password|공개 비밀번호|Có mật khẩu|အများသုံး စကားဝှက်',
     limited:'限部分门店|一部店舗|Selected stores|일부 매장|Một số cửa hàng|ဆိုင်အချို့',
@@ -41,9 +47,12 @@ const Wifi = (() => {
     around:'限指定区域|対象エリアのみ|Marked areas only|지정 구역|Khu vực chỉ định|သတ်မှတ်နေရာသာ',
     local:'覆盖待确认|範囲未確認|Coverage unclear|범위 미확인|Chưa rõ vùng phủ|မသေချာပါ',
     tablePass:'桌贴密码|卓上シール|Check table|탁상 스티커|Xem trên bàn|စားပွဲတွင် ကြည့်ပါ',
-    match:'匹配到投稿中的名称，连接前请核对现场标识。|投稿名と一致しました。現地の表示を確認してください。|Matched a submitted name. Verify it on site.|제보 이름입니다. 현장 안내를 확인하세요.|Tên do bạn đọc cung cấp. Kiểm tra tại chỗ.|ပေးပို့ထားသော အမည်ဖြစ်သည်။ ဆိုင်းဘုတ်စစ်ပါ။'
+    match:'匹配的是未确认的网络名称。|未確認のネットワーク名に一致しました。|The matching network name is unverified.|확인되지 않은 네트워크 이름과 일치합니다.|Tên mạng trùng khớp chưa được xác minh.|ကိုက်ညီသည့် ကွန်ရက်အမည်ကို အတည်မပြုရသေးပါ။'
   };
   const methods = {
+    visitor:'日文博客记录了这家店当时可见的网络。连接前请向店员确认名称和免费范围。|訪問時に見えたSSIDの記録です。現在の名称と無料利用の範囲は店員にご確認ください。|A visitor reported this network. Confirm the current name and free access with staff.|방문자가 기록한 네트워크입니다. 연결 전 직원에게 이름과 무료 범위를 확인하세요.|Khách từng thấy mạng này. Hỏi nhân viên để xác nhận tên và phạm vi miễn phí.|ဧည့်သည်မှတ်တမ်းဖြစ်သည်။ အမည်နှင့် အခမဲ့သုံးခွင့်ကို ဝန်ထမ်းထံ အတည်ပြုပါ။',
+    tokyo:'首次使用需按东京都官网说明设置 OpenRoaming。没有流量时，部分贴有标识的地点提供 START_TOKYO_Wi-Fi 用于设置。|初回は都の公式サイトでOpenRoamingを設定。通信環境がない場合は一部の設置場所でSTART_TOKYO_Wi-Fiを利用できます。|Set up OpenRoaming on the Tokyo government site. Some signed spots offer START_TOKYO_Wi-Fi for setup.|도쿄도 공식 사이트에서 OpenRoaming을 설정하세요. 일부 장소는 설정용 START_TOKYO_Wi-Fi를 제공합니다.|Cài OpenRoaming trên trang chính thức của Tokyo. Một số nơi có START_TOKYO_Wi-Fi để cài đặt.|တိုကျို၏ တရားဝင်ဆိုက်တွင် OpenRoaming ကို ပြင်ဆင်ပါ။ နေရာအချို့တွင် START_TOKYO_Wi-Fi ဖြင့် စတင်နိုင်သည်။',
+    osaka:'大阪地铁、近铁、京阪和南海车站的 Osaka Free Wi-Fi 已于 2023 年 3 月底结束。站外设施另查。|大阪メトロ・近鉄・京阪・南海の駅でのOsaka Free Wi-Fiは2023年3月末に終了。駅以外の施設は別です。|Osaka Free Wi-Fi ended at Osaka Metro, Kintetsu, Keihan and Nankai stations in March 2023. Check other sites separately.|오사카 메트로·긴테쓰·게이한·난카이 역의 Osaka Free Wi-Fi는 2023년 3월 종료되었습니다.|Osaka Free Wi-Fi đã ngừng ở các ga Osaka Metro, Kintetsu, Keihan và Nankai từ cuối tháng 3/2023.|Osaka Metro၊ Kintetsu၊ Keihan နှင့် Nankai ဘူတာများတွင် Osaka Free Wi-Fi ကို ၂၀၂၃ မတ်လကုန်၌ ရပ်ထားပါသည်။',
     terms:'核对现场标识，选择网络，阅读并同意使用条款。|掲示と照合して接続し、規約を確認して同意します。|Check the sign, choose the network and accept the terms.|안내판을 확인하고 네트워크를 선택한 뒤 약관에 동의하세요.|Đối chiếu với biển báo, chọn mạng và đồng ý với điều khoản.|ဆိုင်းဘုတ်နှင့် တိုက်စစ်ပြီး ကွန်ရက်ရွေးကာ စည်းကမ်းချက်များကို သဘောတူပါ။',
     portal:'选择网络后，打开浏览器，按登录页提示连接。|接続後、ブラウザーの案内に従います。|Choose the network and follow the prompts in your browser.|네트워크 선택 후 브라우저의 안내에 따르세요.|Chọn mạng và làm theo hướng dẫn trên trình duyệt.|ကွန်ရက်ကို ရွေးပြီး ဘရောက်ဇာရှိ ညွှန်ကြားချက်အတိုင်း လုပ်ပါ။',
     desk:'JR 东日本旅行服务中心内提供 Wi-Fi。网络名请看柜台标识，站内其他区域可能不同。|JR東日本の旅行サービスセンター内で案内表示を確認してください。|Check the signs inside the JR EAST Travel Service Center. Coverage varies elsewhere in the station.|JR 동일본 여행 서비스 센터 안의 안내판을 확인하세요. 역의 다른 구역과 다를 수 있습니다.|Xem biển trong trung tâm dịch vụ du lịch JR East. Các khu vực khác của ga có thể dùng mạng khác.|JR East ခရီးသွားစင်တာရှိ ဆိုင်းဘုတ်ကို ကြည့်ပါ။ ဘူတာအခြားနေရာနှင့် ကွာနိုင်သည်။',
@@ -78,6 +87,7 @@ const Wifi = (() => {
   };
 
   const status = {
+    visitor:'visitor',osaka:'old',
     ask:'staff', confirm:'staff', desk:'onSite', sign:'onSite', floor:'onSite', sapporo:'onSite',
     metro:'unavailable', closed:'old', family:'old', restricted:'signup', crossing:'local',
     table:'tablePass', star:'limited', store:'limited', pronto:'limited', doutor:'limited',
@@ -164,7 +174,7 @@ const Wifi = (() => {
         feedback.textContent='';feedback.classList.remove('wf-visible');
       },2200);
     });
-    copy.setAttribute('aria-label',t('copy')+' '+t(label)+' · '+value);
+    copy.setAttribute('aria-label',t('copy')+' '+t(label)+(label==='listedPass'?' · '+t('submitted'):' · '+value));
     line.append(code,copy);box.append(el('span','wf-meta',t(label)),line,feedback);
     return box;
   }
@@ -192,9 +202,19 @@ const Wifi = (() => {
       if(row.ssids)for(const ssid of row.ssids)body.append(field('name',ssid));
       body.append(el('p','wf-method',v26L(methods[row.how])));
       if(row.password)body.append(field('password',row.password));
-      const source=el('a','wf-source',t(row.how==='closed'?'report':row.how==='ask'?'shopLink':'source'));
+      const source=el('a','wf-source',row.how==='visitor'?t('notes')+' · Wireless@Blog':t(row.how==='closed'?'report':row.how==='ask'?'shopLink':'source'));
       source.href=row.url;source.target='_blank';source.rel='noopener noreferrer';source.append(icon('arrow'));
-      body.append(source);d.append(body);
+      body.append(source);
+      if(row.submitted){
+        const note=el('details','wf-submitted');
+        const pair=el('div','wf-pair');
+        pair.dataset.rubyExclude='true';
+        pair.append(field('name',row.submitted.name),field('listedPass',row.submitted.password));
+        note.append(el('summary','',t('submitted')),el('p','',t('verify')),pair);
+        note.open=!!oldName;
+        body.append(note);
+      }
+      d.append(body);
     };
     return d;
   }
@@ -228,15 +248,16 @@ const Wifi = (() => {
     const results=el('div','wf-results');
     let selected='all';
     const index=WIFI_PLACES.map(row=>{
-      const keys=[row.cn,row.ja,row.en,row.aliases,t(group(row)),row.submitted||'',...(row.ssids||[])];
+      const keys=[row.cn,row.ja,row.en,row.aliases,t(group(row)),row.submitted?.name||'',...(row.ssids||[])];
       if(activeLocale()==='zh-Hant')keys.push(traditional(row.cn+' '+row.aliases));
+      if(row.submitted)keys.push(t('submitted'),'投稿 非官方 未确认 submitted');
       if(row.password)keys.push('公开密码 公開密碼 password パスワード');
       if(row.type==='cafe')keys.push('咖啡 カフェ coffee café');
       if(row.type==='shop')keys.push('便利店 超市 商店 コンビニ スーパー');
       if(row.type==='food')keys.push('餐饮 レストラン restaurant');
       if(row.type==='air')keys.push('机场 機場 空港 airport 机场网络 機場網路');
       if(row.type==='train')keys.push('车站 鉄道 rail');
-      return {row,hay:normalize(keys.join(' ')),old:normalize(row.submitted||'')};
+      return {row,hay:normalize(keys.join(' ')),old:normalize(row.submitted?.name||'')};
     });
     for(const key of ['all','transit','cafe','food','shop','spot']){
       const b=el('button','wf-filter',t(key));
@@ -273,7 +294,11 @@ const Wifi = (() => {
     article.append(el('p','',v15L(g[6])),steps,el('p','',v15L(g[8])));
     const source=el('a','wf-source','IPA · '+t('source'));
     source.href=g[10];source.target='_blank';source.rel='noopener noreferrer';source.append(icon('arrow'));
-    root.append(nav,article,source,bookmarkButton('knowledge:wifi'));
+    const bottom=el('div','wf-references'),offline=el('aside','wf-available');
+    offline.append(el('h2','',t('offlineHow')),el('p','',v15L(V18_GUIDE_DEPTH.wifi)));
+    bottom.append(source,bookmarkButton('knowledge:wifi'));
+    article.append(offline,bottom);
+    root.append(nav,article);
   }
   return {render,knowledge,title:()=>t('title'),guide:()=>t('guide'),showPhrases};
 })();

@@ -40,10 +40,34 @@ header{background:var(--ds-nav)!important;border-bottom:1px solid var(--ds-line)
     :root[data-theme=frost]{--view-image:url(assets/folio/mist.webp)}
 
   }
-  :root[data-theme=washi]{--lake-xy:0.5% 99.5%}
-  :root[data-theme=washi][data-washi-season=spring]{--lake-xy:0.5% 0.5%}
-  :root[data-theme=washi][data-washi-season=summer]{--lake-xy:99.5% 0.5%}
-  :root[data-theme=washi][data-washi-season=winter]{--lake-xy:99.5% 99.5%}
+  /* A single paper ground with independently scaled seasonal illustrations. */
+  :root[data-theme=washi] {
+    --bough:url(assets/folio/lake-seasons.svg#autumn);
+    --shore:url(assets/folio/lake-seasons.svg#autumn-bank);
+    --season-glow:#e8b761;
+    --lake-ground:center / 100% 100%;
+    --paper-haze:radial-gradient(ellipse 67% 72% at top right,#faf2e5 15%,#faf2e5ed 49%,transparent 78%);
+  }
+  :root[data-theme=washi][data-washi-season=spring] {
+    --bough:url(assets/folio/lake-seasons.svg#spring);
+    --shore:url(assets/folio/lake-seasons.svg#spring-bank);
+    --season-glow:#eeaebd;
+  }
+  :root[data-theme=washi][data-washi-season=summer] {
+    --bough:url(assets/folio/lake-seasons.svg#summer);
+    --shore:url(assets/folio/lake-seasons.svg#summer-bank);
+    --season-glow:#88be9e;
+  }
+  :root[data-theme=washi][data-washi-season=winter] {
+    --bough:url(assets/folio/lake-seasons.svg#winter);
+    --shore:url(assets/folio/lake-seasons.svg#winter-bank);
+    --season-glow:#92b3cb;
+    --paper-haze:none;
+    --lake-side:85%;
+  }
+  @media(max-width:760px),(max-aspect-ratio:1/1){
+    :root[data-theme=washi]{--lake-ground:var(--lake-side,30%) bottom / auto 100%}
+  }
   :root[data-theme=washi] {--view-art:var(--view-image);--view-position:8%;--view-wash:#f7f6f136}
   :root[data-theme=editorial] {--view-art:var(--view-image);--view-position:100%;--view-wash:#f7f6f247}
 
@@ -62,11 +86,11 @@ header{background:var(--ds-nav)!important;border-bottom:1px solid var(--ds-line)
     }
   }
   :root[data-theme=washi][data-washi-season] body::before {
-    background-position:center,var(--lake-xy);
-    background-size:cover,202% 202%;
-  }
-  @media(max-aspect-ratio:1/1){
-    :root[data-theme=washi][data-washi-season] body::before{background-size:cover,auto 202%}
+    background:
+      var(--bough) right top / clamp(236px,33vw,550px) auto no-repeat,
+      var(--shore) left bottom / clamp(240px,31vw,540px) auto no-repeat,
+      linear-gradient(transparent 60%,color-mix(in srgb,var(--season-glow) 12%,transparent)),
+      var(--paper-haze),var(--view-image) var(--lake-ground) no-repeat;
   }
   @supports (animation-timeline:scroll()) {
     @media(prefers-reduced-motion:no-preference){

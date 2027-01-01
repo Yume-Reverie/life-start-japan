@@ -102,7 +102,7 @@ const V25_TOPICS=[
  ['task:pension task:gakutoku knowledge:pension scene:pension','年金|养老金|国民年金|学生納付特例|pension|연금|lương hưu|ပင်စင်'],
  ['v15:tax-tools task:tax knowledge:tax directory:tax','税金|税务|报税|所得税|確定申告|tax|taxes|tax return|세금|thuế|အခွန်'],
  ['tool:extra-postal v15:address-tools','邮编|邮政编码|郵便番号|postcode|postal code|zip code|우편번호|mã bưu điện|စာပို့သင်္ကေတ'],
- ['v15:waste-tools v15:local-life','扔垃圾|垃圾|垃圾分类|ごみ|ゴミ|粗大ごみ|trash|garbage|recycling|쓰레기|rác|အမှိုက်'],
+ ['v15:waste-tools v15:local-life','扔垃圾|垃圾|垃圾分类|收集日历|垃圾日历|垃圾回收|回收日|收集日|ごみカレンダー|収集日|waste calendar|ごみ|ゴミ|粗大ごみ|trash|garbage|recycling|쓰레기|rác|အမှိုက်'],
  ['v15:disaster-guide task:disaster support:1','地震|防灾|避难所|防災|避難所|disaster|earthquake|shelter|지진|재난|động đất|ငလျင်'],
  ['support:1 v15:medical-help v15:disaster-guide','急救|报警|紧急求助|救急|緊急|救急車|emergency|ambulance|긴급|cấp cứu|အရေးပေါ်'],
  ['tool:han tool:extra-forms tool:extra-kana tool:name','汉字|查字|漢字|kanji|hanzi|한자|chữ hán|ခန်းဂျိ'],

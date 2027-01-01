@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 360" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <style>.scene{display:none}.scene:target{display:inline}</style>
+  <defs>
+    <linearGradient id="ink" x2=".8" y2="1">
+      <stop stop-color="#a27f68"/><stop offset="1" stop-color="#5c5452"/>
+    </linearGradient>
+    <radialGradient id="pink">
+      <stop stop-color="#bf5161"/><stop offset=".42" stop-color="#e78b92"/>
+      <stop offset="1" stop-color="#ffe5dc"/>
+    </radialGradient>
+    <linearGradient id="pool" x2="1" y2=".2">
+      <stop stop-color="#579c93" stop-opacity=".34"/><stop offset="1" stop-color="#65a8a3" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gilt" x2=".7" y2=".2">
+      <stop stop-color="#c38f4c"/><stop offset="1" stop-color="#edb870" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rose" x2=".6" y2="0">
+      <stop stop-color="#c3828e"/><stop offset="1" stop-color="#d3a7a5" stop-opacity="0"/>
+    </linearGradient>
+    <path id="petal" d="M0 0Q-13-16-4-21L0-18 3-22Q14-16 0 0Z"/>
+    <g id="sakura">
+      <g fill="url(#pink)" stroke="#ce807c" stroke-width=".7">
+        <use xlink:href="#petal"/><use xlink:href="#petal" transform="rotate(71)"/>
+        <use xlink:href="#petal" transform="rotate(145)"/><use xlink:href="#petal" transform="rotate(215)"/>
+        <use xlink:href="#petal" transform="rotate(289)"/>
+      </g>
+      <path d="m-7-5 7 5-1-10M8-5 0 0l4 8M-6 7 0 0" stroke="#b24b4c" fill="none"/>
+      <circle r="2.4" fill="#dba04f"/>
+    </g>
+    <g id="sprig">
+      <path d="M19-18Q5-15-10 6L-36 14M-12 6L-21-22M-10 5Q-6 20 3 26" stroke="#875f4e" stroke-width="1.4" fill="none"/>
+      <use xlink:href="#sakura" transform="translate(-22 -16) scale(.72) rotate(-40)"/>
+      <use xlink:href="#sakura" transform="translate(-33 13) scale(.88) rotate(19)"/>
+      <use xlink:href="#sakura" transform="translate(8 23) scale(.7)"/>
+      <use xlink:href="#sakura" transform="rotate(-24)"/>
+      <path d="M-42 5Q-58-10-47-10Q-37-9-42 5M-3-14Q-4-32 4-28Q12-22-3-14" fill="#ba5361"/>
+    </g>
+    <path id="twig" fill="url(#ink)" d="M448-4C401 3 391 59 348 60L303 73 265 93 189 99 257 98 214 127 196 157 230 117 279 94 334 72 313 101 270 128 252 155 281 124 322 101 353 70Q413 58 442 17ZM335 67 275 51 253 28 270 53 201 60 267 56 324 71ZM446 135Q414 151 403 193L370 219 320 216 369 222 345 266 381 217 409 198 443 220 414 192Q421 165 446 154Z"/>
+    <g id="maple">
+      <path d="M0 0 9-16" stroke="#756848" stroke-width="1.6"/>
+      <path d="M0 0-25-5-13 2-16 3-6 5-34 15-22 15-24 18-13 16-17 20-5 14-19 38-11 32-12 35-2 23 1 13 4 29 7 26 12 42 15 22 17 26 11 11 26 20 24 16 39 21 26 8 29 6 11 4 22 1 19-1 34-7 16-8 19-11 4-5 0 0Z"/>
+      <path d="M0 0 11 36M0 0-15 31M0 0-24 13M1 1 26-5M2 1 31 16" stroke="#fff6cc" stroke-width="1" opacity=".72" fill="none"/>
+    </g>
+    <g id="canopy">
+      <use xlink:href="#maple" transform="translate(393 32) rotate(-8) scale(1.25)"/>
+      <use xlink:href="#maple" transform="translate(328 64) rotate(34) scale(.96)"/>
+      <use xlink:href="#maple" transform="translate(264 46) rotate(17) scale(.56)"/>
+      <use xlink:href="#maple" transform="translate(282 116) rotate(43) scale(.98)"/>
+      <use xlink:href="#maple" transform="translate(194 101) rotate(-32) scale(.63)"/>
+      <use xlink:href="#maple" transform="translate(406 185) rotate(45) scale(1.26)"/>
+      <use xlink:href="#maple" transform="translate(354 246) rotate(20) scale(.74)"/>
+      <g opacity=".66">
+        <use xlink:href="#maple" transform="translate(323 95) rotate(-45) scale(.92)"/>
+        <use xlink:href="#maple" transform="translate(358 49) rotate(54) scale(.82)"/>
+        <use xlink:href="#maple" transform="translate(230 63) rotate(46) scale(.7)"/>
+        <use xlink:href="#maple" transform="translate(202 150) rotate(27) scale(.68)"/>
+        <use xlink:href="#maple" transform="translate(323 211) rotate(36) scale(.6)"/>
+      </g>
+    </g>
+    <g id="fir" fill="#638394">
+      <path d="M0-104Q-6-72-19-62L-8-65-26-43-16-45-31-20-13-25-39-3-5-7 0 0 5-7 35-3 16-25 27-20 10-49 22-43 6-68 16-64Z"/>
+      <path fill="#fcfdff" d="M0-107-17-63-4-73 0-68 5-76 15-67ZM-9-59-24-44-8-50 0-44 7-52 22-44 7-64 0-56ZM-13-33-31-19-11-27 0-19 11-28 28-20 11-40 0-31Z"/>
+    </g>
+  </defs>
+  <g id="spring" class="scene" opacity=".43">
+    <use xlink:href="#twig"/>
+    <use xlink:href="#sprig" transform="translate(391 32) rotate(22) scale(1.14)"/>
+    <use xlink:href="#sprig" transform="translate(309 68) rotate(-8)"/>
+    <use xlink:href="#sprig" transform="translate(227 61) rotate(16) scale(.62)"/>
+    <use xlink:href="#sprig" transform="translate(272 127) scale(.8)"/>
+    <use xlink:href="#sprig" transform="translate(204 113) rotate(-22) scale(.72)"/>
+    <use xlink:href="#sprig" transform="translate(411 185) rotate(3) scale(1.2)"/>
+    <use xlink:href="#sprig" transform="translate(353 224) rotate(-50) scale(.84)"/>
+    <g fill="#d77985"><use xlink:href="#petal" transform="translate(281 196) scale(.65) rotate(50)"/><use xlink:href="#petal" transform="translate(393 295) rotate(86) scale(.72)"/></g>
+  </g>
+  <g id="summer" class="scene" opacity=".36">
+    <use xlink:href="#twig"/><use xlink:href="#canopy" fill="#618859"/>
+    <use xlink:href="#canopy" fill="#a2ae55" transform="translate(52 8) scale(.94)"/>
+  </g>
+  <g id="autumn" class="scene" opacity=".43">
+    <use xlink:href="#twig"/><use xlink:href="#canopy" fill="#d98f36" transform="translate(6 -4) rotate(-5 300 120)"/>
+    <use xlink:href="#canopy" fill="#be5432" transform="translate(75 28) scale(.88)"/>
+    <use xlink:href="#maple" fill="#ae5936" transform="translate(401 302) rotate(119) scale(.48)"/>
+  </g>
+  <g id="winter" class="scene" opacity=".7">
+    <g fill="#fff" stroke="#cadce9" stroke-width=".8"><circle cx="371" cy="125" r="4"/><circle cx="301" cy="229" r="3"/><circle cx="395" cy="303" r="5"/><circle cx="425" cy="197" r="3"/><circle cx="155" cy="182" r="4"/><circle cx="232" cy="51" r="3"/></g>
+  </g>
+  <g class="scene" id="spring-bank">
+    <path d="M0 138Q17 147 39 145L81 167 120 178 160 205 271 244 0 248Z" fill="url(#rose)" opacity=".49"/>
+    <use xlink:href="#sprig" opacity=".5" transform="translate(12 223) rotate(94)"/>
+    <use xlink:href="#sprig" opacity=".35" transform="translate(67 237) rotate(45) scale(.72)"/>
+    <path d="M20 298q19-4 23 1-7 6-23-1M94 328q16-9 24-2-16 4-24 2M258 317q12-6 20-3-6 8-20 3" fill="#de9089"/>
+  </g>
+  <g class="scene" id="summer-bank">
+    <path d="M0 239Q89 276 188 281L440 305V360H0Z" fill="url(#pool)"/>
+    <path d="M0 230q16-17 25-4 13-12 24 6 8-3 24 7l63 18-136-5Z" fill="#7b9f6c" opacity=".55"/>
+    <g fill="none" stroke="#fffffa" stroke-linecap="round">
+      <path d="M2 284q65-4 111 0M72 337q61-2 99 1M96 305h84M208 310h24M9 317h49" stroke-width="2.4"/>
+      <ellipse rx="41" ry="5" cx="37" cy="304"/><ellipse rx="24" ry="2" cx="37" cy="304"/>
+    </g>
+  </g>
+  <g class="scene" id="autumn-bank" opacity=".62">
+    <path d="M0 113q41 48 80 44l35 32 49 9q45 28 126 49H0Z" opacity=".54" fill="url(#gilt)"/>
+    <path d="M0 360q19-102 115-182M30 360q-2-86 55-147M0 346q43-62 106-86" stroke="#b79a61" fill="none" stroke-width="2"/>
+    <path d="M86 205q45-53 95-48-58 12-95 48M73 229q29-41 73-36-31 2-73 36M75 276q42-31 76-25-52 10-76 25" fill="#d9aa59"/>
+    <use xlink:href="#maple" fill="#b4563a" transform="translate(171 308) rotate(48) scale(.39 .18)"/>
+  </g>
+  <g class="scene" id="winter-bank" opacity=".74">
+    <use xlink:href="#fir" transform="translate(91 244) scale(.76)" opacity=".52"/>
+    <use xlink:href="#fir" transform="translate(36 254) scale(1.35)" opacity=".67"/>
+    <path d="M0 234q30-16 58-2t48 6q28 1 49 12L0 271Z" fill="#fff" stroke="#bacfd9"/>
+    <path d="M0 264q53-9 92-3l-48 8-44 13Z" fill="#a5bfcb" opacity=".58"/>
+  </g>
+</svg>

@@ -23,6 +23,15 @@
 #main .v27 .v27-phone{white-space:nowrap;font-variant-numeric:tabular-nums}
 #main .v27-guides{grid-column:1/-1}
 #main .v27-guides select{margin:6px 0}
+#main .v27-collections:not(:empty){
+  display:grid;gap:6px;padding:12px 16px;margin:12px 0 6px;border-radius:var(--ds-radius);
+  background:color-mix(in srgb,var(--local-tone) 8%,var(--ds-surface));color:var(--ds-text)
+}
+#main .v27-collections>strong{font-size:.92rem;color:color-mix(in srgb,var(--local-tone) 42%,var(--ds-text))}
+#main .v27-pickup{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;line-height:1.5}
+#main .v27-pickup>span{min-width:3.2em}
+#main .v27-pickup time{font-variant-numeric:tabular-nums;font-size:.92rem}
+#main .v27-pickup b{flex:1 1 7em;text-align:end}
 #main .v27-schedule{padding:16px 0 0}
 #main .v27-schedule form{margin:12px 0}
 #main .v27-schedule a{margin-inline-end:18px}

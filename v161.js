@@ -29,7 +29,7 @@ function v161ToolNav(){
  const extra=V141_TOOLS.map(([id])=>['extra-tools-'+id,v141DirectTool(id)]);
  const destinations=(...ids)=>ids.map(id=>{
   const [,z,j,e]=V15_ROUTES.find(r=>r[0]===id);
-  return [id,v15A(id,v161Text(z,j,e))];
+  return [id,v15A(id,id==='waste-tools'?WasteCalendar.title():v161Text(z,j,e))];
  });
  group(0,[...p.slice(0,4),...destinations('tax-tools','money-tools')]);
  group(1,[...p.slice(4,6),...extra,...destinations('address-tools','date-tools','width-tools')]);

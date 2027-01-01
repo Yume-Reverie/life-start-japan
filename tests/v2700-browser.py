@@ -86,11 +86,15 @@ def check(p):
         }""",scenario)
     assert q('.local-actions > .v27-guides').is_visible()
     form=q('.local-actions > .v27-schedule form')
+    waste=q('.v27-card[data-service=waste]')
+    assert waste.locator('a[href="https://xn--38j9d.com/"]').count()==1
+    assert not waste.locator('.v27-pickup').count()
     form.locator('input').fill('2096-12-29')
     form.locator('select').last.select_option('7')
     for _ in range(2):
         form.locator('button').click()
     assert ev('v15State.tasks.map(t=>t.date)')==['2096-12-29','2097-01-05','2097-01-12','2097-01-19']
+    assert waste.locator('.v27-pickup time').evaluate_all('days=>days.map(d=>d.dateTime)')==['2096-12-29','2097-01-05']
     ev('window.oldSave=v15Save;v15Save=()=>false')
     form.locator('input').fill('2097-02-01')
     form.locator('button').click()
@@ -129,6 +133,7 @@ def check(p):
     assert q('#v110-city').input_value()=='大阪市北区'
     q('.v27-office').wait_for()
     assert '大阪市役所' in q('.v27-office').inner_text()
+    assert not q('.v27-pickup').count()
     print('50 municipalities, search, rollback, privacy, schedules and 6 scenarios passed', flush=True)
     themes=q('#ds-theme-select option').evaluate_all('a=>a.map(n=>n.value)')
     for i,lang in enumerate(['zh-CN','zh-Hant','ja','en','ko','vi','my']):

@@ -1624,23 +1624,15 @@ body[data-page=home] #main #ds-quick-slot{
 #folio-air{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none;contain:strict}
 #folio-air:before,#folio-air:after{content:"";position:absolute;pointer-events:none}
 :root[data-theme]:not([data-theme=aero]) body:before{inset:0!important;animation:none!important}
-:root[data-theme=washi]{--season-glow:#e8b761}
-:root[data-theme=washi][data-washi-season=spring]{--season-glow:#eeaebd}
-:root[data-theme=washi][data-washi-season=summer]{--season-glow:#88be9e}
-:root[data-theme=washi][data-washi-season=winter]{--season-glow:#92b3cb}
-:root[data-theme=washi] body:before{
- background:radial-gradient(ellipse at 6% 85%,color-mix(in srgb,var(--season-glow) 18%,transparent),transparent 36%),
- linear-gradient(#fffdfa40,#fffdfa22),var(--view-image) var(--lake-xy) / 202% 202% no-repeat!important
-}
 /* Use the same uncropped seasonal row in the scene picker and on the page. */
 :root[data-theme=washi] body[data-page=home] #main>.hero:before,
 :root[data-theme=washi] body[data-page=home] #main>.hero:after,
 body .view-options .view-sample:not([data-paper]){
+ filter:var(--print-tone,none)!important;
  --washi-painting:var(--landscape,none) var(--focus,89%) center/auto 102% no-repeat,
                   var(--washi-sheet) var(--focus,89%) var(--washi-row)/auto var(--washi-height) no-repeat
 }
 body .view-options .view-sample:not([data-paper]){background:var(--washi-painting)!important;aspect-ratio:2.77}
-[data-theme=washi] #folio-air:before{inset:0;background:url(assets/folio/fiber.svg);opacity:.44}
 :root[data-theme=washi] #main>.hero{
  background-image:linear-gradient(90deg,transparent 52%,color-mix(in srgb,var(--season-glow) 6%,transparent))!important;
  border-radius:0!important
@@ -1670,12 +1662,11 @@ body .view-options .view-sample:not([data-paper]){background:var(--washi-paintin
  :root:is([data-theme=washi],[data-theme=seiran]) body[data-page=home] #main{width:91%!important;max-width:1450px!important;margin-inline:auto!important}
 }
 @media(max-width:760px){
- :root[data-theme=washi] body:before{background-size:cover,cover,202% 202%!important}
  :root[data-theme=washi] body[data-page=home] #main>.hero{
-   padding:22px 0 clamp(134px,40vw,280px)!important
+   --art-space:clamp(134px,40vw,280px);padding:22px 0 var(--art-space)!important
  }
  :root[data-theme=washi] body[data-page=home] #main>.hero:after{
-   position:absolute!important;inset:auto 0 0!important;width:100%!important;height:clamp(152px,46vw,320px)!important;
+   position:absolute!important;inset:auto 0 0!important;width:100%!important;height:calc(var(--art-space) - 8px)!important;
    --focus:80%;background:var(--washi-painting)!important;
    mask-image:linear-gradient(0deg,#000 81%,transparent)!important
  }
@@ -2609,6 +2600,25 @@ body[data-page=planner] #main #planner>.planner-head{display:none!important}
  background:#ffffff70!important;box-shadow:inset 0 1px 0 #fff9!important;border-radius:50%!important
 }
 :root[data-theme=frost][data-family=b] #main #v27-home{--street:url(assets/folio/cities.svg#frost)}
+/* Only reserve a second row for a visible address. */
+:root[data-theme=frost] #main #v27-home>a:first-child:not(:has(.city-address)){
+ grid-template-rows:auto!important
+}
+:root[data-theme=frost] #main #v27-home>a:first-child:not(:has(.city-address)):after{
+ grid-row:1!important
+}
+:root[data-theme=frost] #main #v27-home>a:first-child .v27-chevron{
+ display:flex!important;align-items:center!important;justify-content:center!important;font-size:0!important;width:10px!important;height:20px!important
+}
+:root[data-theme=frost] #main #v27-home>a:first-child .v27-chevron:before{
+ content:"";width:6px;height:6px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)
+}
+@media(max-width:960px){
+ :root[data-theme=frost] #main #v27-home>a:first-child{column-gap:7px!important}
+ :root[data-theme=frost] #main #v27-home>a:first-child>.v27-icon{
+  width:29px!important;height:29px!important;padding:4px!important
+ }
+}
 
 @media(max-width:960px){
  :root:not([data-theme=aero]) #main #v27-home{gap:2px!important}
@@ -2743,7 +2753,6 @@ body[data-page=planner] #main #planner>.planner-head{display:none!important}
 
 
 @media(max-aspect-ratio:1/1){
- :root[data-theme=washi] body:before{background-size:cover,cover,auto 202%!important}
  :root[data-theme=seiran] body:before{background-size:cover!important;background-position:9% center!important}
  [data-theme=seiran] #folio-air:after{display:none}
 }
@@ -3075,4 +3084,80 @@ body[data-page=planner] #main #planner>.planner-head{display:none!important}
  --pic-tally:url(assets/folio/tally.svg#aero);
  --pic-transit:url(assets/folio/transit.svg#aero);
  --pic-wayfinder:url(assets/folio/wayfinder.svg#aero);
+}
+
+@layer folio {
+@media(max-width:760px){
+ /* A single illustrated opening spread followed by two equal daily lists. */
+ :root:is([data-theme=washi],[data-theme=editorial]) #main #v1400-home .home-spread.v1700-core{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:auto auto auto auto!important;
+  gap:12px 10px!important;background:none!important;overflow:visible!important;box-shadow:none!important
+ }
+ :root:is([data-theme=washi],[data-theme=editorial]) #main #v1400-home .home-spread>article{
+  grid-row:span 2!important;grid-template-rows:subgrid!important;
+  border-radius:var(--chapter-radius)!important;background:var(--folio-paper)!important;box-shadow:var(--chapter-edge)!important
+ }
+ :root:is([data-theme=washi],[data-theme=editorial]) #main #v1400-home .home-spread>.v1700-journey{grid-column:1/-1!important}
+ :root:is([data-theme=washi],[data-theme=editorial]) #main #v1400-home .home-spread .desk-link{
+  padding:12px 43% 12px 12px!important;min-height:72px!important;align-items:start!important;justify-content:center!important;text-align:left!important
+ }
+ :root:is([data-theme=washi],[data-theme=editorial]) #main #v1400-home .home-spread .desk-link>span{
+  text-align:left!important;align-self:flex-start!important;font-size:clamp(.94rem,4.1vw,1.18rem)!important;line-height:1.42!important
+ }
+ :root:is([data-theme=washi],[data-theme=editorial]) #main #v1400-home .home-spread .v1700-journey .desk-link{
+  padding-left:16px!important;min-height:96px!important
+ }
+ :root:is([data-theme=washi],[data-theme=editorial]) #main #v1400-home .home-spread .v1700-journey .desk-link>span{font-size:1.22rem!important}
+ :root[data-theme=washi] #main #v1400-home .home-spread.v1700-core .desk-link:before{
+  inset:50% 1% auto auto!important;transform:translateY(-50%)!important;width:min(44%,102px)!important
+ }
+ :root[data-theme=washi] #main #v1400-home .home-spread.v1700-core .v1700-journey .desk-link:before{width:min(42%,127px)!important;right:4%!important}
+ :root[data-theme=editorial] #main #v1400-home .home-spread .desk-link:before{
+  width:52%!important;inset:auto 0 0 auto!important;background-size:auto 84%!important;background-position:82% bottom!important;mask-image:linear-gradient(to right,transparent,#000 30%)!important
+ }
+ :root:is([data-theme=washi],[data-theme=editorial]) #main #v1400-home .home-spread :is(.lc-guides,.v1701-info-links){
+  grid-row:2!important;grid-template-rows:none!important;grid-auto-rows:1fr!important;padding:7px 10px 9px!important;gap:0 10px!important;align-content:start!important
+ }
+ :root:is([data-theme=washi],[data-theme=editorial]) #main #v1400-home .home-spread .lc-guides{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ :root:is([data-theme=washi],[data-theme=editorial]) #main #v1400-home .home-spread :is(.lc-guides,.v1701-info-links)>a{
+  gap:8px!important;justify-content:flex-start!important;text-align:left!important;min-height:46px!important;
+  padding:6px 2px!important;font-size:clamp(.87rem,3.85vw,1rem)!important;line-height:1.45!important
+ }
+ :root:is([data-theme=washi],[data-theme=editorial]) #main #v1400-home .home-spread :is(.lc-guides,.v1701-info-links)>a :is(span,h2){text-align:left!important;text-wrap:balance}
+ :root:is([data-theme=washi],[data-theme=editorial]) #main #v1400-home .home-spread :is(.lc-guides,.v1701-info-links)>a :is(.d2-icon,.folio-mark){
+  display:grid!important;width:18px!important;height:18px!important;flex:none!important;align-self:center!important
+ }
+ :root:is([data-theme=washi],[data-theme=editorial]) #main #v1400-home .home-spread .lc-guides .v1700-journey-main .v1701-journey-head>.d2-icon{display:none!important}
+ :root[data-theme=editorial] #main #v1400-home .home-spread .v1700-journey .desk-link{
+  --cover:#f6e7d5
+ }
+ :root[data-theme=editorial] #main #v1400-home .home-spread .v1700-journey .desk-link:before{
+  height:100%!important;width:52%!important;background-size:cover!important;background-position:80% 85%!important
+ }
+ :root[data-theme=editorial] #main #v1400-home .home-spread .v1700-card .desk-link:before{
+  height:100%!important;width:48%!important;background-size:auto 94%!important
+ }
+ :root:is([data-theme=editorial],[data-theme=washi]) #main #v1400-home .home-spread .v1700-journey .desk-link>span:after{
+  content:'›';color:var(--folio-ink);display:inline-block;margin-left:.38em;font-weight:500
+ }
+}
+@media(max-width:370px){
+ :root:is([data-theme=washi],[data-theme=editorial]) #main #v1400-home .home-spread .v1700-card .desk-link{padding-inline:9px 40%!important}
+ :root:is([data-theme=washi],[data-theme=editorial]) #main #v1400-home .home-spread .v1701-info-links{padding-inline:6px!important}
+}
+@media(max-width:480px){
+ /* Give longer labels their own line above the smaller illustrations. */
+ :root:is([data-theme=washi],[data-theme=editorial]):not(:lang(zh)) #main #v1400-home .home-spread .v1700-card .desk-link{
+  padding:10px 10px 52px!important;justify-content:flex-start!important
+ }
+ :root[data-theme=editorial]:not(:lang(zh)) #main #v1400-home .home-spread .v1700-card .desk-link:before{
+  width:100%!important;height:48px!important;background-size:auto 100%!important;background-position:right bottom!important
+ }
+ :root[data-theme=washi]:not(:lang(zh)) #main #v1400-home .home-spread.v1700-core .v1700-card .desk-link:before{
+  inset:auto 3% 0 auto!important;width:82px!important;transform:none!important
+ }
+}
+@media(max-width:360px){
+ :root:is([data-theme=editorial],[data-theme=washi]) #main #v1400-home .home-spread .v1700-journey .desk-link>span{font-size:1.1rem!important}
+}
 }

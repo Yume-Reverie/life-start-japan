@@ -3,9 +3,9 @@ const KEY='study-start-japan-v01';
 const $=id=>document.getElementById(id);
 let storageOK=true, saved={};
 try { saved=LifeRecords.read(KEY); } catch { storageOK=false; }
-// Older builds wrote 'off' even when the user had never opened the reading menu.
-let readingChosen=saved.readingChosen===true||['hira','kata'].includes(saved.reading);
-let readingPreference=readingChosen&&['hira','kata','off'].includes(saved.reading)?saved.reading:'hira';
+// v2.0.1 could save its default 'hira' without an explicit selection.
+let readingChosen=saved.readingChosen??['hira','kata'].includes(saved.reading);
+let readingPreference=readingChosen&&['hira','kata'].includes(saved.reading)?saved.reading:'off';
 const state={
  get reading(){return this.locale==='ja'?readingPreference:'off'},
  set reading(mode){if(this.locale==='ja'){readingPreference=mode;readingChosen=true;}},

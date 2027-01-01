@@ -72,6 +72,7 @@ function ls13OldGroup(a){return LS13_OLD_CAT[a[0]]||(/SUUMO|アットホーム|H
 function ls13URL(s){try{const u=new URL(s);return u.protocol==='https:'||u.protocol==='http:'?u.href.replace(/\/$/,''):'';}catch{return '';}}
 const LS13_ALIASES={
  '全国自動車交通騒音マップ':['东京大阪噪音地图','东京噪音地图','大阪噪音地图','東京噪音地圖','大阪噪音地圖','东京噪声地图','大阪噪声地图','道路噪音','東京騒音マップ','大阪騒音マップ','東京 大阪 環境GIS 自動車騒音常時監視結果','Tokyo noise map','Osaka noise map'],
+ 'お得番':['otokuban','おとくばん','购物优惠','优惠券','省钱','折扣','比价','クーポン','ポイント','个人博客','特价','Amazon','楽天'],
  'May 的日本情报屋':['May的日本情报屋','May Money','めいのマネー情報屋','ポイ活','省钱','返现','优惠','积分','信用卡','省錢','優惠','積分','信用卡活動'],
  '生活利便性マップ':['东京生活便利地图','生活利便性地图','生活便利性地图','Tokyo neighborhood map','seikatsu map'],
  'SeichiMap - 聖地マップ':['圣地巡礼地图','聖地巡礼マップ','动漫取景地','anime map','film locations'],
@@ -87,12 +88,15 @@ const directoryPicks=new Map([
  ['生活利便性マップ','neighborhood'],
  ['SeichiMap - 聖地マップ','travel'],
  ['全国自動車交通騒音マップ','noise'],
- ['May 的日本情报屋','blog']
+ ['May 的日本情报屋','blog'],
+ ['お得番','coupon']
 ]);
 function resourcePickArt(kind){
  const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
  icon.setAttribute('viewBox','0 0 96 72');icon.setAttribute('aria-hidden','true');
- icon.innerHTML=kind==='blog'?
+ icon.innerHTML=kind==='coupon'?
+  '<rect width="96" height="72" fill="#f5e6cb"/><circle cx="69" cy="26" r="17" fill="#f3b871"/><path d="M9 49 48 11l23 1 7 24-36 32Z" fill="#2d6363"/><circle cx="60" cy="24" r="5" fill="#ffeed2"/><path d="M61 23Q81 3 84 16T72 32" stroke="#a44431" stroke-width="3" fill="none"/><path d="m32 36 15 19" stroke="#f9f6ea" stroke-width="4"/><g fill="#fff9ea"><circle cx="31" cy="50" r="4.5"/><circle cx="47" cy="39" r="4.5"/></g>':
+ kind==='blog'?
   '<path fill="#f6e4cd" d="M0 0h96v72H0z"/><circle cx="74" cy="16" r="10" fill="#edac60"/><path fill="#a4cec0" d="M0 53Q24 37 48 48T96 38V72H0Z"/><path fill="#28616a" d="M17 21h62v39H17Z"/><path fill="#fffcf1" d="M22 21h52v39H22Z"/><path fill="#cf5036" d="M17 12h62l9 17a8 8 0 0 1-16 0H24a8 8 0 0 1-16 0Z"/><path fill="#fffcf1" d="M29 12h13l-2 17a8 8 0 0 1-16 0Zm25 0h13l5 17a8 8 0 0 1-16 0Z"/><path fill="#cf5036" d="M40 29h16a8 8 0 0 1-16 0"/><path fill="#447a7f" d="M27 41h24v13H27zm29 0h13v19H56z"/><path stroke="#244954" stroke-width="3" d="M12 61h72"/><path stroke="#fffcf1" stroke-width="2" d="M39 41v13"/><circle cx="59" cy="51" r="1.4" fill="#f8d887"/>':
  kind==='noise'?
   '<path fill="#dbecef" d="M0 0h96v72H0z"/><path fill="#70a9b6" d="M0 43V24h13v19h6V15h17v28h5V30h11v13h44v29H0Z"/><path fill="#f9f5e7" d="M24 21h7v5h-7zm0 10h7v5h-7zM4 30h5v6H4Z"/><path d="M0 57h96" stroke="#295462" stroke-width="24"/><path d="M0 57h96" stroke="#fff9df" stroke-width="3" stroke-dasharray="12 7"/><path d="M60 31q8-8 16 0M54 24q14-14 28 0M48 17q20-20 40 0" fill="none" stroke="#b94e36" stroke-width="4" stroke-linecap="round"/><circle cx="68" cy="38" r="3" fill="#b94e36"/>':

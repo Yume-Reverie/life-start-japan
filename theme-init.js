@@ -33,9 +33,18 @@ const japanSolarDate=(()=>{
 (()=>{if(typeof document==='undefined')return;const keys=['washi','editorial','frost','aurora','seiran','aero'];let value='washi';try{const saved=localStorage.getItem('lifestart-theme-v1');if(keys.includes(saved))value=saved;else if(saved)localStorage.setItem('lifestart-theme-v1',value);}catch{}document.documentElement.dataset.theme=value;
 if(value==='washi'){
  const seasons=['spring','summer','autumn','winter'];
- let saved;
- try{saved=JSON.parse(localStorage.getItem('lifestart-appearance-v1'))?.season}catch{}
- document.documentElement.dataset.washiSeason=seasons.includes(saved)?saved:seasons[japanSolarDate(new Date()).season];
+ let prefs;
+ try{prefs=JSON.parse(localStorage.getItem('lifestart-appearance-v1'))}catch{}
+ const now=new Date(),hour=(now.getUTCHours()+9)%24;
+ const season=seasons.includes(prefs?.season)?prefs.season:seasons[japanSolarDate(now).season];
+ document.documentElement.dataset.washiSeason=season;
+ if(document.head&&(!location.hash||location.hash==='#home')){
+  const light=['day','night'].includes(prefs?.light)?prefs.light:(hour>=6&&hour<18?'day':'night');
+  const link=document.createElement('link');
+  link.rel='preload';link.as='image';link.fetchPriority='high';
+  link.href=washiImageURL(season,light);
+  document.head.append(link);
+ }
 }
 if(value==='aero'){
  let period;
@@ -45,3 +54,8 @@ if(value==='aero'){
   hour<5?'night':hour<8?'dawn':hour<17?'day':hour<19?'dusk':'night';
 }
 let palette='auto';try{const saved=localStorage.getItem('lifestart-palette-v1');if(['auto','indigo','jade','rose','amber','violet','slate'].includes(saved))palette=saved;}catch{}document.documentElement.dataset.palette=palette;})();
+
+function washiImageURL(season,light){
+ const sheet=light==='night'?(['spring','summer'].includes(season)?'moon-spring':'moon-autumn'):'sun-'+season;
+ return 'assets/folio/'+sheet+'.webp';
+}

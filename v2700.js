@@ -302,8 +302,33 @@ const V27=(()=>{
     clear.classList.add('v27-clear');bar.append(clear);
     form.append(box,fields);
   }
-  const upcoming=code=>v15State.tasks.filter(t=>t.id.startsWith('city-'+code+'-')&&!t.done&&t.date>=v15Today()).sort((a,b)=>a.date.localeCompare(b.date));
-  function schedule(r){
+  const upcoming=(code,today=v15Today())=>v15State.tasks.filter(t=>t.id.startsWith('city-'+code+'-')&&!t.done&&t.date>=today).sort((a,b)=>a.date.localeCompare(b.date));
+  function showCollections(host,r,tasks,today){
+    const dates=new Map(), prefix='city-'+r.code+'-', place=r.city+' · ';
+    for(const task of tasks){
+      if(!/^(burn|nonburn|recycle|bulk)-/.test(task.id.slice(prefix.length)))continue;
+      if(!dates.has(task.date)){
+        if(dates.size===2)break;
+        dates.set(task.date,[]);
+      }
+      dates.get(task.date).push(task.title.startsWith(place)?task.title.slice(place.length):task.title);
+    }
+    host.replaceChildren();
+    if(!dates.size)return;
+    const fmt=new Intl.DateTimeFormat(document.documentElement.lang||'ja',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',weekday:'short'});
+    host.append(el('strong','',L('我的回收日程|自分のごみ出し予定|My collection reminders|내 수거 일정|Lịch thu gom của tôi|ကျွန်ုပ်၏ အမှိုက်သိမ်းရက်များ')));
+    let first=true;
+    for(const [date,names] of dates){
+      const when=date===today?L('今天|今日|Today|오늘|Hôm nay|ယနေ့'):
+        first||dates.has(today)?L('下次|次回|Next|다음|Lần tới|နောက်တစ်ကြိမ်'):L('再下次|その次|Following|그다음|Lần kế tiếp|ထို့နောက်');
+      const row=el('div','v27-pickup'), time=el('time','',fmt.format(new Date(date+'T00:00:00+09:00')));
+      time.dateTime=date;
+      row.append(el('span','',when),time,el('b','',names.join(' / ')));
+      host.append(row);
+      first=false;
+    }
+  }
+  function schedule(r,collections){
     const box=el('div','v27-schedule'),form=el('form','v27-find'),date=el('input'),kind=el('select'),freq=el('select'),msg=el('div','muted'),list=el('div','v27-dates');
     const types=[
       ['burn',L('可燃垃圾|燃やすごみ|Burnable waste|가연 쓰레기|Rác cháy được|မီးရှို့နိုင်သောအမှိုက်')],
@@ -321,7 +346,9 @@ const V27=(()=>{
     const submit=el('button','primary',L('加入日程|予定に追加|Add to calendar|일정 추가|Thêm lịch|ပြက္ခဒိန်ထည့်မည်'));submit.type='submit';
     msg.setAttribute('role','status');
     function render(){
-      list.replaceChildren(...upcoming(r.code).slice(0,3).map(t=>el('span','',t.date+' · '+t.title)));
+      const today=v15Today(),tasks=upcoming(r.code,today);
+      list.replaceChildren(...tasks.slice(0,3).map(t=>el('span','',t.date+' · '+t.title)));
+      showCollections(collections,r,tasks,today);
     }
     form.onsubmit=e=>{
       e.preventDefault();
@@ -389,8 +416,13 @@ const V27=(()=>{
       if(note)block.append(el('small','muted',note));
       grid.append(block);return block;
     }
-    section('waste',L('垃圾与回收|ごみ・資源|Waste & recycling|쓰레기·재활용|Rác và tái chế|အမှိုက်နှင့် ပြန်လည်အသုံးပြုမှု'),
+    const waste=section('waste',L('垃圾与回收|ごみ・資源|Waste & recycling|쓰레기·재활용|Rác và tái chế|အမှိုက်နှင့် ပြန်လည်အသုံးပြုမှု'),
       ['waste','calendar','bulk'].map(k=>service(r,d,k)),L('按町名或收集点查询。大件请先确认收费和申请方式。|町名・集積所で確認。粗大ごみは料金と申込方法も確認。|Look up your street or collection point. Check bulky item fees and booking rules.|동네·수거장을 확인하고 대형 폐기물 비용과 신청법을 확인하세요.|Tra tên khu hoặc điểm thu gom. Xem phí và cách đặt lịch rác lớn.|လမ်း သို့မဟုတ် သိမ်းနေရာကို စစ်ပါ။ ပစ္စည်းကြီးအတွက် အခနှင့် လျှောက်နည်းစစ်ပါ။'));
+    const collections=el('div','v27-collections');
+    waste.querySelector('h3').after(collections);
+    const lookup=v17External('https://xn--38j9d.com/','ごみ.com · '+L('按町名查询（第三方）|町名で検索（外部サイト）|Find by area (third party)|동네별 검색(외부 사이트)|Tra theo khu phố (trang ngoài)|ရပ်ကွက်အလိုက် ရှာရန် (ပြင်ပဝဘ်ဆိုက်)'));
+    collections.before(v15A('waste-tools',WasteCalendar.title()+' →'));
+    waste.append(lookup);
     section('safety',L('防灾与避难|防災・避難|Hazards & evacuation|방재·대피|Thiên tai và sơ tán|ဘေးကင်းရေးနှင့် ရွှေ့ပြောင်းမှု'),[
       service(r,d,'disaster'),v17External('https://disaportal.gsi.go.jp/',L('风险地图|ハザードマップ|Hazard maps|위험 지도|Bản đồ rủi ro|အန္တရာယ်မြေပုံ')),
       v17External('https://hinanmap.gsi.go.jp/index.html',L('指定避难地点|指定緊急避難場所|Designated evacuation sites|지정 긴급 대피 장소|Điểm sơ tán|သတ်မှတ်ထားသော ဘေးလွတ်ရာ'))],
@@ -416,7 +448,7 @@ const V27=(()=>{
     pick.onchange=()=>choices.replaceChildren(...V27Plan.draft(pick.value,r.pref,r.city).steps.map(s=>v26Link(s.id,v26Name(s.id))));
     pick.onchange();
     guides.append(el('small','muted',L('相关指南，按个人情况核对适用条件。|関連ガイド。対象条件は個別に確認。|Related guides. Check applicability for your situation.|관련 안내입니다. 해당 조건을 확인하세요.|Hướng dẫn liên quan. Xem điều kiện áp dụng.|သက်ဆိုင်ရာ လမ်းညွှန်များ။ ကိုယ်တိုင် အခြေအနေကို စစ်ပါ။')),pick,choices,v15Btn(V28.t('procedure-planner')+' →',()=>V28.open(pick.value,r.pref,r.city)));
-    const calendar=schedule(r);calendar.dataset.service='schedule';
+    const calendar=schedule(r,collections);calendar.dataset.service='schedule';
     calendar.querySelector('h3').prepend(icon('schedule'));
     // Merge the previously verified local references into the procedure section.
     const region=box.parentNode.querySelector('.v26-region');

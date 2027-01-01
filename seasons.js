@@ -53,11 +53,11 @@ const Seasons=(()=>{
   function artwork(node,scene){
     const [season,light,holiday]=scene.split('-');
     const night=light==='night';
-    const sheet=night?(['spring','summer'].includes(season)?'moon-spring':'moon-autumn'):'sun-'+season;
     const lower=season==='summer'||season==='winter';
+    node.style.setProperty('--print-tone',night?'none':'brightness(.955) saturate(.81) contrast(.96)');
     node.style.setProperty('--washi-row',night?(lower?'99.03846%':'0.96154%'):'50%');
     node.style.setProperty('--washi-height',night?'204%':'102%');
-    node.style.setProperty('--washi-sheet','url("assets/folio/'+sheet+'.webp")');
+    node.style.setProperty('--washi-sheet','url("'+washiImageURL(season,light)+'")');
     node.style.setProperty('--landscape',holiday?'url("assets/lake-morning.svg#'+scene+'")':'none');
   }
   function paint(){

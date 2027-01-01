@@ -21,6 +21,7 @@ const LifeData = (() => {
     if([30,60,90,180,365].includes(x.interval))o.interval=x.interval;
     if(amount(x.rate))o.rate=x.rate;
     o.prepare=validDate(x.prepare);
+    if(Array.isArray(x.wasteArea) && [4,5].includes(x.wasteArea.length))o.wasteArea=x.wasteArea.map(s=>clean(s,160));
     const layout=[...new Set(array(x.layout).filter(k=>groups.includes(k)))];
     if(layout.length)o.layout=layout;
     o.ledger=array(x.ledger).filter(e=>e && validDate(e.date) && amount(e.amount) && e.amount>0 &&

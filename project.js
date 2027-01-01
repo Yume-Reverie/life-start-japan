@@ -1,9 +1,10 @@
 'use strict';
 // Project information is separate from the study guides. Optional aggregate web analytics is configured only at publication.
 const PROJECT_PAGES=[['about','关于项目','プロジェクトについて'],['schools','学校及教育机构','学校関係者の方へ'],['privacy-policy','隐私说明','プライバシーについて'],['how-to-use','功能使用说明','使い方'],['disclaimer','免责声明','免責事項'],['feedback','意见反馈','ご意見・情報提供'],['releases','版本记录','更新履歴'],['install-app','安装应用与离线','アプリ・オフライン'],['site-health','网站状态','サイト・データ状況']];
-const LSJ_VERSION='2.0.1';
+const LSJ_VERSION='2.0.2';
 const RELEASES=[
-[LSJ_VERSION,'新增免费 Wi-Fi 查询和日语询问卡，更新和纸四季头图，恢复日语默认注音。','無料Wi-Fi検索と質問カードを追加。和紙の四季の風景を更新し、日本語表示のふりがなを初期設定で有効にしました。',2027],
+[LSJ_VERSION,'手机首页重新分栏，和纸白天头图重绘，补充 Wi-Fi 记录和お得番，日语注音改为按需开启。','スマホのホーム画面と和紙の昼景色を更新。Wi-Fi情報とお得番を追加し、ふりがなを選択式にしました。',2027],
+['2.0.1','新增免费 Wi-Fi 查询和日语询问卡，更新和纸四季头图，恢复日语默认注音。','無料Wi-Fi検索と質問カードを追加。和紙の四季の風景を更新し、日本語表示のふりがなを初期設定で有効にしました。',2027],
 ['2.0.0','首页改版，新增周历和资源搜索，重新设计待办、账本和六套主题。','ホームに週間カレンダーとサイト・アプリ検索を追加し、やることリスト、家計簿、6つのテーマを一新しました。'],
 ['1.32.1','三张地图移入实用资源，手机查手续更快，生活费和租房计算可撤销清空。','3つの地図をまとめ、スマホの手続き検索と計算ツールを改善しました。'],
 ['1.32.0','探索课堂新增 12 个互动模型、三语讲解与随堂小测。','まなびラボに12の体験型モデルと3言語の解説、確認クイズを追加。'],
@@ -186,7 +187,32 @@ function renderReleaseArchive(root){
  }
  const entries=RELEASES.map(([v,z,j,year=2026],i)=>{
   const item=el('section','release-entry');item.append(el('h2','','v'+v));
-  if(v==='2.0.1'){
+  if(v==='2.0.2'){
+   const body=el('div','v26-release release-notes');
+   for(const [heading,text] of [
+   [
+      "垃圾分类与收集日历|ごみ分別・収集カレンダー|Waste sorting & collection calendar|분리배출·수거 달력|Phân loại và lịch thu gom rác|အမှိုက်ခွဲခြားမှုနှင့် သိမ်းရက်ပြက္ခဒိန်",
+      "在「实用工具」里选好町名和丁目，就能看到今天收什么、下次哪天收。大阪市、横滨市和东京的新宿区、练马区已接入，部分街区还要选番地或楼栋。月历按各地公告跳过年末年初的停收日，点选收集日可以加入「我的生活」。本期日程截至 2027 年 3 月 31 日。|大阪市・横浜市・新宿区・練馬区で町名と丁目を選ぶと、今日と次回の収集品目が分かります。地域によっては番地や建物も選びます。年末年始の休止を反映し、収集日を予定に登録できます。対象は2027年3月31日までです。|Select your neighborhood in Osaka City, Yokohama, Shinjuku or Nerima for today’s and the next collection. Choose a block or building where schedules differ. The calendar includes New Year closures through the holiday period. Save individual dates to My Life. Coverage ends March 31, 2027.|오사카시·요코하마시·신주쿠구·네리마구에서 동네와 번지를 고르면 오늘과 다음 수거 품목이 표시됩니다. 연말연시 휴무를 반영했으며 2027년 3월 31일까지 수거일을 내 일정에 추가할 수 있습니다.|Chọn khu phố ở Osaka, Yokohama, Shinjuku hoặc Nerima để xem hôm nay và lần tới thu loại rác nào. Lịch đã trừ ngày nghỉ năm mới, có thể lưu từng ngày đến 31/3/2027.|အိုဆာကာ၊ ယိုကိုဟားမား၊ ရှင်ဂျုကုနှင့် နေရိမတွင် ရပ်ကွက်ရွေး၍ ယနေ့နှင့် နောက်တစ်ကြိမ် အမှိုက်သိမ်းရက်ကို ကြည့်နိုင်သည်။ နှစ်သစ်ပိတ်ရက်များ ဖယ်ထားပြီး ၂၀၂၇ မတ် ၃၁ အထိ ရက်များကို မှတ်နိုင်သည်။"
+   ],
+   [
+      "手机首页的三个入口|スマホのホーム画面|Three shortcuts on mobile|모바일 홈 화면|Trang chủ trên điện thoại|ဖုန်းပင်မစာမျက်နှာ",
+      "和纸物语和日式杂志把「快速生活诊断」放到第一行，下面左右两栏分别是日常管理和实用计算。查在留期限往左看，算工资往右看。诗句的作者和篇名也有了单独的位置。|和紙物語と和風マガジンでは、暮らし診断の下に日常管理と計算ツールが並びます。在留期限は左、給与計算は右です。詩の作者と作品名は挿絵の上に移しました。|In Washi and Magazine, the quick check sits above two columns. Find residence dates on the left and pay calculations on the right. The poem credit sits above the illustration.|화지와 잡지 테마에서는 생활 진단 아래 왼쪽에 일상 관리, 오른쪽에 계산 도구가 있습니다. 시인과 제목이 삽화 위에 표시됩니다.|Trong hai giao diện giấy và tạp chí, phần quản lý nằm bên trái, công cụ tính toán ở bên phải dưới mục kiểm tra nhanh. Tên tác giả nằm trên tranh.|စက္ကူနှင့် မဂ္ဂဇင်းပုံစံတွင် နေ့စဉ်စီမံမှုကို ဘယ်ဘက်၊ တွက်ချက်မှုကို ညာဘက်တွင် ထားသည်။ ကဗျာရှင်အမည်ကို ပုံအပေါ်တွင် ဖော်ပြသည်။"
+   ],
+   [
+      "和纸物语的白天|和紙の昼景色|Daylight on washi|화지의 낮 풍경|Phong cảnh ban ngày|နေ့ခင်းရှုခင်း",
+      "重画了四季白天的富士山和湖畔电车。米白纸底留着淡淡的湖山，边角随季节换上樱花、青枫、红叶和雪松。打开首页时会先加载当季头图，手机上的小插画也缩小了文件体积。|富士山と湖畔の電車を四季ごとに描き直し、背景の山は淡い色にしました。ホームでは今の季節の絵を優先して読み込みます。|The four daytime paintings of Fuji and the lakeside train are new. A quieter background and smaller illustrations help the current scene load first.|사계절의 후지산과 호숫가 전차를 다시 그렸습니다. 현재 계절의 그림을 먼저 불러옵니다.|Bốn tranh ban ngày được vẽ lại với nền núi nhạt hơn. Tranh đúng mùa được tải trước.|ရာသီလေးခု၏ ဖူဂျီတောင်နှင့် ရေကန်ဘေးရထားကို ပြန်ဆွဲပြီး လက်ရှိရာသီပုံကို အရင်တင်သည်။"
+   ],
+   [
+      "Wi-Fi 多了 16 条记录|Wi-Fi情報を16件追加|16 more Wi-Fi listings|Wi-Fi 정보 16건 추가|Thêm 16 mục Wi-Fi|Wi-Fi မှတ်တမ်း ၁၆ ခု ထပ်ထည့်ထားသည်",
+      "新增京都、神户、横滨等地的公共热点。日文博客里的四家咖啡店标为「非官方 · 待确认」，另有 22 组网络名称和密码收在「来源网络未确认」里，使用前请向现场工作人员核对。实用资源的「个人博客」里也收录了优惠信息网站「お得番」。|京都・神戸・横浜などの公衆無線LANを追加。ブログで紹介されたカフェ4店には「非公式・要確認」と表示します。未確認のネットワーク名とパスワード22組は別枠で表示します。利用前に現地でご確認ください。個人ブログに「お得番」も追加しました。|New locations include Kyoto, Kobe and Yokohama. Four café reports are marked unverified. A separate section lists 22 unverified network names and passwords. Check with staff before use. The blog directory now includes Otokuban.|교토, 고베, 요코하마 등의 공공 Wi-Fi를 추가했습니다. 카페 방문기 4건과 확인되지 않은 네트워크 이름과 비밀번호 22쌍은 따로 표시합니다. 블로그에 お得番을 추가했습니다.|Đã thêm Wi-Fi công cộng tại Kyoto, Kobe và Yokohama. Bốn ghi chép về quán cà phê và 22 cặp tên mạng và mật khẩu chưa xác minh được ghi riêng. Có thêm blog お得番.|ကျိုတို၊ ကိုဘေးနှင့် ယိုကိုဟားမားရှိ Wi-Fi များကို ထပ်ထည့်ထားသည်။ ကော်ဖီဆိုင် ၄ ခုနှင့် အတည်မပြုရသေးသော ကွန်ရက်အမည်နှင့် စကားဝှက် ၂၂ စုံကို သီးခြားမှတ်သားထားသည်။ お得番 ကိုလည်း ထည့်ထားသည်။"
+   ],
+   [
+      "日语注音由你选择|ふりがなの表示設定|Choose when to show readings|일본어 읽기 설정|Tùy chọn cách đọc|ဂျပန်စာအသံထွက်ပြရန်",
+      "第一次切到日语时，汉字上方默认不显示假名。需要时在「显示设置」里选平假名或片假名，下次切回日语会沿用你的选择。|初期設定ではふりがなを表示しません。表示設定でひらがな・カタカナを選ぶと、次回もその設定が続きます。|Furigana starts off. Select hiragana or katakana in display settings and the site remembers your choice.|후리가나는 기본적으로 꺼져 있습니다. 표시 설정에서 선택한 히라가나 또는 가타카나는 저장됩니다.|Furigana mặc định tắt. Lựa chọn hiragana hay katakana trong cài đặt hiển thị được lưu lại.|မူလတွင် အသံထွက်စာ မပြပါ။ ဟိရဂန သို့မဟုတ် ကတကန ရွေးချယ်မှုကို မှတ်ထားပေးသည်။"
+   ]
+])body.append(el('h3','',v26L(heading)),el('p','',v26L(text)));
+   item.append(body);
+  }else if(v==='2.0.1'){
    const body=el('div','v26-release release-notes');
    for(const [heading,text] of [
    [

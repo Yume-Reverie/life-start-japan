@@ -150,6 +150,7 @@ def run(p):
         assert by_version('1.29.2').locator('.release-notes h3').count()==2
         assert by_version('1.29.1').locator('.release-notes h3').count()==3
         assert current.locator('.release-notes h3').count()==4 and current.locator('.release-notes p').count()==4
+        assert by_version('2.0.1').locator('.release-notes h3').count()==4
         assert by_version('2.0.0').locator('.release-notes h3').count()==6 and by_version('2.0.0').locator('.release-notes p').count()==6
         assert by_version('1.32.1').locator('.release-notes h3 a').count()==7
         assert by_version('1.32.0').locator('.release-notes h3 a').count()==4
@@ -183,6 +184,9 @@ def run(p):
         geometry(p,(lang,'releases'))
         if lang=='ja':
             # A ruby-heavy paragraph can grow the grid track even inside the viewport margins.
+            q('#folio-trigger').click()
+            q('#reading-mode').select_option('hira')
+            p.keyboard.press('Escape')
             entry=by_version('1.5.0')
             entry.locator('rt').first.wait_for(state='attached')
             assert entry.evaluate('n=>n.scrollWidth<=n.clientWidth+1'),lang

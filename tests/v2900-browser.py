@@ -46,8 +46,11 @@ def run(p, base):
             expect(q("html")).to_have_attribute("data-washi-season", season)
             image = p.evaluate("getComputedStyle(document.body, '::before').backgroundImage")
             assert "paper-lakes.webp" in image, image
-            pos = p.evaluate("getComputedStyle(document.body, '::before').backgroundPosition.split(',').at(-1).trim()")
-            assert pos == {"spring":"0.5% 0.5%", "summer":"99.5% 0.5%", "autumn":"0.5% 99.5%", "winter":"99.5% 99.5%"}[season],pos
+            assert f'lake-seasons.svg#{season}"' in image and f'lake-seasons.svg#{season}-bank"' in image, image
+            size = p.evaluate("getComputedStyle(document.body, '::before').backgroundSize.split(',').at(-1).trim()")
+            assert size in ('100% 100%', 'auto 100%'), size
+            glow = p.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--season-glow').trim()")
+            assert glow == {"spring":"#eeaebd", "summer":"#88be9e", "autumn":"#e8b761", "winter":"#92b3cb"}[season],glow
             expect(button).to_be_focused()
     button.click()
     q("#view-season").select_option("summer")
