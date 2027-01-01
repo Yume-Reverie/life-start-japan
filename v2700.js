@@ -109,6 +109,7 @@ const V27=(()=>{
     home:'M3 10 12 3l9 7v11h-7v-7h-4v7H3Z',
     work:'M3 7h18v13H3ZM9 7V4h6v3M3 11q9 5 18 0M12 12v3',
     study:'M2 9 12 4 22 9 12 14 2 9Zm4 3v5q6 5 12 0v-5m4-3v7',
+    backup:'M4 15v5h16v-5M12 16V3m-5 5 5-5 5 5',
     wallet:'M20 8V5H5a2 2 0 0 0 0 4h16v11H5a2 2 0 0 1-2-2V7m18 6h-5v3h5',
     exit:'M11 3H4v18h7M10 12h12m-5-5 5 5-5 5',
     card:'M3 5h18v14H3ZM6 15c0-3 5-3 5 0m-1-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0Zm4 0h4m-4 4h4',

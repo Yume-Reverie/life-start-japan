@@ -88,8 +88,8 @@ const directoryPicks=new Map([
  ['生活利便性マップ','neighborhood'],
  ['SeichiMap - 聖地マップ','travel'],
  ['全国自動車交通騒音マップ','noise'],
- ['May 的日本情报屋','blog'],
- ['お得番','coupon']
+ ['お得番','coupon'],
+ ['May 的日本情报屋','blog']
 ]);
 function resourcePickArt(kind){
  const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');

@@ -174,6 +174,38 @@ const Folio=(()=>{
       short.textContent=({zh:'简中','zh-CN':'简中','zh-Hant':'繁中','zh-TW':'繁中',ja:'日本語',en:'EN',ko:'한국어',vi:'VI',my:'မြန်မာ'})[activeLocale()]||locale.selectedOptions[0]?.textContent;
     }
   }
+  // One set of two-ink glyphs for the daily and calculator shortcuts.
+  const dayMarks={
+    todo:['M6 4h12v16H6z','M9 5H6v15h12V5h-3M9 3h6v4H9zM9 13l2 2 4-5'],
+    hours:['M13 6a7 7 0 1 0 .01 14A7 7 0 0 0 13 6','M20 13a8 8 0 1 1-16 0 8 8 0 0 1 16 0M12 8v5l3 2M10 2h4m-2 0v3m6 2 1.5-1.5'],
+    finance:['M3 9h17v11H3z','M18 7V3L5 6a2 2 0 0 0 0 4h15v9a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V8M20 13h-4a2 2 0 0 0 0 4h4'],
+    waste:['M4 6h16v4H4zM10 14h5v5h-5z','M4 5h16v15H4zM4 10h16M8 3v4m8-4v4M10 13h4m-5 1h6m-5 0 .5 4h3l.5-4'],
+    expiry:['M3 6h18v4H3zM6 17q3-6 6 0z','M3 6h18v13H3zM3 9h18M10.4 13a1.6 1.6 0 1 1-3.2 0 1.6 1.6 0 0 1 3.2 0M6 17q3-5 6 0m2-4h4m-4 3h3'],
+    living:['M4 5h16v5H4zM5 13h4v4H5z','M5 4h14v17H5zM5 10h14M9 7h6M8 14h1m3 0h1m3 0h.1M8 17h1m3 0h1m3 0h.1'],
+    pay:['M2 5h20v4H2zM8 13a4 4 0 1 0 8 0 4 4 0 1 0-8 0','M2 5h20v14H2zM9 9l3 3 3-3m-3 3v4m-2-3h4M5 12h.2m13.6 0h.2'],
+    dates:['M4 5h16v5H4zM8 14h8v2H8z','M4 5h16v15H4zM4 10h16M8 3v4m8-4v4M7 15h10m-8-2-2 2 2 2m6-4 2 2-2 2'],
+    deadline:['M7 5h10l-5 7zM6 20l6-5 6 5z','M5 3h14M5 21h14M7 3v4l5 5-5 5v4m10 0v-4l-5-5 5-5V3'],
+    budget:['M12 3l8 3v5q0 6-8 10z','M12 3l8 3v4q0 7-8 11-8-4-8-11V6zM9 9l3 3 3-3m-3 3v4m-2-3h4']
+  };
+  function deskActions(personal,tools){
+    const list=personal.querySelector('.v1701-info-links');
+    const links=Object.fromEntries([...list.children].map(a=>[a.dataset.info,a]));
+    const extra=(id,route,title)=>{
+      const a=v15A(route,'');a.className='daily-extra';a.dataset.info=id;
+      a.append(el('span','',v26L(title)));return a;
+    };
+    links.finance=extra('finance','my-life-finance','收支记录|収支記録|Finances|수입과 지출|Thu chi|ဝင်ငွေထွက်ငွေ');
+    links.waste=extra('waste','waste-tools','垃圾日历|ごみ収集日|Waste calendar|수거 달력|Lịch thu gom|အမှိုက်သိမ်းရက်');
+    for(const id of ['todo','hours','finance','waste','expiry','budget'])list.append(links[id]);
+    for(const link of [...list.children,...tools.querySelectorAll('.v1701-info-link')]){
+      const [fill,line]=dayMarks[link.dataset.info];
+      const svg=icon(line),wash=document.createElementNS(svg.namespaceURI,'path');
+      svg.classList.add('daily-mark');
+      wash.setAttribute('d',fill);
+      svg.prepend(wash);
+      link.prepend(svg);
+    }
+  }
   function home(family){
     const hero=$('hero-title')?.closest('.hero'),core=document.querySelector('#v1400-home .v1700-core');
     if(!hero||!core)return;
@@ -181,12 +213,9 @@ const Folio=(()=>{
     if(cta){
       const personal=core.querySelector('.v1700-personal'),tools=core.querySelector('.v1700-tools');
       const guides=journey.querySelector('.lc-guides'),main=journey.querySelector('.v1700-journey-main');
-      const week=core.parentNode.querySelector('.paper-week');
-      if(family==='a'&&!core.classList.contains('home-spread')){
-        // Keep the original date and its destination. Each weekday opens that date.
-        const diary=el('section','paper-week'),calendar=cta.querySelector('a[href="#my-life-calendar"]');
-        diary.append(calendar,LifeCenter.weekStrip(),LifeCenter.quickAdd());
-        core.before(diary);
+      let diary=core.parentNode.querySelector('.paper-week');
+      const calendar=core.parentNode.querySelector('a[href="#my-life-calendar"]');
+      if(!core.classList.contains('home-spread')){
         const entry=(host,route,title,caption)=>{
           const link=v15A(route,'');
           link.className='desk-link';
@@ -197,20 +226,30 @@ const Folio=(()=>{
         const pending=v15State.tasks.filter(task=>!task.done).length;
         entry(personal,'my-life',v1701L('daily'),pending ? v1701L('todo')+' · '+pending : '');
         entry(tools,'tools',v1701L('calc'));
-        main.prepend(mark('place'));
-        guides.prepend(main);
+        deskActions(personal,tools);
+        guides.prepend(cta.querySelector('a[href="#life-check"]'));
+        main.classList.add('desk-link');
+        cta.prepend(main);
         journey.prepend(cta);
-        cta.firstElementChild.classList.add('desk-link');
+        if(journey.parentElement===core){
+          core.append(journey);
+          const city=core.querySelector('#v27-home');
+          if(city)journey.before(city);
+        }
         core.classList.add('home-spread');
         if(activeLocale()==='zh-Hant')translateTraditionalDOM(core);
-      }else if(family!=='a'&&core.classList.contains('home-spread')){
-        core.classList.remove('home-spread');
-        main.querySelector(':scope>.folio-mark')?.remove();
-        journey.prepend(main);
-        cta.append(week.firstElementChild);
-        week.remove();
-        for(const host of [personal,tools])host.querySelector('.desk-link')?.remove();
-        cta.firstElementChild.classList.remove('desk-link');
+      }
+      // Reuse the actual calendar link, including its current date and destination.
+      if(family==='c'){
+        personal.querySelector('.desk-link').after(calendar);
+        diary?.remove();
+      }else{
+        if(!diary){
+          diary=el('section','paper-week');
+          diary.append(calendar,LifeCenter.weekStrip(),LifeCenter.quickAdd());
+          core.before(diary);
+        }
+        diary.classList.toggle('folio-strip',family==='b');
       }
     }
     for(const a of document.querySelectorAll('#home-links :is(.d2-help-links,.v2300-home) a')){
@@ -218,14 +257,6 @@ const Folio=(()=>{
       a.lastChild.data=a.lastChild.data.slice(0,-1).trimEnd();
       a.append(mark('arrow'));
     }
-    const old=$('folio-strip');
-    if(old)old.remove();
-    if(family!=='b')return;
-    const strip=el('div','folio-strip'),week=LifeCenter.weekStrip();
-    strip.id='folio-strip';
-    const month=el('strong','folio-month',week.getAttribute('aria-label'));
-    strip.append(month,week,LifeCenter.quickAdd());
-    hero.after(strip);
   }
   // A desktop directory occupies a column. When it stacks, reveal the active tool.
   const wideTools=globalThis.matchMedia?.('(min-width:1080px)');
@@ -250,7 +281,7 @@ const Folio=(()=>{
       }
     }else air?.remove();
     if(page==='home')home(family);
-    else $('folio-strip')?.remove();
+
   }
   return {mount,mark,routes};
 })();

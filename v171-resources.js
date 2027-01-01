@@ -12,18 +12,58 @@ const V171_SPECIFIC={
 function v171Usage(r){const values=V171_SPECIFIC[r.name]||V171_USAGE[r.cat];if(!values)return '';const l=activeLocale();return topicText(values,l);}
 const shortDescription=ls13Desc;
 ls13Desc=function(r){return Object.hasOwn(resourceIntros,r.name)?v26L(resourceIntros[r.name]):shortDescription(r);};
-const v171OldCard=ls13Card;ls13Card=function(r){const card=v171OldCard(r),note=el('p','v171-resource-note',v171Usage(r));note.lang=LSJLocale.html(activeLocale());const h=el('strong','v171-note-label',ls13Label('使用提示','利用のポイント','Usage notes'));h.lang=LSJLocale.html(activeLocale());note.prepend(h,document.createTextNode(' '));const a=card.querySelector('.guide-link');
+function showResourceGuide(r,prompt,trigger){
+ const dialog=el('dialog','resource-guide'),header=el('div','resource-heading');
+ const close=el('button','resource-dismiss','×');
+ close.type='button';
+ close.setAttribute('aria-label',v26L('关闭|閉じる|Close|닫기|Đóng|ပိတ်ရန်'));
+ const heading=el('h2','',r.name);
+ heading.id='resource-guide-title';
+ heading.dataset.hanValue='true';
+ dialog.setAttribute('aria-labelledby',heading.id);
+ const label=el('div','');
+ label.append(el('small','',prompt),heading);
+ header.append(resourceMark(r.name),label,close);
+ const body=el('div','resource-guide-body');
+ body.lang=LSJLocale.html(activeLocale());
+ const add=(title,text)=>{
+   if(text)body.append(el('h3','',title),el('p','',text));
+ };
+ add(v26L('使用提示|利用のポイント|Usage notes|이용 팁|Lưu ý|အသုံးပြုရန် အကြံပြုချက်'),v171Usage(r));
+ add(v26L('使用示例|使い方の例|Example|사용 예시|Ví dụ|ဥပမာ'),resourceWalkthrough(r));
+ const footer=el('div','resource-guide-footer');
+ footer.append(el('span','',new URL(r.url).hostname),resourceVisit(r));
+ dialog.append(header,body,footer);
+ if(activeLocale()==='zh-Hant')translateTraditionalDOM(dialog);
+ const dismiss=()=>dialog.close();
+ close.addEventListener('click',dismiss);
+ dialog.addEventListener('click',e=>{if(e.target===dialog)dismiss();});
+ window.addEventListener('hashchange',dismiss);
+ dialog.addEventListener('close',()=>{
+   window.removeEventListener('hashchange',dismiss);
+   dialog.remove();
+   if(trigger.isConnected)trigger.focus({preventScroll:true});
+ },{once:true});
+ document.body.append(dialog);
+ // Overlay scrollbars do not reserve space when the directory is open.
+ dialog.classList.toggle('reserve-gutter',window.innerWidth>document.documentElement.clientWidth);
+ dialog.showModal();
+}
+const v171OldCard=ls13Card;
+ls13Card=function(r){
+ const card=v171OldCard(r);
  if(Object.hasOwn(resourceIntros,r.name))card.querySelector('p').lang=LSJLocale.html(activeLocale());
- const details=el('details','resource-example');
  const prompt=v26L('使用指南|使い方|How to use|이용 안내|Hướng dẫn|အသုံးပြုပုံ');
- const summary=el('summary','',prompt);
- summary.setAttribute('aria-label',prompt+' · '+r.name);
- const example=el('p','',resourceWalkthrough(r));
- example.prepend(el('strong','v171-note-label',v26L('使用示例|使い方の例|Example|사용 예시|Ví dụ|ဥပမာ')));
- details.append(summary,note,example);
+ const help=el('button','resource-help',prompt);
+ help.type='button';
+ help.setAttribute('aria-label',prompt+' · '+r.name);
+ help.setAttribute('aria-haspopup','dialog');
+ help.addEventListener('click',()=>showResourceGuide(r,prompt,help));
  const actions=el('div','resource-actions');
- card.append(actions);actions.append(details,a);
- return card;};
+ actions.append(help,card.querySelector('.guide-link'));
+ card.append(actions);
+ return card;
+};
 // Include the new Japanese summaries and usage notes in both search and filtering; keep resource IDs.
 const v171OldRows=ls13Rows;ls13Rows=function(){return v171OldRows().map(r=>({...r,hay:[r.hay,r.j,resourceIntros[r.name]||"",taskCopy(r),...(V171_SPECIFIC[r.name]||V171_USAGE[r.cat]||[])].join(' ')}));};
 

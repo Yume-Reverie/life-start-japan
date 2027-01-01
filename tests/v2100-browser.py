@@ -122,7 +122,10 @@ try:
             assert page.locator('.v2100-poem-choice').count()==0
             assert page.locator('.v2100-reading').count()==0
             assert not page.locator('.v2100-pager button').last.is_enabled()
-            page.locator('.v213-library-controls input').fill('')
+            page.locator('.poem-clear').click()
+            assert page.locator('.v213-search').input_value()==''
+            assert page.locator('.v2100-result-count').inner_text()==f'{total} / {total}'
+            assert page.locator('.poem-clear').count()==0
             page.locator('.v213-library-controls select').nth(3).select_option('prose')
             page.locator('.v2100-controls input[type=search]').fill('陋室铭')
             assert page.locator('.v213-parallel-prose').is_visible()

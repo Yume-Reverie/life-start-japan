@@ -90,6 +90,7 @@ def run(page, base):
     q('.tool-pin [aria-pressed=true]').first.click()
     expect(q('.tool-pin [aria-pressed=true]')).to_have_count(0)
     visit('life-check', '.v1400-form')
+    expect(q('#v1400-home')).to_be_hidden()
     before = page.evaluate('v15State.tasks.length')
     q('.v1400-form select').first.select_option('student')
     q('.v1400-form select').nth(1).select_option('week')
@@ -114,14 +115,24 @@ def run(page, base):
     expect(kind).to_have_value('cross')
     expect(q('.v17-plan-row input').first).not_to_be_checked()
     assert page.evaluate('v15State.tasks.length') == before
+    visit('phrases', '.scene-card')
+    scene=q('.scene-card').first
+    scene.locator('summary h3').click()
+    expect(scene.locator('.lsj-dialogue-original').first).to_be_visible()
+    scene.locator('summary').press('Enter')
+    expect(scene.locator('.dialogue').first).not_to_be_visible()
+    scene.locator('.bookmark-btn').click()
+    expect(scene.locator('.bookmark-btn')).to_have_attribute('aria-pressed','true')
+    expect(scene.locator('details[open]')).to_have_count(0)
+    scene.locator('.bookmark-btn').click()
     visit('language-learning', '.language-lookup')
     q('.language-lookup input').fill('しききん')
     q('.language-lookup button.primary').click()
-    expect(q('.word-search')).to_have_value('しききん')
+    expect(q('#tools-content .word-search')).to_have_value('しききん')
     expect(q('.word-card h4').first).to_contain_text('敷金')
     q('.word-options button').last.click()
     q('.word-options button[aria-expanded]').click()
-    q('.word-search').fill('在留')
+    q('#tools-content .word-search').fill('在留')
     expect(q('.word-card details[open]').first).to_be_visible()
     expect(q('.word-card details:not([open])')).to_have_count(0)
     q('.word-options button').last.click()
@@ -142,6 +153,16 @@ def run(page, base):
     page.keyboard.press('Escape')
     expect(q('.counter-actions .show-phrase')).to_be_focused()
     expect(q('.v26-plan input[type=checkbox]').first).to_be_checked()
+    visit('tools', '.tool-filter')
+    if page.viewport_size['width'] < 1080:
+        categories=q('.tool-categories button')
+        categories.last.click()
+        expect(q('.v161-tool-entry:visible')).to_have_count(4)
+        q('.tool-filter').fill('工资')
+        expect(q('.v161-tool-entry:visible')).to_have_count(1)
+        q('.tool-filter').press('Escape')
+        expect(categories.last).to_have_attribute('aria-pressed','true')
+        expect(q('.v161-tool-entry:visible')).to_have_count(4)
     visit('tools-budget', '#tool-label-food')
     rent = q('input[data-amount=rent]')
     rent.fill('70000')
@@ -165,7 +186,7 @@ def run(page, base):
     visit('apps', '.ls13-filters input')
     picks = q('.ls13-res-grid > [data-pick]')
     expect(picks).to_have_count(5)
-    assert picks.evaluate_all("nodes=>nodes.map(n=>n.dataset.pick)") == ['neighborhood','travel','noise','blog','coupon']
+    assert picks.evaluate_all("nodes=>nodes.map(n=>n.dataset.pick)") == ['neighborhood','travel','noise','coupon','blog']
     assert q('.directory-entry').evaluate_all('''cards=>new Set(cards.slice(0,5).map(card=>
         [card,card.querySelector('.resource-visit')].map(n=>getComputedStyle(n).backgroundColor).join('|'))).size===1''')
     picks.first.locator('[data-bookmark]').click()
@@ -176,9 +197,20 @@ def run(page, base):
     q('#saved-note button').click()
     expect(q('.directory-entry')).to_have_count(1)
     q('.ls13-type').select_option('all')
-    expect(picks.nth(4).locator('.resource-visit')).to_have_attribute('href','https://otokuban.jp/')
+    expect(picks.nth(3).locator('.resource-visit')).to_have_attribute('href','https://otokuban.jp/')
     may = 'https://may-money.com/zh/'
-    expect(picks.nth(3).locator('.resource-visit')).to_have_attribute('href',may)
+    expect(picks.nth(4).locator('.resource-visit')).to_have_attribute('href',may)
+    guide = picks.nth(4).locator('.resource-help')
+    guide.scroll_into_view_if_needed()
+    bounds = "nodes=>nodes.map(n=>[n.offsetTop,n.offsetHeight])"
+    cards = picks.evaluate_all(bounds)
+    guide.click()
+    expect(q('.resource-guide .resource-visit')).to_have_attribute('href',may)
+    expect(q('.resource-guide h2')).to_have_text('May 的日本情报屋')
+    assert picks.evaluate_all(bounds)==cards
+    page.keyboard.press('Escape')
+    expect(guide).to_be_focused()
+    assert picks.evaluate_all(bounds)==cards
     q('.ls13-filters input').first.fill('seichi')
     expect(q('a.resource-visit:visible').first).to_have_attribute('href','https://www.seichi-map.com/')
     visit('support-4', '.material-desk')
@@ -266,14 +298,23 @@ def run(page, base):
             expect(trigger).to_have_css("background-color","rgba(0, 0, 0, 0)")
             assert '#'+name in q('.brand img').first.evaluate("n=>getComputedStyle(n).content")
             assert q('.shop-sign').count()==12
+            if name in ('washi','seiran','editorial'):
+                assert q('.home-spread .v1701-info>.desk-link').evaluate_all("""links=>links.length===2 &&
+                    links.every(a=>getComputedStyle(a,'::before').content==='none')""")
+            if name=='frost':
+                assert q('main > .hero').evaluate('n=>parseFloat(getComputedStyle(n).borderBottomRightRadius)>0')
+            assert q('#v27-home').evaluate("""city=>{
+              const a=city.getBoundingClientRect(),b=document.querySelector('.v1700-journey').getBoundingClientRect();
+              return city.nextElementSibling.matches('.v1700-journey') && Math.abs(a.bottom-b.top)<1;
+            }"""),(name,width,'split city bar')
             if name in ('washi','seiran'):
-                for art in ('.home-spread .desk-link','.d2-help','.v2300-home'):
-                    expected='shops.webp' if art.startswith('.home') else 'brush.webp'
+                for art in ('.d2-help','.v2300-home'):
+                    expected='brush.webp'
                     assert expected in q(art).first.evaluate("n=>getComputedStyle(n,':before').backgroundImage"),(name,art)
             expect(samples.locator('[aria-pressed=true]')).to_have_attribute('data-sample',name)
-            if name not in ('aero','seiran'):
-                street = q('#v27-home>a').first.evaluate("n=>getComputedStyle(n,'::after').backgroundImage")
-                assert 'cities.svg#'+name in street,(name,street)
+            for selector, side in [('#v27-home>a','after'),('.v1700-journey-main','before')]:
+                art = q(selector).first.evaluate("(n,side)=>getComputedStyle(n,'::'+side).backgroundImage", side)
+                assert art=='none',(name,selector,art)
             if name=='washi':
                 paint = q('main > .hero').evaluate("n=>getComputedStyle(n,innerWidth>760?'::before':'::after').backgroundImage")
                 prefix = 'moon-' if q('html').get_attribute('data-light') == 'night' else 'sun-'
@@ -290,27 +331,37 @@ def run(page, base):
               const centre=el=>el.getBoundingClientRect().top+el.offsetHeight/2;
               return Math.abs(centre(n.querySelector('a'))-centre(n.querySelector('h2')))<1;
             })'''),(width,name)
-            illustrated = name in ('washi','editorial','seiran')
+            has_week = name != 'aero'
             expect(q('.v1700-core a[href="#life-check"]')).to_have_count(1)
-            expect(q('.paper-week')).to_have_count(int(illustrated))
-            if illustrated:
+            expect(q('.paper-week')).to_have_count(int(has_week))
+            if has_week:
                 expect(q('.paper-week > a[href="#my-life-calendar"]')).to_be_visible()
                 expect(q('.paper-week .folio-week a')).to_have_count(7)
                 expect(q('.paper-week [aria-current=date]')).to_have_count(1)
                 assert q('.home-spread .desk-link').evaluate_all('ns=>ns.map(n=>n.hash)') == [
-                    '#life-check','#my-life','#tools']
-                for selector in ('.lc-guides','.v1700-personal .v1701-info-links','.v1700-tools .v1701-info-links'):
-                    expect(q('.home-spread '+selector+' > a')).to_have_count(4)
-                if width <= 760 and name in ('washi','editorial'):
-                    assert q('.home-spread').evaluate('''n=>{
-                        const [route,daily,calc]=[...n.querySelectorAll(':scope > article')].map(e=>e.getBoundingClientRect());
-                        const links=n.querySelectorAll(':is(.lc-guides,.v1701-info-links)>a');
-                        return route.width===n.clientWidth && route.bottom<daily.top && daily.top===calc.top &&
-                          daily.right<calc.left && [...links].every(a=>a.offsetHeight>=44 && a.scrollWidth<=a.clientWidth+1);
-                    }'''),(width,name)
-
+                    '#my-life','#tools','#life-journey']
+                expect(q('.home-spread .lc-guides > a')).to_have_count(4)
+                expect(q('.home-spread .v1700-tools .v1701-info-links > a')).to_have_count(4)
+                assert q('.home-spread .v1700-personal .v1701-info-links > a').evaluate_all('ns=>ns.map(n=>n.hash)') == [
+                    '#my-life-tasks','#my-life-hours','#my-life-finance','#waste-tools','#my-life-expiry','#smart-life']
+                assert q('.home-spread').evaluate('''n=>{
+                    const [daily,calc,route]=[...n.querySelectorAll(':scope > article')].map(e=>e.getBoundingClientRect());
+                    const links=n.querySelectorAll(':is(.lc-guides,.v1701-info-links)>a');
+                    const marks=n.querySelectorAll('.daily-mark');
+                    return daily.bottom<route.top && calc.bottom<route.top &&
+                      (innerWidth<=760 ? daily.bottom<calc.top : daily.top===calc.top && daily.right<calc.left) &&
+                      marks.length===10 && [...marks].every(m=>m.clientWidth>=32 && m.clientWidth===m.clientHeight) &&
+                      [...links].every(a=>a.offsetHeight>=44 && a.scrollWidth<=a.clientWidth+1);
+                }'''),(width,name)
             else:
-                expect(q('.v2000-cta a[href="#my-life-calendar"]')).to_have_count(1)
+                expect(q('.v1700-personal a[href="#my-life-calendar"]')).to_be_visible()
+                expect(q('.v1700-core .daily-mark:visible')).to_have_count(10)
+                expect(q('.aero-stack .v1700-journey')).to_be_visible()
+            assert q('.home-spread').evaluate('''node=>{
+                const pos=sel=>Array.from(document.querySelectorAll(sel),e=>e.getBoundingClientRect().left);
+                const links=pos('.lc-guides > a > svg'), jumps=pos('#v27-home .v27-jump > svg');
+                return links.length===4 && jumps.length===4 && links.every((x,i)=>Math.abs(x-jumps[i])<1);
+            }'''), (name,width)
             assert q('.d2-help').evaluate('''node=>{
                 const fonts=['h2','p','a'].map(tag=>getComputedStyle(node.querySelector(tag)).fontFamily);
                 return new Set(fonts).size===1 && getComputedStyle(node.querySelector('h2')).borderLeftWidth==='0px';
@@ -321,7 +372,7 @@ def run(page, base):
                   return [Math.round(n.getBoundingClientRect().x),css.fontFamily,css.fontSize,css.lineHeight];
                 }''') for card in ('v2300-home','d2-help')]
                 assert pair[0] == pair[1], (width, name, tag, pair)
-            assert q('.v1700-journey > .v2000-cta:first-child').count() == int(illustrated)
+            assert q('.v1700-journey > .v2000-cta:first-child').count() == 1
             if name=='frost':
                 map_icon = q('.v1701-journey-head .d2-icon svg')
                 expect(map_icon).to_be_visible()
@@ -348,6 +399,7 @@ def run(page, base):
             page.evaluate('window.scrollTo(0,0)')
             a = q('.v1700-journey').bounding_box()
             b = q('.v1700-personal').bounding_box()
+            a,b=b,a
             assert a and b and (a['y']+a['height'] <= b['y']+1 or a['x']+a['width'] <= b['x']+1), name
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'), name
     page.set_viewport_size({'width': 390, 'height': 856})
@@ -394,6 +446,7 @@ def run(page, base):
     for route in ('tools-budget','my-life','my-life-calendar','my-life-tasks','my-life-tools','apps'):
         header = '#page-heading' if route in ('tools-budget','apps') else '#v15-page[data-personal-workspace="'+route+'"] .v15-hero'
         visit(route,header+' h1')
+        expect(q('#v1400-home')).to_be_hidden()
         ink = 'rgb(255, 255, 255)' if route in ('my-life-tools','apps') else 'rgb(8, 54, 80)'
         expect(q(header+' h1')).to_have_css('color',ink)
     visit('my-life-finance','#life-finance')

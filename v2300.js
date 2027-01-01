@@ -672,8 +672,9 @@ const v2300ChromeOld=renderReleaseChrome;renderReleaseChrome=function(){v2300Chr
 
 /* Interior workspace shell. Existing routing, disclosures and form handlers are retained. */
 function lsj2300Workspace(){
- const roots=[$('life-tools'),$('extra-tools-page'),$('v15-page')].filter(Boolean);
- for(const root of roots){const nav=root.querySelector(':scope > .v161-tool-nav');if(!nav||root.hidden)continue;const fold=nav.querySelector(':scope > details');if(fold&&matchMedia('(min-width:1080px)').matches)fold.open=true;}
+ // Only the desktop calculator has a side rail. A full-width directory would push the tool below the fold.
+ const rail=document.querySelector('#life-tools:not([hidden]) > .v161-tool-nav > details');
+ if(rail&&matchMedia('(min-width:1080px)').matches)rail.open=true;
  const extra=$('extra-tools-page');if(page==='extra-tools'&&extra){for(const panel of extra.querySelectorAll('.ls13-tool:not([hidden])')){if(panel.querySelector(':scope > .lsj-tool-heading'))continue;const h=panel.querySelector(':scope > h3'),back=panel.querySelector(':scope > .ls163-directory-back');if(!h)continue;const bar=el('div','lsj-tool-heading'),title=el('div','lsj-tool-title'),icon=el('span','lsj-tool-icon',({kana:'あ',era:'暦',calendar:'日',postal:'〒',forms:'漢',renewal:'時'})[panel.id.slice('ls13-tool-'.length)]||'＋');icon.setAttribute('aria-hidden','true');title.append(icon,h);bar.append(title);if(back)bar.append(back);panel.prepend(bar);}}
 }
 /* Read-only projections over the existing personal store. No second source of truth. */
@@ -690,7 +691,19 @@ function v2330Overview(root){
  const L=v111T,box=el('section','v2330-overview'),agenda=el('section','v15-panel v2330-agenda'),quick=el('section','v15-panel v2330-quick');
  box.id='v2330-overview';
  quick.append(el('h2','',L('快捷操作','クイック操作','Quick actions','빠른 작업','Thao tác nhanh','အမြန် လုပ်ဆောင်ချက်များ')));const actions=el('div','v2330-quick-grid');
- for(const [route,icon,label] of [['my-life-tasks','planner',L('添加待办','予定を追加','Add task')],['my-life-hours','work',L('登记工时','勤務を記録','Log hours')],['my-life-expiry','admin',L('管理在留期限','在留期限を管理','Manage expiry')],['my-life-finance','tools',v1700L('finance24')],['my-life-learning','words',L('继续学习','学習を続ける','Continue learning')],['my-life-settings','tools',L('备份数据','バックアップ','Backup data')]]){const link=v2330Link(route,'','v2330-quick-link');link.append(d2Icon(icon),el('span','',label));actions.append(link);}quick.append(actions);
+ for(const [route,icon,label] of [
+  ['my-life-tasks','checklist',L('添加待办','予定を追加','Add task')],
+  ['my-life-hours','clock',L('登记工时','勤務を記録','Log hours')],
+  ['my-life-expiry','card',L('管理在留期限','在留期限を管理','Manage expiry')],
+  ['my-life-finance','wallet',v1700L('finance24')],
+  ['my-life-learning','book',L('继续学习','学習を続ける','Continue learning')],
+  ['my-life-settings','backup',L('备份数据','バックアップ','Backup data')]
+ ]){
+   const link=v2330Link(route,'','v2330-quick-link');
+   link.append(V27.icon(icon),el('span','',label));
+   actions.append(link);
+ }
+ quick.append(actions);
  box.append(agenda,quick);root.querySelector('.v15-metrics')?.after(box);
 }
 function v2330Learning(root){

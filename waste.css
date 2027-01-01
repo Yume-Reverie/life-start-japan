@@ -88,3 +88,32 @@
  #main .wc-app .wc-rule small{flex-basis:100%}
  #main .wc-app .wc-address{padding:.75rem}
 }
+
+/* Let a city name start the selection, keeping municipal links separate. */
+#main #v15-page .wc-app .wc-address{
+ border:0;background:color-mix(in srgb,var(--work-green) 7%,var(--ds-surface));padding:clamp(14px,2.5cqi,24px)
+}
+#main #v15-page .wc-app .wc-places{grid-template-columns:1fr;gap:0}
+#main #v15-page .wc-app .wc-place{
+ display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;
+ gap:8px clamp(8px,3cqi,34px);border:0;border-bottom:1px solid var(--ds-line);
+ padding:10px 0;border-radius:0;background:transparent
+}
+#main #v15-page .wc-app .wc-place .wc-name{
+ display:flex;align-items:center;gap:.55em;color:var(--ds-text);font:650 1.05rem/1.5 var(--ds-font);
+ background:none;border:0;box-shadow:none;min-height:44px;padding:4px 0;justify-content:flex-start
+}
+#main #v15-page .wc-app .wc-place button.wc-name:after{
+ content:"";border:solid var(--work-green);border-width:1.5px 1.5px 0 0;width:.38em;height:.38em;transform:rotate(45deg)
+}
+#main #v15-page .wc-app .wc-place button.wc-name:is(:hover,:focus-visible){color:var(--ds-action)}
+#main #v15-page .wc-app .wc-place .v15-link{color:var(--work-green);font-weight:500;min-height:44px}
+#main #v15-page .wc-app .wc-more{background:var(--ds-soft);border:none}
+@container(max-width:470px){
+ #main #v15-page .wc-app .wc-place{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px;padding-block:5px}
+ #main #v15-page .wc-app .wc-name{grid-column:1/-1}
+}
+@container(min-width:310px) and (max-width:470px){
+ :lang(zh) #main #v15-page .wc-app .wc-place{grid-template-columns:minmax(5em,1fr) auto auto;gap:10px;padding-block:10px}
+ :lang(zh) #main #v15-page .wc-app .wc-name{grid-column:1}
+}

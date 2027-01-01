@@ -141,7 +141,6 @@ const Aero=(()=>{
     svg.append(group);
   }
   function icons(){
-    for(const link of document.querySelectorAll('.v1701-info-link[data-info]'))symbol(link.querySelector('svg'),link.dataset.info);
     for(const link of document.querySelectorAll('.d2-quick-link'))symbol(link.querySelector('svg'),Array.from(link.classList).find(k=>Object.hasOwn(glyphs,k)));
     for(const link of document.querySelectorAll('#v27-home .v27-jump'))symbol(link.querySelector('svg'),link.dataset.jump==='guides'?'admin':link.dataset.jump);
   }
@@ -153,11 +152,7 @@ const Aero=(()=>{
     if(root.dataset.theme!=='aero'){
       delete root.dataset.aeroTime;delete root.dataset.aeroMotion;
       const stack=document.querySelector('.aero-stack');
-      if(stack){
-        const city=stack.querySelector('#v27-home');
-        if(city)stack.parentElement.after(city);
-        stack.replaceWith(...stack.children);
-      }
+      if(stack)stack.replaceWith(...stack.children);
       document.querySelectorAll('.aero-scene,.aero-actions,[data-aero-only]').forEach(n=>n.remove());
       return;
     }
@@ -167,25 +162,16 @@ const Aero=(()=>{
       const region=V27.shortcut(true);
       region.id='v27-home';region.dataset.aeroOnly='';core.after(region);
     }
-    if(page==='home'&&core)core.querySelectorAll('.v1701-info').forEach(card=>{
-      const head=card.querySelector('.v1701-info-head'),links=card.querySelector('.v1701-info-links');
-      if(!head||!links||links.children.length<=2||head.querySelector('.aero-more'))return;
-      const more=v15Btn('',()=>more.setAttribute('aria-expanded',String(more.getAttribute('aria-expanded')!=='true')),'aero-more');
-      more.dataset.aeroOnly='';
-      more.setAttribute('aria-expanded','false');
-      more.setAttribute('aria-label',head.textContent.trim()+' · '+v26L('更多工具|その他のツール|More tools|도구 더 보기|Thêm công cụ|နောက်ထပ် ကိရိယာများ'));
-      head.append(more);
-    });
-    // Separate stacks keep the two utility windows independent of verse length.
+    // Keep the right-hand shortcuts independent of the verse and daily actions.
     if(page==='home'&&core){
       let stack=core.querySelector('.aero-stack');
       if(!stack){
         stack=el('div','aero-stack');
-        stack.append(...core.querySelectorAll('.v1701-info'));
+        stack.append(core.querySelector('.v1700-tools'),core.querySelector('.v1700-journey'));
         core.append(stack);
       }
       const city=$('v27-home');
-      if(city&&city.parentElement!==stack)stack.append(city);
+      if(city&&city.parentElement!==stack)stack.querySelector('.v1700-journey').before(city);
       const {pref,city:district}=v15State.smart;
       if(city&&pref&&district&&!city.querySelector('.city-address')){
         const address=el('span','city-address',pref+' '+district);

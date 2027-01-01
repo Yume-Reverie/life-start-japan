@@ -31,7 +31,7 @@ function v110Local(root){
  function cities(){dl.replaceChildren();let names=[...new Set([...(globalThis.LSJ_MUNICIPALITIES?.[ps.value]||[]),...Object.keys(V17_CITY_HOME).filter(k=>k.startsWith(ps.value+'|')).map(k=>k.split('|')[1])])].filter(x=>!(ps.value==='静岡県'&&V110_OLD_HAMAMATSU.has(x))).sort((a,b)=>a.localeCompare(b,'ja'));for(const city of names){const o=el('option');o.value=city;dl.append(o);}}
  function draw(){const pref=ps.value,city=ci.value.trim(),home=v110URL(pref,city),prefHome=PREFS.find(x=>x[0]===pref);out.replaceChildren();const h=el('div','v110-region-header');h.append(el('div','eyebrow',v110T('地区生活','地域生活','LOCAL LIFE')),el('h2','',`${pref||v110T('请选择地区','地域を選択','Choose an area')} ${city}`.trim()));if(home)h.append(v17External(home,v110T('市区町村官网','市区町村公式サイト','Municipality official site')));if(prefHome)h.append(v17External('https://'+prefHome[2],v110T('都道府县官网','都道府県公式サイト','Prefecture official site')));out.append(h);form.placeRegionToolbar(h.querySelector("h2"));
  if(pref==='静岡県'&&V110_OLD_HAMAMATSU.has(city))out.append(el('p','muted',v110T('这是2024年以前的旧区名，请确认当前地址。','2024年以前の旧区名です。現在の住所を確認してください。','Historical ward name before 2024; confirm the current address.')),v17External(v110D.sources.hamamatsu,'浜松市・行政区再編'));
- const direct=v110T('官方资料直达','公式資料へのリンク','Direct official reference'),search=v110T('外部检索 · 未核实具体页面','外部検索・個別ページ未確認','External search · unverified page');
+ const direct=v110T('官方资料','公式サイト','Official site'),search=v110T('外部搜索','外部検索','Web search');
  const groups=[['waste','垃圾分类与回收','ごみ分別・収集','Waste & recycling','ごみ 分別 収集日'],['consult','多语言咨询','多言語相談','Multilingual advice','外国人 相談 多言語'],['fees','行政证明与费用','証明書・手数料','Certificates & fees','住民票 手数料'],['admin','行政窗口','役所・行政手続','Municipal services','役所 窓口'],['medical','医疗与药局','医療機関・薬局','Medical & pharmacies','医療 外国語'],['child','育儿与教育','子育て・教育','Childcare & education','子育て 教育'],['facilities','图书馆与公共设施','図書館・公共施設','Libraries & facilities','図書館 公共施設'],['shelter','地区防灾','地域防災','Local disaster planning','指定避難場所 避難所']];
  V27.mount(out,pref,city);
  out.append(v26LocalPanel(pref,city));const grid=el('div','v110-service-grid');out.append(el('h2','',v110T('地区生活服务','地域の生活サービス','Local services')),grid);
@@ -39,7 +39,7 @@ function v110Local(root){
    if(!url)card.dataset.search='true';
    grid.append(card);
  }
- out.append(el('p','muted',v110T('外部搜索会发送所选地区和关键词。费用、受理时间和预约条件以官方说明为准。','未収録項目は地域と検索語を外部検索に送信します。個別ルール確認済みではありません。料金・受付・予約は公式情報で確認。','Unlisted items open an external search with the area and keywords; they are not verified local rules. Confirm fees, hours and booking with the official provider.')));
+ out.append(el('p','muted',v110T('外部搜索会发送所选地区和关键词，搜索结果未经核实。费用和受理时间请以官网为准。','未収録項目は地域と検索語を外部検索に送信します。個別ルール確認済みではありません。料金・受付・予約は公式情報で確認。','Unlisted items open an external search with the area and keywords; they are not verified local rules. Confirm fees, hours and booking with the official provider.')));
  if(!V27Plan.area(pref,city)){
    const refs=out.querySelector('.v26-region');
    if(!refs.querySelector('.v26-local'))h.append(refs);

@@ -110,7 +110,9 @@ try:
         visit = q('.ls13-res-grid .resource-visit').first
         expect(visit).to_have_text('进入网站')
         expect(visit).to_have_attribute('href', 'https://www.seichi-map.com/')
-        q('.resource-example summary').first.click()
+        q('.resource-help').first.click()
+        expect(q('.resource-guide')).to_be_visible()
+        q('.resource-dismiss').click()
         expect(visit).to_be_visible()
         for term in ['东京噪音地图', '大阪噪音地图']:
             q('.ls13-search').fill(term)

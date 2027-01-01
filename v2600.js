@@ -431,7 +431,14 @@ function v26Gateway(root){
   if(anchor)anchor.after(nav);else root.append(nav);
   if(page==='life-journey'){
     const desk=el('div','route-desk');
-    nav.before(desk);desk.append(nav,Folio.routes());
+    nav.before(desk);
+    if(anchor?.matches('.v1700-head')){
+      const [search,topics]=nav.querySelectorAll('.folio-procedures,.folio-topics');
+      const prep=anchor.querySelector('a');
+      if(prep)nav.append(prep);
+      anchor.append(search,topics,nav);
+    }else desk.append(nav);
+    desk.append(Folio.routes());
   }
 }
 function v26ContextLinks(route){

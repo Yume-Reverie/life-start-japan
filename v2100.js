@@ -37,7 +37,7 @@ const V2100_LABELS={
  recite:['背诵模式','暗唱モード','Recite mode','암송 모드','Chế độ học thuộc','အလွတ်ကျက်'],
  reveal:['显示原文','原文を表示','Reveal original','원문 보기','Hiện nguyên văn','မူရင်းပြရန်'],
  print:['打印当前作品','この作品を印刷','Print poem','시 인쇄','In bài thơ','ကဗျာ ပုံနှိပ်'],
- sources:['篇目依据与参考资料','収録根拠・参考資料','Curriculum & references','수록 근거·자료','Nguồn chương trình và tham khảo','သင်ရိုးနှင့် ကိုးကားချက်'],
+ sources:['收录与出处','収録根拠・参考資料','Curriculum & references','수록 근거·자료','Nguồn chương trình và tham khảo','သင်ရိုးနှင့် ကိုးကားချက်'],
  lookup:['逐字查询 · 历史音韵','漢字・歴史音の検索','Character & historical sound lookup','한자·역사음 검색','Tra chữ và âm lịch sử','စာလုံးနှင့် ရှေးအသံ ရှာရန်'],
  empty:['没有匹配篇目','該当作品なし','No matching poems','검색 결과 없음','Không tìm thấy','မတွေ့ပါ'],
  study:['双语学习版','対訳学習版','Bilingual study','대역 학습','Bản học song ngữ','နှစ်ဘာသာ လေ့လာရန်'],
@@ -1023,7 +1023,7 @@ function v220LibraryKnowledge(openWork,openAuthor){
  const root=el('section','v220-knowledge'),authors=el('details','v220-knowledge-card'),grammar=el('details','v220-knowledge-card');
  authors.append(el('summary','',v220B('名家专题','名家特集','Author collections')));
  const chips=el('div','v220-chips');for(const [key,a] of Object.entries(V220_AUTHOR_PROFILES)){const work=V2100_WORKS.find(w=>w.author===key);if(!work)continue;const b=el('button','secondary v220-author-filter',(activeLocale()==='ja'?work.authorJ:key==='陶潜'?'陶渊明':key)+' · '+V2100_WORKS.filter(w=>w.author===key).length);b.type='button';b.onclick=()=>openAuthor(key);chips.append(b);}authors.append(chips);
- grammar.append(el('summary','',v220B('文言文语法与汉文句法','文言文・漢文句法','Classical grammar and kundoku')));
+ grammar.append(el('summary','',v220B('文言与汉文句法','文言文・漢文句法','Classical grammar and kundoku')));
  grammar.append(el('p','tool-note',v111T(
   '参考训读采用现代学习用表记。返り点示例用于解释读序，教材原有训点可能不同。置き字、再读文字需依语境判断。',
   '参考訓読は学習用の表記です。返り点は読む順の説明で、教科書の訓点を再現するものではありません。置き字・再読文字は文脈に従います。',
@@ -1092,7 +1092,16 @@ function v2100Poetry(root){
   const refs=el('div','v2100-sources');refs.append(el('h3','',v2100L('sources')));for(const item of [...new Set([p.cn,...(p.jpSources||[])].filter(Boolean))].map(k=>V2100_SOURCES[k]).filter(Boolean) .concat(p.cn==='senior'?[V2100_2025]:[],V2100_REFS[p.id]?[V2100_REFS[p.id]]:[])){refs.append(link(item[1],item[0]+' ↗','guide-link'));}detail.append(refs,v15Tool('han',v2100L('lookup')));
  }
  function draw(reveal=true){
-  const rows=hits();catalog.replaceChildren();const n=el('p','muted v2100-result-count',rows.length+' / '+V2100_WORKS.length);n.setAttribute('aria-live','polite');catalog.append(n);
+  const rows=hits();catalog.replaceChildren();const n=el('p','muted v2100-result-count',rows.length+' / '+V2100_WORKS.length);n.setAttribute('aria-live','polite');
+  const status=el('div','poem-results');
+  status.append(n);
+  if(q.value||[filter,era,author,kind].some(s=>s.value!=='all')){
+   const clear=el('button','secondary poem-clear',v111T('重置筛选','絞り込みを解除','Clear filters','필터 초기화','Xóa bộ lọc','စစ်ထုတ်မှုများ ရှင်းရန်'));
+   clear.type='button';
+   clear.onclick=()=>{resetFilters();v2100Selected='';draw(false);q.focus();};
+   status.append(clear);
+  }
+  catalog.append(status);
   const pages=Math.max(1,Math.ceil(rows.length/V2100_PAGE_SIZE)),selectedIndex=rows.findIndex(p=>p.id===v2100Selected);
   if(reveal&&selectedIndex>=0)catalogPage=Math.floor(selectedIndex/V2100_PAGE_SIZE);
   catalogPage=Math.min(Math.max(0,catalogPage),pages-1);

@@ -153,7 +153,12 @@ const LifeCenter=(()=>{
     const a=e.source&&interactive?btn('',()=>editTask(e.source),'lc-event-link'):link(interactive?e.route:'my-life-calendar','');
     if(!interactive)a.onclick=()=>{selected=e.date;mode='month';filter='all';};
     a.className='lc-event-link';a.append(tag,title);
-    if(!interactive)line.append(small(e.date.slice(5).replace('-','/')));
+    if(!interactive){
+      const stamp=el('time','muted',e.date.slice(5).replace('-','/'));
+      stamp.dateTime=e.date;
+      if(e.date===today())stamp.setAttribute('aria-current','date');
+      line.append(stamp);
+    }
     line.append(a);
     if(!e.done&&e.date<today())line.append(el('span','lc-overdue',T('late')));
     if(e.source){
@@ -216,9 +221,23 @@ const LifeCenter=(()=>{
       const rows=list.filter(e=>e.date===selected);
       if(rows.length)detail.append(...rows.map(e=>eventRow(e,true)));
       else detail.append(small(filter==='all'?T('no'):L('当天没有这类安排。','この種類の予定はありません。','No events of this type.','해당 유형의 일정이 없습니다.','Không có lịch thuộc loại này.','ဤအမျိုးအစား အစီအစဉ် မရှိပါ။')));
+      // Keep the preview in sync with the visible period and the active filter.
+      const ahead=list.filter(e=>!e.done&&e.date>selected).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,3);
+      if(ahead.length){
+        const upcoming=el('div','lc-upcoming');
+        upcoming.append(el('h3','',L('接下来的安排','この後の予定','Coming up','다가오는 일정','Sắp tới','လာမည့်အစီအစဉ်')));
+        for(const e of ahead){
+          const jump=btn('',()=>change(e.date),'lc-jump');
+          const when=el('time','',dateLabel(e.date,{month:'short',day:'numeric'}));
+          when.dateTime=e.date;
+          jump.append(when,el('span','',e.title));
+          upcoming.append(jump);
+        }
+        detail.append(upcoming);
+      }
       const split=el('div','lc-split');split.append(grid,detail);
       const active=document.activeElement;
-      const focus=active?.dataset.day?'[aria-pressed=true].lc-day':null;
+      const focus=active?.matches('[data-day],.lc-jump')?'[aria-pressed=true].lc-day':null;
       const index=[...box.querySelectorAll('button,input,select')].indexOf(active);
       box.replaceChildren(controls,split);
       if(index>=0)(focus?box.querySelector(focus):box.querySelectorAll('button,input,select')[index])?.focus({preventScroll:true});
@@ -253,7 +272,12 @@ const LifeCenter=(()=>{
     if(page!=='home')return;
     const hero=document.querySelector('#v1400-home .v1700-core');
     if(!hero)return;
-    if(v15State.smart.pref&&v15State.smart.city){const region=V27.shortcut(true);region.id='v27-home';hero.after(region);}
+    const journey=hero.querySelector('.v1700-journey');
+    if(journey&&v15State.smart.pref&&v15State.smart.city){
+      const region=V27.shortcut(true);
+      region.id='v27-home';
+      journey.before(region);
+    }
     if(!S().homeSummary)return;
     const box=el('section','');box.id='personal-glance';
     const seen=new Set([...document.querySelectorAll('main a[href]')].map(a=>a.hash));

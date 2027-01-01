@@ -150,7 +150,9 @@ def run(p):
         assert by_version('1.29.2').locator('.release-notes h3').count()==2
         assert by_version('1.29.1').locator('.release-notes h3').count()==3
         assert current.locator('.release-notes h3').count()==5 and current.locator('.release-notes p').count()==5
-        assert current.locator('.release-notes h3').first.text_content()==p.evaluate('WasteCalendar.title()')
+        assert current.locator('.release-notes h3').first.text_content()==p.evaluate("v26L('首页先看今天的事|今日の予定をホームから|Daily tasks on the home page|홈에서 보는 오늘의 할 일|Việc hôm nay trên trang chủ|ပင်မစာမျက်နှာမှ နေ့စဉ်ကိစ္စများ')")
+        assert by_version('2.0.2').locator('.release-notes h3').count()==5
+        assert by_version('2.0.2').locator('.release-notes h3').first.text_content()==p.evaluate('WasteCalendar.title()')
         assert by_version('2.0.1').locator('.release-notes h3').count()==4
         assert by_version('2.0.0').locator('.release-notes h3').count()==6 and by_version('2.0.0').locator('.release-notes p').count()==6
         assert by_version('1.32.1').locator('.release-notes h3 a').count()==7

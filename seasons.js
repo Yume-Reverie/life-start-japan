@@ -117,7 +117,7 @@ const Seasons=(()=>{
       document.addEventListener('visibilitychange',paint);
       window.addEventListener('pageshow',paint);
     }
-    document.querySelectorAll('#main>.view-reader,#v15-page>.view-reader').forEach(n=>n.remove());
+    document.querySelectorAll('#main>.view-reader,#v15-page>.view-reader,.roadmap .view-reader').forEach(n=>n.remove());
     const hero=document.querySelector('main>.hero');
     let b=$('landscape-button');
     if(hero&&!b){
@@ -129,8 +129,10 @@ const Seasons=(()=>{
     b?.setAttribute('aria-label',t('landscape'));
     const access=document.querySelector('.v172-access');
     if(access&&!access.querySelector('.view-reader'))access.append(readerButton());
-    if(['guide','knowledge'].includes(page)){
-      const head=page==='guide'?$('page-heading'):document.querySelector('#v15-page>.v1700-head,#v15-page>h1');
+    if(page==='guide'){
+      $('roadmap-title')?.after(readerButton());
+    }else if(page==='knowledge'){
+      const head=document.querySelector('#v15-page>.v1700-head,#v15-page>h1');
       if(head&&!head.nextElementSibling?.classList.contains('view-reader'))head.after(readerButton());
     }
     paint();

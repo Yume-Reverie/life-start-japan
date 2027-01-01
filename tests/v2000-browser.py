@@ -38,25 +38,20 @@ try:
             for theme in ['editorial','washi','frost','aurora','seiran']:
                 sel.select_option(theme)
                 assert page.locator('html').get_attribute('data-theme')==theme
-                paper=theme in ('washi','seiran','editorial')
-                headings=page.locator('.home-spread .desk-link' if paper else '#v1400-home .v1701-journey-head h2, #v1400-home .v1701-info-head h2')
+                headings=page.locator('.home-spread .desk-link')
                 assert headings.count()==3
                 if width==1440:
                     ys=[h.bounding_box()['y'] for h in headings.all()]
+                    assert ys[2]>max(ys[:2]),(theme,ys)
+                    ys=ys[:2]
                     assert max(ys)-min(ys)<8,(theme,ys)
                 assert all(a.bounding_box()['height']>=44 for a in page.locator('.v1701-info-link').all())
                 assert page.locator('.hero .v2000-cta').count()==0
-                if paper:
-                    assert page.locator('.paper-week .folio-week a').count()==7
-                    assert page.locator('.paper-week>a[href="#my-life-calendar"]').is_visible()
-                else:
-                    colors=page.locator('.v1700-journey .v2000-cta a').evaluate_all("""links=>links.map(link=>{
-                        const s=getComputedStyle(link);
-                        return [s.backgroundColor,s.borderTopColor,s.color,getComputedStyle(link.querySelector('svg')).color];
-                    })""")
-                    assert len(colors)==2 and colors[0]==colors[1],(theme,colors)
-                    assert page.locator('.v1700-journey a[href="#my-life-calendar"]').is_visible()
-                assert page.locator('.v1700-journey .lc-guides a').count()==(4 if paper else 3)
+                assert page.locator('.paper-week .folio-week a').count()==7
+                assert page.locator('.paper-week>a[href="#my-life-calendar"]').is_visible()
+                assert page.locator('.v1700-journey .lc-guides a').count()==4
+                assert page.locator('.home-spread .daily-mark:visible').count()==10
+                assert len(set(page.locator('.home-spread .daily-mark').evaluate_all('ns=>ns.map(n=>n.clientWidth)')))==1
                 assert page.locator('a[href="#my-life"]:visible').count()>=1
                 assert page.locator('a[href="#tools-han"]:visible').count()==1
                 assert page.locator('.v1700-core a[href="#life-check"]:visible').count()==1

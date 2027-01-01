@@ -55,13 +55,13 @@ def run(p, base):
     for width in (320, 390):
         p.set_viewport_size(dict(width=width, height=844))
         daily, tools, city = [q(selector).bounding_box() for selector in ('.v1700-personal', '.v1700-tools', '#v27-home')]
-        assert abs(daily['y'] - tools['y']) < 1
-        assert daily['x'] + daily['width'] <= tools['x']
+        assert daily['y'] + daily['height'] < tools['y']
+        assert abs(daily['x'] - tools['x']) < 1
         assert 0 <= city['y'] - tools['y'] - tools['height'] <= 13
         jumps = q('#v27-home .v27-jump').evaluate_all("items => items.map(n => n.getBoundingClientRect().toJSON())")
         assert jumps[0]['y'] == jumps[1]['y'] < jumps[2]['y'] == jumps[3]['y']
         assert jumps[0]['x'] == jumps[2]['x'] < jumps[1]['x'] == jumps[3]['x']
-        assert city['width'] >= daily['width'] + tools['width']
+        assert abs(city['width'] - daily['width']) < 1
     p.set_viewport_size(dict(width=320, height=800))
     assert q('#v27-home .v27-jump svg').evaluate_all("icons=>icons.every(s=>getComputedStyle(s).color==='rgb(255, 255, 255)')")
     expect(q('[data-info=todo] .personal-count')).to_have_count(0)
@@ -70,9 +70,9 @@ def run(p, base):
     p.click('#aero-poem')
     expect(q('#hero-description')).to_be_visible()
     p.click('#aero-poem')
-    expect(q('.v1701-info-link:visible')).to_have_count(4)
-    q('.aero-more').first.press('Enter')
-    expect(q('.v1701-info-link:visible')).to_have_count(6)
+    expect(q('.v1701-info-link:visible')).to_have_count(8)
+    expect(q('.daily-extra:visible')).to_have_count(2)
+    expect(q('.aero-stack .lc-guides > a:visible')).to_have_count(4)
     p.click('#aero-settings')
     p.select_option('.aero-controls select','night')
     p.keyboard.press('Escape')
@@ -80,7 +80,7 @@ def run(p, base):
     expect(q('html')).to_have_attribute('data-aero-time','night')
     expect(q('.aero-actions button')).to_have_count(2)
     expect(q('#aero-settings')).to_have_text('夜晚')
-    expect(q('.v1701-info-link .aero-glyph')).to_have_count(8)
+    expect(q('.v1701-info-link .daily-mark')).to_have_count(8)
     expect(q('.d2-quick-link .aero-glyph')).to_have_count(6)
     p.click('#v1401-global-search')
     expect(q('#v1401-search-dialog')).to_be_visible()
@@ -117,7 +117,7 @@ def run(p, base):
     expect(q('.v1701-info-link:visible')).to_have_count(8)
     # Keep the three utility cards together on the right, even when the verse opens.
     def check_desktop_stack():
-        cards = [q(selector).bounding_box() for selector in ('.v1700-personal', '.v1700-tools', '#v27-home')]
+        cards = [q(selector).bounding_box() for selector in ('.v1700-tools', '#v27-home', '.v1700-journey')]
         assert cards[0]['x'] > p.viewport_size['width'] / 2, cards
         for upper, lower in zip(cards, cards[1:]):
             assert abs(upper['x'] - lower['x']) < 1, cards
@@ -149,7 +149,7 @@ def run(p, base):
     field.fill('1000')
     expect(table).to_contain_text('倉橋')
     p.goto(base+'?lang=ja#apps')
-    expect(q('.resource-example').first).to_be_attached()
+    expect(q('.resource-help').first).to_be_attached()
     assert p.evaluate('ls13Rows().every(r=>resourceWalkthrough(r)?.trim() && ls13Desc(r)?.trim())')
     assert not errors,errors
     print('Aero, resource walkthroughs and surname directory passed.')

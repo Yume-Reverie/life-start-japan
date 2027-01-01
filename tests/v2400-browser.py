@@ -53,6 +53,10 @@ def exercise(page,width):
     q('.lc-detail .lc-item').last.locator('button').last.click()
     go('tasks')
     assert q('.v2330-task-list .v15-done').inner_text()=='Renamed'
+    q('.task-options').last.click()
+    assert q('.task-commands').last.is_visible()
+    page.keyboard.press('Escape')
+    assert q('.task-commands').last.is_hidden()
     q('.v2330-task-list .v15-row').last.locator('button').first.click()
     q('.lc-dialog button').first.click()
     assert ev('v15State.tasks.length')==1
@@ -64,9 +68,14 @@ def exercise(page,width):
     q('#v15-expiry .lc-block input[type=checkbox]').check()
     assert ev('v15State.center.papers[0].done')
     go('hours')
+    preset=q('.shift-lengths [data-minutes="240"]')
+    preset.click()
+    assert q('#v15-hours form input[type=number]').input_value()=='240'
+    assert preset.get_attribute('aria-pressed')=='true'
     q('#v15-hours form input[type=number]').fill('90')
+    assert preset.get_attribute('aria-pressed')=='false'
     assert '1 小时 30 分钟' in q('#v15-hours .shift-feedback').inner_text()
-    q('#v15-hours form button').click()
+    q('#v15-hours form button[type=submit]').click()
     q('#v15-hours .lc-block input[type=number]').fill('1200')
     q('#v15-hours .lc-block button').nth(1).click()
     assert '1,800' in q('.lc-amount').inner_text()

@@ -291,7 +291,16 @@ const WasteCalendar = (() => {
         for(const [c,area] of Object.entries(table.cities)){
           if(city&&city!==c)continue;
           const entry=el('section','wc-place');
-          entry.append(el('strong','',c),v17External(guide[c],lookup()),v17External(area.notice,holiday()));
+          const name=el(city?'strong':'button','wc-name',c);
+          if(!city){
+            name.type='button';
+            name.onclick=()=>{
+              values.splice(0,values.length,c);
+              update();
+              fields.querySelector('select[data-area]:not([data-area="0"])')?.focus();
+            };
+          }
+          entry.append(name,v17External(guide[c],lookup()),v17External(area.notice,holiday()));
           list.append(entry);
         }
         if(!info.childElementCount||!status.textContent)results.append(list);

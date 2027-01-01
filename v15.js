@@ -186,16 +186,52 @@ function v2330TasksPanel(root,today){const ts=v15Panel(v15T('待办与重要日�
     due.value=date;due.dispatchEvent(new Event('input'));
     const visible=panel.querySelectorAll('.v15-row:not([hidden]) input');
     (visible[Math.min(position,visible.length-1)]||panel.querySelector('[data-task-filter][aria-pressed=true]'))?.focus({preventScroll:true});
-   };l.append(check,el('span',t.done?'v15-done':'',t.title));row.append(l,el('span','muted',t.date?(t.date===today?v26L('今天|今日|Today|오늘|Hôm nay|ယနေ့'):t.done?t.date:t.date+' · '+v15DaysLabel(v15Diff(today,t.date))):''));row.append(v15Btn(LifeCenter.label('edit'),()=>LifeCenter.editTask(t)));if(t.date)row.append(v15Btn('ICS',()=>v15Download('lifestart-task.ics',icsEvent(t.date,t.title),'text/calendar;charset=utf-8')));row.append(v15Btn(v15T('删除','削除','Delete'),()=>{if(!LifeCenter.confirmDelete())return;v15State.tasks=v15State.tasks.filter(x=>x.id!==t.id);v15Save();v15Render();}));list.append(row);}draw();root.append(ts);
+   };
+   l.append(check,el('span',t.done?'v15-done':'',t.title));
+   const date=el('span','muted',t.date?(t.date===today?v26L('今天|今日|Today|오늘|Hôm nay|ယနေ့'):t.done?t.date:t.date+' · '+v15DaysLabel(v15Diff(today,t.date))):'');
+   if(t.date&&!t.done)date.classList.toggle('due-soon',t.date<=today);
+   const edit=v15Btn(LifeCenter.label('edit'),()=>LifeCenter.editTask(t));
+   const more=el('button','task-options'),actions=el('div','task-commands');
+   more.type='button';
+   const expand=open=>{
+     actions.hidden=!open;
+     more.setAttribute('aria-expanded',String(open));
+   };
+   expand(false);more.onclick=()=>expand(actions.hidden);
+   more.setAttribute('aria-label',v26L('更多操作|その他の操作|More actions|더보기|Thêm thao tác|နောက်ထပ်')+' · '+t.title);
+   if(t.date)actions.append(v15Btn(v26L('导出日历|カレンダーに書き出す|Export calendar|캘린더 내보내기|Xuất lịch|ပြက္ခဒိန်ထုတ်ရန်')+' (.ics)',()=>{
+     v15Download('lifestart-task.ics',icsEvent(t.date,t.title),'text/calendar;charset=utf-8');
+     expand(false);more.focus({preventScroll:true});
+   }));
+   actions.append(v15Btn(v15T('删除','削除','Delete'),()=>{
+     if(!LifeCenter.confirmDelete())return;
+     v15State.tasks=v15State.tasks.filter(x=>x.id!==t.id);v15Save();v15Render();
+   }));
+   row.onkeydown=e=>{if(e.key==='Escape'&&!actions.hidden){expand(false);more.focus();}};
+   row.append(l,date,edit,more,actions);
+   list.append(row);}draw();root.append(ts);
 }
 function v2330HoursPanel(root,today){const hs=v15Panel(v15T('兼职工时记录','勤務時間の記録','Work-hour log'),v15T('登记所有工作地点合计实际工时（扣除休息）；按日本日期拆分跨午夜班次。最近7天仅统计已登记记录，不是合法性判定。','全勤務先の実働合計（休憩除く）。日をまたぐ勤務は分割。直近7日は記録のみで適法性判定ではありません。','Log actual hours across jobs excluding breaks, splitting overnight shifts by date. Logged totals are not a legal determination.'));hs.id='v15-hours';const hf=el('form','v15-inline'),[hd,hi]=v15Field(v15T('工作日期','勤務日','Date'),'date',today),[hm,mi]=v15Field(v15T('实际分钟','実働分','Minutes'),'number');mi.min=1;mi.max=1440;mi.step=1;hi.required=true;mi.required=true;const hb=el('button','primary',v15T('登记','記録','Log'));hb.type='submit';
  const note=el('p','shift-feedback');
  note.id='shift-feedback';note.setAttribute('role','status');
  hi.max=today;mi.inputMode='numeric';
  for(const field of [hi,mi])field.setAttribute('aria-describedby',note.id);
- hf.append(hd,hm,hb);
+ const choices=el('div','shift-lengths');
+ choices.setAttribute('role','group');
+ choices.setAttribute('aria-label',v26L('常用工时|よく使う勤務時間|Common shift lengths|자주 쓰는 근무 시간|Thời lượng ca|အလုပ်ချိန်'));
+ for(const hours of [3,4,5,6,8]){
+   const label=new Intl.NumberFormat(LSJLocale.html(activeLocale()),{style:'unit',unit:'hour',unitDisplay:'short'}).format(hours);
+   const option=v15Btn(label,()=>{
+     mi.value=String(hours*60);
+     mi.dispatchEvent(new Event('input',{bubbles:true}));
+   });
+   option.type='button';option.dataset.minutes=String(hours*60);
+   option.setAttribute('aria-pressed','false');choices.append(option);
+ }
+ hf.append(hd,hm,choices,hb);
  function validateShift(){
   const d=v15Date(hi.value),m=mi.valueAsNumber;
+   for(const option of choices.children)option.setAttribute('aria-pressed',String(+option.dataset.minutes===m));
   const sum=v15State.hours.filter(x=>x.date===d).reduce((s,x)=>s+x.minutes,0);
   const format=n=>v26L('{h} 小时 {m} 分钟|{h} 時間 {m} 分|{h} h {m} min|{h}시간 {m}분|{h} giờ {m} phút|{h} နာရီ {m} မိနစ်').replace('{h}',Math.floor(n/60)).replace('{m}',n%60);
   let problem='',field;

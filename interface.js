@@ -64,7 +64,7 @@ const SiteUI=(()=>{
     const titleLine=el('strong','section-label',title);
     const more=v15Btn('',()=>menu(nav,title,more),'section-more');
     more.setAttribute('aria-label',t('menu')+' · '+title);more.title=t('menu');more.setAttribute('aria-haspopup','dialog');
-    const glyph=el('span','section-glyph');glyph.setAttribute('aria-hidden','true');more.append(glyph);
+    const glyph=el('span','section-glyph');glyph.setAttribute('aria-hidden','true');more.append(glyph,el('span','section-caption',v26L('目录|目次|Menu|목차|Mục lục|မာတိကာ')));
     for(const a of nav.children){
       const key=a.dataset.destination;
       if(iconMap[key]){
@@ -176,9 +176,23 @@ const SiteUI=(()=>{
     status.setAttribute('role','status');
     bar.append(field,status,reset);body.prepend(bar);
     const groups=[...body.querySelectorAll('.v161-tool-group')];
+    const categories=el('div','tool-categories');
+    categories.setAttribute('role','group');
+    categories.setAttribute('aria-label',fold.querySelector('summary').textContent.trim());
+    let current=groups.findIndex(g=>g.querySelector('[aria-current="page"]'));
+    const choose=i=>{
+      current=i;
+      groups.forEach((group,n)=>{
+        group.toggleAttribute('data-tool-inactive',i!==n);
+        categories.children[n].setAttribute('aria-pressed',String(i===n));
+      });
+    };
+    groups.forEach((g,i)=>categories.append(v15Btn(g.querySelector('h3').textContent,()=>choose(i))));
+    bar.after(categories);
     const norm=x=>traditional(searchNorm(x)).replace(/\s/g,'');
     function filter(){
       const term=norm(field.value);
+      categories.hidden=Boolean(term);
       let total=0;
       for(const g of groups){
         const category=norm(g.querySelector('h3').textContent);
@@ -195,7 +209,7 @@ const SiteUI=(()=>{
       status.textContent=term?(total?total+' / '+body.querySelectorAll('.v161-tool-entry').length:t('none')):'';
       reset.hidden=!term;
     }
-    const available=()=>[...body.querySelectorAll('.v161-tool-entry:not([hidden])')];
+    const available=()=>[...body.querySelectorAll('.v161-tool-entry:not([hidden])')].filter(a=>a.getClientRects().length);
     body.addEventListener('keydown',e=>{
       if(e.isComposing||e.altKey||e.ctrlKey||e.metaKey)return;
       const links=available(),idx=links.indexOf(e.target);
@@ -207,7 +221,8 @@ const SiteUI=(()=>{
       }
     });
     field.oninput=filter;
-    const panel=panelState(fold,()=>({toolQuery:field.value}));
+    const panel=panelState(fold,()=>({toolQuery:field.value,toolCategory:current}));
+    choose(groups[panel?.toolCategory]?panel.toolCategory:Math.max(0,current));
     field.value=panel?.toolQuery||'';filter();
   }
   function leave(){

@@ -47,7 +47,7 @@ def exercise(page,url):
     check_category_readings(page)
     page.locator('.v141-category-title[href="#apps-ai"]').click();page.wait_for_selector('#ls163-resource-results')
     assert page.locator('.ls13-res-grid .ls13-card').count()==16
-    assert page.locator('.ls13-res-grid .v171-resource-note').count()==16
+    assert page.locator('.ls13-res-grid .resource-help').count()==16
     assert page.locator('.ls13-res-grid .ls13-card p[lang=ja]').count()>=16
     page.locator('#folio-trigger').click();page.locator('#reading-mode').select_option('hira');page.keyboard.press('Escape');page.wait_for_function('document.querySelectorAll(".ls13-res-grid ruby").length>10')
     assert page.locator('.ls13-card').evaluate_all("""cards=>cards.every(card=>

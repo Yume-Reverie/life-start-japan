@@ -1,9 +1,10 @@
 'use strict';
 // Project information is separate from the study guides. Optional aggregate web analytics is configured only at publication.
 const PROJECT_PAGES=[['about','关于项目','プロジェクトについて'],['schools','学校及教育机构','学校関係者の方へ'],['privacy-policy','隐私说明','プライバシーについて'],['how-to-use','功能使用说明','使い方'],['disclaimer','免责声明','免責事項'],['feedback','意见反馈','ご意見・情報提供'],['releases','版本记录','更新履歴'],['install-app','安装应用与离线','アプリ・オフライン'],['site-health','网站状态','サイト・データ状況']];
-const LSJ_VERSION='2.0.2';
+const LSJ_VERSION='2.0.3';
 const RELEASES=[
-[LSJ_VERSION,'手机首页重新分栏，和纸白天头图重绘，补充 Wi-Fi 记录和お得番，日语注音改为按需开启。','スマホのホーム画面と和紙の昼景色を更新。Wi-Fi情報とお得番を追加し、ふりがなを選択式にしました。',2027],
+[LSJ_VERSION,'首页把日常工具和我的城市前移，手机上查词、找对话和读古诗文更方便了。','ホームに日々の記録と地域情報をまとめ、スマホで辞書、会話、古典作品を探しやすくしました。',2027],
+['2.0.2','手机首页重新分栏，和纸白天头图重绘，补充 Wi-Fi 记录和お得番，日语注音改为按需开启。','スマホのホーム画面と和紙の昼景色を更新。Wi-Fi情報とお得番を追加し、ふりがなを選択式にしました。',2027],
 ['2.0.1','新增免费 Wi-Fi 查询和日语询问卡，更新和纸四季头图，恢复日语默认注音。','無料Wi-Fi検索と質問カードを追加。和紙の四季の風景を更新し、日本語表示のふりがなを初期設定で有効にしました。',2027],
 ['2.0.0','首页改版，新增周历和资源搜索，重新设计待办、账本和六套主题。','ホームに週間カレンダーとサイト・アプリ検索を追加し、やることリスト、家計簿、6つのテーマを一新しました。'],
 ['1.32.1','三张地图移入实用资源，手机查手续更快，生活费和租房计算可撤销清空。','3つの地図をまとめ、スマホの手続き検索と計算ツールを改善しました。'],
@@ -187,7 +188,32 @@ function renderReleaseArchive(root){
  }
  const entries=RELEASES.map(([v,z,j,year=2026],i)=>{
   const item=el('section','release-entry');item.append(el('h2','','v'+v));
-  if(v==='2.0.2'){
+  if(v==='2.0.3'){
+   const body=el('div','v26-release release-notes');
+   for(const [heading,text] of [
+     [
+       "首页先看今天的事|今日の予定をホームから|Daily tasks on the home page|홈에서 보는 오늘의 할 일|Việc hôm nay trên trang chủ|ပင်မစာမျက်နှာမှ နေ့စဉ်ကိစ္စများ",
+       "日常管理和实用计算移到首页前面。记工时、记收支、查垃圾收集日，都能从这里直接打开。「我的城市」排在「日本生活导航」上方，查当地的回收、医疗和办事窗口更顺手。|ホームの上部に日常管理と計算ツールをまとめました。勤務時間や家計の記録、ごみ収集日の確認に直接進めます。地域の回収・医療・手続きの窓口は生活ナビの上に移しました。|Daily tools and calculators come first. Open work hours, expenses or the waste calendar directly. My City now sits above the life guide, with local services close at hand.|근무 시간, 가계부, 쓰레기 수거 일정을 홈 상단에서 바로 열 수 있습니다. 지역 서비스는 생활 가이드 위에 배치했습니다.|Trang chủ đưa phần ghi giờ làm, thu chi và lịch thu gom rác lên trước. Dịch vụ địa phương nằm ngay trên mục hướng dẫn cuộc sống.|အလုပ်ချိန်၊ ဝင်ငွေထွက်ငွေနှင့် အမှိုက်သိမ်းရက်ကို ပင်မစာမျက်နှာအပေါ်ပိုင်းမှ တိုက်ရိုက်ဖွင့်နိုင်ပါသည်။ ဒေသဆိုင်ရာ ဝန်ဆောင်မှုများကို နေထိုင်မှုလမ်းညွှန်အပေါ်တွင် ထားရှိပါသည်။"
+     ],
+     [
+       "手机上的待办、工时和防灾清单|スマホでの記録と防災チェック|Tasks, work hours and emergency supplies|할 일과 근무 기록, 방재 목록|Công việc, giờ làm và đồ dự phòng|လုပ်စရာများ၊ အလုပ်ချိန်နှင့် ဘေးအန္တရာယ်အတွက် ပြင်ဆင်မှု",
+       "待办清单把完成进度放在任务旁边，工时记录页重新排了日期和时间栏。防灾页把家庭人数和一周用量放在一起，勾选物品时，能同时看到这一组和整张清单还差多少。|やることリストの進捗を項目の近くに置き、勤務記録の日付と時刻の欄を整理しました。防災ページでは世帯人数と一週間分の目安を並べ、項目別と全体の進捗を確認できます。|Task progress sits next to the list, and date and time fields are easier to scan on a phone. The emergency checklist groups household size with weekly estimates and shows progress for each group and the full list.|할 일 목록 옆에 진행률을 표시하고 근무일과 시간 입력란을 정리했습니다. 방재 목록에서는 가구원 수와 일주일 분량, 항목별 진행률과 전체 진행률을 함께 볼 수 있습니다.|Tiến độ nằm cạnh danh sách việc cần làm. Các ô ngày và giờ làm đã được sắp xếp lại. Trang phòng thiên tai hiển thị số người, nhu cầu một tuần và tiến độ chuẩn bị theo nhóm lẫn toàn bộ.|လုပ်စရာစာရင်းဘေးတွင် ပြီးစီးမှုကို ပြထားပြီး အလုပ်ရက်နှင့် အချိန်ဖြည့်ရန် နေရာများကို ပြင်ဆင်ထားသည်။ ဘေးအန္တရာယ်အတွက် မိသားစုဝင်ဦးရေ၊ တစ်ပတ်စာပမာဏနှင့် အုပ်စုအလိုက် ပြင်ဆင်ပြီးစီးမှုကို ကြည့်နိုင်သည်။"
+     ],
+     [
+       "从查词到看对话|辞書と場面別の会話|Dictionary and dialogues|사전과 상황별 회화|Tra từ và xem hội thoại|အဘိဓာန်နှင့် စကားပြောခန်းများ",
+       "「语言学习」把生活辞典和情景日语放在查词框下方。搜到「敷金」可以展开释义、复制日文。找办手续时要说的话，点「市役所・住址登记」就能看双方对话，右边的星号单独收藏。|検索欄の下に生活辞典と場面別会話を並べました。「敷金」などの意味を開き、日本語をコピーできます。会話は場面名で開き、右の星で保存できます。|The dictionary and dialogues sit below language search. Look up 敷金, reveal the definition or copy the term. Tap a situation to read both sides of a conversation, or use the star to save it.|검색창 아래에 생활 사전과 상황별 회화를 배치했습니다. 단어의 뜻을 확인하고 일본어를 복사할 수 있습니다. 제목을 누르면 대화가 열리고 별을 누르면 저장됩니다.|Từ điển và hội thoại nằm dưới ô tìm kiếm. Bạn có thể xem nghĩa và sao chép từ tiếng Nhật. Chạm vào tên tình huống để đọc hội thoại hoặc vào ngôi sao để lưu.|ရှာဖွေသည့်နေရာအောက်တွင် အဘိဓာန်နှင့် စကားပြောခန်းများကို ထားရှိပါသည်။ ဝေါဟာရအဓိပ္ပာယ်ကို ကြည့်ပြီး ဂျပန်စာကို ကူးယူနိုင်သည်။ ခေါင်းစဉ်ကိုနှိပ်၍ ဖတ်နိုင်ပြီး ကြယ်ပုံကိုနှိပ်၍ သိမ်းနိုင်သည်။"
+     ],
+     [
+       "古诗文的篇目和筛选|古典作品の一覧と絞り込み|Finding a classic|고전 작품 목록과 필터|Danh mục và bộ lọc tác phẩm|ဂန္ထဝင်စာပေ ရှာဖွေခြင်း",
+       "手机打开「中日古诗文」，搜索和筛选下方就能看到篇名、作者和朝代。选过作者或体裁后，点结果数量旁的「重置筛选」，就能回到全部篇目。|スマホでは検索欄と絞り込みの下に作品名、作者、時代が並びます。件数の横で検索条件を解除すると全作品に戻れます。|On phones, the first titles, authors and periods are visible below the filters. Use Clear filters beside the result count to return to the full catalogue.|휴대폰에서 검색 조건 아래로 제목과 작가, 시대가 보입니다. 결과 수 옆에서 필터를 초기화하면 전체 목록으로 돌아갑니다.|Trên điện thoại, tên tác phẩm, tác giả và thời kỳ hiện ngay dưới bộ lọc. Xóa bộ lọc bên cạnh số kết quả để xem lại toàn bộ danh mục.|ဖုန်းတွင် ရှာဖွေမှုအောက်၌ စာပေအမည်၊ စာရေးသူနှင့် ခေတ်ကို မြင်နိုင်သည်။ ရလဒ်အရေအတွက်ဘေးမှ စစ်ထုတ်မှုများကို ရှင်းပြီး စာရင်းအပြည့်ကို ပြန်ကြည့်နိုင်သည်။"
+     ],
+     [
+       "查网站、看升学流程和紧急求助|サイトの使い方・進学・緊急連絡先|Website guides, study options and emergency contacts|사이트 안내와 진학, 긴급 연락처|Hướng dẫn trang web, học lên và liên hệ khẩn cấp|ဝဘ်ဆိုက်လမ်းညွှန်၊ ကျောင်းတက်ခြင်းနှင့် အရေးပေါ်ဆက်သွယ်ရန်",
+       "「网站与 App」的使用指南改在单独的窗口里打开。关掉指南，刚才比较的几张卡片还在原位。手机上的升学流程按学校类型分段，紧急求助页把电话号码和适用情况排在同一行。|サイトの使い方は別のパネルで開くため、一覧の配置が変わりません。スマホでは進学情報を学校種別ごとに分け、緊急連絡先には番号の隣に用途を示しました。|Website guides open in a dialog so the cards stay in place. Study options are grouped by school type, and each emergency number is paired with its purpose.|사이트 안내가 별도 창으로 열려 카드 위치가 유지됩니다. 진학 정보는 학교 유형별로 나누고 긴급 번호 옆에 용도를 표시했습니다.|Hướng dẫn mở trong hộp thoại riêng để các thẻ không bị xê dịch. Thông tin học lên được chia theo loại trường. Mỗi số khẩn cấp có tình huống tương ứng ngay bên cạnh.|ဝဘ်ဆိုက်အသုံးပြုနည်းကို သီးခြားဖွင့်သဖြင့် ကတ်များ နေရာမရွေ့တော့ပါ။ ကျောင်းအမျိုးအစားအလိုက် အချက်အလက်များကို စီထားပြီး အရေးပေါ်ဖုန်းနံပါတ်ဘေးတွင် ခေါ်ဆိုရမည့်အခြေအနေကို ဖော်ပြထားပါသည်။"
+     ]
+   ])body.append(el('h3','',v26L(heading)),el('p','',v26L(text)));
+   item.append(body);
+  }else if(v==='2.0.2'){
    const body=el('div','v26-release release-notes');
    for(const [heading,text] of [
    [

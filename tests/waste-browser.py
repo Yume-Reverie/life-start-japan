@@ -21,7 +21,9 @@ def check(browser, url):
     q = page.locator
     def pick(idx,value):
         q(f'[data-area="{idx}"]').select_option(value=value)
-    pick(0,"大阪市")
+    q("button.wc-name").filter(has_text="大阪市").click()
+    assert q('[data-area="0"]').input_value()=="大阪市"
+    assert q('[data-area="1"]').evaluate("n=>n===document.activeElement")
     pick(1,"中央区")
     pick(2,"安土町")
     pick(3,"2丁目")
