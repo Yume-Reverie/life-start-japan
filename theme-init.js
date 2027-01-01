@@ -38,7 +38,7 @@ if(value==='washi'){
  const now=new Date(),hour=(now.getUTCHours()+9)%24;
  const season=seasons.includes(prefs?.season)?prefs.season:seasons[japanSolarDate(now).season];
  document.documentElement.dataset.washiSeason=season;
- if(document.head&&(!location.hash||location.hash==='#home')){
+ if(document.currentScript?.hasAttribute('data-preload-hero')&&(!location.hash||location.hash==='#home')){
   const light=['day','night'].includes(prefs?.light)?prefs.light:(hour>=6&&hour<18?'day':'night');
   const link=document.createElement('link');
   link.rel='preload';link.as='image';link.fetchPriority='high';
