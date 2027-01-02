@@ -9,6 +9,18 @@ const towns=(city,ward=city)=>cities[city].wards[ward].towns;
 const get=(city,id,day)=>collect(table,cities[city],rules[id],day);
 assert.equal(Object.keys(cities['大阪市'].wards).length,24);
 assert.equal(Object.keys(cities['横浜市'].wards).length,18);
+assert.equal(Object.keys(cities['川崎市'].wards).length,7);
+const blocks=towns('文京区')['小石川']['1丁目'];
+assert.ok(get('文京区',blocks['1～16番'],'2027-01-04').items.includes('burn'));
+assert.ok(get('文京区',blocks['17～28番'],'2027-01-04').items.includes('plastic'));
+assert.ok(get('文京区',blocks['1～16番'],'2026-12-31').closed);
+const kawasaki=towns('川崎市','幸区')['河原町団地']['全域'];
+assert.equal(Object.keys(kawasaki).length,3);
+assert.ok(get('川崎市',kawasaki['1～3号棟'],'2026-12-31').items.includes('normal'));
+assert.ok(get('川崎市',kawasaki['4～9号棟'],'2027-01-01').closed);
+assert.ok(get('川崎市',kawasaki['4～9号棟'],'2027-01-11').items.includes('kawasaki'));
+assert.ok(get('川崎市',kawasaki['12～15号棟'],'2027-01-06').items.includes('smallMetal'));
+assert.ok(!get('川崎市',kawasaki['12～15号棟'],'2027-01-13').items.includes('smallMetal'));
 let schedules=0;
 for(const {wards} of Object.values(cities)){
   for(const w of Object.values(wards)){

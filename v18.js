@@ -8,15 +8,82 @@ function v18Width(text,mode,kana=true){if(mode==='half'){let s=text.replace(/[�
 function v18Tax(taxable){if(!Number.isFinite(taxable)||taxable<0||taxable>1e10)return null;const x=Math.floor(taxable/1000)*1000;const table=[[1950000,.05,0],[3300000,.10,97500],[6950000,.20,427500],[9000000,.23,636000],[18000000,.33,1536000],[40000000,.40,2796000],[Infinity,.45,4796000]];const [,rate,deduct]=table.find(([cap])=>x<cap);const base=Math.round(x*rate-deduct),extra=Math.floor(base*21/1000);return {taxable:x,base,extra,total:base+extra};}
 function v18Pension(year,months){return [2026,2027].includes(year)&&Number.isInteger(months)&&months>=0&&months<=12?months*(year===2026?17920:18290):null;}
 function v18Num(i,max=1e10){return i.value.trim()!==''&&Number.isFinite(Number(i.value))&&Number(i.value)>=0&&Number(i.value)<=max?Number(i.value):null;}
-function v18Field(label,max=1e10){const [w,i]=v15Field(label,'number');i.min=0;i.max=max;i.step='any';return [w,i];}
+function v18Field(label,max=1e10){const [w,i]=v15Field(label,'number');i.min=0;i.max=max;i.step='any';i.inputMode='decimal';return [w,i];}
 function v18Link(key,label){return v17External(V18_SOURCES[key],label||v18T('官方资料','公式資料','Official source'));}
 function v18Section(title,intro){const p=v15Panel(title,intro);p.classList.add('v18-panel');return p;}
-function v18Output(){const o=el('p','v17-number','—');o.setAttribute('role','status');return o;}
-function v18WidthPage(root){v17Head(root,'width-tools',v18T('仅转换字符宽度，原文不上传。','文字幅だけ変換。翻訳や漢字・その他の互換文字の変換は行わず、送信しません。','Convert character width only, without translation or changing kanji/other compatibility characters. Input stays local.'));const p=v18Section(v18T('文字转换','文字変換','Text conversion')),a=el('textarea'),b=el('textarea'),[sw,s]=v17Select(v18T('转换方向','変換方向','Direction'),[['half',v18T('全角 → 半角','全角 → 半角','Full → half')],['full',v18T('半角 → 全角','半角 → 全角','Half → full')]],'half'),l=el('label','v15-task'),c=el('input'),msg=el('p','muted');a.rows=b.rows=6;a.maxLength=100000;b.readOnly=true;a.setAttribute('aria-label',v18T('原文','入力','Input'));b.setAttribute('aria-label',v18T('转换结果','変換結果','Result'));c.type='checkbox';c.checked=true;l.append(c,el('span','',v18T('同时转换片假名及日文标点','カタカナ・和文記号も変換','Include katakana and Japanese punctuation')));const update=()=>{b.value=v18Width(a.value,s.value,c.checked);msg.textContent=Array.from(a.value).length+' → '+Array.from(b.value).length;};a.oninput=s.onchange=c.onchange=update;const pair=el('div','lsj-text-workspace lsj-width-workspace'),left=el('div','lsj-text-column'),right=el('div','lsj-text-column');left.append(el('h3','',v18T('原文','入力','Input')),a);right.append(el('h3','',v18T('转换结果','変換結果','Result')),b);pair.append(left,right);p.append(sw,l,pair,msg,v15Btn(v18T('复制结果','結果をコピー','Copy result'),async()=>{try{await navigator.clipboard.writeText(b.value);msg.textContent=v18T('已复制','コピー済み','Copied');}catch{b.select();msg.textContent=document.execCommand('copy')?v18T('已复制','コピー済み','Copied'):v18T('请手动复制','手動でコピーしてください','Copy manually');}}),v15Btn(v18T('清空','クリア','Clear'),()=>{a.value='';update();}));root.append(p);}
+function v18Output(label){
+ const box=el('div','v17-number estimate-result');
+ box.setAttribute('role','status');
+ box.setAttribute('aria-atomic','true');
+ box.append(el('span','',v26L(label)),el('strong'),el('small'));
+ box.show=(value,detail='')=>{
+  box.classList.toggle('pending',!value);
+  box.querySelector('strong').textContent=value||v26L('填写后自动计算|入力すると自動計算|Fill in the fields to calculate|입력 후 자동 계산|Nhập để tính|ဖြည့်ပြီးလျှင် တွက်ပေးမည်');
+  box.querySelector('small').textContent=detail;
+ };
+ box.check=(inputs,message='')=>{
+  const issue=inputs.find(i=>!i.validity.valid);
+  if(issue||message){
+   box.show('',message||issue.validationMessage);
+   box.querySelector('strong').textContent=v26L('请检查输入|入力内容を確認|Check your entries|입력 확인|Kiểm tra thông tin|အချက်အလက် ပြန်စစ်ပါ');
+   return false;
+  }
+  return true;
+ };
+ box.show();
+ return box;
+}
+function v18WidthPage(root){
+ v17Head(root,'width-tools');
+ const panel=el('section','v18-panel width-sheet');
+ const [mode,direction]=v17Select(v18T('转换方向','変換方向','Direction'),[
+  ['half',v18T('全角 → 半角','全角 → 半角','Full → half')],
+  ['full',v18T('半角 → 全角','半角 → 全角','Half → full')]
+ ],'half');
+ const options=el('div','width-options'),label=el('label'),kana=el('input');
+ kana.type='checkbox';
+ kana.checked=true;
+ label.append(kana,el('span','',v18T('同时转换片假名及日文标点','カタカナ・和文記号も変換','Include katakana and Japanese punctuation')));
+ options.append(mode,label);
+ const pair=el('div','lsj-text-workspace lsj-width-workspace');
+ const source=el('textarea'),result=el('textarea');
+ source.maxLength=100000;
+ result.readOnly=true;
+ const copy=v15CopyText(result,v18T('复制结果','結果をコピー','Copy result'));
+ const clear=v15Btn(v18T('清空','クリア','Clear'),()=>{source.value='';update();source.focus();},'tool-action');
+ function column(area,title,action){
+  const col=el('div','lsj-text-column'),bar=el('div','tool-row'),count=el('span','');
+  area.rows=4;
+  area.setAttribute('aria-label',title);
+  area.spellcheck=false;
+  bar.append(el('h3','',title),count,action);
+  col.append(bar,area);
+  pair.append(col);
+  return count;
+ }
+ const a=column(source,v18T('原文','入力','Input'),clear);
+ const b=column(result,v18T('转换结果','変換結果','Result'),copy);
+ function update(){
+  result.value=v18Width(source.value,direction.value,kana.checked);
+  a.textContent=Array.from(source.value).length;
+  b.textContent=Array.from(result.value).length;
+  clear.disabled=!source.value;
+  copy.resetText();
+  source.placeholder=direction.value==='half'?'ＡＢＣ　１２３':'ABC 123';
+  result.placeholder=direction.value==='half'?'ABC 123':'ＡＢＣ　１２３';
+ }
+ source.oninput=direction.onchange=kana.onchange=update;
+ panel.append(options,pair,el('p','muted',v26L('仅转换字符宽度，原文不上传。|文字幅だけ変換。原文は送信しません。|Only character width changes. Text stays on this device.|문자 폭만 변환하며 원문은 전송하지 않습니다.|Chỉ đổi độ rộng ký tự. Văn bản được xử lý trên thiết bị.|စာလုံးအကျယ်သာ ပြောင်းပြီး မူရင်းစာကို မပို့ပါ။')));
+ root.append(panel);
+ update();
+}
 function v18TaxPage(root){v17Head(root,'tax-tools',v18T('按明确的年度和输入条件估算。不是申报、资格认定或实际工资单。','年度と入力条件を明示した試算です。申告・資格判定・給与明細ではありません。','Estimates for stated years and inputs, not a tax return, eligibility ruling or payslip.'));
-const tax=v18Section(v18T('2026年所得税试算','令和8年分 所得税試算','2026 income tax estimate'),v18T('输入扣除后的课税所得（不是税前工资）；按累进税率计算所得税及2.1%复兴特别所得税。显示最终申报百元舍入前的估算；不包含税额抵免、住民税、预扣税精算、特殊所得或非居民规则。','所得控除後の課税所得（額面給与ではない）を入力。累進税率と復興特別所得税2.1%を試算。申告時の100円未満切捨て前の試算。税額控除・住民税・源泉税精算・特殊所得・非居住者は対象外。','Enter taxable income after deductions, not gross salary. Progressive national income tax plus 2.1% reconstruction surtax; before final filing rounding to 100 yen; excludes credits, residence tax, withholding settlement, special income and nonresident rules.'));const [tw,ti]=v18Field(v18T('课税所得（円）','課税所得（円）','Taxable income (JPY)')),to=v18Output();ti.oninput=()=>{const n=v18Num(ti),r=n===null?null:v18Tax(n);to.textContent=r?`${v18T('所得税','所得税','Income tax')} ¥${r.base.toLocaleString()} + ${v18T('附加税','復興特別所得税','Surtax')} ¥${r.extra.toLocaleString()} = ¥${r.total.toLocaleString()}`:'—';};tax.append(tw,to,v18Link('tax'),v18Link('taxChange',v18T('2026年度税改及工资所得扣除','令和8年度税制改正','2026 tax reform')));root.append(tax);
-const pension=v18Section(v18T('国民年金保费预算','国民年金保険料の予算','National pension budget'),v18T('仅按第1号被保险者全额月费计算；不判断加入、免除、学生特例、追纳或前纳折扣。','第1号被保険者の定額保険料のみ。加入・免除・学生特例・追納・前納割引は判定しません。','Full Category 1 monthly contributions only; no eligibility, exemption, student postponement, back payment or prepayment discount.'));const [yw,ys]=v17Select(v18T('日本财政年度（4月至翌年3月）','年度（4月〜翌3月）','Fiscal year (Apr–Mar)'),[['2026','2026 / 令和8'],['2027','2027 / 令和9']],'2026'),[mw,mi]=v18Field(v18T('需支付月数','納付月数','Months to pay'),12),po=v18Output();mi.value='12';mi.step=1;function pu(){const n=v18Num(mi,12),r=n===null?null:v18Pension(+ys.value,n);po.textContent=r===null?'—':`¥${(+ys.value===2026?17920:18290).toLocaleString()} × ${n} = ¥${r.toLocaleString()}`;}mi.oninput=ys.onchange=pu;pu();pension.append(yw,mw,po,v18Link('pension'),v18Link('pensionNext',v18T('次年度及前纳资料','翌年度・前納資料','Next-year & prepayment source')),v18Link('student',v18T('学生纳付特例','学生納付特例','Student postponement')),v18Link('exemption',v18T('免除与缴费猶予','免除・納付猶予','Exemption & postponement')));root.append(pension);
-const social=v18Section(v18T('社会保险月扣款估算','社会保険の月額控除試算','Monthly social insurance estimate'),v18T('输入官方保费表确认的标准报酬月额和本人负担费率（%），不要输入劳资合计费率。用于预算，不含奖金、特殊减轻、就业保险或实际端数处理。','保険料額表で標準報酬月額と本人負担率（%）を確認して入力。労使合計率ではない。賞与・特例軽減・雇用保険・実際の端数処理は対象外。','Use the official table’s standard monthly remuneration and employee-only rates (%), not combined rates. Excludes bonuses, special reductions, employment insurance and actual rounding.'));const fields=[v18Field(v18T('标准报酬月额（円）','標準報酬月額（円）','Standard monthly remuneration (JPY)')),v18Field(v18T('健康保险本人费率（%）','健康保険本人負担率（%）','Employee health rate (%)'),100),v18Field(v18T('厚生年金本人费率（%）','厚生年金本人負担率（%）','Employee pension rate (%)'),100),v18Field(v18T('其他适用保费本人费率（%，不适用填0）','その他適用保険料の本人負担率（%・なければ0）','Other applicable employee rate (%; 0 if none)'),100)],so=v18Output();function su(){const a=fields.map(([,i],j)=>v18Num(i,j?100:1e10));so.textContent=a.some(x=>x===null)||a.slice(1).reduce((s,x)=>s+x,0)>100?'—':'≈ ¥'+Math.round(a[0]*(a[1]+a[2]+a[3])/100).toLocaleString();}for(const [w,i] of fields){i.oninput=su;social.append(w);}social.append(so,v18Link('insurance',v18T('协会社保各都道府县保费表','協会けんぽ都道府県別保険料額表','Kyokai Kenpo prefectural rate tables')));root.append(social);const resident=v18Section(v18T('住民税缴费计划','住民税の納付計画','Residence tax payment plan'),v18T('按自治体通知书填写年度税额和已缴金额，分期金额仅为预算平均值；实际期别与期限以通知书为准。','自治体の通知書にある年税額・納付済額を入力。分割額は予算上の平均で、実際の期別・期限は通知書を確認。','Enter the annual amount and paid amount from your municipality’s notice. Installments are budget averages, not actual due amounts or dates.'));const [aw,ai]=v18Field(v18T('年度税额（円）','年税額（円）','Annual tax (JPY)')),[bw,bi]=v18Field(v18T('已缴金额（円）','納付済額（円）','Paid amount (JPY)')),[nw,ni]=v18Field(v18T('剩余计划付款次数','残りの支払回数','Remaining planned payments'),12),ro=v18Output();ni.step=1;function ru(){const a=v18Num(ai),b=v18Num(bi),n=v18Num(ni,12);ro.textContent=a===null||b===null||n===null||b>a||!Number.isInteger(n)||n<1?'—':v18T('剩余金额','残額','Remaining')+' ¥'+(a-b).toLocaleString()+' · '+v18T('每次预留约','1回の予算目安','Budget per payment')+' ¥'+Math.ceil((a-b)/n).toLocaleString();}ai.oninput=bi.oninput=ni.oninput=ru;resident.append(aw,bw,nw,ro,v15A('local-life',v15ItemLabel('local-life')));root.append(resident);v17Links(root,[['life-rights'],['knowledge-tax'],['knowledge-pension'],['money-tools'],['smart-life']]);}
+const tax=v18Section(v18T('2026年所得税试算','令和8年分 所得税試算','2026 income tax estimate'),v18T('输入扣除后的课税所得（不是税前工资）；按累进税率计算所得税及2.1%复兴特别所得税。显示最终申报百元舍入前的估算；不包含税额抵免、住民税、预扣税精算、特殊所得或非居民规则。','所得控除後の課税所得（額面給与ではない）を入力。累進税率と復興特別所得税2.1%を試算。申告時の100円未満切捨て前の試算。税額控除・住民税・源泉税精算・特殊所得・非居住者は対象外。','Enter taxable income after deductions, not gross salary. Progressive national income tax plus 2.1% reconstruction surtax; before final filing rounding to 100 yen; excludes credits, residence tax, withholding settlement, special income and nonresident rules.'));const [tw,ti]=v18Field(v18T('课税所得（円）','課税所得（円）','Taxable income (JPY)')),to=v18Output('预计合计|合計見込額|Estimated total|예상 합계|Tổng dự tính|ခန့်မှန်းစုစုပေါင်း');ti.oninput=()=>{if(!to.check([ti]))return;const n=v18Num(ti),r=n===null?null:v18Tax(n);to.show(r&&'¥'+r.total.toLocaleString(),r?`${v18T('所得税','所得税','Income tax')} ¥${r.base.toLocaleString()} + ${v18T('附加税','復興特別所得税','Surtax')} ¥${r.extra.toLocaleString()}`:'');};tax.append(tw,to,v18Link('tax'),v18Link('taxChange',v18T('2026年度税改及工资所得扣除','令和8年度税制改正','2026 tax reform')));tax.dataset.calculator='income';root.append(tax);
+const pension=v18Section(v18T('国民年金保费预算','国民年金保険料の予算','National pension budget'),v18T('仅按第1号被保险者全额月费计算；不判断加入、免除、学生特例、追纳或前纳折扣。','第1号被保険者の定額保険料のみ。加入・免除・学生特例・追納・前納割引は判定しません。','Full Category 1 monthly contributions only; no eligibility, exemption, student postponement, back payment or prepayment discount.'));const [yw,ys]=v17Select(v18T('日本财政年度（4月至翌年3月）','年度（4月〜翌3月）','Fiscal year (Apr–Mar)'),[['2026','2026 / 令和8'],['2027','2027 / 令和9']],'2026'),[mw,mi]=v18Field(v18T('需支付月数','納付月数','Months to pay'),12),po=v18Output('预计保费合计|保険料合計|Total contributions|보험료 합계|Tổng phí|စုစုပေါင်းကြေး');mi.value='12';mi.step=1;function pu(){if(!po.check([mi]))return;const n=v18Num(mi,12),r=n===null?null:v18Pension(+ys.value,n);po.show(r===null?'':'¥'+r.toLocaleString(),r===null?'':`¥${v18Pension(+ys.value,1).toLocaleString()} × ${n}`);}mi.oninput=ys.onchange=pu;pu();pension.append(yw,mw,po,v18Link('pension'),v18Link('pensionNext',v18T('次年度及前纳资料','翌年度・前納資料','Next-year & prepayment source')),v18Link('student',v18T('学生纳付特例','学生納付特例','Student postponement')),v18Link('exemption',v18T('免除与缴费猶予','免除・納付猶予','Exemption & postponement')));pension.dataset.calculator='pension';root.append(pension);
+const social=v18Section(v18T('社会保险月扣款估算','社会保険の月額控除試算','Monthly social insurance estimate'),v18T('输入官方保费表确认的标准报酬月额和本人负担费率（%），不要输入劳资合计费率。用于预算，不含奖金、特殊减轻、就业保险或实际端数处理。','保険料額表で標準報酬月額と本人負担率（%）を確認して入力。労使合計率ではない。賞与・特例軽減・雇用保険・実際の端数処理は対象外。','Use the official table’s standard monthly remuneration and employee-only rates (%), not combined rates. Excludes bonuses, special reductions, employment insurance and actual rounding.'));const fields=[v18Field(v18T('标准报酬月额（円）','標準報酬月額（円）','Standard monthly remuneration (JPY)')),v18Field(v18T('健康保险本人费率（%）','健康保険本人負担率（%）','Employee health rate (%)'),100),v18Field(v18T('厚生年金本人费率（%）','厚生年金本人負担率（%）','Employee pension rate (%)'),100),v18Field(v18T('其他适用保费本人费率（%，不适用填0）','その他適用保険料の本人負担率（%・なければ0）','Other applicable employee rate (%; 0 if none)'),100)],so=v18Output('每月预计扣款|月額控除の目安|Monthly deduction|월 공제액|Khấu trừ hằng tháng|လစဉ်နုတ်ငွေ');function su(){const a=fields.map(([,i],j)=>v18Num(i,j?100:1e10));const over=a.slice(1).reduce((s,x)=>s+x,0)>100;
+ if(!so.check(fields.map(([,field])=>field),over?v26L('各项费率合计不能超过 100%。|負担率の合計は100%以内です。|Rates cannot total more than 100%.|합계는 100% 이하여야 합니다.|Tổng tỷ lệ không quá 100%.|စုစုပေါင်း ၁၀၀% မကျော်ရပါ။'):''))return;
+ so.show(a.some(x=>x===null)?'':'≈ ¥'+Math.round(a[0]*(a[1]+a[2]+a[3])/100).toLocaleString());}for(const [w,i] of fields){i.oninput=su;social.append(w);}social.append(so,v18Link('insurance',v18T('协会社保各都道府县保费表','協会けんぽ都道府県別保険料額表','Kyokai Kenpo prefectural rate tables')));social.dataset.calculator='insurance';root.append(social);const resident=v18Section(v18T('住民税缴费计划','住民税の納付計画','Residence tax payment plan'),v18T('按自治体通知书填写年度税额和已缴金额，分期金额仅为预算平均值；实际期别与期限以通知书为准。','自治体の通知書にある年税額・納付済額を入力。分割額は予算上の平均で、実際の期別・期限は通知書を確認。','Enter the annual amount and paid amount from your municipality’s notice. Installments are budget averages, not actual due amounts or dates.'));const [aw,ai]=v18Field(v18T('年度税额（円）','年税額（円）','Annual tax (JPY)')),[bw,bi]=v18Field(v18T('已缴金额（円）','納付済額（円）','Paid amount (JPY)')),[nw,ni]=v18Field(v18T('剩余计划付款次数','残りの支払回数','Remaining planned payments'),12),ro=v18Output('每次预留约|1回の予算目安|Budget per payment|회당 예산|Mỗi lần|တစ်ကြိမ်စာ');ni.step=1;ni.min=1;function ru(){const a=v18Num(ai),b=v18Num(bi),n=v18Num(ni,12);if(!ro.check([ai,bi,ni],a!==null&&b>a?v26L('已缴金额不能超过年度税额。|納付済額が年税額を超えています。|Paid amount exceeds annual tax.|납부액이 연세액을 초과합니다.|Số đã nộp vượt thuế năm.|ပေးပြီးငွေက နှစ်စဉ်ခွန်ထက် များနေသည်။'):''))return;
+ const ok=a!==null&&b!==null&&n!==null;ro.show(ok?'¥'+Math.ceil((a-b)/n).toLocaleString():'',ok?v18T('剩余金额','残額','Remaining')+' ¥'+(a-b).toLocaleString():'');}ai.oninput=bi.oninput=ni.oninput=ru;resident.append(aw,bw,nw,ro,v15A('local-life',v15ItemLabel('local-life')));resident.dataset.calculator='resident';root.append(resident);v17Links(root,[['life-rights'],['knowledge-tax'],['knowledge-pension'],['money-tools'],['smart-life']]);}
 function v18Docs(root){const p=v18Section(v18T('文件栏目与核对方法','書類の項目と確認方法','Document fields & checks'),v18T('栏目随文件版本而异。请勿公开个人编号。','アップロード不要。一般的な項目例で、様式は異なる場合があります。番号の公開に注意。','No upload. Typical fields; forms vary. Do not disclose personal numbers.'));p.id='v18-docs';const input=el('input');input.type='search';input.setAttribute('aria-label',v18T('搜索文件名称','書類名を検索','Find document'));input.placeholder=v18T('例如：住民票、纳税、工资','例：住民票、納税、給与','Example: tax, salary, residence');p.append(input);const rows=el('div');p.append(rows);function draw(){const q=v172Normalize(input.value);rows.replaceChildren();for(const d of V18_DOCS){const title=documentTitle(d[0]);
  if(q&&!v172Normalize(d.join(' ')+' '+title+' '+v18T(d[3],d[4],d[5])).includes(q))continue;
  const box=el('details','v17-document'),s=el('summary'),original=el('span');
@@ -43,7 +110,7 @@ const v18OldChrome=renderReleaseChrome;renderReleaseChrome=function(){
    slot.append(block);
   }
  }else $('site-search-form').classList.remove('v18-search-form');
- if(V18_ROUTES.some(r=>r[0]===page)){const root=$('v15-page');const nav=v161ToolNav();root.querySelector('h1')?.after(nav);const h=el('div','ls163-tool-head');h.id='ls163-v15-content';h.append(el('h2','',v15ItemLabel(page)),ls163Back(nav));nav.after(h);v172Mark(root);}};
+ if(V18_ROUTES.some(r=>r[0]===page)){const root=$('v15-page');const nav=v161ToolNav();root.querySelector('h1')?.after(nav);ls163ToolTitle(nav);v172Mark(root);}};
 
 const v18Index2=portalIndex;portalIndex=function(){return [...v18Index2(),...V18_DOCS.slice(8).map((d,i)=>({key:'v18:doc:'+(i+8),id:'life-rights',kind:'v18doc',z:d[0],j:d[0],zdesc:d[3],jdesc:d[4],hay:d.join(' '),doc18:i+8}))];};
 KINDS.v18doc=['文件解读','書類の解説'];const v18Card=resultCard;resultCard=function(r){if(r.kind!=='v18doc')return v18Card(r);const c=el('article','result-card'),top=el('div','result-top');top.append(el('span','eyebrow',v18T('文件解读','書類の解説','Documents')),bookmarkButton(r.key));const h=el('h3','',r.z);h.lang='ja';c.append(top,h,el('p','',v15L(V18_DOCS[r.doc18].slice(3,6))),v15Btn(v18T('打开','開く','Open'),()=>showEntry(r)));return c;};

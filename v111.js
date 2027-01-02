@@ -59,9 +59,92 @@ function v111Rights(root){const body=root.querySelector('.v17-rights'),oldNav=ro
  body.prepend(head);head.append(title,tools);
  if(oldNav)oldNav.remove();const docs=root.querySelector('#v18-docs'),wage=root.querySelector('#v19-wage');const others=v111Sections(root).filter(p=>p!==docs&&p!==wage);v111Jumps(root,[[body,V111_LABEL.systems()],[docs,v111Name(docs)],...others.map(p=>[p,v111Name(p)]),[wage,v111Name(wage)]],body);
 }
-function v111Personal(root){if(page==='my-life')return;const panels=v111Sections(root);if(!panels.length||root.querySelector('.v111-section-nav'))return;if(page==='my-life'){const extension=root.querySelector(':scope > .v15-metrics + .v15-panel');if(extension&&extension.querySelector('.v17-links')){root.append(extension);v111Fold([extension],V111_LABEL.related(),false,'v111-secondary');}}
- const primary=v111Sections(root);v111Jumps(root,primary.map(p=>[p,v111Name(p)]),primary[0]);}
-function v111Tax(root){const panels=v111Sections(root);if(panels.length<2||root.querySelector('.v111-section-nav'))return;v111Jumps(root,panels.map(p=>[p,v111Name(p)]),panels[0]);const calculators=panels.filter(p=>p.classList.contains('v18-panel')&&!p.id);if(calculators.length>=2){const g=el('div','v111-calculator-grid');calculators[0].before(g);for(const p of calculators)g.append(p);}}
+const taskLabels={
+ budget:['wallet','月度预算|月の予算|Budget|월 예산|Ngân sách|လစဉ်ဘတ်ဂျက်'],
+ schedule:['schedule','近期日程|今後の予定|Upcoming|다가오는 일정|Sắp tới|အချိန်ဇယား'],
+ checklist:['safety','防灾准备|防災準備|Supplies|재해 대비|Dự phòng|ကြိုတင်ပြင်ဆင်မှု'],
+ card:['card','求助卡|緊急カード|Help card|긴급 카드|Thẻ khẩn cấp|အရေးပေါ်ကတ်'],
+ review:['clock','定期复查|定期点検|Review|정기 점검|Kiểm tra|ပြန်စစ်ရန်'],
+ income:['wallet','所得税|所得税|Income tax|소득세|Thuế thu nhập|ဝင်ငွေခွန်'],
+ pension:['office','国民年金|国民年金|Pension|국민연금|Lương hưu|ပင်စင်'],
+ insurance:['health','社会保险|社会保険|Insurance|사회보험|Bảo hiểm|လူမှုအာမခံ'],
+ resident:['home','住民税|住民税|Resident tax|주민세|Thuế cư trú|နေထိုင်ခွန်'],
+ wage:['work','最低工资|最低賃金|Min. wage|최저임금|Lương tối thiểu|အနည်းဆုံးလုပ်ခ'],
+ history:['book','历年数据|過去の資料|Past rates|연도별 자료|Theo năm|နှစ်အလိုက်']
+};
+function taskDesk(root,items){
+ const rows=items.filter(([,node])=>node);
+ if(rows.length<2||root.querySelector('.task-desk'))return;
+ const desk=el('div','task-desk'),nav=el('div','task-choices');
+ desk.dataset.count=rows.length;
+ nav.setAttribute('role','group');
+ nav.setAttribute('aria-label',V111_LABEL.sections());
+ rows[0][1].before(desk);desk.append(nav);
+ let active;
+ const previous=SiteUI.panelState(desk,()=>({task:active}));
+ function show(key){
+  active=key;
+  rows.forEach(([id,node],i)=>{
+   const selected=id===key;
+   node.hidden=!selected;
+   nav.children[i].setAttribute('aria-pressed',String(selected));
+  });
+ }
+ for(const [id,node] of rows){
+  const [icon,title]=taskLabels[id],button=el('button','task-choice');
+  node.id||='task-'+id;
+  node.classList.add('task-sheet');
+  button.type='button';
+  button.append(V27.icon(icon),el('span','',v26L(title)));
+  button.setAttribute('aria-controls',node.id);
+  button.onclick=()=>show(id);
+  nav.append(button);desk.append(node);
+ }
+ const sheets=new Map(rows);
+ const kit=sheets.get('checklist'),card=sheets.get('card');
+ if(kit&&card){
+  const open=(key,focus)=>{
+   show(key);
+   focus.focus({preventScroll:true});
+   focus.scrollIntoView({block:'center',behavior:'instant'});
+  };
+  const edit=v15Btn(v26L('填写避难地点与联系人|避難先・連絡先を編集|Edit shelter & contact|대피소와 연락처 편집|Sửa nơi sơ tán và liên hệ|ခိုလှုံရာနှင့် ဆက်သွယ်ရန် ပြင်ဆင်ပါ'),()=>{
+   open('checklist',kit.querySelector('.v2310-kit-fields input'));
+  });
+  const preview=v15Btn(v26L(taskLabels.card[1])+' →',()=>open('card',edit));
+  kit.querySelector('.v2300-actions').append(preview);
+  const actions=el('div','v2300-actions');
+  actions.append(edit,card.querySelector('button'));
+  card.append(actions);
+ }
+ show(rows.find(([id])=>id===previous?.task)?.[0]||rows[0][0]);
+}
+function v111Personal(root){
+ if(page!=='smart-life')return;
+ taskDesk(root,[['budget',root.querySelector('.v2310-budget-panel')],['schedule',root.querySelector('.v18-schedule')],
+   ['checklist',root.querySelector('.v2310-kit-panel')],['card',root.querySelector('.v2310-print-panel')]]);
+}
+function v111Tax(root){
+ if(root.querySelector('.task-desk'))return;
+ const panels=v111Sections(root);
+ if(!panels.length)return;
+ const items=panels.map(node=>[node.dataset.calculator||({'v19-wage':'wage','v110-history':'history'})[node.id],node]).filter(([id])=>id);
+ for(const [,node] of items){
+  const fields=node.querySelectorAll(':scope > label');
+  if(fields.length){
+   const body=el('div','estimate-fields');
+   fields[0].before(body);body.append(...fields);
+  }
+  const links=node.querySelectorAll(':scope > a');
+  if(links.length){
+   const foot=el('div','estimate-sources');
+   foot.append(...links);node.append(foot);
+  }
+ }
+ taskDesk(root,items);
+ const links=root.querySelector(':scope > .v17-links');
+ if(links)SiteUI.jumpList(links);
+}
 function v111Guide(root){if(!root)return;const panels=v111Sections(root);if(panels.length>2&&!root.querySelector('.v111-section-nav'))v111Jumps(root,panels.map(p=>[p,v111Name(p)]),panels[0]);}
 function v111Auxiliary(){if(page==='guide'){const slot=$('career-entry-slot');if(slot&&!slot.querySelector(':scope > .v111-fold'))v111Fold([...slot.children],V111_LABEL.related(),false,'v111-guide-extras');}if(page==='planner'){const planner=$('planner');if(!planner)return;for(const fold of planner.querySelectorAll(':scope > .v111-guide-extras'))if(!fold.querySelector('.v15-hub'))fold.remove();const hub=planner.querySelector(':scope > .v15-hub');if(hub)v111Fold([hub],V111_LABEL.related(),false,'v111-guide-extras');}}
 function v111Enhance(){const root=$('v15-page');if(root&&!root.hidden){if(page==='life-rights')v111Rights(root);if(['my-life','smart-life'].includes(page))v111Personal(root);if(page==='tax-tools')v111Tax(root);if(page==='knowledge'&&location.hash.startsWith('#knowledge-'))v111Guide(root);

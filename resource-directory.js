@@ -245,6 +245,13 @@ function ls13Field(label,input){const w=el('label','ls13-field');w.append(el('sp
 function ls13Input(type='text'){const i=el('input');i.type=type;return i;}
 function ls13Button(label,fn){const b=el('button','secondary',label);b.type='button';b.onclick=fn;return b;}
 function ls13Panel(k){const p=el('section','ls13-tool');p.id='ls13-tool-'+k;p.append(el('h3','',ls13T(k)));return p;}
+async function ls13PostalRows(code,signal){
+ if(!/^\d{7}$/.test(code))return [];
+ const response=await fetch('assets/postal/'+code.slice(0,3)+'.json',{signal});
+ if(response.status===404)return [];
+ if(!response.ok)throw Error('Postal data unavailable');
+ return (await response.json())[code]||[];
+}
 function ls13Copy(v){const b=ls13Button(ls13Label('复制','コピー','Copy'),async()=>{try{await navigator.clipboard.writeText(v());b.textContent=ls13Label('已复制','コピー済み','Copied');}catch{b.textContent=ls13Label('请手动复制','手動でコピー','Copy manually');}});return b;}
 
 /* Article readings: local Kuromoji/IPADIC, loaded only on request. */
@@ -424,11 +431,7 @@ function ls13PostalPanel(){
   try{
    let rows;
    if(imported)rows=imported.get(code);
-   else{
-    const r=await fetch('assets/postal/'+code.slice(0,3)+'.json');
-    if(!r.ok&&r.status!==404)throw Error();
-    if(r.ok)rows=(await r.json())[code];
-   }
+   else rows=await ls13PostalRows(code);
    if(id!==revision)return;
    if(!rows?.length){
     status.textContent=v26L('未找到地址，请核对邮编或查询日本邮便。|該当なし。番号を確認するか、日本郵便で検索してください。|No match. Check the code or try Japan Post.|일치하는 주소가 없습니다. 번호를 확인하거나 일본우편에서 검색하세요.|Không tìm thấy. Kiểm tra mã hoặc tra trên Japan Post.|မတွေ့ပါ။ ကုဒ်စစ်ပါ သို့မဟုတ် Japan Post တွင်ရှာပါ။');

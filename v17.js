@@ -95,7 +95,8 @@ function renderKitChecks(kit,s){
  people.onchange=calc;calc();
  stock.append(wrap,out,el('small','',v26L('饮用与烹饪按每人每天约 3 L，应急厕所按成人每天约 5 次估算。按实际需要调整，随身包只装能携带的量。|飲用・調理水は1人1日約3L、携帯トイレは成人1日約5回を想定。個別に調整し、持ち出す量は無理のない範囲で。|Allow about 3 L per person per day for drinking and cooking and 5 toilet uses per adult per day. Adjust to your needs. Pack only what you can carry.|음용·조리용 물은 하루 1인 약 3L, 휴대용 화장실은 성인 하루 약 5회 기준입니다. 상황에 맞게 조절하고 들 수 있는 만큼만 챙기세요.|Ước tính mỗi người 3 L nước uống và nấu ăn mỗi ngày, mỗi người lớn đi vệ sinh 5 lần mỗi ngày. Điều chỉnh theo nhu cầu và chỉ mang lượng vừa sức.|သောက်သုံးရန်နှင့် ချက်ရန် တစ်ဦးတစ်နေ့ ရေ ၃ လီတာ၊ လူကြီးတစ်ဦး အိမ်သာ ၅ ကြိမ်ခန့် ခန့်မှန်းထားသည်။ လိုအပ်ချက်အလိုက် ညှိပြီး သယ်နိုင်သမျှသာ ယူပါ။')));
  for(const [title,rows] of KIT_GROUPS){
-  const group=el('section','kit-group'),h=el('h3','',v26L(title)),done=el('small');
+  const group=el('details','kit-group'),h=el('summary','',v26L(title)),done=el('small');
+  group.open=!list.childElementCount;
   counts.push([done,rows]);h.append(done);group.append(h);
   for(const [id,text] of rows){
    const l=el('label','v15-task'),c=el('input');c.type='checkbox';c.checked=s.kit.includes(id);
@@ -120,7 +121,16 @@ function v2400Budget(root){const s=v15State.smart, panel=v15Panel(v17T('月度�
   const income=numeric(ii.value),variable=numeric(vi.value),costs=s.costs.reduce((a,b)=>a+b.amount,0);
   const balance=income!==null&&variable!==null?income-variable-costs:null;
   result.replaceChildren();
-  for(const [label,value,kind] of [[v17T('月可支配收入','月の手取り収入','Monthly income'),income,'income'],[v17T('固定费用','固定費','Fixed costs'),costs,'fixed'],[v17T('预计其他支出','その他支出の見込','Other planned costs'),variable,'variable'],[v17T('预计结余','見込残額','Projected balance'),balance,'balance']]){const cell=el('div','v2310-budget-stat');cell.dataset.kind=kind;if(kind==='balance'&&value!==null)cell.dataset.negative=String(value<0);cell.append(el('span','muted',label),el('strong',value===null?'is-empty':'',value!==null?'¥'+value.toLocaleString('ja-JP'):kind==='balance'?v111T('待计算','未計算','Pending','계산 전','Chờ tính','မတွက်ရသေး'):v111T('未填写','未入力','Not set','미입력','Chưa nhập','မထည့်ရသေး')));result.append(cell);}
+  for(const [label,value,kind] of [[v17T('月可支配收入','月の手取り収入','Monthly income'),income,'income'],[v17T('固定费用','固定費','Fixed costs'),costs,'fixed'],[v17T('预计其他支出','その他支出の見込','Other planned costs'),variable,'variable'],[v17T('预计结余','見込残額','Projected balance'),balance,'balance']]){const cell=el('div','v2310-budget-stat');cell.dataset.kind=kind;if(kind==='balance'&&value!==null)cell.dataset.negative=String(value<0);cell.append(el('span','muted',label),el('strong',value===null?'is-empty':'',value!==null?'¥'+value.toLocaleString('ja-JP'):kind==='balance'?v111T('待计算','未計算','Pending','계산 전','Chờ tính','မတွက်ရသေး'):v111T('未填写','未入力','Not set','미입력','Chưa nhập','မထည့်ရသေး')));if(kind==='balance'&&income>0&&balance!==null){
+   const track=el('div','budget-track');
+   track.setAttribute('aria-hidden','true');
+   for(const part of [costs,variable,Math.max(0,balance)]){
+    const bar=el('i');bar.style.flexGrow=part;track.append(bar);
+   }
+   cell.append(track);
+  }
+  result.append(cell);
+ }
  }
  function redraw(){rows.replaceChildren();for(const [i,c] of s.costs.entries()){const r=el('div','v17-plan-row');r.append(el('span','v17-personal-text',c.name+' · '+c.amount.toLocaleString('ja-JP')+' 円'),el('small','muted',c.day?v17T('每月计划 ','毎月予定 ','Planned monthly ')+c.day+v17T('日','日',''):''),v15Btn(v17T('删除','削除','Delete'),()=>{if(!LifeCenter.confirmDelete())return;s.costs.splice(i,1);v15Save();redraw();}));if(c.day)r.append(v15Btn(v17T('加入下次付款待办','次の支払予定を追加','Add next payment reminder'),()=>{const today=v15Today(),d=v17NextPayment(today,c.day);if(d){const n=v17AddTasks([{index:0,title:c.name,date:d}],'payment-'+encodeURIComponent(c.name).slice(0,28),d);if(n)navigate('my-life');else r.append(el('small','muted',v17T('已存在或达到上限','登録済み、または上限','Already added or limit reached')));}}));rows.append(r);}recalc();}const numeric=x=>x!==''&&Number.isFinite(Number(x))&&Number(x)>=0&&Number(x)<=1e9?Math.round(Number(x)):null;const [nw,ni]=v15Field(v17T('费用名称','費目','Cost name')),[aw,ai]=v15Field(v17T('月金额（円）','月額（円）','Monthly cost (JPY)'),'number'),[dw,di]=v15Field(v17T('每月付款日（可选）','毎月の支払日（任意）','Monthly payment day (optional)'),'number');ai.min=0;di.min=1;di.max=31;const form=el('form','v15-inline');ni.required=ai.required=true;const add=el('button','primary',v17T('添加固定费用','固定費を追加','Add recurring cost'));add.type='submit';form.append(nw,aw,dw,add);form.onsubmit=e=>{e.preventDefault();const n=numeric(ai.value);if(!ni.value.trim()||n===null||s.costs.length>=100)return;s.costs.push({name:ni.value.trim().slice(0,80),amount:n,day:Math.min(31,Math.max(0,Math.floor(Number(di.value)||0)))});v15Save();form.reset();redraw();};const budgetFields=el('div','v2310-budget-fields'),budgetActions=el('div','v2310-budget-actions');budgetFields.append(iw,vw);
  for(const field of [ii,vi]){
@@ -132,7 +142,9 @@ function v2400Budget(root){const s=v15State.smart, panel=v15Panel(v17T('月度�
  }
  budgetActions.append(v15Btn(v17T('保存预算','予算を保存','Save budget'),()=>{if([ii,vi].some(field=>field.validity.badInput||(field.value!==''&&numeric(field.value)===null))){budgetMsg.textContent=v172L(['请输入有效的非负金额。','有効な0以上の金額を入力してください。','Enter valid nonnegative amounts.','0 이상의 유효한 금액을 입력하세요.','Nhập số tiền hợp lệ không âm.','သုညနှင့်အထက် မှန်ကန်သော ပမာဏ ထည့်ပါ။']);return;}s.income=numeric(ii.value);s.variable=numeric(vi.value);const ok=v15Save();budgetMsg.textContent=ok?v17T('已保存到本机','端末内に保存しました','Saved on this device'):v172L(['保存失败','保存できません','Save failed','저장 실패','Không lưu được','သိမ်းဆည်းမှု မအောင်မြင်ပါ']);recalc();},'primary'),budgetMsg);panel.classList.add('v2310-budget-panel');result.classList.add('v2310-budget-result');form.classList.add('v2310-cost-form');
  ai.inputMode=di.inputMode='numeric';
- panel.append(budgetFields,budgetActions,result,el('h3','desk-costs',v111T('每月固定费用','毎月の固定費','Recurring bills','월 고정비','Chi phí cố định','လစဉ် ပုံမှန်ကုန်ကျစရိတ်')),form,rows);root.append(panel);redraw();}
+ const inputs=el('div','budget-inputs'),overview=el('div','budget-overview');
+ inputs.append(budgetFields,budgetActions);overview.append(inputs,result);
+ panel.append(overview,el('h3','desk-costs',v111T('每月固定费用','毎月の固定費','Recurring bills','월 고정비','Chi phí cố định','လစဉ် ပုံမှန်ကုန်ကျစရိတ်')),form,rows);root.append(panel);redraw();}
 function v2400Kit(root){const s=v15State.smart;const kit=v15Panel(v17T('个人防灾准备','防災の準備','Personal preparedness'));
  kit.classList.add('v2310-kit-panel');
  renderKitChecks(kit,s);

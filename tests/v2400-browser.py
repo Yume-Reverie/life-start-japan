@@ -113,11 +113,15 @@ def exercise(page,width):
     assert q('.kit-group input').count()==16
     q('.kit-stock select').select_option('3')
     assert '63 L' in q('.kit-stock output').inner_text() and '105' in q('.kit-stock output').inner_text()
+    q('.kit-group summary').last.click()
     q('.kit-group input').last.check()
     page.reload()
     q('.kit-summary').wait_for()
     assert q('.kit-group input:checked').count()==2
+    if not q('.kit-group input').last.is_visible():
+        q('.kit-group summary').last.click()
     q('.kit-group input').last.uncheck()
+    q('#life-safety .task-choice').nth(1).click()
     q('#life-safety .lc-block select').select_option('30')
     q('#life-safety .lc-block button').click()
     assert ev('v15Diff(v15Today(),v15State.smart.review)')==30

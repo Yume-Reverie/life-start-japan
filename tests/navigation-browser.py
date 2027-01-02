@@ -69,7 +69,7 @@ def check(p, base):
             go('my-life','#v15-page .desk-directory')
             p.evaluate('v15Render()')
             expect(q('#v15-page .v161-related-links.desk-jumps>a')).to_have_count(3)
-        go('smart-life','.v17-print-card')
+        go('smart-life','.task-choice'); q('.task-choice').last.click()
         diff, bad = layout()
         assert diff<=2 and not bad,(lang,diff,bad)
         nums=q('.emergency-numbers strong')
@@ -79,7 +79,7 @@ def check(p, base):
             for dest,sel in [('my-life-settings','#v220-backup'),('my-life-tasks','#v1700-tasks'),('my-life-calendar','#life-calendar')]:
                 q('#v15-page>.desk-jumps a[href="#'+dest+'"]').click()
                 q(sel).wait_for()
-                go('smart-life','.v17-print-card')
+                go('smart-life','.task-choice'); q('.task-choice').last.click()
         print(lang, width, themes[i], 'passed',flush=True)
     assert not errors,errors
 

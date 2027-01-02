@@ -35,6 +35,12 @@ try:
                 r.locator('.v1900-plan input').nth(i).fill(v)
             assert r.locator('.v1900-total').first.inner_text()=='¥25,300'
             assert r.locator('.v1900-total').nth(1).inner_text()=='¥36,000'
+            comparison=r.locator('.service-cost [role=status]')
+            assert 'A' in comparison.inner_text() and '10,700' in comparison.inner_text()
+            r.locator('.v1900-plan input').nth(0).fill('11700')
+            assert '相同' in comparison.inner_text()
+            r.locator('.v1900-plan input').nth(0).fill('12000')
+            assert 'B' in comparison.inner_text() and '300' in comparison.inner_text()
             go('surname-rankings');assert r.locator('tbody tr').count()==50
             r.locator('input[type=search]').fill('500')
             assert r.locator('tbody tr').count()==1 and '浅見' in r.locator('tbody').inner_text()

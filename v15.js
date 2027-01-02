@@ -433,7 +433,85 @@ function v15GuideDirectory(root,field,input){
  input.oninput=paint;paint();
 }
 function v15PayCalc(rows){if(!rows.length)return null;let gross=0,transport=0,deductions=0;for(const r of rows){if(r.some(x=>!Number.isFinite(x)||x<0)||r[2]>r[1]||r[3]>r[1]||r[4]+r[3]>r[1])return null;gross+=r[0]*(r[1]+r[2]*r[5]/100+r[3]*r[6]/100+r[4]*r[7]/100);transport+=r[8];deductions+=r[9];}return {gross,transport,deductions,net:gross+transport-deductions};}
-function v15Money(root){root.append(el('h1','',v15ItemLabel('money-tools')),el('p','muted',v15T('每个工作地点输入同一结算周期的税前时薪和实际小时。加成小时为总工时的子集，深夜可与加班或法定休日重叠。','同じ給与期間の時給・実働時間を勤務先ごとに入力。割増時間は総時間の内数、深夜は時間外・休日と重複可。','Use the same pay period for each job. Premium hours are included in total hours; night may overlap overtime or statutory holidays.')));const defaults=[0,0,0,0,0,25,25,35,0,0],rows=[defaults.slice()],body=el('div','v15-grid'),out=el('div','v15-metrics');out.setAttribute('aria-live','polite');const labels=[['基础时薪（円）','基本時給（円）','Base hourly yen'],['总实际小时','実働総時間','Total hours'],['深夜小时','深夜時間','Night hours'],['法定加班小时','法定時間外時間','Statutory overtime hours'],['法定休日小时','法定休日時間','Statutory holiday hours'],['深夜额外加成 %','深夜割増 %','Night premium %'],['加班额外加成 %','時間外割増 %','Overtime premium %'],['休日额外加成 %','休日割増 %','Holiday premium %'],['交通费等额外支付（円）','交通費等（円）','Travel/other pay (yen)'],['实际扣款（円）','実際の控除額（円）','Actual deductions (yen)']];function refresh(){out.replaceChildren();const r=v15PayCalc(rows);if(!r){out.append(el('p','tool-note',v15T('请检查金额及工时，子项不能超过总工时。','金額・時間の内数を確認。','Check figures and premium-hour subsets.')));return;}for(const [label,num] of [[v15T('工资税前','給与額面','Gross wages'),r.gross],[v15T('额外支付','追加支給','Other pay'),r.transport],[v15T('扣款','控除','Deductions'),r.deductions],[v15T('预计实发','手取り目安','Estimated take-home'),r.net]]){const c=el('div','v15-metric');c.append(el('span','muted',label),el('strong','',yen(Math.round(num))));out.append(c);}}function paint(){body.replaceChildren();rows.forEach((r,idx)=>{const s=v15Panel(v15T('工作地点','勤務先','Job')+' '+(idx+1));const grid=el('div','v15-grid');labels.forEach((l,k)=>{const [f,i]=v15Field(v15L(l),'number',String(r[k]));i.min=0;i.step='any';i.oninput=()=>{r[k]=i.value===''?0:Number(i.value);refresh();};grid.append(f);});s.append(grid);if(rows.length>1)s.append(v15Btn(v15T('删除此工作','削除','Remove'),()=>{rows.splice(idx,1);paint();}));body.append(s);});refresh();}body.classList.add('lsj-pay-input');out.classList.add('lsj-pay-result');root.append(body,v15Btn(v15T('添加工作地点','勤務先追加','Add job'),()=>{if(rows.length<8){rows.push(defaults.slice());paint();}}),out,el('p','tool-note',v15T('默认25/25/35仅为常见法定最低加成的参考；月超60小时法定加班等适用更高加成时请调整或分行。此工具不判断哪些时段属于法定加班，也不自动计算税率、保险或扶养资格。扣款请按工资单或已确认金额输入。','25/25/35は一般的な最低割増の目安。月60時間超の法定時間外等は率を調整・行を分ける。時間外区分・税・保険・扶養は自動判定しない。控除は明細等の確認額を入力。','25/25/35 are common statutory minimum premiums; adjust or separate rows when higher rates apply (e.g. statutory overtime beyond 60 hours/month). No automatic legal classification, tax, insurance or dependent calculation. Enter known deductions.')),link('https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/joken_kankyou_rule.html',v15T('厚生劳动省：劳动条件 ↗','厚労省：労働条件 ↗','MHLW labour rules ↗'),'guide-link'),link('https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1400.htm',v15T('国税厅：給与所得 ↗','国税庁：給与所得 ↗','NTA employment income ↗'),'guide-link'),v15A('knowledge-tax',v15T('工资单与报税指南','給与・申告ガイド','Payslip & tax guide')),v15Tool('work',v15ItemLabel('tool:work')));paint();}
+function v15Money(root){
+ root.append(el('h1','',v15ItemLabel('money-tools')));
+ const defaults=[0,0,0,0,0,25,25,35,0,0],rows=[];
+ const labels=[['基础时薪（円）','基本時給（円）','Base hourly yen'],['总实际小时','実働総時間','Total hours'],['深夜小时','深夜時間','Night hours'],['法定加班小时','法定時間外時間','Statutory overtime hours'],['法定休日小时','法定休日時間','Statutory holiday hours'],['深夜额外加成 %','深夜割増 %','Night premium %'],['加班额外加成 %','時間外割増 %','Overtime premium %'],['休日额外加成 %','休日割増 %','Holiday premium %'],['交通费等（円）','交通費等（円）','Travel/other pay (yen)'],['实际扣款（円）','実際の控除額（円）','Actual deductions (yen)']];
+ const sheet=el('div','pay-sheet'),jobs=el('div','lsj-pay-input'),body=el('div','pay-jobs'),out=el('div','lsj-pay-result');
+ const add=v15Btn('+ '+v15T('添加工作地点','勤務先追加','Add job'),()=>appendJob(true));
+ const hint=el('p','muted',v15T('每个工作地点输入同一结算周期的税前时薪和实际小时。加成小时为总工时的子集，深夜可与加班或法定休日重叠。','同じ給与期間の時給・実働時間を勤務先ごとに入力。割増時間は総時間の内数、深夜は時間外・休日と重複可。','Use the same pay period for each job. Premium hours are included in total hours; night may overlap overtime or statutory holidays.'));
+ out.setAttribute('aria-live','polite');
+ out.setAttribute('aria-atomic','true');
+ function refresh(){
+  const r=v15PayCalc(rows);
+  out.replaceChildren();
+  if(!r){
+   out.append(el('p','',v15T('请检查金额及工时，子项不能超过总工时。','金額・時間の内数を確認。','Check figures and premium-hour subsets.')));
+   return;
+  }
+  for(const [label,num] of [
+   [v15T('预计实发','手取り目安','Estimated take-home'),r.net],
+   [v15T('税前工资','給与額面','Gross wages'),r.gross],
+   [v15T('额外支付','追加支給','Other pay'),r.transport],
+   [v15T('扣款','控除','Deductions'),r.deductions]
+  ]){
+   const c=el('div','pay-amount');
+   c.append(el('span','',label),el('strong','',yen(Math.round(num))));
+   out.append(c);
+  }
+ }
+ function sync(){
+  add.disabled=rows.length>=8;
+  Array.from(body.children).forEach((s,i)=>{
+   s.querySelector('h2').textContent=v15T('工作地点','勤務先','Job')+' '+(i+1);
+   s.querySelector('button').hidden=rows.length===1;
+  });
+  refresh();
+ }
+ function appendJob(focus){
+  const row=defaults.slice();
+  rows.push(row);
+  const panel=el('section','pay-job'),head=el('div','tool-row'),basic=el('div','tool-fields');
+  const remove=v15Btn(v15T('删除此工作','削除','Remove'),()=>{
+   const index=rows.indexOf(row);
+   rows.splice(index,1);
+   panel.remove();
+   sync();
+   (body.children[index]||body.lastElementChild).querySelector('input').focus();
+  },'tool-action');
+  head.append(el('h2'),remove);
+  const fold=el('details','pay-premiums'),title=el('summary'),extra=el('div','tool-fields');
+  const active=el('span','');
+  title.append(el('span','',v26L('深夜、加班与休日|深夜・時間外・休日|Night, overtime & holidays|야간·연장·휴일|Ca đêm, tăng ca và ngày nghỉ|ညပိုင်း၊ အချိန်ပိုနှင့် ရုံးပိတ်ရက်')),active);
+  fold.append(title,extra);
+  for(const k of [0,1,8,9,2,5,3,6,4,7]){
+   const [field,input]=v15Field(v15L(labels[k]),'number',row[k]?String(row[k]):'');
+   input.min=0;
+   input.step='any';
+   input.placeholder='0';
+   input.inputMode='decimal';
+   input.oninput=()=>{
+    row[k]=input.validity.badInput?NaN:input.value===''?0:input.valueAsNumber;
+    active.textContent=row.slice(2,8).some((value,i)=>value!==defaults[i+2])?v26L('已设置|設定済み|Set|설정됨|Đã đặt|သတ်မှတ်ပြီး'):'';
+    refresh();
+   };
+   (k<2||k>=8?basic:extra).append(field);
+  }
+  panel.append(head,basic,fold);
+  body.append(panel);
+  sync();
+  if(focus)basic.querySelector('input').focus();
+ }
+ jobs.append(body,add);
+ sheet.append(out,jobs);
+ const notes=el('div','tool-notes');
+ notes.append(hint,el('p','muted',v15T('默认25/25/35仅为常见法定最低加成的参考；月超60小时法定加班等适用更高加成时请调整或分行。此工具不判断哪些时段属于法定加班，也不自动计算税率、保险或扶养资格。扣款请按工资单或已确认金额输入。','25/25/35は一般的な最低割増の目安。月60時間超の法定時間外等は率を調整・行を分ける。時間外区分・税・保険・扶養は自動判定しない。控除は明細等の確認額を入力。','25/25/35 are common statutory minimum premiums; adjust or separate rows when higher rates apply (e.g. statutory overtime beyond 60 hours/month). No automatic legal classification, tax, insurance or dependent calculation. Enter known deductions.')));
+ const resources=el('div','tool-resources');
+ resources.append(link('https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/joken_kankyou_rule.html',v15T('厚生劳动省：劳动条件 ↗','厚労省：労働条件 ↗','MHLW labour rules ↗'),'guide-link'),link('https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1400.htm',v15T('国税厅：給与所得 ↗','国税庁：給与所得 ↗','NTA employment income ↗'),'guide-link'),v15A('knowledge-tax',v15T('工资单与报税指南','給与・申告ガイド','Payslip & tax guide')),v15Tool('work',v15ItemLabel('tool:work')));
+ notes.append(resources);
+ root.append(sheet,notes);
+ appendJob(false);
+}
 function v15Dates(root){
  root.append(el('h1','',v15ItemLabel('date-tools')));
  const today=v15Today(),[af,a]=v15Field(v15T('起始日期','開始日','Start date'),'date',today),
@@ -468,9 +546,173 @@ function v15Dates(root){
  root.append(workspace,el('p','tool-note',v15T('仅日历日计算，不排除周末、祝日，不自动认定法律截止日。','暦日計算。土日祝日除外や法定期限判定はしません。','Calendar days only; no exclusion of holidays or legal deadline determination.')),v15Tool('deadline',v15ItemLabel('tool:deadline')));
  update();
 }
-function v15Address(root){root.append(el('h1','',v15ItemLabel('address-tools')),el('p','tool-note',v15T('地址保留原文字，不转写为罗马字。','画面内の整形のみ。ローマ字自動変換なし。公式住所・郵便番号を確認。','Format locally; no automatic romanization. Confirm actual address and postal code.')));const fields=[['收件人','宛名','Recipient'],['邮编','郵便番号','Postal code'],['都道府县','都道府県','Prefecture'],['市区町村','市区町村','Municipality'],['町名、丁目番地','町名・番地','Street / block'],['建筑、房间','建物・部屋','Building / room']].map(x=>v15Field(v15L(x)));const g=el('div','v15-grid'),out=el('textarea');out.rows=6;out.readOnly=true;g.append(...fields.map(x=>x[0]));const select=el('select');for(const [k,t] of [['ja',v15T('日本国内格式','国内書式','Domestic format')],['en',v15T('国际邮寄至日本（请填写英文或罗马字）','日本宛国際郵便（英字入力）','International to Japan (enter Latin text)')]]){const o=el('option','',t);o.value=k;select.append(o);}select.setAttribute('aria-label','Format');const update=()=>{const [name,zip,pref,city,street,building]=fields.map(x=>x[1].value.trim());out.value=select.value==='ja'?[zip?'〒'+zip:'',pref+city+street,building,name?name+' 様':''].filter(Boolean).join('\n'):[name,building,street,[city,pref,zip].filter(Boolean).join(', '),'JAPAN'].filter(Boolean).join('\n');};for(const [,i] of fields)i.oninput=update;select.onchange=update;const workspace=el('div','lsj-secondary-workspace'),inputs=el('section','v15-panel lsj-secondary-input'),result=el('section','v15-panel lsj-secondary-result');inputs.append(el('h2','',v15T('地址信息','住所情報','Address details')),select,g);out.setAttribute('aria-label',v15T('格式化地址','整形した住所','Formatted address'));result.append(el('h2','',v15T('邮寄格式预览','宛名書式プレビュー','Postal format preview')),out,v15Btn(v15T('复制','コピー','Copy'),()=>{out.select();try{document.execCommand('copy');}catch{}}));workspace.append(inputs,result);root.append(workspace,v15A('extra-tools-postal',v15T('全国邮编查询','郵便番号検索','Postal code lookup')),link('https://www.post.japanpost.jp/service/send/oversea/use/label/howto.html',v15T('日本邮便：国际邮寄官方格式 ↗','日本郵便：国際郵便の宛名 ↗','Japan Post international addressing ↗'),'guide-link'));update();}
+function v15CopyText(area,label=v15T('复制','コピー','Copy')){
+ const copy=v15Btn(label,async()=>{
+  const value=area.value;
+  if(!value.trim())return;
+  let ok=false;
+  try{
+   await navigator.clipboard.writeText(value);
+   ok=true;
+  }catch{
+   if(value!==area.value||!area.isConnected)return;
+   area.select();
+   try{ok=document.execCommand('copy');}catch{}
+  }
+  if(value===area.value)copy.textContent=ok?v15T('已复制','コピー済み','Copied'):v15T('请手动复制','手動でコピー','Copy manually');
+ },'tool-copy');
+ copy.setAttribute('aria-live','polite');
+ copy.resetText=()=>{
+  copy.textContent=label;
+  copy.disabled=!area.value.trim();
+ };
+ return copy;
+}
+
+function v15Address(root){
+ root.append(el('h1','',v15ItemLabel('address-tools')));
+ const fields=[['收件人','宛名','Recipient'],['邮编','郵便番号','Postal code'],['都道府县','都道府県','Prefecture'],['市区町村','市区町村','Municipality'],['町名、丁目番地','町名・番地','Street / block'],['建筑、房间','建物・部屋','Building / room']].map(x=>v15Field(v15L(x)));
+ const [,postal,pref,city,street]=fields.map(pair=>pair[1]);
+ const workspace=el('div','lsj-secondary-workspace mail-sheet'),inputs=el('section','lsj-secondary-input'),result=el('section','lsj-secondary-result');
+ const format=el('div','tool-modes'),hint=el('p','muted',v26L('请用英文或罗马字填写，地址保留原文。|英字で入力してください。自動変換はありません。|Use Latin letters. Addresses are not transliterated.|영문이나 로마자로 입력하세요. 자동 변환되지 않습니다.|Nhập bằng chữ Latinh. Địa chỉ không được tự động chuyển tự.|လက်တင်အက္ခရာဖြင့် ရေးပါ။ အလိုအလျောက် ဖလှယ်မည် မဟုတ်ပါ။'));
+ const grid=el('div','tool-fields'),preview=el('textarea'),copy=v15CopyText(preview);
+ const matches=el('div','mail-matches'),status=el('span','muted');
+ status.setAttribute('role','status');
+ let domestic=true,request,filledTown='';
+ const normalize=()=>postal.value.normalize('NFKC').trim().replace(/^〒/,'').trim();
+ const digits=()=>normalize().replace(/[\s‐‑–−ー-]/g,'');
+ function update(){
+  const [name,,region,place,line,building]=fields.map(pair=>pair[1].value.trim());
+  const code=digits(),zip=/^\d{7}$/.test(code)?code.slice(0,3)+'-'+code.slice(3):normalize();
+  const parts=domestic?[zip?'〒'+zip:'',region+place+line,building,name?name+' 様':'']:[name,building,line,[place,region,zip].filter(Boolean).join(', ')];
+  preview.value=parts.some(Boolean)?(domestic?parts:parts.concat('JAPAN')).filter(Boolean).join('\n'):'';
+  copy.resetText();
+ }
+ function resetMatches(){
+  request?.abort();
+  matches.replaceChildren();
+  status.textContent='';
+  find.disabled=false;
+ }
+ function setMode(local){
+  domestic=local;
+  resetMatches();
+  localBtn.setAttribute('aria-pressed',String(local));
+  overseas.setAttribute('aria-pressed',String(!local));
+  find.hidden=!local;
+  hint.hidden=local;
+  postal.inputMode=local?'numeric':'text';
+  update();
+ }
+ const localBtn=v15Btn(v26L('日本国内|日本国内|Within Japan|일본 국내|Trong Nhật Bản|ဂျပန်ပြည်တွင်း'),()=>setMode(true));
+ const overseas=v15Btn(v26L('海外寄往日本|海外から日本へ|To Japan|해외에서 일본으로|Gửi đến Nhật Bản|ဂျပန်သို့'),()=>setMode(false));
+ format.append(localBtn,overseas);
+ postal.placeholder='100-0001';
+ const find=v15Btn(v26L('查地址|住所検索|Find address|주소 검색|Tìm địa chỉ|လိပ်စာရှာရန်'),async()=>{
+  resetMatches();
+  const code=digits();
+  if(!/^\d{7}$/.test(code)){
+   status.textContent=v26L('请输入 7 位数字|7桁の数字を入力してください|Enter 7 digits|숫자 7자리를 입력하세요|Nhập 7 chữ số|ဂဏန်း ၇ လုံး ထည့်ပါ');
+   postal.focus();
+   return;
+  }
+  find.disabled=true;
+  status.textContent=v26L('查询中…|検索中…|Searching…|검색 중…|Đang tìm…|ရှာဖွေနေသည်…');
+  request=new AbortController();
+  const {signal}=request;
+  try{
+   const rows=await ls13PostalRows(code,signal);
+   if(signal.aborted||!workspace.isConnected)return;
+   status.textContent=rows?.length?'':v26L('未找到地址，请核对邮编。|該当なし。郵便番号を確認してください。|No match. Check the postal code.|주소가 없습니다. 우편번호를 확인하세요.|Không tìm thấy. Hãy kiểm tra mã bưu điện.|လိပ်စာမတွေ့ပါ။ စာပို့သင်္ကေတကို စစ်ဆေးပါ။');
+   for(const row of new Set(rows)){
+    const [region,place,...rest]=row.split(' ');
+    const town=rest.join(' ').replace(/（.*?）/g,'').replace(/^以下に掲載がない場合$/,'');
+    const choose=v15Btn(region+place+town,()=>{
+     pref.value=region;
+     city.value=place;
+     if(!street.value.trim()||street.value===filledTown){
+      street.value=town;
+      filledTown=town;
+     }
+     resetMatches();
+     update();
+     street.focus();
+     street.setSelectionRange(street.value.length,street.value.length);
+    },'tool-action');
+    choose.lang='ja';
+    choose.dataset.rubyExclude='true';
+    matches.append(choose);
+   }
+  }catch{
+   if(!signal.aborted)status.textContent=v26L('邮编数据暂不可用，请手动填写。|検索できません。手入力してください。|Lookup unavailable. Enter the address manually.|검색할 수 없습니다. 직접 입력하세요.|Không tra được. Vui lòng nhập địa chỉ thủ công.|ရှာမရပါ။ လိပ်စာကို ကိုယ်တိုင်ဖြည့်ပါ။');
+  }finally{if(!signal.aborted)find.disabled=false;}
+ },'tool-action');
+ for(const [,input] of fields)input.oninput=()=>{if(input===postal)resetMatches();update();};
+ postal.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&domestic){e.preventDefault();find.click();}};
+ const line=el('div','mail-lookup');
+ line.append(fields[1][0],find);
+ grid.append(fields[0][0],line,status,matches,...fields.slice(2).map(pair=>pair[0]));
+ inputs.append(format,hint,grid);
+ preview.rows=5;
+ preview.readOnly=true;
+ preview.setAttribute('aria-label',v15T('格式化地址','整形した住所','Formatted address'));
+ preview.placeholder=v15T('邮寄地址','宛先','Mailing address');
+ const head=el('div','tool-row');
+ head.append(el('h2','',v15T('邮寄格式预览','宛名書式プレビュー','Address preview')),copy);
+ result.append(head,preview);
+ workspace.append(inputs,result);
+ const notes=el('div','tool-notes');
+ notes.append(v15A('extra-tools-postal',v15T('全国邮编查询','郵便番号検索','Postal code lookup')),link('https://www.post.japanpost.jp/service/send/oversea/use/label/howto.html',v15T('日本邮便：国际邮寄官方格式 ↗','日本郵便：国際郵便の宛名 ↗','Japan Post international addressing ↗'),'guide-link'));
+ root.append(workspace,notes);
+ setMode(true);
+}
 const V15_DOCS=[['申请学校证明','証明書申請','Request a school certificate','お世話になっております。\n〇〇証明書を発行していただきたいのですが、申請方法と受取可能日を教えていただけますでしょうか。\nよろしくお願いいたします。'],['兼职请假','勤務の休み相談','Request time off','お疲れ様です。\n〇月〇日の勤務について、都合によりお休みをいただくことは可能でしょうか。\nご迷惑をおかけしますが、よろしくお願いいたします。'],['设备报修','設備修理の依頼','Request a repair','お世話になっております。\n室内の〇〇が故障し、使用できない状態です。修理についてご相談したく、ご連絡いたしました。\nご確認をお願いいたします。'],['退租咨询','解約手続の確認','Ask about ending a lease','お世話になっております。\n〇月〇日頃の退去を検討しております。解約通知の方法、必要な書類及び退去立会いについて教えていただけますでしょうか。'],['面试时间确认','面接日程確認','Confirm interview','お世話になっております。\n面接の日程につきまして、〇月〇日〇時からでお間違いないでしょうか。\n何卒よろしくお願いいたします。'],['工资单咨询','給与明細の確認','Ask about payslip','お疲れ様です。\n〇月分の給与明細について確認したい点がございます。勤務時間と支給額の内訳をご教示いただけますでしょうか。']];
-function v15Docs(root){root.append(el('h1','',v15ItemLabel('document-tools')),el('p','muted',v15T('请替换文中的〇〇。模板不会自动发送，退租咨询不能代替正式解约通知。','文例を選び〇〇を置換。送信しません。解約文例は相談用で正式通知ではありません。','Choose and edit a template. Nothing is sent. Lease example is an inquiry, not formal termination.')));const s=el('select');for(let i=0;i<V15_DOCS.length;i++){const o=el('option','',v15L(V15_DOCS[i].slice(0,3)));o.value=i;s.append(o);}s.setAttribute('aria-label','Template');const out=el('textarea');out.rows=8;out.value=V15_DOCS[0][3];out.lang='ja';s.onchange=()=>{out.value=V15_DOCS[Number(s.value)][3];};const workspace=el('section','v15-panel lsj-document-editor'),actions=el('div','lsj-editor-actions');out.setAttribute('aria-label',v15T('编辑日语文书','日本語文例を編集','Edit Japanese template'));actions.append(v15Btn(v15T('复制文书','コピー','Copy'),()=>{out.select();try{document.execCommand('copy');}catch{}}),v15Btn(v15T('下载 TXT','TXT保存','Download TXT'),()=>v15Download('lifestart-japanese.txt',out.value,'text/plain;charset=utf-8')));workspace.append(el('h2','',v15T('选择与编辑文书','文例の選択・編集','Choose and edit a template')),s,out,actions);root.append(workspace);}
+function v15Docs(root){
+ root.append(el('h1','',v15ItemLabel('document-tools')));
+ const editor=el('section','lsj-document-editor letter-editor'),actions=el('div','lsj-editor-actions');
+ const drafts=V15_DOCS.map(item=>item[3]);
+ const select=el('select'),text=el('textarea'),bar=el('div','tool-row'),label=el('label','',v15T('文书模板','文例','Template'));
+ select.id='letter-template';
+ label.htmlFor=select.id;
+ V15_DOCS.forEach((item,i)=>{
+  const option=el('option','',v15L(item.slice(0,3)));
+  option.value=i;
+  select.append(option);
+ });
+ text.lang='ja';
+ text.rows=8;
+ text.setAttribute('aria-label',v15T('编辑日语文书','日本語文例を編集','Edit Japanese template'));
+ const notice=el('p','muted',v26L('退租咨询不能代替正式解约通知。|解約文例は相談用で正式通知ではありません。|The lease inquiry does not constitute formal notice.|임대차 해지 문의는 정식 해지 통보를 대신할 수 없습니다.|Thư hỏi về việc chấm dứt hợp đồng không thay thế thông báo chính thức.|အိမ်ငှားစာချုပ် ဖျက်သိမ်းရေး စုံစမ်းစာသည် တရားဝင်အကြောင်းကြားစာ မဟုတ်ပါ။'));
+ const copy=v15CopyText(text,v15T('复制文书','コピー','Copy'));
+ const download=v15Btn(v15T('下载 TXT','TXT保存','Download TXT'),()=>v15Download('lifestart-japanese.txt',text.value,'text/plain;charset=utf-8'));
+ const next=v15Btn('',()=>{
+  const slots=Array.from(text.value.matchAll(/〇+/g));
+  const match=slots.find(slot=>slot.index>=text.selectionEnd)||slots[0];
+  if(!match)return;
+  text.focus();
+  text.setSelectionRange(match.index,match.index+match[0].length);
+ },'tool-action');
+ function refresh(){
+  const count=(text.value.match(/〇+/g)||[]).length;
+  next.hidden=!count;
+  next.textContent=v26L('跳到待填处|未入力箇所へ|Next blank|빈칸으로|Đến chỗ trống|ကွက်လပ်သို့')+' · '+count;
+  copy.resetText();
+  download.disabled=copy.disabled;
+ }
+ text.oninput=()=>{drafts[select.selectedIndex]=text.value;refresh();};
+ select.onchange=()=>{
+  text.value=drafts[select.selectedIndex];
+  text.setSelectionRange(0,0);
+  text.scrollTop=0;
+  notice.hidden=V15_DOCS[select.selectedIndex][0]!=='退租咨询';
+  refresh();
+ };
+ bar.append(label,next);
+ actions.append(copy,download);
+ editor.append(bar,select,notice,text,actions);
+ root.append(editor);
+ select.onchange();
+}
 function v15Waste(root){WasteCalendar.render(root);}
 function v15Render(){const root=$('v15-page');if(!root)return;DiscoveryLab.stop();root.replaceChildren();if(DiscoveryLab.routes.includes(page))DiscoveryLab.mount(root);else if(Science.routes.includes(page))Science.mount(root);else if(page==='arrival-prep')Arrival.mount(root);else if(page==='procedure-planner')V28.mount(root);else if(page==='word-contrast')WordContrast.mount(root);else if(page==='life-db')v26Render(root);else if(page==='my-life')v15RenderDashboard(root);else if(page==='knowledge')v15GuidePage(root);else if(page==='money-tools')v15Money(root);else if(page==='date-tools')v15Dates(root);else if(page==='address-tools')v15Address(root);else if(page==='document-tools')v15Docs(root);else if(page==='waste-tools')v15Waste(root);}
 function v15Hub(){const s=el('section','v15-hub');const head=el('div','v15-hub-head');head.append(el('h2','',v15T('生活助手','生活アシスタント','Life assistant')),v15A('my-life',v15T('打开我的日本生活 →','マイ生活管理 →','Open My life →')));s.append(head);const grid=el('div','v15-hub-grid');for(const [id,z,j,e] of V15_ROUTES){if(id==='life-db'||Science.routes.includes(id)||DiscoveryLab.routes.includes(id))continue;if(page==='home'&&['life-events','local-life','life-rights','smart-life'].includes(id))continue;const a=v15A(id,v15T(z,j,e));grid.append(a);}for(const id of ['budget','rent','work','deadline'])grid.append(v15Tool(id,v15ItemLabel('tool:'+id)));s.append(grid);return s;}

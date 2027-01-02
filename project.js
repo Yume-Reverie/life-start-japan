@@ -1,9 +1,10 @@
 'use strict';
 // Project information is separate from the study guides. Optional aggregate web analytics is configured only at publication.
 const PROJECT_PAGES=[['about','关于项目','プロジェクトについて'],['schools','学校及教育机构','学校関係者の方へ'],['privacy-policy','隐私说明','プライバシーについて'],['how-to-use','功能使用说明','使い方'],['disclaimer','免责声明','免責事項'],['feedback','意见反馈','ご意見・情報提供'],['releases','版本记录','更新履歴'],['install-app','安装应用与离线','アプリ・オフライン'],['site-health','网站状态','サイト・データ状況']];
-const LSJ_VERSION='2.0.4';
+const LSJ_VERSION='2.0.5';
 const RELEASES=[
-[LSJ_VERSION,'Wi-Fi 资料按来源分开，邮编、年号和日期更方便查询，月度预算可先试算。','Wi-Fiの情報源を区別し、郵便番号検索、和暦変換、日付計算と月の予算の試算を改善しました。',2027],
+[LSJ_VERSION,'预算和防灾分开显示，税务工具可以单独使用。垃圾日历新增川崎市全 7 区和东京都文京区。','予算と防災、税金の各ツールを個別に表示。ごみ収集カレンダーに川崎市全7区と東京都文京区を追加しました。',2027],
+['2.0.4','Wi-Fi 资料按来源分开，邮编、年号和日期更方便查询，月度预算可先试算。','Wi-Fiの情報源を区別し、郵便番号検索、和暦変換、日付計算と月の予算の試算を改善しました。',2027],
 ['2.0.3','首页常用工具前移。免费 Wi-Fi 查询可按网名筛选，日语问句可放大，手机上的辞典与古诗文也重新排了版。','ホームに日々の記録と地域情報をまとめ、スマホで辞書、会話、古典作品を探しやすくしました。',2027],
 ['2.0.2','手机首页重新分栏，和纸白天头图重绘，补充 Wi-Fi 记录和お得番，日语注音改为按需开启。','スマホのホーム画面と和紙の昼景色を更新。Wi-Fi情報とお得番を追加し、ふりがなを選択式にしました。',2027],
 ['2.0.1','新增免费 Wi-Fi 查询和日语询问卡，更新和纸四季头图，恢复日语默认注音。','無料Wi-Fi検索と質問カードを追加。和紙の四季の風景を更新し、日本語表示のふりがなを初期設定で有効にしました。',2027],
@@ -189,7 +190,32 @@ function renderReleaseArchive(root){
  }
  const entries=RELEASES.map(([v,z,j,year=2026],i)=>{
   const item=el('section','release-entry');item.append(el('h2','','v'+v));
-  if(v==='2.0.4'){
+  if(v==='2.0.5'){
+   const body=el('div','v26-release release-notes');
+   for(const [heading,text] of [
+     [
+       "预算、日程和防灾分开看|予算・予定・防災を切り替え|Budget, schedule and emergency planning|예산·일정·방재 전환|Ngân sách, lịch và phòng thiên tai|ဘတ်ဂျက်၊ အစီအစဉ်နှင့် ဘေးအန္တရာယ် ကြိုတင်ပြင်ဆင်မှု",
+       "在「预算与防灾」里，可以切换月度预算、近期日程、防灾准备和求助卡。填好预算后，色条会显示固定费用、其他支出和结余各占多少。切去看付款日再回来，刚填的金额还在。|月の予算、直近の予定、防災準備、緊急カードを切り替えられます。固定費、その他の支出、残額の割合を帯グラフで確認できます。支払予定を見て戻っても入力中の金額は残ります。|Switch between your budget, upcoming payments, emergency supplies and help card. A bar shows fixed costs, other spending and the balance. Checking a payment date keeps your entries in place.|월 예산, 일정, 방재 준비, 긴급 카드를 전환할 수 있습니다. 막대에서 고정비, 기타 지출과 잔액의 비율을 확인하세요. 일정을 확인하고 돌아와도 입력한 금액이 남습니다.|Chuyển giữa ngân sách, lịch sắp tới, đồ dự phòng và thẻ khẩn cấp. Thanh màu hiển thị chi phí cố định, chi tiêu khác và số dư. Các số đã nhập vẫn còn khi bạn quay lại từ lịch.|လစဉ်ဘတ်ဂျက်၊ လာမည့်အစီအစဉ်၊ ကြိုတင်ပြင်ဆင်မှုနှင့် အရေးပေါ်ကတ်တို့ကို ပြောင်းကြည့်နိုင်သည်။ ရောင်စုံဘားတွင် ပုံမှန်အသုံးစရိတ်၊ အခြားကုန်ကျငွေနှင့် လက်ကျန်ကို ပြထားသည်။ အစီအစဉ်ကြည့်ပြီး ပြန်လာလျှင် ဖြည့်ထားသည့်ငွေပမာဏ မပျောက်ပါ။"
+     ],
+     [
+       "六项税务与社保工具|税金・社会保険の6つのツール|Six tax and social insurance tools|세금과 사회보험 도구 6종|Sáu công cụ thuế và bảo hiểm|အခွန်နှင့် လူမှုအာမခံ ကိရိယာ ၆ မျိုး",
+       "手机上点「所得税」就能开始试算。切换到国民年金、社会保险或住民税时，只显示这一项的表单和结果。地区最低工资和历年数据也能从同一个菜单找到。|スマホで「所得税」を選ぶと試算できます。国民年金、社会保険、住民税も選んだ項目の入力欄と結果だけを表示します。最低賃金や過去の資料にもここから移れます。|Choose income tax, pension, insurance or resident tax to see the relevant fields and result. Regional minimum wages and past figures are in the same menu.|소득세, 국민연금, 사회보험, 주민세 중 하나를 선택하면 해당 입력란과 결과만 표시됩니다. 지역별 최저임금과 연도별 자료도 같은 메뉴에서 볼 수 있습니다.|Chọn thuế thu nhập, lương hưu, bảo hiểm hoặc thuế cư trú để xem biểu mẫu và kết quả riêng. Cùng menu có lương tối thiểu theo vùng và dữ liệu các năm.|ဝင်ငွေခွန်၊ ပင်စင်၊ အာမခံ သို့မဟုတ် နေထိုင်ခွန်ကို ရွေးပါ။ ရွေးထားသည့် အချက်အလက်နှင့် ရလဒ်ကိုသာ ပြသည်။ အနည်းဆုံးလုပ်ခနှင့် ယခင်နှစ်များ၏ အချက်အလက်ကိုလည်း ကြည့်နိုင်သည်။"
+     ],
+     [
+       "按町名查垃圾收集日|町名からごみ収集日を検索|Find collection days by town|동네 이름으로 수거일 찾기|Tra ngày thu gom theo khu phố|ရပ်ကွက်အမည်ဖြင့် အမှိုက်သိမ်းရက်ရှာရန်",
+       "新增川崎市全部 7 区和东京都文京区。输入「小石川」后可继续选丁目和番地。住在河原町团地，可以按楼栋查日程。收集表和年末年初的调整可在当地官网核对。|川崎市全7区と東京都文京区を追加しました。小石川は丁目と番地、河原町団地は号棟まで選べます。収集表と年末年始の変更は自治体の案内で確認できます。|All seven wards of Kawasaki and Tokyo’s Bunkyo Ward are now covered. Narrow down Koishikawa by block or Kawaracho housing complex by building. Municipal links include New Year schedule changes.|가와사키시 7개 구와 도쿄도 분쿄구를 추가했습니다. 小石川는 번지, 河原町団地는 동까지 선택할 수 있습니다. 연말연시 변경은 지자체 안내에서 확인하세요.|Đã thêm cả 7 quận của Kawasaki và quận Bunkyo ở Tokyo. Chọn số lô ở 小石川 hoặc tòa nhà ở 河原町団地. Có liên kết đến lịch dịp năm mới của địa phương.|ကာဝါဆာကီမြို့ရှိ ၇ ခရိုင်လုံးနှင့် တိုကျိုရှိ 文京区 ကို ထည့်ထားသည်။ 小石川 တွင် အကွက်နံပါတ်၊ 河原町団地 တွင် အဆောက်အအုံကို ရွေးပါ။ နှစ်ကူးကာလပြောင်းလဲမှုကို ဒေသဝက်ဘ်ဆိုက်တွင် စစ်နိုင်သည်။"
+     ],
+     [
+       "多份工作的工资一起算|複数の勤務先の給与を合算|Combine pay from several jobs|여러 직장의 급여 합산|Tính lương từ nhiều nơi|အလုပ်များစွာမှ လစာပေါင်းတွက်ရန်",
+       "在工资估算里按工作地点分别填时薪和工时，再看同一结算期的预计实发。需要计入深夜、加班或休日工时时，展开对应工作地点的「加班与休日」。|勤務先ごとに時給と勤務時間を入力すると、同じ給与期間の手取り見込みを合算できます。深夜・時間外・休日の時間は勤務先ごとに設定できます。|Enter the hourly rate and hours for each job to estimate take-home pay for one pay period. Expand a job to include night, overtime or holiday hours.|직장별로 시급과 근무 시간을 입력해 같은 급여 기간의 실수령액을 합산하세요. 야간·연장·휴일 근무는 직장별로 입력할 수 있습니다.|Nhập lương giờ và số giờ từng nơi để ước tính tổng thực nhận trong cùng kỳ lương. Mở từng mục để nhập giờ đêm, tăng ca hoặc ngày nghỉ.|တူညီသော လစာကာလအတွက် အလုပ်တစ်ခုချင်းစီ၏ တစ်နာရီလုပ်ခနှင့် အလုပ်ချိန်ကို ဖြည့်ပါ။ ညပိုင်း၊ အချိန်ပိုနှင့် အားလပ်ရက် အလုပ်ချိန်များကိုလည်း သီးခြားထည့်နိုင်သည်။"
+     ],
+     [
+       "手机上查求职例句和制度更新|スマホで就活の例文や制度変更を確認|Job phrases and policy updates on mobile|모바일 구직 예문과 제도 변경|Mẫu câu xin việc và cập nhật chính sách|အလုပ်ရှာရာတွင် သုံးသောစကားများနှင့် စနစ်ပြောင်းလဲမှု",
+       "求职指南在开头列出章节，点「常用日语表达」直接看例句。制度更新按日期归组，可以按类别和关键词筛选。|就職ガイドの冒頭から日本語の例文に直接移れます。制度の変更は日付ごとにまとまり、分野とキーワードで絞り込めます。|Jump to Japanese phrases from the top of the job guide. Policy updates are grouped by date and can be filtered by category and keyword.|구직 안내서 상단에서 일본어 예문으로 바로 이동하세요. 제도 변경은 날짜별로 묶어 분야와 키워드로 검색할 수 있습니다.|Mở nhanh các mẫu câu tiếng Nhật từ đầu hướng dẫn tìm việc. Tin chính sách được nhóm theo ngày và có thể lọc theo lĩnh vực, từ khóa.|အလုပ်အကိုင်လမ်းညွှန်အစမှ ဂျပန်စကားနမူနာကို တိုက်ရိုက်ကြည့်နိုင်သည်။ စနစ်ပြောင်းလဲမှုများကို ရက်အလိုက်စုထားပြီး အမျိုးအစားနှင့် စကားလုံးဖြင့် ရှာနိုင်သည်။"
+     ]
+   ])body.append(el('h3','',v26L(heading)),el('p','',v26L(text)));
+   item.append(body);
+  }else if(v==='2.0.4'){
    const body=el('div','v26-release release-notes');
    for(const [heading,text] of [
      [

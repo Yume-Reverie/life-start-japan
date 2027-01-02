@@ -19,6 +19,58 @@ representative=('extra-tools-era','tools-han','tools-name','words','phrases','lo
 def go(page,route):
     page.evaluate("""async route=>{if(location.hash==='#'+route){applyRoute();return;}await new Promise(resolve=>{window.addEventListener('hashchange',resolve,{once:true});location.hash=route;});}""",route)
     page.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
+def check_tool_editing(page):
+    q=page.locator
+    go(page,'money-tools')
+    fold=q('#ls163-v15-content')
+    assert not fold.evaluate('x=>x.open')
+    fold.locator('summary').click()
+    assert fold.locator('input').first.is_visible()
+    fold.locator('summary').click()
+    jobs=q('.pay-job')
+    numbers=jobs.first.locator('input')
+    for i,value in enumerate(['1200','80','600','1000']):
+        numbers.nth(i).fill(value)
+    net=q('.pay-amount strong').first
+    assert '95,600' in net.inner_text()
+    jobs.first.locator('summary').click()
+    numbers.nth(4).fill('81')
+    assert not net.count()
+    numbers.nth(4).fill('4')
+    assert '96,800' in net.inner_text()
+    q('.lsj-pay-input > button').click()
+    assert jobs.count()==2 and numbers.nth(4).input_value()=='4'
+    jobs.last.locator('button').click()
+    assert jobs.count()==1 and '96,800' in net.inner_text()
+    go(page,'address-tools')
+    fields=q('.mail-sheet input')
+    fields.nth(1).fill('〒１００－０００１')
+    fields.nth(5).fill('さくら館 302')
+    q('.mail-lookup button').click()
+    q('.mail-matches button').first.click()
+    preview=q('.mail-sheet textarea')
+    assert preview.input_value()=='〒100-0001\n東京都千代田区千代田\nさくら館 302'
+    q('.tool-modes button').last.click()
+    assert preview.input_value().endswith('JAPAN') and fields.nth(5).input_value()=='さくら館 302'
+    go(page,'document-tools')
+    editor=q('.letter-editor')
+    text=editor.locator('textarea')
+    editor.locator('.tool-action').click()
+    assert text.evaluate('x=>x.value.slice(x.selectionStart,x.selectionEnd)')=='〇〇'
+    text.fill('在学証明書')
+    editor.locator('select').select_option('1')
+    assert text.input_value()!='在学証明書'
+    editor.locator('select').select_option('0')
+    assert text.input_value()=='在学証明書'
+    go(page,'width-tools')
+    pair=q('.lsj-width-workspace textarea')
+    pair.first.fill('ＡＢＣ　ガ')
+    assert pair.last.input_value()=='ABC ｶﾞ'
+    q('.width-options input').uncheck()
+    assert pair.last.input_value()=='ABC ガ'
+    q('.width-sheet .tool-action').click()
+    assert not pair.last.input_value() and q('.width-sheet .tool-copy').is_disabled()
+
 def audit(page,route,width,errors,tag='washi-zh-CN',theme='washi',locale='zh-CN'):
     errors.clear()
     go(page,route)
@@ -98,6 +150,7 @@ try:
             assert '2026-11-01' in result.inner_text()
             page.locator('.date-calc select').select_option('1')
             page.screenshot(path=str(out/f'date-result-{width}.png'),animations='disabled')
+            check_tool_editing(page)
             go(page,'address-tools')
             inputs=page.locator('.lsj-secondary-input input')
             inputs.nth(0).fill('Test')

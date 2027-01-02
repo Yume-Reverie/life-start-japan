@@ -53,22 +53,92 @@ function v1900Compare(root){
   filter:out.querySelector('.v2020-tags [aria-pressed=true]')?.dataset.filter
  }));
  tabs.setAttribute('aria-label',v1900L('category'));
- function draw(id,filter){const x=V1900_COMPARE.find(r=>r[0]===id);out.replaceChildren(el('h2','',v1900T(...x[1])),el('p','',v1900T(...x[2])));v2020ServiceDetails(out,id,x[3],filter);for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.category===id));}
+ const jump=v15Btn(v26L('比较总费用|総費用を比較|Compare costs|총비용 비교|So sánh chi phí|ကုန်ကျစရိတ် နှိုင်းယှဉ်ရန်')+' ↓',()=>{
+  const heading=calc.querySelector('h2');
+  heading.tabIndex=-1;
+  heading.focus({preventScroll:true});
+  calc.scrollIntoView({block:'start'});
+ },'service-jump');
+ function draw(id,filter){
+  const x=V1900_COMPARE.find(r=>r[0]===id);
+  const head=el('div','service-head'),details=el('details','service-info');
+  details.append(el('summary','',v1900T(...x[1])+' · '+v26L('比较要点|比較のポイント|What to compare|비교 항목|Điểm cần so sánh|နှိုင်းယှဉ်ရန်အချက်များ')),el('p','',v1900T(...x[2])));
+  head.append(details,jump);
+  out.setAttribute('aria-label',v1900T(...x[1]));
+  out.replaceChildren(head);
+  v2020ServiceDetails(out,id,x[3],filter);
+  for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.category===id));
+ }
  for(const x of V1900_COMPARE){const b=el('button','secondary',v1900T(...x[1]));b.type='button';b.dataset.category=x[0];b.onclick=()=>draw(x[0]);tabs.append(b);}draw(prior?.category||'sim',prior?.filter);
  const calc=v1900Section(root,['自定义总费用比较（两方案）','総費用の比較（2案）','Compare total cost (two options)'],[['输入实际报价；总费用＝一次性费用＋每月费用×月数＋其他费用。返现、折扣及变量费用请按自己的保守估计填写。','見積額を入力。総額＝初期費用＋月額×月数＋その他。割引や変動費は条件を確認して入力。','Enter actual quotes: total = upfront + monthly × months + other charges. Use conservative estimates for discounts and variable costs.']]);
+ calc.classList.add('service-cost');
  const [mw,m]=v15Field(v1900T('使用月数','利用月数','Months'),'number','12');m.min=1;m.max=120;calc.append(mw);
- const g=el('div','v1900-compare-grid'),plans=[];for(const label of ['A','B']){const p=el('div','v1900-plan');p.append(el('h3','','Plan '+label));const fields=[['一次性费用（円）','初期費用（円）','Upfront (JPY)'],['每月费用（円）','月額（円）','Monthly (JPY)'],['其他费用（円）','その他（円）','Other (JPY)']].map(x=>v15Field(v1900T(...x),'number',''));for(const [w,i] of fields){i.min=0;i.max=1000000000;i.step=1;p.append(w);}const result=el('strong','v1900-total','—');result.setAttribute('aria-live','polite');p.append(result);g.append(p);plans.push({fields,result});}
- calc.append(g);const diff=el('p','muted');calc.append(diff);
- function recalc(){const n=Number(m.value),totals=[];for(const p of plans){const a=p.fields.map(x=>x[1]);const valid=m.value!==''&&Number.isInteger(n)&&n>=1&&n<=120&&a.every(i=>i.value!==''&&i.validity.valid);const v=valid?Number(a[0].value)+Number(a[1].value)*n+Number(a[2].value):null;p.result.textContent=v===null?'—':'¥'+v.toLocaleString('ja-JP');totals.push(v);}diff.textContent=totals.every(x=>x!==null)?'A − B = ¥'+(totals[0]-totals[1]).toLocaleString('ja-JP'):v1900T('填写所有金额（没有费用时填0）。','すべて入力（費用なしは0）。','Enter all amounts (0 for no charge).');}
- calc.addEventListener('input',recalc);recalc();root.append(v1900LinkStrip(['medical-help','policy-updates','content-directory']));
+ const g=el('div','v1900-compare-grid'),plans=[];for(const label of ['A','B']){const p=el('div','v1900-plan');p.append(el('h3','',v1900T('方案','プラン','Plan')+' '+label));const fields=[['一次性费用（円）','初期費用（円）','Upfront (JPY)'],['每月费用（円）','月額（円）','Monthly (JPY)'],['其他费用（円）','その他（円）','Other (JPY)']].map(x=>v15Field(v1900T(...x),'number',''));for(const [w,i] of fields){i.min=0;i.max=1000000000;i.step=1;i.inputMode='numeric';i.setAttribute('aria-label',label+' · '+w.textContent);p.append(w);}const result=el('strong','v1900-total','—');result.setAttribute('aria-live','polite');p.append(result);g.append(p);plans.push({fields,result});}
+ calc.append(g);const diff=el('p','muted');diff.setAttribute('role','status');calc.append(diff);
+ function recalc(){
+  const months=Number(m.value);
+  const totals=plans.map(plan=>{
+   const inputs=plan.fields.map(pair=>pair[1]);
+   const valid=Number.isInteger(months)&&months>=1&&months<=120&&inputs.every(i=>i.value!==''&&i.validity.valid);
+   const [initial,monthly,other]=inputs.map(i=>Number(i.value));
+   const total=valid?initial+monthly*months+other:null;
+   plan.result.textContent=valid?'¥'+total.toLocaleString('ja-JP'):'—';
+   return total;
+  });
+  const ready=!totals.includes(null);
+  diff.classList.toggle('cost-ready',ready);
+  if(!ready){
+   diff.textContent=v1900T('填写所有金额（没有费用时填0）。','すべて入力（費用なしは0）。','Enter all amounts (0 for no charge).');
+   return;
+  }
+  const gap=totals[0]-totals[1],plan=gap<0?'A':'B',amount='¥'+Math.abs(gap).toLocaleString('ja-JP');
+  diff.textContent=gap===0
+   ?v26L('两个方案总费用相同|総費用は同額です|Both plans cost the same|총비용이 같습니다|Hai phương án có cùng tổng chi phí|အစီအစဉ်နှစ်ခုလုံး စုစုပေါင်း ကုန်ကျငွေတူသည်')
+   :v26L('方案 {p} 总共少花 {n}|プラン {p} が合計 {n} 安くなります|Plan {p} costs {n} less in total|{p}안이 총 {n} 저렴합니다|Phương án {p} tiết kiệm tổng cộng {n}|အစီအစဉ် {p} က စုစုပေါင်း {n} သက်သာသည်').replace('{p}',plan).replace('{n}',amount);
+ }
+ calc.addEventListener('input',recalc);recalc();
+ calc.append(v15Btn(v26L('返回服务列表|一覧に戻る|Back to services|목록으로|Về danh sách|စာရင်းသို့ပြန်ရန်')+' ↑',()=>{
+  tabs.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+  tabs.scrollIntoView({block:'start'});
+ },'service-jump'));
+ root.append(v1900LinkStrip(['medical-help','policy-updates','content-directory']));
 }
 const V1900_POLICY=[
  ['2026-06-14','residence',['特定在留卡启用','特定在留カード運用開始','Integrated residence card introduced'],['在留卡与个人编号卡功能可一体化。原有卡片不因新制度自动失效；申请方式和适用条件以入管公告为准。','在留カードとマイナンバーカード機能を一体化。既存カードが自動的に無効になるわけではない。申請条件は入管の案内で確認。','Residence and My Number card functions can be combined. Existing cards do not automatically become invalid. Confirm eligibility and procedure with immigration.'],'https://www.moj.go.jp/isa/tokutei'],
  ['2026-05-29','safety',['新防灾气象信息启用','新たな防災気象情報の運用開始','New weather warning system'],['防灾气象信息改为更直观地对应警戒级别。危险地区不要等到5级才行动；查看自治体避难信息和气象厅危险度。','警戒レベルとの対応を明確化。危険な場所ではレベル5を待たず、自治体の避難情報と気象庁の危険度を確認。','Warnings align more clearly with alert levels. Do not wait for level 5 in a dangerous location; check local evacuation orders and JMA risk maps.'],'https://www.jma.go.jp/jma/kishou/know/bosai/keiho-update2026/']
 ];
 function v1900Policy(root){v1900Head(root,'policy-updates','资料核对至 2026-12-12，仅收录部分变更。','施行日・分野別の収録情報。追加資料確認日：2026-12-12。リアルタイム通知や全法令一覧ではありません。','Selected changes by effective date and topic. New sources consulted 2026-12-12; not a live alert or exhaustive legal index.');
- const rows=[...V1900_POLICY,...v110D.changes.map(([date,title,z,j,e,url])=>[date,'other',[title,title,title],[z,j,e],url])].sort((a,b)=>b[0].localeCompare(a[0]));const [w,q]=v15Field(v1900L('search'),'search');const select=el('select');select.setAttribute('aria-label',v1900L('category'));for(const [k,l] of [['all',v1900L('all')],['residence',v1900T('在留','在留','Residence')],['safety',v1900T('防灾','防災','Safety')],['other',v1900T('其他已收录制度','その他の収録制度','Other recorded policies')]]){const o=el('option','',l);o.value=k;select.append(o);}const out=el('div','v1900-stack');root.append(w,select,out);
- function draw(){out.replaceChildren();for(const r of rows.filter(r=>(select.value==='all'||select.value===r[1])&&r.flat(2).join(' ').toLowerCase().includes(q.value.trim().toLowerCase()))){const s=el('article','v1900-panel');s.append(el('time','muted',r[0]),el('h2','',v1900T(...r[2])),el('p','',v1900T(...r[3])),v1900Ext(r[4],v1900L('source')));out.append(s);}if(!out.children.length)out.append(el('p','muted',v1900T('无匹配记录','該当なし','No matching records')));}q.oninput=select.onchange=draw;draw();root.append(v1900LinkStrip(['disaster-guide','content-directory']));}
+ const rows=[...V1900_POLICY,...v110D.changes.map(([date,title,z,j,e,url])=>[date,'other',[title,title,title],[z,j,e],url])].sort((a,b)=>b[0].localeCompare(a[0]));const [w,q]=v15Field(v1900L('search'),'search');const select=el('select');select.setAttribute('aria-label',v1900L('category'));for(const [k,l] of [['all',v1900L('all')],['residence',v1900T('在留','在留','Residence')],['safety',v1900T('防灾','防災','Safety')],['other',v1900T('其他已收录制度','その他の収録制度','Other recorded policies')]]){const o=el('option','',l);o.value=k;select.append(o);}const out=el('div','v1900-stack policy-list');
+ const controls=el('div','policy-tools'),filter=el('label','v15-field'),count=el('output','muted');
+ const category=v26L('制度分类|分野|Category|분야|Lĩnh vực|အမျိုးအစား');
+ select.setAttribute('aria-label',category);
+ filter.append(el('span','',category),select);
+ controls.append(w,filter);
+ const reset=v15Btn(v26L('清除筛选|絞り込みを解除|Clear filters|필터 지우기|Xóa bộ lọc|စစ်ထုတ်မှုဖယ်ရန်'),()=>{
+  select.value='all';q.value='';draw();q.focus();
+ });
+ const meta=el('div','policy-meta');meta.append(count,reset);
+ root.append(controls,meta,out);
+ function draw(){
+  const needle=q.value.normalize('NFKC').trim().toLowerCase();
+  const hits=rows.filter(r=>(select.value==='all'||select.value===r[1])&&r.flat(2).join(' ').normalize('NFKC').toLowerCase().includes(needle));
+  count.textContent=v26L('更新记录|更新履歴|Updates|변경 기록|Cập nhật|ပြင်ဆင်ချက်များ')+'  '+hits.length+' / '+rows.length;
+  reset.hidden=!q.value&&select.value==='all';
+  out.replaceChildren();
+  let last,group;
+  for(const [date,,title,description,url] of hits){
+   if(date!==last){
+    last=date;group=el('section','policy-day');
+    const time=el('time','',date);time.dateTime=date;group.append(time);out.append(group);
+   }
+   const article=el('article','policy-item');
+   article.append(el('h2','',v1900T(...title)),el('p','',v1900T(...description)),v1900Ext(url,v1900L('source')));
+   group.append(article);
+  }
+  if(!hits.length)out.append(el('p','muted',v1900T('无匹配记录','該当なし','No matching records')));
+ }
+ q.oninput=select.onchange=draw;draw();
+ root.append(v1900LinkStrip(['disaster-guide','content-directory']));}
 function v1900Directory(root){v1900Head(root,'content-directory');
  const [w,q]=v15Field(v1900L('search'),'search'),filter=el('select');filter.setAttribute('aria-label',v1900L('category'));const rows=portalIndex(),kinds=[...new Set(rows.map(r=>r.kind))];for(const k of ['all',...kinds]){const o=el('option','',k==='all'?v1900L('all'):k);o.value=k;filter.append(o);}const out=el('div','v1900-directory'),more=el('button','secondary',v1900T('显示更多','さらに表示','Show more'));more.type='button';let limit=48;root.append(w,filter,out,more);
  function draw(){const lang=activeLocale(),needle=q.value.trim().toLowerCase(),hits=rows.filter(r=>(filter.value==='all'||r.kind===filter.value)&&[r.z,r.j,r.zdesc,r.jdesc,r.hay,r.id].join(' ').toLowerCase().includes(needle));out.replaceChildren();for(const r of hits.slice(0,limit)){const b=el('button','v1900-directory-row',(V1900_LABELS[r.id]?v1900L(r.id):(lang==='zh'||lang==='zh-Hant'?r.z:lang==='ja'?r.j:r.e||r.j))||r.id);b.type='button';b.onclick=()=>showEntry(r);b.append(el('small','muted',r.kind));out.append(b);}more.hidden=hits.length<=limit;if(!hits.length)out.append(el('p','muted',v1900T('无匹配内容','該当なし','No matching content')));}q.oninput=filter.onchange=()=>{limit=48;draw();};more.onclick=()=>{limit+=48;draw();};draw();root.append(v1900LinkStrip(['surname-rankings','service-compare','policy-updates','medical-help','disaster-guide']));}

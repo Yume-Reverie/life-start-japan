@@ -61,7 +61,7 @@ const Science=(()=>{
   ['概率与统计','確率と統計','Probability & statistics','확률과 통계','Xác suất và thống kê','ဖြစ်တန်စွမ်းနှင့် စာရင်းအင်း'],
   ['数学','数学','Math','수학','Toán','သင်္ချာ'],['化学','化学','Chemistry','화학','Hóa học','ဓာတုဗေဒ'],['物理','物理','Physics','물리','Vật lý','ရူပဗေဒ'],['生物','生物','Biology','생물','Sinh học','ဇီဝဗေဒ'],['地学','地学','Earth science','지구과학','Khoa học Trái Đất','ကမ္ဘာသိပ္ပံ'],['课堂与考试','授業と試験','Class & exams','수업·시험','Lớp và thi','အတန်းနှင့်စာမေးပွဲ']
  ];
- const state={z:8,formula:'H2O',value:'18',unit:'g',volume:'',list:false,queries:{},filter:{},levels:{}};
+ const state={z:8,formula:'H2O',value:'18',unit:'g',volume:'',list:null,queries:{},filter:{},levels:{}};
  const btn=(label,fn,cls='s-action')=>v15Btn(label,fn,cls);
  const node=(tag,cls,...kids)=>{const n=el(tag,cls);n.append(...kids);return n};
  const cn=str=>activeLocale()==='zh-Hant'?traditional(str):str;
@@ -112,13 +112,26 @@ const Science=(()=>{
    const detail=el('section','s-detail'),box=el('div','s-grid-box');
    detail.setAttribute('aria-live','polite');
    const ui=toolbar(root,page,['s','p','d','f'].map(x=>[x,x]),draw);
-   const toggle=btn('',()=>{state.list=!state.list;ui.update()});
+   const narrow=matchMedia('(max-width:760px)');
+   const asList=()=>state.list??narrow.matches;
+   let compact=narrow.matches;
+   const size=new ResizeObserver(()=>{
+     if(!root.isConnected){size.disconnect();return;}
+     if(compact!==narrow.matches){
+       compact=narrow.matches;
+       ui.update();
+     }
+   });
+   size.observe(root);
+   const toggle=btn('',()=>{state.list=!asList();ui.update()});
    ui.bar.append(toggle);
    const hint=el('small','s-hint','↔ '+t('swipe'));root.append(detail,hint,box);
    function draw(q,filter){
      const rows=M.elements.filter(e=>(!filter||e.block===filter)&&(!q||
        [e.symbol,e.zh,e.tw,e.en,e.ja,e.reading,e.py,...(e.symbol==='Pt'?['プラチナ']:[])].some(s=>M.norm(s).includes(q))||String(e.z)===q));
-     const list=state.list||!!q||!!filter;
+     const list=asList()||!!q||!!filter;
+     const inline=list&&narrow.matches;
+     if(detail.parentNode!==root)hint.before(detail);
      hint.hidden=list;toggle.hidden=!!q||!!filter;toggle.textContent=t(list?'table':'list');
      box.className=list?'s-grid-box':'s-grid-box s-scroll';box.replaceChildren();
      detail.hidden=!rows.length;
@@ -138,7 +151,14 @@ const Science=(()=>{
        grid.append(legend);
      }else{box.removeAttribute('tabindex');box.removeAttribute('role');box.removeAttribute('aria-label')}
      const chinese=e=>activeLocale()==='zh-Hant'?e.tw:e.zh;
-     function select(e,focus){
+     function select(e,button){
+       const collapse=inline&&button&&button.nextElementSibling===detail;
+       if(collapse){
+         detail.remove();
+         detail.hidden=true;
+         button.setAttribute('aria-pressed','false');
+         return;
+       }
        state.z=e.z;
        for(const n of grid.querySelectorAll('button'))n.setAttribute('aria-pressed',String(n.value===String(e.z)));
        detail.dataset.block=e.block;
@@ -152,21 +172,53 @@ const Science=(()=>{
          el('strong','',e.weight?t('weight')+'  '+e.weight:t('noWeight')));
        detail.replaceChildren(identity,names,facts);
        if(e.weight)detail.append(calcLink(e.symbol));
-       if(focus&&detail.getBoundingClientRect().bottom<60)detail.scrollIntoView({block:'center'});
+       detail.hidden=false;
+       if(inline){
+         const selected=button||grid.querySelector('[aria-pressed=true]');
+         selected.after(detail);
+         if(button){
+           const top=button.getBoundingClientRect().top;
+           if(top<80||detail.getBoundingClientRect().bottom>innerHeight-88){
+             button.scrollIntoView({block:'start',behavior:'instant'});
+           }
+         }
+       }else if(button&&detail.getBoundingClientRect().top<68)detail.scrollIntoView({block:'center'});
      }
      const exact=e=>[e.symbol,e.zh,e.tw,e.en,e.ja,e.reading,e.py,String(e.z)].some(s=>M.norm(s)===q);
      if(q)rows.sort((a,b)=>Number(exact(b))-Number(exact(a)));
+     const periods=new Map();
+     if(inline&&!q&&!filter){
+       for(const number of new Set(rows.map(e=>e.period))){
+         const group=el('details','s-period'),line=el('summary');
+         const members=rows.filter(e=>e.period===number),first=members[0],last=members[members.length-1];
+         line.append(el('b','',t('period')+' '+number),el('span','',first.symbol+' – '+last.symbol),el('small','',first.z+'–'+last.z));
+         group.open=number===rows[0].period;
+         group.append(line);
+         grid.append(group);
+         periods.set(number,group);
+       }
+     }
      for(const e of rows){
-       const button=btn('',()=>select(e,true),'s-cell');
+       const button=btn('',()=>select(e,button),'s-cell');
        button.dataset.block=e.block;button.value=e.z;
        button.setAttribute('aria-label',[e.z,e.symbol,chinese(e),e.ja].join(' '));
        button.title=[chinese(e),e.ja,e.en].join(' · ');
        if(!list)button.style.gridArea=(e.row+1)+' / '+e.col;
        button.append(el('small','',e.z),el('strong','',e.symbol));
-       if(list)button.append(el('b','',chinese(e)),jp(e.ja));
-       grid.append(button);
+       if(list){
+         const ja=node('span','s-list-ja',jp(e.ja),jp(e.reading,'small'));
+         button.append(node('span','s-list-zh',el('b','',chinese(e)),el('small','',e.en)),ja);
+       }
+       (periods.get(e.period)||grid).append(button);
      }
-     select(q?rows[0]:rows.find(e=>e.z===state.z)||rows[0]);
+     if(inline&&!q){
+       detail.hidden=true;
+       for(const cell of grid.querySelectorAll('.s-cell'))cell.setAttribute('aria-pressed','false');
+     }else select(q?rows[0]:rows.find(e=>e.z===state.z)||rows[0]);
+     if(!list){
+       const selected=grid.querySelector('[aria-pressed=true]');
+       box.scrollLeft=selected.getBoundingClientRect().left-box.getBoundingClientRect().left+(selected.offsetWidth-box.clientWidth)/2;
+     }
      return rows.length+' / 118';
    }
    ui.update();
@@ -203,7 +255,14 @@ const Science=(()=>{
    stage.onchange=()=>{state.levels[page]=stage.value;ui.update()};
    ui.filter.after(stage);
    ui.filter.options[0].textContent=t('categories');
-   root.append(el('p','s-guide',t('hint')),results);
+   function clearFilters(){
+     ui.filter.value=stage.value=ui.query.value=state.levels[page]='';
+     ui.update();
+     ui.query.focus();
+   }
+   const reset=btn(t('clear'),clearFilters,'s-reset');
+   const guide=el('p','s-guide',t('hint'));
+   root.append(node('div','s-caption',guide,reset),results);
    function normalize(s){
      const key=M.norm(s).replace(/[’‘]/g,"'");
      if(chem)return key.replace(/[⋅・]/g,'·');
@@ -216,7 +275,7 @@ const Science=(()=>{
      return {cat,level,fields,values:[...values]};
    });
    function line(label,title,reading){
-     const n=node('div','s-line',el('small','s-lang',t(label)),title);
+     const n=node('div','s-line s-'+label,el('small','s-lang',t(label)),title);
      if(reading)n.append(reading);
      return n;
    }
@@ -233,7 +292,9 @@ const Science=(()=>{
      english.lang='en';english.translate=false;
      const chinese=line('zh',el('b','',cn(zh)),math&&el('span','',cn(r)));
      const japanese=line('ja',jp(ja,'b'),jp(kana));
-     item.append(head,chinese,japanese,english,sound(kana));
+     const voice=sound(kana);
+     voice.setAttribute('aria-label',voice.getAttribute('aria-label')+' · '+ja);
+     item.append(head,chinese,japanese,english,voice);
      if(chem){
        const aliases=notes.slice(1);
        if(aliases.length)chinese.append(el('small','',aliases.map(cn).join(' · ')));
@@ -248,13 +309,8 @@ const Science=(()=>{
        (!q||values.some(v=>v.includes(q))));
      if(q)match.sort((a,b)=>Number(b.values.includes(q))-Number(a.values.includes(q)));
      results.replaceChildren();
-     if(!match.length){
-       const reset=btn(t('clear'),()=>{
-         ui.filter.value=stage.value=ui.query.value=state.levels[page]='';
-         ui.update();ui.query.focus();
-       });
-       results.append(node('div','s-empty',el('p','',t('none')),reset));
-     }
+     reset.hidden=!match.length||!(filter||stage.value||q);
+     if(!match.length)results.append(node('div','s-empty',el('p','',t('none')),btn(t('clear'),clearFilters)));
      let next=0;
      const more=btn(t('more'),()=>{const start=next;append();results.children[start]?.querySelector('button')?.focus()});
      function append(){

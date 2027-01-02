@@ -21,6 +21,18 @@ def check(browser, url):
     q = page.locator
     def pick(idx,value):
         q(f'[data-area="{idx}"]').select_option(value=value)
+    q(".wc-finder input").fill("小石川")
+    q(".wc-match").filter(has_text="文京区").click()
+    pick(3,"1丁目")
+    assert not q(".wc-grid").count()
+    pick(4,"17～28番")
+    assert "小石川 1丁目 17～28番" in q(".wc-status").inner_text()
+    q(".wc-finder input").fill("河原町団地")
+    q(".wc-finder input").press("Enter")
+    assert not q(".wc-grid").count()
+    pick(4,"4～9号棟")
+    assert "河原町団地 4～9号棟" in q(".wc-status").inner_text()
+    pick(0,"")
     q("button.wc-name").filter(has_text="大阪市").click()
     assert q('[data-area="0"]').input_value()=="大阪市"
     assert q('[data-area="1"]').evaluate("n=>n===document.activeElement")
@@ -62,6 +74,10 @@ def check(browser, url):
     assert not q(".wc-grid").count()
     for lang,expected in [('my','ဂါ'),('zh-Hant','廢紙')]:
         page.goto(url.replace('zh-CN',lang),wait_until='domcontentloaded',timeout=30000)
+        if lang=='zh-Hant':
+            q('.wc-finder input').fill('淺田')
+            q('.wc-match').filter(has_text='川崎区').first.click()
+            assert '浅田' in q('.wc-status').inner_text()
         pick(0,"練馬区")
         pick(2,"練馬")
         pick(3,"1丁目")

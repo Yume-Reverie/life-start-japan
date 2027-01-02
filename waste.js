@@ -3,14 +3,20 @@
 const WasteCalendar = (() => {
   const L = s => v26L(s);
   const title = () => L('垃圾分类与收集日历|ごみ分別・収集カレンダー|Waste sorting & collection calendar|분리배출·수거 달력|Phân loại và lịch thu gom rác|အမှိုက်ခွဲခြားမှုနှင့် သိမ်းရက်ပြက္ခဒိန်');
-  const prefectures = {'練馬区':'東京都','新宿区':'東京都','大阪市':'大阪府','横浜市':'神奈川県'};
+  const prefectures = {'練馬区':'東京都','新宿区':'東京都','文京区':'東京都','横浜市':'神奈川県','川崎市':'神奈川県','大阪市':'大阪府'};
   const guide = {
+    '文京区':'https://www.city.bunkyo.lg.jp/b039/p000928.html',
+    '川崎市':'https://www.city.kawasaki.jp/300/page/0000040087.html',
     '練馬区':'https://www.city.nerima.tokyo.jp/kurashi/gomi/wakekata/bunbetsu/index.html',
     '新宿区':'https://www.city.shinjuku.lg.jp/content/000419966.pdf',
     '大阪市':'https://www.city.osaka.lg.jp/kankyo/page/0000009337.html',
     '横浜市':'https://www.city.yokohama.lg.jp/kurashi/sumai-kurashi/gomi-recycle/gomi/dashikata.html'
   };
   const labels = {
+    bunkyo:'废纸、瓶罐、PET 瓶|古紙・びん・缶・ペットボトル|Paper, bottles, cans & PET|폐지·병·캔·페트병|Giấy, chai, lon và PET|စက္ကူ၊ ပုလင်း၊ ဘူးနှင့် PET',
+    kawasaki:'瓶罐、PET 瓶、废干电池|びん・缶・ペットボトル・使用済み乾電池|Bottles, cans, PET & used dry cells|병·캔·페트병·폐건전지|Chai, lon, PET và pin khô đã dùng|ပုလင်း၊ ဘူး၊ PET နှင့် ဓာတ်ခဲဟောင်း',
+    mixedPaper:'混合废纸|ミックスペーパー|Mixed paper|혼합 폐지|Giấy hỗn hợp|စက္ကူရော',
+    smallMetal:'小件金属|小物金属|Small metal items|소형 금속|Kim loại nhỏ|သတ္တုပစ္စည်းငယ်များ',
     burn:'可燃垃圾|燃やすごみ|Burnable|가연성|Rác đốt được|မီးရှို့နိုင်သောအမှိုက်',
     normal:'普通垃圾|普通ごみ|General waste|일반 쓰레기|Rác thường|သာမန်အမှိုက်',
     nonburn:'不可燃垃圾|不燃ごみ|Non-burnable|불연성|Rác không đốt được|မီးမရှို့နိုင်သောအမှိုက်',
@@ -163,6 +169,9 @@ const WasteCalendar = (() => {
         if(entry?.scheduled.length)changes.append(el('div','wc-skip',dateLabel(d)+'　'+entry.scheduled.map(label).join('、')));
       }
     }
+    if(city==='川崎市'){
+      changes.append(el('p','wc-holiday-note',L('小件金属与大件垃圾 12/29 至 1/3 停收。大件垃圾需另行预约。|小物金属・粗大ごみは12/29〜1/3休止。粗大ごみは事前申込制です。|No small metal or bulky waste Dec 29–Jan 3. Book bulky waste separately.|12/29~1/3 소형 금속·대형 쓰레기 수거 중지. 대형 쓰레기는 별도 예약하세요.|Không thu kim loại nhỏ và rác cồng kềnh từ 29/12 đến 3/1. Cần hẹn riêng cho rác cồng kềnh.|၁၂/၂၉ မှ ၁/၃ ထိ သတ္တုအသေးနှင့် အမှိုက်ကြီး မသိမ်းပါ။ အမှိုက်ကြီးကို သီးသန့်ကြိုတင်မှာပါ။')));
+    }
     const nextHoliday=Object.keys(holidays).find(day=>day>=today&&at(day)?.items.length);
     if(nextHoliday){
       changes.append(el('p','wc-holiday-note',dateLabel(nextHoliday)+' · '+holidays[nextHoliday]+'　'+L('按常规收集|通常収集|Regular collection|정상 수거|Thu gom như thường|ပုံမှန်သိမ်းရက်')));
@@ -215,15 +224,67 @@ const WasteCalendar = (() => {
     host.append(panel);
   }
 
+  function townFinder(table,selectTown){
+    const box=el('div','wc-finder'),field=el('input'),results=el('div','wc-matches'),note=el('small');
+    const prompt=L('搜索町名，如小石川、浅田|町名を検索（小石川、浅田など）|Search towns, e.g. 小石川, 浅田|동네 검색 (小石川, 浅田 등)|Tìm tên khu phố, ví dụ 小石川|ရပ်ကွက်ရှာရန် ဥပမာ 小石川');
+    results.lang='ja';
+    field.type='search';field.placeholder=prompt;field.setAttribute('aria-label',prompt);
+    field.autocomplete='off';field.maxLength=60;
+    note.setAttribute('role','status');
+    const normalize=s=>s.normalize('NFKC').replace(/\s/g,'').toLowerCase();
+    const placeKey=activeLocale()==='zh-Hant'?s=>traditional(normalize(s)):normalize;
+    const towns=[];
+    for(const [city,area] of Object.entries(table.cities)){
+      for(const [ward,w] of Object.entries(area.wards)){
+        const place=ward===city?city:city+' '+ward;
+        for(const town of Object.keys(w.towns))towns.push({city,ward,town,place,key:placeKey(place+town)});
+      }
+    }
+    function find(){
+      results.replaceChildren();note.textContent='';
+      const q=placeKey(field.value);
+      if(!q)return;
+      const matches=towns.filter(t=>t.key.includes(q)).sort((a,b)=>Number(placeKey(b.town)===q)-Number(placeKey(a.town)===q));
+      note.textContent=matches.length?Math.min(8,matches.length)+' / '+matches.length:
+        L('未找到町名，可按地区选择或查下方其他地区。|該当なし。地域を選ぶか下の他地域検索をご利用ください。|No match. Select an area or try other areas below.|지역을 선택하거나 다른 지역을 검색하세요.|Không tìm thấy. Chọn khu vực bên dưới.|မတွေ့ပါ။ အောက်ရှိဒေသကို ရွေးပါ။');
+      for(const t of matches.slice(0,8)){
+        const b=action('',()=>{
+          reset();
+          selectTown(t.city,t.ward,t.town);
+        },'wc-match');
+        b.append(el('strong','',t.town),el('span','',t.place),V27.icon('arrow'));results.append(b);
+      }
+    }
+    function reset(){field.value='';find();}
+    field.oninput=find;
+    field.onkeydown=e=>{
+      if(e.isComposing)return;
+      if(e.key==='Escape')reset();
+      if(e.key==='ArrowDown'){e.preventDefault();results.firstElementChild?.focus();}
+      if(e.key==='Enter'&&results.childElementCount===1)results.firstElementChild.click();
+    };
+    const wrap=el('div','wc-lookup');
+    wrap.append(V27.icon('search'),field);
+    box.append(wrap,note,results);
+    return {box,reset};
+  }
   function mount(host,table){
     const address=el('div','wc-address'),fields=el('div','wc-fields'),info=el('div','wc-info');
     const results=el('div','wc-results'),status=el('div','wc-status');
     status.setAttribute('role','status');
-    address.append(fields,info,status);
+    const finder=townFinder(table,(city,ward,town)=>{
+      values.splice(0,values.length,city,ward,town);
+      update();
+      const next=fields.querySelector('[data-area="3"],[data-area="4"]');
+      if(next)next.focus();
+      else {status.tabIndex=-1;status.focus();}
+    });
+    address.append(finder.box,fields,info,status);
     host.replaceChildren(address,results);
     fallback(host);
+    const cities=Object.fromEntries(Object.keys(prefectures).filter(c=>table.cities[c]).map(c=>[c,table.cities[c]]));
     const home=v15State.smart.city||'';
-    const initial=Object.keys(table.cities).find(c=>home.startsWith(c));
+    const initial=Object.keys(cities).find(c=>home.startsWith(c));
     const saved=v15State.center.wasteArea||[];
     const values=saved.length?[...saved]:initial?[initial,home.slice(initial.length)]:[];
     const empty=L('请选择|選択してください|Select|선택|Chọn|ရွေးပါ');
@@ -235,7 +296,10 @@ const WasteCalendar = (() => {
       const select=el('select');
       select.dataset.area=String(idx);
       select.add(new Option(empty,''));
-      keys.forEach(k=>select.add(new Option(display(k),k)));
+      for(const k of keys){
+        const option=new Option(display(k),k);
+        option.lang='ja';select.add(option);
+      }
       select.value=values[idx]||'';
       select.onchange=()=>{
         values.length=idx;values.push(select.value);
@@ -268,6 +332,7 @@ const WasteCalendar = (() => {
         return;
       }
       status.replaceChildren(el('span','',values.filter((v,i)=>!(i===1&&v===city)&&v!=='全域').join(' ')),el('span','',L('日程截至|収集予定は|Schedule through|일정 종료|Lịch đến|သိမ်းရက်ဇယား နောက်ဆုံးရက်')+' '+table.end));
+      status.firstElementChild.lang='ja';
       const remember=action('',()=>{
         const before=v15State.center.wasteArea;
         v15State.center.wasteArea=same()?[]:[...values];
@@ -282,16 +347,29 @@ const WasteCalendar = (() => {
       renderCalendar(results,city,rule,table,today);
     }
     function update(){
-      fields.replaceChildren();info.replaceChildren();results.replaceChildren();status.textContent='';
-      const city=pick(0,regionLabel(),table.cities,c=>prefectures[c]+' '+c);
+      finder.reset();fields.replaceChildren();info.replaceChildren();results.replaceChildren();status.textContent='';
+      const city=pick(0,regionLabel(),cities,c=>prefectures[c]+' '+c);
       if(city)choose(city,table.cities[city]);
-      else status.textContent='東京都 新宿区・練馬区　/　横浜市 18区　/　大阪市 24区';
+      else {
+        const groups={};
+        for(const [name,c] of Object.entries(cities)){
+          const n=Object.keys(c.wards).length;
+          (groups[prefectures[name]]??=[]).push(n>1?name+' '+n+'区':name);
+        }
+        for(const [pref,names] of Object.entries(groups)){
+          const line=el('div','wc-coverage');
+          line.lang='ja';
+          line.append(el('strong','',pref),el('span','',names.join(' · ')));
+          status.append(line);
+        }
+      }
       if(!results.childElementCount){
         const list=el('div','wc-places');
-        for(const [c,area] of Object.entries(table.cities)){
+        for(const [c,area] of Object.entries(cities)){
           if(city&&city!==c)continue;
           const entry=el('section','wc-place');
           const name=el(city?'strong':'button','wc-name',c);
+          name.lang='ja';
           if(!city){
             name.type='button';
             name.onclick=()=>{

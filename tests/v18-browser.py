@@ -17,7 +17,16 @@ def exercise(page,url):
     page.locator('#ds-theme-select').select_option('editorial');page.locator('#v1401-global-search').click();page.locator('#v1401-dialog-query').fill('房东不退押金怎么办');page.locator('#v1401-dialog-query').press('Enter');page.wait_for_selector('.v172-problem-card');assert '房东不退押金' in page.locator('.v172-problem-card').first.inner_text()
     go('home');page.locator('#v1401-global-search').click();page.locator('#v1401-dialog-query').fill('全半角转换');page.locator('#v1401-dialog-query').press('Enter');page.wait_for_selector('.result-card');assert '全半角转换' in page.locator('#search-page').inner_text()
     go('width-tools');page.locator('.v18-panel textarea').first.fill('ＡＢＣ１２３　ガ');assert page.locator('.v18-panel textarea').last.input_value()=='ABC123 ｶﾞ';page.locator('.v18-panel select').select_option('full');page.locator('.v18-panel textarea').first.fill('ABC ｶﾞ');assert page.locator('.v18-panel textarea').last.input_value()=='ＡＢＣ　ガ'
-    go('tax-tools');p=page.locator('.v18-panel');p.nth(0).locator('input').fill('6500000');assert '890,822' in p.nth(0).inner_text();p.nth(1).locator('select').select_option('2027');assert '219,480' in p.nth(1).inner_text();p.nth(2).locator('input').nth(0).fill('200000');p.nth(2).locator('input').nth(1).fill('5');p.nth(2).locator('input').nth(2).fill('9.15');p.nth(2).locator('input').nth(3).fill('0');assert '28,300' in p.nth(2).inner_text()
+    go('tax-tools');p=page.locator('.v18-panel');p.nth(0).locator('input').fill('6500000');assert '890,822' in p.nth(0).inner_text();page.locator('.task-choice').nth(1).click();p.nth(1).locator('select').select_option('2027');assert '219,480' in p.nth(1).inner_text();page.locator('.task-choice').nth(2).click();p.nth(2).locator('input').nth(0).fill('200000');p.nth(2).locator('input').nth(1).fill('5');p.nth(2).locator('input').nth(2).fill('9.15');p.nth(2).locator('input').nth(3).fill('0');assert '28,300' in p.nth(2).inner_text()
+    page.locator('.task-choice').nth(3).click()
+    for field,value in zip(p.nth(3).locator('input').all(),['92000','99000','3']):
+        field.fill(value)
+    assert '请检查输入' in p.nth(3).inner_text()
+    p.nth(3).locator('input').nth(1).fill('20000')
+    assert '24,000' in p.nth(3).inner_text()
+    page.locator('.task-choice').first.click()
+    assert p.nth(0).locator('input').input_value()=='6500000'
+    assert page.locator('.task-sheet:visible').count()==1
     go('local-life')
     assert page.locator('.v110-service-card').count()==8
     page.locator('#v15-page > .v15-inline select').select_option('東京都');page.locator('#v15-page input[list]').fill('板橋区');page.get_by_role('button',name='保存地区').click();assert page.locator('#v15-page > section.v15-panel:not(.v18-panel) a[href="https://www.city.itabashi.tokyo.jp/"]').count()==1
@@ -28,7 +37,7 @@ def exercise(page,url):
     assert page.locator('#v110-history').count()==1
     go('life-rights');assert page.locator('.v110-document-map').count()==12;assert page.locator('#v18-docs details').count()==12;page.locator('#v18-docs input').fill('住民票');assert page.locator('#v18-docs details').count()==1
     go('knowledge-tax');assert '课税所得' in page.locator('.v18-panel').inner_text()
-    go('smart-life');assert page.locator('.v18-schedule').is_visible()
+    go('smart-life');page.locator('.task-choice').nth(1).click();assert page.locator('.v18-schedule').is_visible()
     for code,needle in [('zh-CN','搬家'),('zh-Hant','搬家'),('ja','引っ越し'),('en','For a move'),('ko','이사할 때'),('vi','chuyển nhà'),('my','အိမ်ပြောင်း')]:
         page.goto(url+'?lang='+code+'#about',wait_until='load')
         philosophy=page.locator('#project-page .project-section').nth(1)

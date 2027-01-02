@@ -11,14 +11,24 @@ function v2020ServiceDetails(out,id,originalLinks,initialFilter){
  const notice=el('p','v2020-review muted',t('以下为比较候选及核对要点，不是实时价格、推荐排名或审批保证。地区、身份、活动及条款请以官网为准。','比較候補と確認事項です。最新料金・順位・審査保証ではありません。地域・資格・条件は公式サイトで確認。','Comparison candidates and checks, not live prices, rankings or approval guarantees. Verify current location, eligibility and terms with providers.'));
  const tags=el('div','v1900-links v2020-tags'),cards=el('div','v2020-service-grid'),table=el('div','v2020-table'),links=el('div','v1900-links');
  const filterList=[['all','全部','すべて','All'],...filters];
+ const count=el('span','service-count');count.setAttribute('role','status');
  function show(key){
   const shown=rows.filter(r=>key==='all'||r[2]===key);cards.replaceChildren();table.replaceChildren();links.replaceChildren();
+  count.textContent=shown.length+' / '+rows.length;
   for(const b of tags.children)b.setAttribute('aria-pressed',String(b.dataset.filter===key));
   const tbl=el('table'),head=el('thead'),hr=el('tr'),body=el('tbody');
   for(const label of [t('服务','サービス','Service'),t('类型','種類','Type'),t('比较重点','比較ポイント','What to check')]){const th=el('th','',label);th.scope='col';hr.append(th);}head.append(hr);tbl.append(head,body);
   for(const [name,url,kind,z,j,en] of shown){
    const type=filters.find(f=>f[0]===kind),typeLabel=t(...type.slice(1)),desc=t(z,j,en),c=el('article','v2020-service-card');
-   c.append(el('small','v2020-kind',typeLabel),el('h3','',name),el('p','',desc));if(url)c.append(v1900Ext(url,t('官方网站','公式サイト','Official site')));cards.append(c);
+   const heading=el('div','service-name');
+   heading.append(el('h3','',name),el('small','v2020-kind',typeLabel));
+   c.append(heading,el('p','',desc));
+   if(url){
+    const link=v1900Ext(url,t('官方网站','公式サイト','Official site'));
+    link.setAttribute('aria-label',name+' · '+link.textContent);
+    c.append(link);
+   }
+   cards.append(c);
    const tr=el('tr');for(const v of [name,typeLabel,desc])tr.append(el('td','',v));body.append(tr);
    if(url)links.append(v1900Ext(url,name));
   }
@@ -26,6 +36,7 @@ function v2020ServiceDetails(out,id,originalLinks,initialFilter){
  }
  for(const [key,z,j,en] of filterList){const b=el('button','secondary',t(z,j,en));b.type='button';b.dataset.filter=key;b.onclick=()=>show(key);tags.append(b);}
  const title=el('h3','',t('按需求筛选','種類で絞り込む','Filter by type'));
+ title.className='service-filters';title.append(count);
  const compare=el('details','v2020-comparison');compare.append(el('summary','',t('详细比较表','比較表','Detailed comparison')),table);
  out.append(notice,title,tags,cards,compare,el('h3','',t('官方网站','公式サイト','Official websites')),links,el('h3','',t('签约前核对','契約前の確認','Before applying')),el('p','',t(...V2020_CHECKS[id])));
  if(originalLinks.length){const refs=el('div','v1900-links');for(const [name,url] of originalLinks)if(!rows.some(r=>r[1]===url))refs.append(v1900Ext(url,name));if(refs.children.length)out.append(el('h3','',t('其他参考资料','参考資料','Other references')),refs);}

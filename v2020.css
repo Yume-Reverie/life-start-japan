@@ -55,3 +55,61 @@
  header.v2020-mobile-header .brand .logo{width:28px!important;height:28px!important;flex:0 0 28px!important}
  header.v2020-mobile-header .brand{gap:4px!important}
 }
+
+#main #v15-page{
+ & .lsj-service-tabs,.service-cost{scroll-margin-top:86px}
+ & .service-cost .v1900-compare-grid{margin-top:14px}
+ & .service-cost [role=status].cost-ready{font-size:1.1rem;color:var(--ds-accent);font-weight:640}
+ & .lsj-service-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:5px!important}
+ & :is(.lsj-service-tabs,.v2020-tags) button{min-height:44px;padding:6px 8px;white-space:normal;line-height:1.4;font-size:.94rem;overflow-wrap:anywhere}
+ & .lsj-service-tabs button:not([aria-pressed=true]){background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+ & .lsj-service-tabs button:hover{color:var(--ds-accent);text-decoration:underline;text-underline-offset:4px}
+ & .lsj-service-workspace{padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+ & .service-head,.service-name,.service-filters{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+ & .service-head{margin-block:6px 10px;gap:4px 8px}
+ & .service-filters{margin:0}
+ & button.service-jump{min-height:44px;border-radius:var(--ds-radius)!important;font-size:.93rem;padding:6px 10px;background:var(--ds-soft)!important;color:var(--ds-accent)!important;border-color:transparent!important;box-shadow:none!important}
+ & .service-info[open]{flex:1 0 100%}
+ & .service-info{background:transparent;border:0;margin:0;padding:0}
+ & .service-info summary{cursor:pointer;width:fit-content;max-width:100%;min-height:44px;padding:8px 0;color:var(--ds-accent);font-weight:600;font-size:.94rem}
+ & .service-info p{font-size:.94rem;line-height:1.65;margin:0 0 8px}
+ & .v2020-review{font-size:.88rem;line-height:1.6;margin:0 0 14px;max-width:80ch}
+ & .service-filters{font:620 .94rem/1.5 var(--ds-font);margin:0 0 6px}
+ & .service-count{color:var(--ds-muted);font-weight:500;font-size:.86rem;font-variant-numeric:tabular-nums}
+ & .v2020-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+ & .v2020-service-grid{gap:12px}
+ & .v2020-service-card{gap:6px;padding:14px 16px}
+ & .service-name{width:100%}
+ & .service-name h3{font:660 1.06rem/1.42 var(--ds-font);margin:0}
+ & .service-name .v2020-kind{color:var(--ds-muted);font-size:.83rem}
+ & .v2020-service-card p{font-size:.95rem;line-height:1.6;margin:0}
+ & .v2020-service-card .v1900-source{display:inline-flex;align-items:center;min-height:44px;padding:4px 0;color:var(--ds-accent)}
+ & .service-cost>.v15-field{display:flex;align-items:center;gap:12px}
+ & .service-cost>.v15-field input{max-width:8rem}
+ & .service-cost .v1900-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ & .service-cost .v1900-plan{min-width:0;grid-template-rows:auto repeat(3,1fr) auto;align-items:end;background:var(--ds-soft);border:0}
+ & .service-cost .v1900-plan h3{margin:0;font-size:1.03rem}
+ & .service-cost .v15-field{min-width:0;margin:0;font-size:.87rem;line-height:1.4;overflow-wrap:anywhere}
+ & .service-cost .v15-field input{min-width:0;font-size:max(1rem,16px);min-height:44px;padding-inline:9px}
+ & .service-cost .v1900-total{color:var(--ds-accent);font-variant-numeric:tabular-nums;font-size:1.16rem;overflow-wrap:anywhere}
+ & .service-cost [role=status]{font-size:1rem;line-height:1.6;color:var(--ds-text)}
+}
+@media(max-width:900px){
+ #main #v15-page .lsj-service-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ #main #v15-page{
+  & .lsj-service-tabs button{font-size:.91rem;padding-inline:1px;text-wrap:balance}
+  & .v2020-tags{gap:5px}
+  & button.service-jump{font-size:.88rem;padding:6px 8px}
+  & .service-info summary{font-size:.9rem}
+  &:lang(zh) .service-info summary{padding-inline-end:6px}
+  & .v2020-tags button{padding-inline:7px;font-size:.88rem}
+  & .v2020-service-grid{display:block;margin:12px 0}
+  & .lsj-service-workspace .v2020-service-card{border:0!important;border-top:1px solid var(--ds-line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:14px 0 4px;gap:5px}
+  & .v2020-service-card .v1900-source{align-self:flex-end}
+  & .service-cost.v1900-panel{padding-inline:0;background:transparent!important;border:0!important}
+  & .service-cost .v1900-compare-grid{gap:8px}
+  & .service-cost .v1900-plan{padding:10px 8px}
+ }
+}

@@ -59,8 +59,8 @@ def exercise(page,url=None):
         toggle=page.locator('#v15-page .chapter-switch')
         if toggle.is_visible():toggle.click()
         page.locator('#v15-page .v111-jump').nth(index).click()
-    go('tax-tools');assert page.locator('.v111-calculator-grid > section').count()==4;jump_to(-1);assert page.locator('#v110-history').is_visible();page.locator('.v18-panel').first.locator('input').fill('6500000');assert '890,822' in page.locator('.v18-panel').first.inner_text()
-    go('smart-life');jump_to(1);page.locator('#v15-page input[type=number]').nth(0).fill('180000');page.locator('#v15-page input[type=number]').nth(1).fill('0');page.get_by_role('button',name='保存预算').click();assert page.evaluate('v15State.smart.income')==180000
+    go('tax-tools');assert page.locator('.task-sheet[data-calculator]').count()==4;page.locator('.task-choice').last.click();assert page.locator('#v110-history').is_visible();page.locator('.task-choice').first.click();page.locator('.v18-panel').first.locator('input').fill('6500000');assert '890,822' in page.locator('.v18-panel').first.inner_text()
+    go('smart-life');page.locator('.task-choice').nth(1).click();assert page.locator('.v18-schedule').is_visible();page.locator('.task-choice').first.click();page.locator('#v15-page input[type=number]').nth(0).fill('180000');page.locator('#v15-page input[type=number]').nth(1).fill('0');page.get_by_role('button',name='保存预算').click();assert page.evaluate('v15State.smart.income')==180000
     go('local-life')
     saved=page.evaluate('v15State.smart.city')
     if saved:

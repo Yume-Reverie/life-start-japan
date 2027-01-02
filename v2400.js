@@ -522,7 +522,7 @@ const LifeCenter=(()=>{
       if(!confirm(T('check')+' → '+date+'?'))return;
       S().interval=+interval.input.value;v15State.smart.review=date;save();
     })),link('my-life-calendar',T('calendar')));
-    box.querySelector('.v2310-kit-panel').after(panel);
+    taskDesk(box,[['checklist',box.querySelector('.v2310-kit-panel')],['review',panel],['card',box.querySelector('.v2310-print-panel')]]);
   }
   function goalDialog(g){
     if(!g&&S().goals.length>=100)return notice(T('limit'));
