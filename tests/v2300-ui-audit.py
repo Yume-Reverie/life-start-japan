@@ -64,10 +64,17 @@ try:
                 audit(page,route,width,errors)
             go(page,'extra-tools-era')
             era=page.locator('#ls13-tool-era')
-            assert era.locator('.lsj-era-directions .lsj-tool-card').count()==2
-            era.locator('input[type=date]').fill('2019-05-01')
-            era.get_by_role('button',name='→ 和暦',exact=True).click()
+            assert era.locator('.lsj-era-directions button').count()==2
+            west=era.locator('input[type=date]')
+            west.fill('2019-05-01')
             assert era.locator('.ls13-result').inner_text()=='令和元年5月1日'
+            era.locator('.lsj-era-directions button').last.click()
+            assert west.is_hidden() and era.locator('.ls13-result').inner_text()=='2019-05-01'
+            era.locator('.era-japan input').nth(1).fill('4')
+            assert era.locator('.lsj-era-result button').is_hidden()
+            era.locator('.era-japan input').nth(1).fill('5')
+            era.locator('.lsj-era-directions button').first.click()
+            assert west.input_value()=='2019-05-01'
             page.screenshot(path=str(out/f'era-result-{width}.png'),animations='disabled')
             go(page,'extra-tools-kana')
             page.locator('#lsj-article-tab').click()
@@ -87,6 +94,9 @@ try:
             page.locator('.lsj-secondary-input input[type=number]').fill('30')
             result=page.locator('.lsj-secondary-result')
             assert '13' in result.inner_text() and '2026-12-31' in result.inner_text()
+            page.locator('.date-calc select').select_option('-1')
+            assert '2026-11-01' in result.inner_text()
+            page.locator('.date-calc select').select_option('1')
             page.screenshot(path=str(out/f'date-result-{width}.png'),animations='disabled')
             go(page,'address-tools')
             inputs=page.locator('.lsj-secondary-input input')

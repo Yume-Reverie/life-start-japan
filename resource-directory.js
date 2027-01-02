@@ -234,8 +234,8 @@ const ls13OldResult=resultCard;resultCard=function(r){if(r.kind!=='resource')ret
 const ls13OldShow=showEntry;showEntry=function(r){if(r.kind==='resource'){if(r.resource){ls13Cat=r.resource.cat;ls13Q=r.resource.name;ls13Limit=ls13Batch();ls13Type='all';if(page==='apps'){ls13Directory();requestAnimationFrame(()=>ls163Reveal('ls163-resource-results'));}else goWithFocus('apps');}else if(r.directory)ls13SetCat(r.id);else navigate(r.id);return;}if(r.kind==='app'){ls13Cat='all';ls13Q=r.id;ls13Type='all';ls13Limit=ls13Batch();if(page==='apps'){ls13Directory();requestAnimationFrame(()=>ls163Reveal('ls163-resource-results'));}else goWithFocus('apps');return;}return ls13OldShow(r);};
 // Date and text utilities; no storage of input values.
 const LS13_ERAS=[['明治','Meiji','1868-10-23',1868],['大正','Taisho','1912-07-30',1912],['昭和','Showa','1926-12-25',1926],['平成','Heisei','1989-01-08',1989],['令和','Reiwa','2019-05-01',2019]];
-function ls13Era(date){if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!parseDay(date)||date<'1873-01-01')return null;const e=[...LS13_ERAS].reverse().find(x=>date>=x[2]);return e?{name:e[0],year:Number(date.slice(0,4))-e[3]+1}:null;}
-function ls13Western(era,year,month,day){const e=LS13_ERAS.find(x=>x[0]===era);if(!e||!Number.isInteger(year)||year<1||year>200)return null;const date=String(e[3]+year-1).padStart(4,'0')+'-'+String(month).padStart(2,'0')+'-'+String(day).padStart(2,'0');const r=ls13Era(date);return r&&r.name===era?date:null;}
+function ls13Era(date){if(!date||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!parseDay(date)||date<'1873-01-01')return null;const e=[...LS13_ERAS].reverse().find(x=>date>=x[2]);return e?{name:e[0],year:Number(date.slice(0,4))-e[3]+1}:null;}
+function ls13Western(era,year,month,day){const e=LS13_ERAS.find(x=>x[0]===era);if(!e||!Number.isInteger(year)||year<1||year>9999-e[3]+1)return null;const date=String(e[3]+year-1).padStart(4,'0')+'-'+String(month).padStart(2,'0')+'-'+String(day).padStart(2,'0');const r=ls13Era(date);return r&&r.name===era?date:null;}
 function ls13Kana(s,to){return s.replace(/[\uFF66-\uFF9F]+/g,m=>m.normalize('NFKC')).replace(to==='hira'?/[ァ-ヶ]/g:/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+(to==='hira'?-96:96))).replace(to==='hira'?/[ヽヾ]/g:/[ゝゞ]/g,c=>String.fromCharCode(c.charCodeAt(0)+(to==='hira'?-96:96)));}
 const LS13_HOLIDAY_NAMES=['元日','成人の日','建国記念の日','天皇誕生日','春分の日','昭和の日','憲法記念日','みどりの日','こどもの日','海の日','山の日','敬老の日','秋分の日','スポーツの日','文化の日','勤労感謝の日'];
 const LS13_HOLIDAYS={2026:['01-01','01-12','02-11','02-23','03-20','04-29','05-03','05-04','05-05','07-20','08-11','09-21','09-23','10-12','11-03','11-23'],2027:['01-01','01-11','02-11','02-23','03-21','04-29','05-03','05-04','05-05','07-19','08-11','09-20','09-23','10-11','11-03','11-23']};
@@ -313,17 +313,200 @@ function lsjArticleKana(panel){
  wrap.append(el('h4','',L('日语文章振假名','日本語文章のふりがな振り','Japanese article readings')),el('p','muted',L('首次使用需加载词典。原文不上传、不保存。人名、地名和生僻字的读音可能有误。','初回は辞書の読み込みが必要です。入力はブラウザー内で処理し、送信・保存しません。固有名詞・難読語などは誤る場合があります。','First use loads a dictionary; text is processed in your browser, not uploaded or saved. Names and unusual readings may be incorrect.')),workspace,el('p','muted','Kuromoji.js 0.1.2 / IPADIC · Apache-2.0 / dictionary notices'),link('assets/furigana/NOTICE.md','License / dictionary notices ↗','guide-link'));
  panel.append(wrap);reset();
 }
+function ls13EraPanel(){
+ const panel=ls13Panel('era'),modes=el('div','lsj-era-directions');
+ const date=ls13Input('date'),era=el('select'),year=ls13Input('number'),month=ls13Input('number'),day=ls13Input('number');
+ const inputDate=el('div','era-west'),inputEra=el('div','era-japan');
+ const result=el('output','ls13-result'),resultBox=el('div','lsj-era-result');
+ const gregorian=v26L('西历|西暦|Gregorian|서기|Dương lịch|ခရစ်နှစ်');
+ const japanese=v26L('和历|和暦|Japanese era|일본 연호|Niên hiệu|ဂျပန်နှစ်');
+ const today=ls13Button(v26L('今天|今日|Today|오늘|Hôm nay|ယနေ့'),()=>{date.value=v15Today();update();});
+ date.min='1873-01-01';date.max='9999-12-31';date.value=v15Today();
+ for(const e of LS13_ERAS.slice().reverse()){
+  const option=el('option','',e[0]+' / '+e[1]);option.value=e[0];era.append(option);
+ }
+ for(const field of [year,month,day]){field.min='1';field.inputMode='numeric';}
+ month.max='12';day.max='31';
+ inputDate.append(ls13Field(v26L('西历日期|西暦の日付|Gregorian date|서기 날짜|Ngày dương lịch|ခရစ်နှစ် ရက်စွဲ'),date),today);
+ inputEra.append(ls13Field(v26L('年号|元号|Era|연호|Niên hiệu|ခေတ်အမည်'),era),
+  ls13Field(v26L('年|年|Year|년|Năm|နှစ်'),year),ls13Field(v26L('月|月|Month|월|Tháng|လ'),month),ls13Field(v26L('日|日|Day|일|Ngày|ရက်'),day));
+ const dir=[gregorian+' → '+japanese,japanese+' → '+gregorian].map((title,i)=>ls13Button(title,()=>switchTo(i===1)));
+ modes.setAttribute('role','group');modes.setAttribute('aria-label',ls13T('era'));modes.append(...dir);
+ const label=el('span','lsj-result-label'),copy=ls13Copy(()=>result.textContent),copyLabel=copy.textContent;
+ result.setAttribute('aria-live','polite');
+ resultBox.append(label,result,copy);
+ panel.append(modes,inputDate,inputEra,resultBox,el('p','muted',v26L('可换算 1873 年 1 月 1 日起的日期。元年填 1。|1873年1月1日以降に対応。元年は1と入力。|From 1 January 1873. Enter 1 for the first year of an era.|1873년 1월 1일부터 지원합니다. 원년은 1을 입력하세요.|Từ 1/1/1873. Nhập 1 cho năm đầu tiên.|၁၈၇၃ ဇန်နဝါရီ ၁ မှစ၍ ရက်များ။ ပထမနှစ်အတွက် 1 ထည့်ပါ။')));
+ function switchTo(reverse){
+  inputDate.hidden=reverse;inputEra.hidden=!reverse;
+  dir.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===Number(reverse))));
+  update();
+ }
+ function update(){
+  const reverse=inputDate.hidden;
+  const iso=reverse?ls13Western(era.value,Number(year.value),Number(month.value),Number(day.value)):date.value;
+  const converted=ls13Era(iso);
+  const complete=reverse?[year,month,day].every(n=>n.value!==''):!!date.value;
+  label.textContent=reverse?gregorian:japanese;
+  copy.textContent=copyLabel;copy.hidden=!converted;resultBox.hidden=!complete;
+  resultBox.classList.toggle('era-error',!converted);
+  if(!converted){
+   result.textContent=complete?v26L('请检查日期和年号是否相符。|日付と元号をご確認ください。|Check the date and era.|날짜와 연호를 확인하세요.|Kiểm tra ngày và niên hiệu.|ရက်စွဲနှင့် ခေတ်အမည်ကို စစ်ဆေးပါ။'):'';
+   return;
+  }
+  if(reverse){
+   date.value=iso;result.textContent=iso;
+  }else{
+   const [,m,d]=iso.split('-').map(Number);
+   era.value=converted.name;year.value=converted.year;month.value=m;day.value=d;
+   result.textContent=converted.name+(converted.year===1?'元':converted.year)+'年'+m+'月'+d+'日';
+  }
+ }
+ for(const field of [date,era,year,month,day])field.oninput=update;
+ switchTo(false);
+ return panel;
+}
+
+function ls13PostalPanel(){
+ const panel=ls13Panel('postal'),form=el('form','post-search');
+ const input=ls13Input('search'),result=el('div','ls13-result post-results');
+ const prompt=v26L('7 位邮编|郵便番号（7桁）|7-digit postcode|우편번호 7자리|Mã bưu chính 7 chữ số|ဂဏန်း ၇ လုံး စာပို့ကုဒ်');
+ const lookup=el('button','primary',v26L('查询|検索|Search|검색|Tra cứu|ရှာရန်'));
+ input.inputMode='numeric';
+ input.autocomplete='postal-code';
+ input.placeholder='100-0001';
+ input.enterKeyHint='search';
+ input.spellcheck=false;
+ input.setAttribute('aria-describedby','post-status');
+ lookup.type='submit';
+ const status=el('p','post-status');
+ status.id='post-status';
+ status.setAttribute('role','status');
+ result.setAttribute('aria-live','polite');
+ const external=(url,text)=>{
+  const a=link('https://www.post.japanpost.jp/'+url,text,'post-source');
+  a.append(Folio.mark('arrow'));
+  return a;
+ };
+ const official=external('zipcode/',v26L('日本邮便官网查询|日本郵便で検索|Search Japan Post|일본우편에서 검색|Tra trên Japan Post|Japan Post တွင်ရှာရန်'));
+ const more=el('details','post-import'),file=ls13Input('file');
+ const importState=el('p','post-status'),restore=ls13Button(v26L('恢复内置数据|標準データに戻す|Use built-in data|기본 데이터 사용|Dùng dữ liệu mặc định|မူလဒေတာသုံးရန်'),()=>{
+  imported=null;file.value='';importState.textContent='';restore.hidden=true;
+  invalidate();
+  if(input.value.trim())search();
+ });
+ file.accept='.csv,text/csv';
+ restore.hidden=true;
+ importState.setAttribute('role','status');
+ const importTitle=v26L('导入本地邮编数据|郵便番号データを読み込む|Import local data|지역 데이터 가져오기|Nhập dữ liệu từ máy|စက်ထဲမှ ဒေတာထည့်ရန်');
+ const csvLabel=v26L('解压后的 UTF-8 CSV · 仅在本页使用|解凍した UTF-8 CSV・このページのみ|Unzipped UTF-8 CSV · this page only|압축을 푼 UTF-8 CSV · 이 페이지에서만 사용|UTF-8 CSV đã giải nén · chỉ trang này|ဖြည်ထားသော UTF-8 CSV · ဤစာမျက်နှာတွင်သာ');
+ const csv=external('service/search/zipcode/download/utf-zip.html',v26L('下载官方 CSV|公式 CSV を取得|Download official CSV|공식 CSV 다운로드|Tải CSV chính thức|တရားဝင် CSV ရယူရန်'));
+ more.append(el('summary','',importTitle),ls13Field(csvLabel,file),importState,restore,csv);
+ let imported=null,revision=0;
+ function invalidate(){
+  revision++;
+  result.replaceChildren();
+  status.textContent='';
+  input.removeAttribute('aria-invalid');
+  form.removeAttribute('aria-busy');
+ }
+ async function search(){
+  invalidate();
+  const id=revision;
+  const code=input.value.normalize('NFKC').trim().replace(/^〒/,'').replace(/[\s‐‑–−ー-]/g,'');
+  if(!/^\d{7}$/.test(code)){
+   input.setAttribute('aria-invalid','true');
+   status.textContent=v26L('请输入 7 位数字|7桁の数字を入力してください|Enter 7 digits|숫자 7자리를 입력하세요|Nhập 7 chữ số|ဂဏန်း ၇ လုံး ထည့်ပါ');
+   input.focus();
+   return;
+  }
+  input.value=code.slice(0,3)+'-'+code.slice(3);
+  form.setAttribute('aria-busy','true');
+  try{
+   let rows;
+   if(imported)rows=imported.get(code);
+   else{
+    const r=await fetch('assets/postal/'+code.slice(0,3)+'.json');
+    if(!r.ok&&r.status!==404)throw Error();
+    if(r.ok)rows=(await r.json())[code];
+   }
+   if(id!==revision)return;
+   if(!rows?.length){
+    status.textContent=v26L('未找到地址，请核对邮编或查询日本邮便。|該当なし。番号を確認するか、日本郵便で検索してください。|No match. Check the code or try Japan Post.|일치하는 주소가 없습니다. 번호를 확인하거나 일본우편에서 검색하세요.|Không tìm thấy. Kiểm tra mã hoặc tra trên Japan Post.|မတွေ့ပါ။ ကုဒ်စစ်ပါ သို့မဟုတ် Japan Post တွင်ရှာပါ။');
+    return;
+   }
+   for(const address of new Set(rows)){
+    const row=el('div','post-address'),text=el('span','',address);
+    text.lang='ja';text.dataset.rubyExclude='true';
+    const copy=ls13Copy(()=>address);
+    copy.setAttribute('aria-label',v26L('复制地址|住所をコピー|Copy address|주소 복사|Sao chép địa chỉ|လိပ်စာကူးရန်')+' '+address);
+    row.append(text,copy);result.append(row);
+   }
+  }catch{
+   if(id===revision)status.textContent=v26L('邮编数据暂不可用，请联网重试或导入 CSV。|データを取得できません。再接続するか CSV を読み込んでください。|Data unavailable. Reconnect or import CSV.|데이터를 불러올 수 없습니다. 다시 연결하거나 CSV를 가져오세요.|Không có dữ liệu. Kết nối lại hoặc nhập CSV.|ဒေတာမရနိုင်ပါ။ အင်တာနက်ပြန်ချိတ်ပါ သို့မဟုတ် CSV ထည့်ပါ။');
+  }finally{
+   if(id===revision)form.removeAttribute('aria-busy');
+  }
+ }
+ input.oninput=invalidate;
+ form.onsubmit=e=>{e.preventDefault();search();};
+ file.onchange=async()=>{
+  const f=file.files[0];if(!f)return;
+  if(f.size>50*1024*1024){
+   importState.textContent=v26L('文件不能超过 50 MB|50 MB 以下のファイルを選択してください|File limit 50 MB|파일 한도 50 MB|Tối đa 50 MB|အများဆုံး 50 MB');
+   file.value='';return;
+  }
+  file.disabled=restore.disabled=true;
+  try{
+   const records=new Map();
+   const data=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+   for(const line of data.split(/\r?\n/)){
+    const cells=ls13CSV(line);
+    if(cells.length<9||!/^\d{7}$/.test(cells[2]))continue;
+    const addr=cells.slice(6,9).join(' ').trim();
+    if(!addr)continue;
+    if(!records.has(cells[2]))records.set(cells[2],[]);
+    records.get(cells[2]).push(addr);
+   }
+   if(!records.size)throw Error();
+   imported=records;
+   importState.textContent=v26L('已导入|読み込み済み|Imported|가져옴|Đã nhập|ထည့်ပြီး')+' · '+records.size.toLocaleString();
+   restore.hidden=false;
+   invalidate();
+   if(input.value.trim())search();
+  }catch{
+   file.value='';
+   importState.textContent=ls13Label('无法读取UTF-8 CSV','UTF-8 CSVを読めません','Cannot read UTF-8 CSV');
+  }finally{file.disabled=restore.disabled=false;}
+ };
+ panel.lookupCode=code=>{input.value=code;return search();};
+ form.append(ls13Field(prompt,input),lookup);
+ const sources=el('div','post-sources');
+ sources.append(official,more);
+ panel.append(form,status,result,sources);
+ return panel;
+}
 function ls13Tools(){if(page!=='extra-tools')return;const root=$('extra-tools-page');root.replaceChildren(el('h1','',ls13T('tools')),el('p','muted',ls13Label('输入内容不保存。','入力内容は保存しません。','Inputs are not saved.')));const grid=el('div','ls13-tool-grid');
- const kana=ls13Panel('kana'),input=el('textarea'),out=el('textarea');input.rows=3;out.rows=3;out.readOnly=true;input.placeholder='こんにちは / コンニチハ';const ka=el('div','ls13-link-row');ka.append(ls13Button('→ ひらがな',()=>{out.value=ls13Kana(input.value,'hira');}),ls13Button('→ カタカナ',()=>{out.value=ls13Kana(input.value,'kata');}),ls13Copy(()=>out.value));const basic=el('div','lsj-text-workspace lsj-kana-basic'),left=el('div','lsj-text-column'),right=el('div','lsj-text-column'),tabs=el('div','lsj-tool-tabs');
- left.append(ls13Field(ls13Label('输入','入力','Input'),input),ka);right.append(ls13Field(ls13Label('结果','結果','Result'),out));out.placeholder=ls13Label('转换结果','変換結果','Conversion result');basic.id='lsj-kana-basic';basic.append(left,right);
+ const kana=ls13Panel('kana'),input=el('textarea'),out=el('textarea');
+ input.rows=out.rows=3;out.readOnly=true;input.placeholder='こんにちは / コンニチハ';
+ const basic=el('div','lsj-text-workspace lsj-kana-basic'),left=el('div','lsj-text-column'),right=el('div','lsj-text-column'),tabs=el('div','lsj-tool-tabs');
+ const ka=el('div','ls13-link-row'),copy=ls13Copy(()=>out.value);
+ const reset=()=>{out.value='';copy.hidden=true;copy.textContent=ls13Label('复制','コピー','Copy');};
+ input.oninput=reset;reset();
+ for(const [label,kind] of [['→ ひらがな','hira'],['→ カタカナ','kata']]){
+  ka.append(ls13Button(label,()=>{
+   reset();out.value=ls13Kana(input.value,kind);copy.hidden=!out.value.trim();
+  }));
+ }
+ left.append(ls13Field(ls13Label('输入','入力','Input'),input),ka);
+ const resultHead=el('div','kana-output');
+ const resultLabel=el('label','',ls13Label('结果','結果','Result'));
+ out.id='kana-converted';resultLabel.htmlFor=out.id;
+ resultHead.append(resultLabel,copy);right.append(resultHead,out);
+ out.placeholder=ls13Label('转换结果','変換結果','Conversion result');
+ basic.id='lsj-kana-basic';basic.append(left,right);
  const kb=ls13Button(ls13Label('假名转换','かな変換','Kana conversion'),()=>switchKana(false)),ab=ls13Button(ls13Label('文章注音','文章のふりがな','Article readings'),()=>switchKana(true));kb.id='lsj-kana-tab';ab.id='lsj-article-tab';kb.setAttribute('aria-controls',basic.id);ab.setAttribute('aria-controls','lsj-furigana');tabs.append(kb,ab);kana.append(tabs,basic);lsjArticleKana(kana);
  const article=kana.querySelector('#lsj-furigana');function switchKana(show){basic.hidden=show;article.hidden=!show;kb.setAttribute('aria-pressed',String(!show));ab.setAttribute('aria-pressed',String(show));}switchKana(false);
- const era=ls13Panel('era'),date=ls13Input('date'),result=el('p','ls13-result'),select=el('select');date.min='1873-01-01';for(const e of LS13_ERAS.slice().reverse()){const o=el('option','',e[0]+' / '+e[1]);o.value=e[0];select.append(o);}const year=ls13Input('number'),month=ls13Input('number'),day=ls13Input('number');year.min=month.min=day.min='1';year.value='1';month.value='5';day.value='1';month.max='12';day.max='31';const eraFields=el('div','ls13-inline-fields');eraFields.append(ls13Field('元号',select),ls13Field(ls13Label('年','年','Year'),year),ls13Field(ls13Label('月','月','Month'),month),ls13Field(ls13Label('日','日','Day'),day));const invalid=ls13Label('日期无效或不属于该年号','日付・元号が無効です','Invalid date or era');const directions=el('div','lsj-era-directions'),west=el('section','lsj-tool-card'),east=el('section','lsj-tool-card'),resultBox=el('div','lsj-era-result');
- const toEra=ls13Button('→ 和暦',()=>{const v=ls13Era(date.value);result.textContent=v?v.name+(v.year===1?'元':v.year)+'年'+Number(date.value.slice(5,7))+'月'+Number(date.value.slice(8))+'日':invalid;});
- const toWest=ls13Button('→ 西暦',()=>{result.textContent=ls13Western(select.value,Number(year.value),Number(month.value),Number(day.value))||invalid;});toEra.className=toWest.className='primary';
- west.append(el('h4','',ls13Label('西历 → 和历','西暦 → 和暦','Gregorian → Japanese era')),ls13Field(ls13Label('西历日期','西暦の日付','Gregorian date'),date),toEra);
- east.append(el('h4','',ls13Label('和历 → 西历','和暦 → 西暦','Japanese era → Gregorian')),el('p','muted',ls13Label('选择年号及年月日。','元号と年月日を選択。','Choose the era and date.')),eraFields,toWest);directions.append(west,east);
- result.setAttribute('aria-live','polite');resultBox.append(el('span','lsj-result-label',ls13Label('换算结果','変換結果','Conversion result')),result,ls13Copy(()=>result.textContent));era.append(directions,resultBox,el('p','muted',ls13Label('仅支持1873年改用公历以后；按实际年号生效日期验证。','1873年の改暦以後。元号の開始日を考慮します。','Gregorian dates from 1873 only; era boundaries are checked.')));
+ const era=ls13EraPanel();
  const cal=ls13Panel('calendar');{
  const year=el('select'),month=el('select'),calGrid=el('div','ls13-calendar'),annual=el('div','v2102-holiday-list'),bar=el('div','v2102-calendar-controls');
  const now=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()),currentDay=Number(now.find(x=>x.type==='day').value),currentYear=Number(now.find(x=>x.type==='year').value),currentMonth=Number(now.find(x=>x.type==='month').value);
@@ -360,8 +543,26 @@ function ls13Tools(){if(page!=='extra-tools')return;const root=$('extra-tools-pa
  const all=el('details','v2102-holiday-year');all.append(el('summary','',ls13Label('查看全年祝日与法定休日','年間の祝日・休日一覧','All holidays in selected year')),annual);
  cal.append(bar,legend,calGrid,all,link('https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html','内閣府 · 2026–2027 ↗','guide-link'),el('p','muted',ls13Label('内阁府已公布的2026–2027祝日与法定休日；2028年数据预计2027年2月公布。六曜未收录。','内閣府公表の2026～2027年の祝日・休日。2028年分は2027年2月公表予定。六曜は未収録。','Official 2026–2027 holidays. The 2028 list is scheduled for February 2027. Rokuyo is not included.')));renderCal();
  }
- const postal=ls13Panel('postal'),pi=ls13Input(),po=el('div','ls13-result');pi.maxLength=8;pi.inputMode='numeric';pi.placeholder='100-0001';const file=ls13Input('file');file.accept='.csv,text/csv';let postalData=null;file.onchange=async()=>{try{const f=file.files[0];if(!f||f.size>50*1024*1024)throw Error();postalData=new Map();for(const line of (await f.text()).split(/\r?\n/)){const c=ls13CSV(line);if(c.length>=9&&/^\d{7}$/.test(c[2])){const v=c.slice(6,9).join(' ');postalData.set(c[2],[...(postalData.get(c[2])||[]),v]);}}po.textContent=postalData.size.toLocaleString()+' postal codes';}catch{postalData=null;po.textContent=ls13Label('无法读取UTF-8 CSV','UTF-8 CSVを読めません','Cannot read UTF-8 CSV');}};const postalLookup=async()=>{const q=pi.value.normalize('NFKC').replace(/[-\s]/g,'');if(!/^\d{7}$/.test(q)){po.textContent=ls13Label('请输入7位邮编','7桁の郵便番号を入力','Enter seven digits');return;}try{let rows=postalData?.get(q);if(!postalData){const r=await fetch('assets/postal/'+q.slice(0,3)+'.json');if(!r.ok)throw Error();rows=(await r.json())[q];}po.textContent=rows?.join('\n')||ls13Label('未找到，请到日本邮便核实','見つかりません。日本郵便で確認','No result; check Japan Post');}catch{po.textContent=ls13Label('全国数据尚未安装，请导入CSV或使用官方查询。','全国データ未導入。CSVまたは公式検索を利用。','National data not installed. Import CSV or use the official lookup.');}};postal.lookupCode=code=>{pi.value=code;return postalLookup();};postal.append(ls13Field('〒',pi),ls13Button(ls13Label('查询','検索','Search'),postalLookup),po,ls13Copy(()=>po.textContent),link('https://www.post.japanpost.jp/zipcode/','日本郵便 郵便番号検索 ↗','guide-link'),link('https://www.post.japanpost.jp/service/search/zipcode/download/utf-zip.html','日本郵便 UTF-8 CSV ↗','guide-link'),ls13Field(ls13Label('可选：导入解压后的官方UTF-8 CSV（仅本地）','任意：公式UTF-8 CSVを解凍して読み込む','Optional: import extracted official UTF-8 CSV (local only)'),file));
- const forms=ls13Panel('forms'),fi=el('textarea'),fo=el('div','ls13-result');fi.rows=3;fi.placeholder='学國夢緣';forms.append(ls13Field(ls13Label('输入汉字','漢字を入力','Enter Han characters'),fi),ls13Button(ls13Label('查询字形','字形を検索','Compare forms'),async()=>{const chars=Array.from(fi.value).filter(isHan).slice(0,32);fo.textContent='…';try{await hanLoad();const entries=await Promise.all(chars.map(hanData));fo.replaceChildren();for(const d of entries){const row=el('div','ls13-form-row');for(const [label,value,lang] of [['原字',d.c,hanGlyphLang()],['简体',d.simp,'zh-CN'],['繁體',d.trad,'zh-Hant'],['日本',d.japan,'ja']]){const v=el('div');v.append(el('small','',label));const t=el('strong','',Array.isArray(value)?value.join(' / ')||'—':value);t.lang=lang;t.dataset.hanValue='true';v.append(t);row.append(v);}fo.append(row);}if(!entries.length)fo.textContent='—';}catch{fo.textContent=ls13Label('字库加载失败','データの読み込み失敗','Unable to load Han data');}}),fo,ls13ToolLink('han','漢字音比較'),el('p','muted',ls13Label('逐字候选，并非语境化全文翻译。','文字単位の候補であり、文脈に基づく変換ではありません。','Character candidates, not contextual text conversion.')));
+ const postal=ls13PostalPanel();
+ const forms=ls13Panel('forms'),fi=el('textarea'),fo=el('div','ls13-result');fi.rows=3;fi.placeholder='学國夢緣';
+ const actions=el('div','forms-actions');
+ let pending=0;
+ fo.setAttribute('aria-live','polite');
+ fi.oninput=()=>{pending++;fo.replaceChildren();};
+ const compare=ls13Button(ls13Label('查询字形','字形を検索','Compare forms'),async()=>{const id=++pending;
+  const chars=Array.from(fi.value).filter(isHan).slice(0,32);
+  if(!chars.length){fo.textContent=v26L('请输入汉字|漢字を入力してください|Enter a Kanji character|한자를 입력하세요|Nhập chữ Hán|ခန်းဂျီး ထည့်ပါ');fi.focus();return;}
+  fo.textContent='…';
+  try{
+   await hanLoad();
+   const entries=await Promise.all(chars.map(hanData));
+   if(id!==pending)return;
+   fo.replaceChildren();for(const d of entries){const row=el('div','ls13-form-row');for(const [label,value,lang] of [['原字',d.c,hanGlyphLang()],['简体',d.simp,'zh-CN'],['繁體',d.trad,'zh-Hant'],['日本',d.japan,'ja']]){const v=el('div');v.append(el('small','',label));const t=el('strong','',Array.isArray(value)?value.join(' / ')||'—':value);t.lang=lang;t.dataset.hanValue='true';v.append(t);row.append(v);}fo.append(row);}
+  }catch{if(id===pending)fo.textContent=ls13Label('字库加载失败','データの読み込み失敗','Unable to load Han data');}
+ });
+ compare.className='primary';
+ actions.append(compare,ls13ToolLink('han','漢字音比較'));
+ forms.append(ls13Field(v26L('输入汉字（最多 32 字）|漢字（32字まで）|Kanji (up to 32)|한자 입력 (최대 32자)|Chữ Hán (tối đa 32 chữ)|ခန်းဂျီး (၃၂ လုံးအထိ)'),fi),actions,fo,el('p','muted',ls13Label('逐字候选，并非语境化全文翻译。','文字単位の候補であり、文脈に基づく変換ではありません。','Character candidates, not contextual text conversion.')));
  const shortcuts=ls13Panel('renewal');shortcuts.append(ls13ToolLink('deadline',ls13T('renewal')),ls13RouteLink('support-1',ls13T('emergency')),ls13RouteLink('support-2'),ls13RouteLink('support-4'),ls13RouteLink('apps'),ls13RouteLink('words'),ls13RouteLink('phrases'),link('https://riben.net/tool/exchange',ls13Label('日元汇率（外部参考）','為替（外部参照）','Exchange rates (external)')+' ↗','guide-link'));grid.append(kana,era,cal,postal,forms,shortcuts);root.append(grid);}
 function ls13CSV(line){const result=[];let value='',quote=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'){if(quote&&line[i+1]==='"'){value+='"';i++;}else quote=!quote;}else if(c===','&&!quote){result.push(value);value='';}else value+=c;}result.push(value);return result;}
 function ls13Family(){if(page!=='family-school')return;const root=$('family-school-page');const zh=[['确认就学对象','外国籍学龄儿童可以申请进入日本公立小学及中学。义务就学责任与日本国籍儿童有所区别，但希望就学的儿童应获得入学机会。'],['联系居住地教育委员会','向市区町村的教育委员会或学务担当咨询。新入学、海外转入、国内转学的办理方式可能不同。'],['准备材料','询问是否需要孩子及监护人的在留卡、住民登记信息、既往学籍和健康资料。不假定每地都要求同一套材料。'],['确认学校及安排','确认指定校、入学日期、班级、说明会、体检、学用品及通学路线。学区外就学或年级调整应向教育委员会提出。'],['语言和生活支援','询问日本语指导、翻译、就学援助、学校午餐及放课后支援；公立义务教育学校原则上不收学费，但用品和餐费等可能另计。']];const ja=[['就学の対象を確認','外国籍の学齢期の子どもも公立小・中学校への就学を希望できます。'],['教育委員会に相談','居住地の市区町村の教育委員会等へ、新入学・海外からの転入・国内転校について相談します。'],['書類の確認','在留カード、住民登録、以前の学校や健康の資料など、必要書類を個別に確認します。'],['学校と日程の確認','指定校、学年、入学日、説明会、健康診断、学用品と通学経路を確認します。'],['日本語・生活支援','日本語指導、通訳、就学援助、給食、放課後支援について相談します。授業料以外に学用品等の費用が生じる場合があります。']];const en=[['Eligibility','Foreign children of school age may request admission to public elementary and junior high schools. Compulsory attendance obligations differ from those for Japanese nationals.'],['Contact the board of education','Ask the municipality where you live about new enrolment or transfer procedures.'],['Confirm documents','Ask about residence cards, resident registration, previous school and health records. Requirements vary.'],['Confirm the school and dates','Check the designated school, grade, enrolment date, orientation, health checks, supplies and commute.'],['Ask about support','Ask about Japanese instruction, interpreting, financial assistance, school meals and after-school care. Public compulsory education does not generally charge tuition; other costs may apply.']];const l=activeLocale(),items=l==='zh'||l==='zh-Hant'?zh:l==='ja'?ja:en.map(row=>row.map(t=>localizedEnglish(t,l)));root.replaceChildren(el('h1','',ls13T('family')),el('p','muted',ls13Label('独立编写的办理指引，具体条件以教育委员会为准。','独自に整理した案内です。詳細は教育委員会に確認してください。','Independent overview. Confirm requirements with the local board of education.')));const panel=el('div','ls13-family-list');items.forEach(([title,desc],i)=>{const row=el('article','ls13-card');row.append(el('span','eyebrow',v111T('步骤','手順','Step','단계','Bước','အဆင့်')+' '+String(i+1).padStart(2,'0')),el('h2','',title),el('p','',desc));panel.append(row);});root.append(panel,link('https://www.mext.go.jp/a_menu/shotou/clarinet/003/1320860.htm','文部科学省 外国人児童生徒のための就学ガイドブック ↗','guide-link'),link('https://www.mext.go.jp/a_menu/shotou/clarinet/004/1415154_00018.html','文部科学省 令和8年8月28日改訂指針 ↗','guide-link'),ls13RouteLink('support-0'),ls13RouteLink('apps'));}

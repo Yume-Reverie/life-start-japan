@@ -32,8 +32,20 @@ def check(page, origin):
     q(".wf-place").evaluate_all("rows=>rows.forEach(d=>d.open=true)")
     expect(q(".wf-method")).to_have_count(77)
     assert q(".wf-method").evaluate_all("items=>items.every(x=>x.textContent.trim().length>0)")
+    expect(q(".wf-instructions .wf-source")).to_have_count(77)
     expect(q(".wf-submitted")).to_have_count(22)
-    assert q(".wf-submitted summary").evaluate_all("rows=>rows.every(n=>n.textContent==='来源网络未确认')")
+    assert q(".wf-origin").evaluate_all("rows=>rows.length===22&&rows.every(n=>n.textContent==='来源网络未确认')")
+    note=q(".wf-submitted").first
+    trigger=note.locator("summary")
+    expect(trigger).to_have_accessible_name("查看网名和密码 来源网络未确认")
+    expect(note.locator(".wf-pair")).to_be_hidden()
+    assert trigger.bounding_box()["height"]>=44
+    trigger.press("Enter")
+    expect(note.locator(".wf-pair")).to_be_visible()
+    expect(trigger).to_have_accessible_name("收起网名和密码 来源网络未确认")
+    expect(note.locator(".wf-check")).to_contain_text("未核实")
+    trigger.press("Space")
+    expect(note.locator(".wf-pair")).to_be_hidden()
     listings = page.evaluate("WIFI_PLACES.filter(x=>x.submitted).map(x=>[x.submitted.name,x.submitted.password])")
     assert all(name and password for name,password in listings)
     assert q(".wf-pair").evaluate_all("ns=>ns.map(n=>[...n.querySelectorAll('code')].map(c=>c.textContent))") == listings

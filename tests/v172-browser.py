@@ -24,6 +24,9 @@ def exercise(page,url):
     page.get_by_role('button',name='保存预算').click()
     assert page.locator('.v2310-budget-stat[data-kind=variable] strong').inner_text()=='未填写'
     assert balance.inner_text()=='待计算'
+    fields.nth(1).fill('190000')
+    assert balance.inner_text()=='¥-10,000'
+    assert page.evaluate('v15State.smart.variable') is None
     fields.nth(1).fill('0')
     page.get_by_role('button',name='保存预算').click()
     assert balance.inner_text()=='¥180,000'

@@ -209,12 +209,10 @@ const Folio=(()=>{
   function home(family){
     const hero=$('hero-title')?.closest('.hero'),core=document.querySelector('#v1400-home .v1700-core');
     if(!hero||!core)return;
-    const journey=core.querySelector('.v1700-journey'),cta=journey?.querySelector('.v2000-cta');
-    if(cta){
-      const personal=core.querySelector('.v1700-personal'),tools=core.querySelector('.v1700-tools');
-      const guides=journey.querySelector('.lc-guides'),main=journey.querySelector('.v1700-journey-main');
+    const personal=core.querySelector('.v1700-personal'),tools=core.querySelector('.v1700-tools');
+    if(personal&&tools){
       let diary=core.parentNode.querySelector('.paper-week');
-      const calendar=core.parentNode.querySelector('a[href="#my-life-calendar"]');
+      const calendar=core.parentNode.querySelector('a[href="#my-life-calendar"]')||v2000Calendar();
       if(!core.classList.contains('home-spread')){
         const entry=(host,route,title,caption)=>{
           const link=v15A(route,'');
@@ -227,15 +225,6 @@ const Folio=(()=>{
         entry(personal,'my-life',v1701L('daily'),pending ? v1701L('todo')+' · '+pending : '');
         entry(tools,'tools',v1701L('calc'));
         deskActions(personal,tools);
-        guides.prepend(cta.querySelector('a[href="#life-check"]'));
-        main.classList.add('desk-link');
-        cta.prepend(main);
-        journey.prepend(cta);
-        if(journey.parentElement===core){
-          core.append(journey);
-          const city=core.querySelector('#v27-home');
-          if(city)journey.before(city);
-        }
         core.classList.add('home-spread');
         if(activeLocale()==='zh-Hant')translateTraditionalDOM(core);
       }
@@ -261,9 +250,10 @@ const Folio=(()=>{
   // A desktop directory occupies a column. When it stacks, reveal the active tool.
   const wideTools=globalThis.matchMedia?.('(min-width:1080px)');
   function fitTools(){
-    const fold=document.querySelector('#life-tools:not([hidden]) .v111-tool-fold');
-    if(fold&&location.hash.startsWith('#tools-')&&!fold.contains(document.activeElement))
-      fold.open=wideTools.matches;
+    const scope=location.hash.startsWith('#extra-tools-')?'#extra-tools-page':
+      location.hash.startsWith('#tools-')?'#life-tools':null;
+    const fold=scope&&document.querySelector(scope+':not([hidden]) .v111-tool-fold');
+    if(fold&&!fold.contains(document.activeElement))fold.open=wideTools.matches;
   }
   wideTools?.addEventListener('change',fitTools);
   function mount(){
@@ -281,7 +271,7 @@ const Folio=(()=>{
       }
     }else air?.remove();
     if(page==='home')home(family);
-
+    if(page==='extra-tools')fitTools();
   }
   return {mount,mark,routes};
 })();

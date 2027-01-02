@@ -40,15 +40,14 @@ try:
                     assert hb['height']<390,(theme,'hero',details)
                     cards=core.locator(':scope > *')
                     boxes=[n.bounding_box() for n in cards.all()]
-                    assert len(boxes)==3
+                    assert len(boxes)==2
                     height=core.bounding_box()['height']
                     print(f'Compact core {width}px {theme}: {height:.1f}px',flush=True)
                     assert height<270,(theme,height)
                     assert core.locator('.v1700-shortcuts').count()==0
-                    assert core.locator('a[href="#life-journey"]').count()==1
+                    assert core.locator('a[href="#life-journey"]').count()==0
                     assert core.locator('.v1701-info-link').count()==8
-                    assert boxes[2]['y']>boxes[0]['y']+boxes[0]['height'] and boxes[2]['height']<boxes[0]['height'],(theme,boxes)
-                    boxes=boxes[:2]
+                    assert boxes[0]['x']+boxes[0]['width']<=boxes[1]['x'],(theme,boxes)
                     assert max(n['height'] for n in boxes)-min(n['height'] for n in boxes)<3,(theme,boxes)
                     assert page.locator('.shell').bounding_box()['width']>=1100,(theme,'wide layout')
                     assert core.bounding_box()['y']+height<=900,(theme,'first viewport')

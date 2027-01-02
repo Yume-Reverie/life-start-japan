@@ -21,13 +21,16 @@ try:
             page.locator('#ds-theme-select').select_option('frost')
             page.locator('html[data-theme="frost"]').wait_for(state='attached')
             assert page.locator('#v1400-home .v1400-need').count()==0
-            assert page.locator('.v1700-core > *').count()==3
+            assert page.locator('.v1700-core > *').count()==2
             assert page.locator('#v1401-global-search').is_visible()
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),width
             page.reload()
             assert page.locator('html').get_attribute('data-theme')=='frost'
             assert page.locator('#v1400-home .v1700-shortcuts').count()==0
-            page.locator('#v1400-home a[href="#life-journey"]').click()
+            entry=page.locator('a[href="#life-journey"]:visible')
+            if not entry.count():
+                page.locator('#primary-menu').click()
+            entry.first.click()
             page.locator('body[data-page="life-journey"]').wait_for(state='attached')
             page.locator('.v1700-hub a[href="#life-start"]').click()
             page.locator('body[data-page="life-start"]').wait_for(state='attached')
@@ -56,7 +59,7 @@ try:
             if width==390:
                 for theme in ['editorial','washi','frost','aurora','seiran']:
                     page.goto(base+'?lang=zh-CN#home');page.locator('#ds-theme-select').select_option(theme)
-                    assert page.locator('#v1400-home a[href="#life-journey"]').is_visible()
+                    assert page.locator('#portal-nav a[href="#life-journey"]:visible,#mobile-dock a[href="#life-journey"]:visible').first.is_visible()
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),theme
                 for lang in ['zh-CN','zh-Hant','ja','en','ko','vi','my']:
                     page.goto(base+'?lang='+lang+'#life-check')

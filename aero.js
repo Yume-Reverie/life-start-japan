@@ -167,11 +167,11 @@ const Aero=(()=>{
       let stack=core.querySelector('.aero-stack');
       if(!stack){
         stack=el('div','aero-stack');
-        stack.append(core.querySelector('.v1700-tools'),core.querySelector('.v1700-journey'));
+        stack.append(core.querySelector('.v1700-tools'));
         core.append(stack);
       }
       const city=$('v27-home');
-      if(city&&city.parentElement!==stack)stack.querySelector('.v1700-journey').before(city);
+      if(city&&city.parentElement!==stack)stack.append(city);
       const {pref,city:district}=v15State.smart;
       if(city&&pref&&district&&!city.querySelector('.city-address')){
         const address=el('span','city-address',pref+' '+district);

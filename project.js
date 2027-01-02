@@ -1,9 +1,10 @@
 'use strict';
 // Project information is separate from the study guides. Optional aggregate web analytics is configured only at publication.
 const PROJECT_PAGES=[['about','关于项目','プロジェクトについて'],['schools','学校及教育机构','学校関係者の方へ'],['privacy-policy','隐私说明','プライバシーについて'],['how-to-use','功能使用说明','使い方'],['disclaimer','免责声明','免責事項'],['feedback','意见反馈','ご意見・情報提供'],['releases','版本记录','更新履歴'],['install-app','安装应用与离线','アプリ・オフライン'],['site-health','网站状态','サイト・データ状況']];
-const LSJ_VERSION='2.0.3';
+const LSJ_VERSION='2.0.4';
 const RELEASES=[
-[LSJ_VERSION,'首页常用工具前移。免费 Wi-Fi 查询可按网名筛选，日语问句可放大，手机上的辞典与古诗文也重新排了版。','ホームに日々の記録と地域情報をまとめ、スマホで辞書、会話、古典作品を探しやすくしました。',2027],
+[LSJ_VERSION,'Wi-Fi 资料按来源分开，邮编、年号和日期更方便查询，月度预算可先试算。','Wi-Fiの情報源を区別し、郵便番号検索、和暦変換、日付計算と月の予算の試算を改善しました。',2027],
+['2.0.3','首页常用工具前移。免费 Wi-Fi 查询可按网名筛选，日语问句可放大，手机上的辞典与古诗文也重新排了版。','ホームに日々の記録と地域情報をまとめ、スマホで辞書、会話、古典作品を探しやすくしました。',2027],
 ['2.0.2','手机首页重新分栏，和纸白天头图重绘，补充 Wi-Fi 记录和お得番，日语注音改为按需开启。','スマホのホーム画面と和紙の昼景色を更新。Wi-Fi情報とお得番を追加し、ふりがなを選択式にしました。',2027],
 ['2.0.1','新增免费 Wi-Fi 查询和日语询问卡，更新和纸四季头图，恢复日语默认注音。','無料Wi-Fi検索と質問カードを追加。和紙の四季の風景を更新し、日本語表示のふりがなを初期設定で有効にしました。',2027],
 ['2.0.0','首页改版，新增周历和资源搜索，重新设计待办、账本和六套主题。','ホームに週間カレンダーとサイト・アプリ検索を追加し、やることリスト、家計簿、6つのテーマを一新しました。'],
@@ -188,7 +189,32 @@ function renderReleaseArchive(root){
  }
  const entries=RELEASES.map(([v,z,j,year=2026],i)=>{
   const item=el('section','release-entry');item.append(el('h2','','v'+v));
-  if(v==='2.0.3'){
+  if(v==='2.0.4'){
+   const body=el('div','v26-release release-notes');
+   for(const [heading,text] of [
+     [
+       "查 Wi-Fi，先看场所公布的网名|施設のWi-Fi案内と参考情報|Wi-Fi details by source|와이파이 정보 출처|Nguồn thông tin Wi-Fi|Wi-Fi အချက်အလက်ရင်းမြစ်",
+       "展开成田机场，先看到机场公布的网名和「官方说明」。网上流传的另一组资料收在「查看网名和密码」里，旁边注明「来源网络未确认」。展开后两项可以分别复制，连接前请和现场标识核对。|成田空港を開くと、空港が案内するSSIDと公式案内が先に出ます。ネット上の未確認情報は「SSID・パスワードを表示」から開き、個別にコピーできます。接続前に現地の表示をご確認ください。|Narita Airport shows the airport’s network name and official guide first. “Show network & password” opens a separate, unverified listing. You can copy either field. Check the signs at the airport before connecting.|나리타 공항의 공식 네트워크 이름과 안내가 먼저 나옵니다. 미확인 정보는 따로 펼쳐 이름과 비밀번호를 각각 복사할 수 있습니다. 연결 전 현장 안내와 대조하세요.|Tên mạng và hướng dẫn chính thức của sân bay Narita được hiển thị trước. Mở riêng mục chưa xác minh để sao chép tên mạng hoặc mật khẩu. Hãy đối chiếu với biển thông báo trước khi kết nối.|နာရီတာလေဆိပ်၏ တရားဝင်ကွန်ရက်အမည်နှင့် လမ်းညွှန်ကို အရင်ပြထားသည်။ အတည်မပြုရသေးသော အမည်နှင့် စကားဝှက်ကို သီးခြားဖွင့်ပြီး တစ်ခုစီ ကူးယူနိုင်သည်။ မချိတ်ဆက်မီ စာတန်းနှင့် စစ်ဆေးပါ။"
+     ],
+     [
+       "填表时查邮编和年号|書類に使う郵便番号と和暦|Postcodes and Japanese dates|우편번호와 연호|Mã bưu chính và niên hiệu|စာပို့ကုဒ်နှင့် ဂျပန်ရက်စွဲ",
+       "邮编栏可以直接粘贴「〒１００－０００１」。一个邮编对应多个地址时，选中需要的那条复制就行。年号换算默认显示今天，选好日期就能看到结果。切换西历和和历时，选好的日子会保留。|「〒１００－０００１」のような全角の郵便番号を貼り付け、必要な住所だけをコピーできます。和暦変換は今日の日付で開きます。西暦と和暦を切り替えても選んだ日付が引き継がれます。|Paste a postcode such as 〒１００－０００１ and copy just the address you need. The era converter opens on today’s date and keeps the selected day when you switch calendars.|「〒１００－０００１」을 그대로 붙여 넣고 필요한 주소만 복사할 수 있습니다. 연호 변환은 오늘 날짜로 열리며 서기와 연호를 바꿔도 선택한 날짜가 유지됩니다.|Dán mã như 〒１００－０００１ rồi sao chép đúng địa chỉ bạn cần. Công cụ đổi niên hiệu mở ở ngày hôm nay và giữ nguyên ngày khi chuyển qua lại.|〒１００－０００１ ကဲ့သို့သော ကုဒ်ကို ထည့်ပြီး လိုသည့်လိပ်စာကို ကူးယူနိုင်သည်။ ဂျပန်နှစ်နှင့် ခရစ်နှစ် ပြောင်းသည့်အခါ ရွေးထားသောရက်ကို ထိန်းထားသည်။"
+     ],
+     [
+       "往前数几天，也能用手机算|起点の日付から前後に計算|Count days in either direction|날짜 앞뒤로 계산하기|Tính ngày trước và sau|အရှေ့ သို့မဟုတ် အနောက် ရက်တွက်ရန်",
+       "在「日期与期间计算」里选好起始日，选「往前」或「往后」，再填天数。比如从 12 月 1 日往前数 30 天，推算日期就是 11 月 1 日。两个日期相隔几天，另列一行显示。|開始日から何日前か、何日後かを選べます。12月1日の30日前なら11月1日です。開始日と終了日の日数差も別に表示します。|Choose Before or After and enter a number of days. For example, 30 days before December 1 is November 1. The interval between the start and end dates appears separately.|시작일과 일수를 입력하고 이전이나 이후를 선택하세요. 12월 1일의 30일 전은 11월 1일입니다. 두 날짜 간의 일수도 따로 표시합니다.|Chọn trước hoặc sau ngày bắt đầu và nhập số ngày. Ví dụ, 30 ngày trước 1/12 là 1/11. Khoảng cách giữa hai ngày được hiển thị riêng.|စရက်မတိုင်မီ သို့မဟုတ် ပြီးနောက်ကို ရွေးပြီး ရက်အရေအတွက် ထည့်ပါ။ ရက်စွဲနှစ်ခုကြား ကွာခြားချက်ကို သီးခြားပြထားသည်။"
+     ],
+     [
+       "先试算，再保存预算|月の予算を保存前に試算|Preview a monthly budget|월 예산 미리 계산하기|Tính thử ngân sách tháng|လစဉ်ဘတ်ဂျက် အစမ်းတွက်ရန်",
+       "在「预算与防灾」里改动收入或预计支出，预计结余会跟着变。手机上先看到结余，下面依次是收入、固定费用和其他支出。试过几种金额，选定后再点「保存预算」。|収入や支出の見込みを変えると、残額もすぐに変わります。スマホでは残額の下に収入、固定費、その他の支出が並びます。「予算を保存」で確定できます。|Change income or planned spending to see the projected balance immediately. On phones the balance comes first, followed by income, bills and other costs. Save when you’ve settled on a budget.|수입이나 지출을 바꾸면 예상 잔액이 바로 바뀝니다. 잔액 아래에서 수입, 고정비, 기타 지출을 확인하고 예산을 저장하세요.|Thay đổi thu nhập hoặc chi phí để xem ngay số dư dự kiến. Trên điện thoại, số dư nằm trên phần thu nhập, chi phí cố định và chi phí khác. Nhấn lưu khi đã chọn xong.|ဝင်ငွေ သို့မဟုတ် အသုံးစရိတ်ကို ပြင်လိုက်လျှင် လက်ကျန်ခန့်မှန်းငွေကို ချက်ချင်းမြင်ရသည်။ စိတ်ကြိုက်တွက်ပြီးမှ ဘတ်ဂျက်ကို သိမ်းနိုင်သည်။"
+     ],
+     [
+       "首页留给「我的城市」|ホームの地域サービス|My City on the home page|홈 화면의 내 도시|Thành phố của tôi trên trang chủ|ပင်မစာမျက်နှာရှိ ကျွန်ုပ်၏မြို့",
+       "六套主题都保留了「我的城市」，下面重复的「日本生活导航」已移除。快速生活诊断、阶段导航和路线图仍在「生活导航」里，电脑从顶栏进，手机从底栏进。和纸物语的新年头图也去掉了松枝上的灯笼。|全テーマで地域情報の欄を残し、重複していた生活ナビの欄を省きました。診断やロードマップはパソコンの上部、スマホの下部の生活ナビから開けます。和紙のお正月の絵からは松の枝の提灯を外しました。|All six themes keep My City. The repeated life guide row is gone. Open the guide from the top on desktop or the bottom on mobile for the assessment and roadmap. The Washi New Year scene now shows the pine branches without lanterns.|여섯 테마에서 내 도시는 유지하고 중복된 생활 안내 줄을 없앴습니다. 진단과 로드맵은 PC 상단이나 모바일 하단의 생활 안내에 있습니다. 새해 화지 그림의 등롱을 뺐습니다.|Cả sáu giao diện giữ mục thành phố và bỏ hàng hướng dẫn trùng lặp. Mở hướng dẫn ở thanh trên của máy tính hoặc thanh dưới của điện thoại. Đã bỏ đèn lồng trên cành thông trong tranh năm mới.|အပြင်အဆင် ခြောက်မျိုးလုံးတွင် မြို့အချက်အလက်ကို ထားရှိပြီး ထပ်နေသော လမ်းညွှန်တန်းကို ဖယ်ထားသည်။ ကွန်ပျူတာတွင် အပေါ်ဘက်၊ ဖုန်းတွင် အောက်ဘက်မှ လမ်းညွှန်ကို ဖွင့်နိုင်သည်။ နှစ်သစ်ကူးထင်းရှူးပင်မှ မီးပုံးများကို ဖယ်ထားသည်။"
+     ]
+   ])body.append(el('h3','',v26L(heading)),el('p','',v26L(text)));
+   item.append(body);
+  }else if(v==='2.0.3'){
    const body=el('div','v26-release release-notes');
    for(const [heading,text] of [
      [

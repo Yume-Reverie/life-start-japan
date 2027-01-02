@@ -7,6 +7,8 @@ const Wifi = (() => {
     known:'仅看已知 SSID|SSID掲載のみ|With SSID|SSID 있는 곳만|Có tên mạng|SSID ပါသောနေရာများ',
     visitor:'非官方 · 待确认|非公式・要確認|Unverified|비공식 · 확인 필요|Chưa xác nhận|အတည်မပြုရသေး',
     notes:'日文探店记录|訪問記録|Visitor report (JP)|일본어 방문기|Bài viết tiếng Nhật|ဂျပန်ဘာသာမှတ်တမ်း',
+    showPair:'查看网名和密码|SSID・パスワードを表示|Show network & password|네트워크 및 비밀번호 보기|Xem tên mạng và mật khẩu|ကွန်ရက်အမည်နှင့် စကားဝှက်ကိုကြည့်ရန်',
+    hidePair:'收起网名和密码|SSID・パスワードを隠す|Hide network & password|네트워크 및 비밀번호 숨기기|Ẩn tên mạng và mật khẩu|ကွန်ရက်အမည်နှင့် စကားဝှက်ကို ဝှက်ရန်',
     submitted:'来源网络未确认|ネット上の未確認情報|Unverified online listing|온라인 미확인 정보|Thông tin trên mạng chưa xác minh|အွန်လိုင်းမှ အတည်မပြုရသေးသော အချက်အလက်',
     verify:'名称和密码均未核实，请先向现场工作人员确认。|ネットワーク名とパスワードは未確認です。現地のスタッフにご確認ください。|Check both the network name and password with staff before use.|이름과 비밀번호는 확인되지 않았습니다. 현장 직원에게 확인하세요.|Hãy xác nhận tên mạng và mật khẩu với nhân viên trước khi dùng.|ကွန်ရက်အမည်နှင့် စကားဝှက်ကို ဝန်ထမ်းထံ အရင်မေးပါ။',
     title:'免费 Wi-Fi 查询|無料Wi-Fi検索|Find free Wi-Fi|무료 Wi-Fi 찾기|Tìm Wi-Fi miễn phí|အခမဲ့ Wi-Fi ရှာရန်',
@@ -98,6 +100,7 @@ const Wifi = (() => {
     pass:'published', mito:'published'
   };
   const drawings = {
+    caution:'M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3ZM12 9v5m0 3v.1',
     expand:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',
     all:'M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0M8.5 16a5.5 5.5 0 0 1 7 0M12 20h.1',
     search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
@@ -189,8 +192,8 @@ const Wifi = (() => {
         feedback.textContent='';feedback.classList.remove('wf-visible');
       },2200);
     });
-    copy.setAttribute('aria-label',t('copy')+' '+t(label)+(label==='listedPass'?' · '+t('submitted'):' · '+value));
-    line.append(code,copy);box.append(el('span','wf-meta',t(label)),line,feedback);
+    copy.setAttribute('aria-label',t('copy')+' '+t(label)+(label==='listedPass'?' · '+t('submitted'):label==='name'?' · '+value:''));
+    line.append(el('span','wf-meta',t(label)),code);box.append(line,copy,feedback);
     return box;
   }
   const normalize=s=>String(s).normalize('NFKC').toLowerCase().normalize('NFD')
@@ -221,18 +224,31 @@ const Wifi = (() => {
       const body=el('div','wf-body');
       if(oldName)body.append(el('p','wf-warning',t('match')));
       if(row.ssids)for(const ssid of row.ssids)body.append(field('name',ssid));
-      body.append(el('p','wf-method',v26L(methods[row.how])));
+      const instructions=el('div','wf-instructions');
+      instructions.append(el('p','wf-method',v26L(methods[row.how])));
+      body.append(instructions);
       if(row.password)body.append(field('password',row.password));
       const source=el('a','wf-source',row.how==='visitor'?t('notes')+' · Wireless@Blog':t(row.how==='closed'?'report':row.how==='ask'?'shopLink':'source'));
       source.href=row.url;source.target='_blank';source.rel='noopener noreferrer';source.append(icon('arrow'));
-      body.append(source);
+      instructions.append(source);
       if(row.submitted){
         const note=el('details','wf-submitted');
         const pair=el('div','wf-pair');
         pair.dataset.rubyExclude='true';
         pair.append(field('name',row.submitted.name),field('listedPass',row.submitted.password));
-        note.append(el('summary','',t('submitted')),el('p','',t('verify')),pair);
+        const label=el('summary'),action=el('span','wf-disclose'),origin=el('span','wf-origin',t('submitted'));
+        action.append(el('span','wf-show',t('showPair')),el('span','wf-hide',t('hidePair')),icon('down'));
+        label.append(action,origin);
+        const verify=el('p','wf-check',t('verify'));
+        verify.prepend(icon('caution'));
+        note.append(label,verify,pair);
         note.open=!!oldName;
+        label.addEventListener('click',()=>{
+          if(note.open)return;
+          requestAnimationFrame(()=>{
+            if(note.open&&note.getClientRects().length)note.scrollIntoView({block:'nearest',behavior:'instant'});
+          });
+        });
         body.append(note);
       }
       d.append(body);

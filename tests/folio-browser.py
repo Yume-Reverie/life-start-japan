@@ -234,7 +234,7 @@ def run(page, base):
     old = q('.lab-stats').inner_text()
     q('.lab-controls input').first.press('ArrowLeft')
     expect(q('.lab-stats')).not_to_have_text(old)
-    visit('home', '.v1700-journey-main')
+    visit('home','.home-spread')
     def shortcut_color():
         return q('.d2-quick-grid .d2-icon svg').first.evaluate('n=>getComputedStyle(n).color')
 
@@ -246,12 +246,12 @@ def run(page, base):
         expect(q(f'#portal-nav a[href="{link}"]')).to_have_attribute('aria-current','page')
         expect(q('#portal-nav')).to_have_css('width','114px')
         expect(q('#portal-nav a').first).to_have_css('flex-direction','column')
-    visit('home','.v1700-journey-main')
+    visit('home','.home-spread')
     theme('washi')
     q('.paper-week .folio-week a:not([aria-current])').first.click()
     expect(q('.lc-day[aria-pressed=true]')).to_be_visible()
     expect(q('.paper-week')).not_to_be_visible()
-    visit('home','.v1700-journey-main')
+    visit('home','.home-spread')
     page.evaluate("()=>{Object.assign(v15State.smart,{pref:'東京都',city:'練馬区'});v15State.center.homeSummary=false;v15Save()}")
     page.reload()
     expect(q('#v27-home .city-address')).to_have_count(0)
@@ -303,18 +303,15 @@ def run(page, base):
                     links.every(a=>getComputedStyle(a,'::before').content==='none')""")
             if name=='frost':
                 assert q('main > .hero').evaluate('n=>parseFloat(getComputedStyle(n).borderBottomRightRadius)>0')
-            assert q('#v27-home').evaluate("""city=>{
-              const a=city.getBoundingClientRect(),b=document.querySelector('.v1700-journey').getBoundingClientRect();
-              return city.nextElementSibling.matches('.v1700-journey') && Math.abs(a.bottom-b.top)<1;
-            }"""),(name,width,'split city bar')
+            expect(q('#v27-home')).to_be_visible()
+            expect(q('.v1700-journey')).to_have_count(0)
             if name in ('washi','seiran'):
                 for art in ('.d2-help','.v2300-home'):
                     expected='brush.webp'
                     assert expected in q(art).first.evaluate("n=>getComputedStyle(n,':before').backgroundImage"),(name,art)
             expect(samples.locator('[aria-pressed=true]')).to_have_attribute('data-sample',name)
-            for selector, side in [('#v27-home>a','after'),('.v1700-journey-main','before')]:
-                art = q(selector).first.evaluate("(n,side)=>getComputedStyle(n,'::'+side).backgroundImage", side)
-                assert art=='none',(name,selector,art)
+            art=q('#v27-home>a').first.evaluate("n=>getComputedStyle(n,'::after').backgroundImage")
+            assert art=='none',(name,art)
             if name=='washi':
                 paint = q('main > .hero').evaluate("n=>getComputedStyle(n,innerWidth>760?'::before':'::after').backgroundImage")
                 prefix = 'moon-' if q('html').get_attribute('data-light') == 'night' else 'sun-'
@@ -332,23 +329,24 @@ def run(page, base):
               return Math.abs(centre(n.querySelector('a'))-centre(n.querySelector('h2')))<1;
             })'''),(width,name)
             has_week = name != 'aero'
-            expect(q('.v1700-core a[href="#life-check"]')).to_have_count(1)
+            expect(q('.v1700-core a[href="#life-check"]')).to_have_count(0)
             expect(q('.paper-week')).to_have_count(int(has_week))
             if has_week:
                 expect(q('.paper-week > a[href="#my-life-calendar"]')).to_be_visible()
                 expect(q('.paper-week .folio-week a')).to_have_count(7)
                 expect(q('.paper-week [aria-current=date]')).to_have_count(1)
                 assert q('.home-spread .desk-link').evaluate_all('ns=>ns.map(n=>n.hash)') == [
-                    '#my-life','#tools','#life-journey']
-                expect(q('.home-spread .lc-guides > a')).to_have_count(4)
+                    '#my-life','#tools']
+                expect(q('.home-spread .lc-guides')).to_have_count(0)
                 expect(q('.home-spread .v1700-tools .v1701-info-links > a')).to_have_count(4)
                 assert q('.home-spread .v1700-personal .v1701-info-links > a').evaluate_all('ns=>ns.map(n=>n.hash)') == [
                     '#my-life-tasks','#my-life-hours','#my-life-finance','#waste-tools','#my-life-expiry','#smart-life']
                 assert q('.home-spread').evaluate('''n=>{
-                    const [daily,calc,route]=[...n.querySelectorAll(':scope > article')].map(e=>e.getBoundingClientRect());
-                    const links=n.querySelectorAll(':is(.lc-guides,.v1701-info-links)>a');
+                    const [daily,calc]=[...n.querySelectorAll(':scope > article')].map(e=>e.getBoundingClientRect());
+                    const links=n.querySelectorAll('.v1701-info-links>a');
                     const marks=n.querySelectorAll('.daily-mark');
-                    return daily.bottom<route.top && calc.bottom<route.top &&
+                    const city=n.querySelector('#v27-home').getBoundingClientRect();
+                    return daily.bottom<city.top && calc.bottom<city.top &&
                       (innerWidth<=760 ? daily.bottom<calc.top : daily.top===calc.top && daily.right<calc.left) &&
                       marks.length===10 && [...marks].every(m=>m.clientWidth>=32 && m.clientWidth===m.clientHeight) &&
                       [...links].every(a=>a.offsetHeight>=44 && a.scrollWidth<=a.clientWidth+1);
@@ -356,12 +354,10 @@ def run(page, base):
             else:
                 expect(q('.v1700-personal a[href="#my-life-calendar"]')).to_be_visible()
                 expect(q('.v1700-core .daily-mark:visible')).to_have_count(10)
-                expect(q('.aero-stack .v1700-journey')).to_be_visible()
-            assert q('.home-spread').evaluate('''node=>{
-                const pos=sel=>Array.from(document.querySelectorAll(sel),e=>e.getBoundingClientRect().left);
-                const links=pos('.lc-guides > a > svg'), jumps=pos('#v27-home .v27-jump > svg');
-                return links.length===4 && jumps.length===4 && links.every((x,i)=>Math.abs(x-jumps[i])<1);
-            }'''), (name,width)
+                expect(q('.aero-stack #v27-home')).to_be_visible()
+            assert q('#v27-home .v27-jump').evaluate_all('''links=>links.length===4 &&
+                links.every(a=>a.querySelector('svg') && a.offsetHeight>=44 && a.scrollWidth<=a.clientWidth+1)
+            '''),(name,width)
             assert q('.d2-help').evaluate('''node=>{
                 const fonts=['h2','p','a'].map(tag=>getComputedStyle(node.querySelector(tag)).fontFamily);
                 return new Set(fonts).size===1 && getComputedStyle(node.querySelector('h2')).borderLeftWidth==='0px';
@@ -372,11 +368,7 @@ def run(page, base):
                   return [Math.round(n.getBoundingClientRect().x),css.fontFamily,css.fontSize,css.lineHeight];
                 }''') for card in ('v2300-home','d2-help')]
                 assert pair[0] == pair[1], (width, name, tag, pair)
-            assert q('.v1700-journey > .v2000-cta:first-child').count() == 1
-            if name=='frost':
-                map_icon = q('.v1701-journey-head .d2-icon svg')
-                expect(map_icon).to_be_visible()
-                expect(map_icon).not_to_have_css('color', 'rgb(255, 255, 255)')
+            expect(q('#portal-nav a[href="#life-journey"]:visible,#mobile-dock a[href="#life-journey"]:visible').first).to_be_visible()
             links = q('a.folio-more')
             expect(links).to_have_count(3)
             expect(links.last).to_have_attribute('href','#apps')
@@ -397,7 +389,7 @@ def run(page, base):
             expect(summary.locator('.category-count')).not_to_have_css('color', 'rgba(0, 0, 0, 0)')
             summary.click()
             page.evaluate('window.scrollTo(0,0)')
-            a = q('.v1700-journey').bounding_box()
+            a = q('#v27-home').bounding_box()
             b = q('.v1700-personal').bounding_box()
             a,b=b,a
             assert a and b and (a['y']+a['height'] <= b['y']+1 or a['x']+a['width'] <= b['x']+1), name

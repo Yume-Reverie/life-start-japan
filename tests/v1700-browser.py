@@ -26,7 +26,7 @@ try:
                 page.locator('#ds-theme-select').select_option(theme)
                 page.locator('html[data-theme="'+theme+'"]').wait_for(state='attached')
                 page.screenshot(path=str(shots/f'{width}-{theme}-home.png'),animations='disabled')
-                assert page.locator('.v1700-core > *').count()==3
+                assert page.locator('.v1700-core > *').count()==2
                 assert page.locator('#site-search-form').count()==1 and not page.locator('#site-search').is_visible()
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(width,theme)
                 assert page.locator('#portal-nav .portal-link').count()==7
@@ -162,7 +162,7 @@ try:
             page.locator('.v17-number').wait_for();assert '110,000' in page.locator('.v17-number').inner_text()
             assert page.locator('.v18-schedule').is_visible()
             for lang in ['zh-CN','zh-Hant','ja','en','ko','vi','my']:
-                go('home',lang);assert page.locator('.v1700-core > *').count()==3
+                go('home',lang);assert page.locator('.v1700-core > *').count()==2
                 page.locator('#v1401-global-search').click();dialog.wait_for()
                 assert dialog.locator('.v1700-cat').count()==6
                 page.keyboard.press('Escape');dialog.wait_for(state='hidden')

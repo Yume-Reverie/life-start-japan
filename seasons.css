@@ -405,7 +405,6 @@ body[data-page=smart-life] #main #v15-page>.v15-panel>h2::before{
 #main #v15-page .v2310-cost-form{border:none!important;background:var(--desk-sea)!important;padding:14px!important;border-radius:var(--desk-round)}
 #main #v15-page .v2310-budget-stat[data-kind=balance]{background:var(--desk-sea)!important;border-color:transparent!important}
 #main #v15-page .v2310-budget-stat[data-negative=true]{background:var(--desk-wash)!important}
-#main #v15-page .v2310-budget-stat{gap:7px!important;padding:13px!important;min-width:0}
 #main #v15-page .v2310-budget-stat strong{overflow-wrap:anywhere;line-height:1.36}
 #main #v15-page .v2310-budget-fields{max-width:none!important}
 body[data-page=smart-life] #main #v15-page>.v15-panel{margin-block:16px!important;gap:12px!important}

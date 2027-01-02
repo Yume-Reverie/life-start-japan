@@ -72,7 +72,7 @@ def run(p, base):
     p.click('#aero-poem')
     expect(q('.v1701-info-link:visible')).to_have_count(8)
     expect(q('.daily-extra:visible')).to_have_count(2)
-    expect(q('.aero-stack .lc-guides > a:visible')).to_have_count(4)
+    expect(q('.aero-stack #v27-home .v27-jump:visible')).to_have_count(4)
     p.click('#aero-settings')
     p.select_option('.aero-controls select','night')
     p.keyboard.press('Escape')
@@ -115,9 +115,9 @@ def run(p, base):
         assert p.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),lang
     p.set_viewport_size(dict(width=1280,height=900))
     expect(q('.v1701-info-link:visible')).to_have_count(8)
-    # Keep the three utility cards together on the right, even when the verse opens.
+    # The two right-hand panels stay together when opening the poem.
     def check_desktop_stack():
-        cards = [q(selector).bounding_box() for selector in ('.v1700-tools', '#v27-home', '.v1700-journey')]
+        cards = [q(selector).bounding_box() for selector in ('.v1700-tools', '#v27-home')]
         assert cards[0]['x'] > p.viewport_size['width'] / 2, cards
         for upper, lower in zip(cards, cards[1:]):
             assert abs(upper['x'] - lower['x']) < 1, cards

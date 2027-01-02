@@ -3093,19 +3093,9 @@ body[data-page=planner] #main #planner>.planner-head{display:none!important}
  & .v1700-journey-main:before,& #v27-home>a:first-child:after{content:none!important;background:none!important}
 }
 :root:is([data-family=a],[data-family=b]) body[data-page=home] #main #v1400-home .home-spread{
- &>#v27-home:has(+.v1700-journey){
-   border-radius:var(--chapter-radius,18px) var(--chapter-radius,18px) 0 0!important;
-   box-shadow:none!important;border-bottom:0!important
- }
- &>#v27-home+.v1700-journey{
-   margin-top:calc(-1 * var(--spread-gap))!important;
-   border-radius:0 0 var(--chapter-radius,18px) var(--chapter-radius,18px)!important;
-   border-block-start:1px solid color-mix(in srgb,var(--ds-text) 12%,transparent)!important;
-   box-shadow:none!important
- }
  & .desk-link>small{margin-inline-start:auto!important;font-variant-numeric:tabular-nums}
 }
-:root[data-family=a] body[data-page=home] #main #v1400-home .home-spread:has(>#v27-home)>:is(.v1700-journey,#v27-home){
+:root[data-family=a] body[data-page=home] #main #v1400-home .home-spread>#v27-home{
  background:var(--folio-paper)!important
 }
 :root[data-theme=aero] body[data-page=home] #main>.hero:has(#aero-poem[aria-expanded=false]){
@@ -3158,20 +3148,16 @@ body[data-page=planner] #main #planner>.planner-head{display:none!important}
    border:var(--aero-rim)!important;box-shadow:var(--aero-depth)!important;border-radius:15px!important;
    backdrop-filter:blur(5px) saturate(112%)!important;text-shadow:none!important;color:var(--desk-ink)!important
  }
- & .aero-stack .v1700-journey :is(h2,a,span,.v1701-journey-head){text-shadow:none!important}
- & .aero-stack #v27-home:has(+.v1700-journey){
-   border-radius:15px 15px 0 0!important;margin-bottom:-12px!important;
-   box-shadow:none!important;border-bottom:0!important
- }
- & .aero-stack #v27-home+.v1700-journey{
-   border-radius:0 0 15px 15px!important;box-shadow:none!important;
-   border-top:1px solid color-mix(in srgb,var(--desk-ink) 20%,transparent)!important
- }
  & .aero-stack #v27-home>a:first-child{
    display:flex!important;align-items:center!important;justify-content:flex-start!important;min-height:44px!important;
    margin:0!important;padding:4px 8px!important;color:var(--desk-ink)!important;gap:0!important
  }
  & #v27-home>a:first-child>.v27-icon{display:none!important}
+ & #v27-home .city-setup{
+   margin-inline-start:auto!important;padding-inline-start:1rem;font-size:.88rem!important;line-height:1.5;
+   text-align:end;min-width:0;overflow-wrap:anywhere
+ }
+ & #v27-home:has(.city-setup)>a:first-child strong{max-width:56%;flex-shrink:0}
  & #v27-home .city-address{order:2;margin-left:auto!important;padding-left:8px!important;font-size:.86rem!important}
  & .aero-stack :is(.lc-guides,.v1701-info-links,#v27-home .v27-jumps){
    grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 6px!important;
@@ -3228,7 +3214,7 @@ body:not([data-page=home]) #main{
  background:transparent!important;box-shadow:none!important;margin-block:0 14px!important;padding:6px 0!important;
  color:var(--ds-text)!important;border:0!important
 }
-#main #v15-page #ls163-v15-content.ls163-tool-head:focus{
+#main #v15-page #ls163-v15-content.ls163-tool-head:focus-visible{
  outline:2px solid transparent!important;box-shadow:inset 3px 0 var(--work-green)!important;padding-inline-start:12px!important;border-radius:0!important
 }
 #main #v15-page #ls163-v15-content.ls163-tool-head h2{color:var(--ds-text)!important}

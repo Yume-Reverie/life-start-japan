@@ -30,7 +30,7 @@ def exercise(ctx,url):
     page.locator('.usage-controls input').fill('PWA')
     page.locator('.usage-topic:visible summary').first.click()
     assert 'PWA' in page.locator('.usage-topic[open]').inner_text()
-    go('home');assert page.locator('.v1700-journey').count()==1;assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+    go('home');assert page.locator('.home-spread .v1701-info').count()==2;assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
     assert not errs,errs;page.close()
 if __name__=='__main__':
     with sync_playwright() as p:

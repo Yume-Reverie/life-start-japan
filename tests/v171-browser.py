@@ -36,7 +36,7 @@ def check_category_readings(page):
 def exercise(page,url):
     errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto(url+'?lang=ja#home',wait_until='load')
-    page.wait_for_selector('.v1700-journey')
+    page.wait_for_selector('.home-spread .v1700-personal')
     assert page.locator('#reading-mode').input_value()=='off'
     assert page.locator('#main [data-v161-ruby]').count()==0
     for theme in ['editorial','washi','frost','aurora','seiran']:

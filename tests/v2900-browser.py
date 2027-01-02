@@ -34,7 +34,9 @@ def run(p, base):
                      ['summer','day','theme'],['autumn','night','dark']], times
     holidays = p.evaluate("""()=>['01-01','05-05','07-07'].map(day=>
         Seasons.resolve(new Date('2026-'+day+'T03:00Z'),{season:'auto',light:'auto',paper:'auto'}).scene)""")
-    assert holidays == ['winter-day-newYear','summer-day-children','summer-day-tanabata'], holidays
+    assert holidays == ['winter-day','summer-day-children','summer-day-tanabata'], holidays
+    assert p.evaluate("""()=>Seasons.resolve(new Date('2027-01-02T13:00Z'),
+        {season:'auto',light:'auto',paper:'auto'}).scene""")=='winter-night'
     done = q(".view-options button:not(.view-close)")
     for season in ("spring", "summer", "autumn", "winter"):
         for light in ("night", "day"):

@@ -99,6 +99,27 @@ def search(p):
     postal.get_by_text('千代田区',exact=False).wait_for()
     postal.locator('button').last.click()
     p.locator('#ls13-tool-postal .ls13-result',has_text='千代田区').wait_for()
+    panel=p.locator('#ls13-tool-postal')
+    code=panel.locator('.post-search input')
+    assert code.input_value()=='100-0001'
+    code.fill('100')
+    code.press('Enter')
+    assert code.get_attribute('aria-invalid')=='true' and not panel.locator('.post-address button').count()
+    code.fill('〒１００－０００１')
+    code.press('Enter')
+    panel.locator('.post-address button').wait_for()
+    panel.locator('.post-import summary').click()
+    csv=panel.locator('input[type=file]')
+    sample='00000,100,1000001,,,,東京都,千代田区,甲区画\n00000,100,1000001,,,,東京都,千代田区,乙区画'
+    csv.set_input_files(dict(name='sample.csv',mimeType='text/csv',buffer=sample.encode()))
+    panel.locator('.post-address button').nth(1).wait_for()
+    assert panel.locator('.post-address').count()==2
+    no_overflow(p)
+    csv.set_input_files(dict(name='error.csv',mimeType='text/csv',buffer=b'no rows'))
+    panel.locator('.post-import .post-status',has_text='UTF-8').wait_for()
+    assert panel.locator('.post-address').count()==2
+    panel.locator('.post-import button').click()
+    panel.locator('.post-address',has_text='千代田区 千代田').wait_for()
     submit(p,'夢')
     p.locator('[data-search-key="lookup:han"] button').last.click()
     p.locator('.han-batch-glyph').first.wait_for()

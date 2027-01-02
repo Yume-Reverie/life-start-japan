@@ -57,7 +57,8 @@
 .wf-field{position:relative;padding:.65rem 1rem;background:var(--ds-soft);border-radius:calc(var(--ds-radius)*.7)}
 .wf-field+.wf-field{margin-top:.5rem}
 .wf-field code{min-width:0;color:var(--ds-text);font:600 1.06rem/1.5 Consolas,monospace;background:none;padding:0;overflow-wrap:anywhere;user-select:all}
-.wf-field .wf-button{flex:none}
+.wf-field .wf-button{flex:none;margin-inline-start:auto!important;max-width:100%;overflow-wrap:anywhere}
+.wf-field .wf-button span{min-width:0}
 .wf-feedback:not(.wf-visible){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .wf-feedback.wf-visible{font-size:.86rem}
 #main .wf-source,.wf-source{display:inline-flex;align-items:center;gap:.35rem;font-size:.925rem;color:var(--ds-action);font-weight:600;min-height:44px;text-decoration:none}
@@ -103,8 +104,6 @@ dialog.wf-modal .wf-card[aria-expanded=true]{padding:clamp(18px,5vh,52px) 0 0;cu
  .wf-state,.wf-meta{font-size:.8rem}
  .wf-body{padding:0 0 .65rem}
  .wf-field{padding:.65rem}
- .wf-field .wf-line{flex-wrap:wrap;gap:.2rem}
- .wf-field .wf-button{margin-left:auto!important}
  .wf-field code{font-size:1rem}
 }
 
@@ -113,11 +112,54 @@ dialog.wf-modal .wf-card[aria-expanded=true]{padding:clamp(18px,5vh,52px) 0 0;cu
 #main .wf-available p{margin:0!important;max-width:100%!important}
 #main .wf-references{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:1rem}
 
-#main .wf-submitted{padding:.3rem 0 0!important;margin:.6rem 0 0!important;background:transparent!important;border:0!important;border-top:1px solid var(--ds-line)!important;box-shadow:none!important}
-#main .wf-submitted>summary{padding:.6rem 0!important;font-size:.9rem!important;color:var(--ds-action);background:none!important;font-weight:600}
-#main .wf-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.6rem;margin:.7rem 0}
-#main .wf-pair>.wf-field{margin:0;min-width:0}
-#main .wf-submitted>p{font-size:.9rem;color:var(--ds-muted);margin:.35rem 0}
+#main .wf-instructions{display:flex;flex-wrap:wrap;align-items:center;gap:0 1rem;margin-block:6px 0}
+#main .wf-instructions .wf-method{margin:0;min-width:0;font-size:.925rem;line-height:1.65;overflow-wrap:anywhere}
+#main .wf-instructions .wf-source{
+  gap:.32rem;padding:0;min-width:0;font-size:.9rem;color:var(--wf-ink);
+  text-decoration:none!important;overflow-wrap:anywhere
+}
+#main .wf-instructions .wf-source:is(:hover,:focus-visible){text-decoration:underline!important;text-underline-offset:4px}
+#main .wf-submitted{
+  scroll-margin-block:5rem calc(5.5rem + env(safe-area-inset-bottom));
+  padding:0!important;margin:0!important;box-shadow:none!important;border:0!important;background:none!important
+}
+#main .wf-submitted>summary{
+  display:flex!important;align-items:center;gap:0 12px;flex-wrap:wrap;cursor:pointer;
+  width:fit-content;max-width:100%;min-height:44px;list-style:none;
+  margin:0!important;padding:0!important;border:0!important;background:none!important;
+  box-shadow:none!important;font:inherit!important
+}
+#main .wf-submitted>summary::-webkit-details-marker{display:none}
+#main .wf-submitted>summary::after,#main .wf-submitted>summary::before{display:none!important}
+#main .wf-disclose{
+  display:inline-flex;gap:7px;align-items:center;min-width:0;min-height:44px;
+  color:var(--wf-ink);font:650 .93rem/1.5 var(--ds-font);overflow-wrap:anywhere
+}
+#main .wf-disclose svg{
+  box-sizing:border-box;width:22px;height:22px;padding:2px;color:inherit;
+  stroke-width:2;border-radius:50%;background:color-mix(in srgb,var(--ds-action) 10%,transparent)
+}
+#main .wf-submitted:not([open]) .wf-hide,#main .wf-submitted[open] .wf-show{display:none}
+#main .wf-submitted[open] .wf-disclose svg{transform:rotate(180deg)}
+#main .wf-submitted summary:is(:hover,:focus-visible) .wf-disclose svg{background:var(--ds-action);color:var(--ds-on-action)}
+#main .wf-submitted summary:focus-visible{outline:2px solid var(--ds-action);outline-offset:2px}
+#main .wf-origin{font:400 .82rem/1.5 var(--ds-font);color:var(--ds-muted);min-width:0;overflow-wrap:anywhere}
+#main .wf-submitted .wf-check{
+  display:flex;align-items:flex-start;gap:7px;margin:2px 0 9px;font-size:.86rem;line-height:1.55;color:var(--ds-muted)
+}
+#main .wf-check svg{width:1rem;height:1rem;margin-top:.14rem}
+#main .wf-pair{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;
+  border:1px solid var(--ds-line);border-radius:var(--wf-round)
+}
+#main .wifi-guide .wf-pair>.wf-field{margin:0;min-width:0;background:none;border-radius:0}
+#main .wf-pair>.wf-field+.wf-field{border-inline-start:1px solid var(--ds-line)}
+@container(max-width:42rem){
+  #main .wf-instructions{gap:0 12px}
+  #main .wf-instructions .wf-method{margin-top:4px}
+  #main .wf-pair{grid-template-columns:minmax(0,1fr)}
+  #main .wf-pair>.wf-field+.wf-field{border-inline-start:0;border-top:1px solid var(--ds-line)}
+}
 .wf-visitor{color:var(--ds-muted)}
 
 /* Place lookup and the two aids share one search bar. */
@@ -178,13 +220,16 @@ dialog.wf-modal .wf-card[aria-expanded=true]{padding:clamp(18px,5vh,52px) 0 0;cu
 .wf-summary:not(:has(.wf-ssid)) .wf-names,.wf-place[open] .wf-summary .wf-names{grid-column:2/4}
 #main .wifi-guide .wf-place[open]>.wf-summary{color:var(--wf-ink)!important}
 #main .wifi-guide .wf-body{padding:0 44px 16px 64px}
-#main .wifi-guide .wf-field{background:var(--wf-tint);padding:12px 16px;border-radius:var(--wf-round)}
-#main .wifi-guide .wf-field .wf-line{gap:5px 12px}
+#main .wifi-guide .wf-field{
+ display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;
+ background:var(--wf-tint);padding:10px 14px;border-radius:var(--wf-round)
+}
+#main .wifi-guide .wf-field .wf-line{display:grid;flex:1 1 8rem;min-width:0;justify-content:stretch;gap:2px}
 #main .wifi-guide .wf-field code{letter-spacing:.01em}
+#main .wifi-guide .wf-field .wf-feedback.wf-visible{flex-basis:100%;min-width:0}
 #main .wifi-guide .wf-field .wf-button{color:var(--wf-ink)!important;background:var(--ds-surface)!important}
 #main .wifi-guide .wf-field .wf-button:is(:hover,:focus-visible){color:var(--ds-on-action)!important;background:var(--ds-action)!important}
-#main .wf-submitted .wf-field{background:var(--ds-soft)}
-#main .wf-submitted .wf-pair{grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
+#main .wifi-guide .wf-pair .wf-button{background:var(--wf-tint)!important}
 @container(max-width:49rem){
  #main .wifi-guide .wf-categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
  #main .wifi-guide .wf-categories .wf-filter{padding-inline:3px!important;gap:5px;font-size:.88rem!important}
@@ -198,14 +243,14 @@ dialog.wf-modal .wf-card[aria-expanded=true]{padding:clamp(18px,5vh,52px) 0 0;cu
  .wf-summary .wf-mark{width:34px;height:34px}
  .wf-summary>.wf-ssid{font-size:.89rem;margin-top:3px}
  .wf-summary>.wf-state{text-align:start;max-width:none;margin-top:3px}
- #main .wifi-guide .wf-body{padding:0 0 14px}
+ #main .wifi-guide .wf-body{padding:0 0 8px}
 }
 @container(max-width:42rem){
  #main .wifi-guide .wf-bar{padding:8px 8px 2px;gap:3px}
  #main .wifi-guide .wf-bar>:is(.wf-button,.wf-guide-link){font-size:.9rem!important;padding-inline:5px!important}
  #main .wifi-guide .wf-search{padding-left:10px}
  #main .wifi-guide .wf-categories{margin-top:10px}
- #main .wifi-guide .wf-field{padding:10px 12px}
+ #main .wifi-guide .wf-field{padding:8px 10px}
  #main .wifi-guide .wf-info{gap:0 8px;padding:2px 0;font-size:.81rem}
  #main .wifi-guide .wf-known{font-size:.84rem}
 }

@@ -43,7 +43,7 @@ const Seasons=(()=>{
     const natural=hour>=6&&hour<18?'day':'night';
     const calendar=HomeVerses.calendar(now);
     const season=prefs.season==='auto'?choices.season[1+calendar.season]:prefs.season;
-    const festival=prefs.season==='auto'&&calendar.featured.find(id=>['newYear','tanabata','children'].includes(id));
+    const festival=prefs.season==='auto'&&calendar.featured.find(id=>['tanabata','children'].includes(id));
     const light=prefs.light==='auto'?natural:prefs.light;
     const paper=prefs.paper==='auto'?(natural==='night'?'dark':'theme'):prefs.paper;
     return {season,light,paper,scene:season+'-'+light+(festival?'-'+festival:'')};

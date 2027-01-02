@@ -209,7 +209,7 @@ def check_verses(p):
     button=q('#home-verse .verse-next')
     line.wait_for()
     assert not q(".hero #privacy").is_visible() and q("#hero-description #home-verse").is_visible()
-    assert q('.v1700-journey .v2000-cta a,.paper-week>a[href="#my-life-calendar"]').count()==2
+    assert q('.v1700-personal a[href="#my-life-calendar"],.paper-week>a[href="#my-life-calendar"]').count()==1
     assert p.evaluate("""()=>['2026-02-03T14:59Z','2026-02-03T15:00Z','2026-03-20','2026-07-07',
             '2026-09-01','2026-12-31T14:59Z','2026-12-31T15:00Z']
             .map(t=>{const {season,term,featured}=HomeVerses.calendar(new Date(t));return [season,term,featured]})""")==[

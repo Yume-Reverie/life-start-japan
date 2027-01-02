@@ -114,13 +114,8 @@ function v1701InfoCard(kind){
 }
 function v1700Home(){const root=$('v1400-home'),hero=document.querySelector('.hero>div:first-child');if(!root||!hero)return;hero.querySelector('.v1400-brandline')?.remove();const brand=root.querySelector('.v1400-brandline');if(brand)$('hero-description').after(brand);$('privacy').textContent=v1401L('privacy');
  const f=$('site-search-form');document.querySelector('.portal-utilities').append(f);f.hidden=true;f.classList.remove('v18-search-form');root.replaceChildren();$('hero-search-slot').replaceChildren();$('d2-major-slot').replaceChildren();
- const grid=el('div','v1700-core'),j=el('article','v1700-journey'),main=el('a','v1700-journey-main');main.href='#life-journey';const heading=el('div','v1701-journey-head');heading.append(d2Icon('planner'),el('h2','',v1700L('title')),el('span','v1700-arrow','→'));main.append(heading,el('span','v1700-kicker','LIFE JOURNEY'),el('p','',v1700L('desc')));j.append(main);
- const paths=el('div','lc-guides');
- for(const [route,key] of [['life-start','stages'],['planner','roadmap'],['life-events','events']]){
-  const a=v15A(route,'');a.append(Folio.mark(key),el('span','',v1700L(key)));paths.append(a);
- }
- j.append(paths);
- grid.append(j,v1701InfoCard('personal'),v1701InfoCard('tools'));root.append(grid);
+ const grid=el('div','v1700-core');
+ grid.append(v1701InfoCard('personal'),v1701InfoCard('tools'));root.append(grid);
  document.querySelectorAll('#home-links .v15-hub,#home-links .v17-home,#home-links .v172-problems,#home-links .v18-unified').forEach(n=>n.remove());if(activeLocale()==='zh-Hant'){translateTraditionalDOM(hero);translateTraditionalDOM(root);}}
 v1401Home=v1700Home;
 function languageLookup(){
@@ -161,7 +156,7 @@ function v1700Hub(root,lang){
  for(const [r,k,i] of (lang?V1700_LANG:V1700_J).filter(x=>!['life-journey','life-check','language-learning','procedure-planner','arrival-prep'].includes(x[0])))grid.append(v1700Card(r,k,null,i));
  if(lang){const a=v15Tool('han',v15ItemLabel('tool:han'));a.className='v1700-card';const c=el('div','v1700-copy');c.append(el('h2','',v15ItemLabel('tool:han')));a.replaceChildren(d2Icon('words'),c,el('span','v1700-arrow','→'));const b=v15A('surname-rankings',v1900L('surname-rankings'));b.className='v1700-card';const d=el('div','v1700-copy');d.append(el('h2','',v1900L('surname-rankings')));b.replaceChildren(d2Icon('admin'),d,el('span','v1700-arrow','→'));grid.append(a,b);}root.append(grid);
 }
-function v1700Personal(root){const m=root.querySelector('.v15-metrics');if(page==='my-life'&&m){const s=v15State.smart,bal=s.income==null||s.variable==null?v111T('待计算','未計算','Pending','계산 전','Chờ tính','မတွက်ရသေး'):'¥'+(s.income-s.variable-s.costs.reduce((a,c)=>a+c.amount,0)).toLocaleString('ja-JP');for(const [k,v,r] of [['pending',String(v15State.tasks.filter(t=>!t.done).length),'my-life'],['budget',bal,'smart-life']]){const a=el('a','v15-metric');a.href='#'+r;a.append(el('span','muted',v1700L(k)),el('strong','',v));if(r==='my-life')a.href='#my-life-tasks';m.append(a);}const box=root.querySelector('.v1400-dashboard');if(box)box.replaceChildren(el('h2','',v1700L('journey')),v15A('life-journey',v1700L('overview')),v15A('life-check',v1700L('check')),v15A('planner',v1700L('roadmap')),v15A('smart-life',v1700L('management')));}else if(page==='smart-life'){const h=root.querySelector('h1');if(h)h.textContent=v1700L('personalTitle')+' · '+v1700L('management');}}
+function v1700Personal(root){const m=root.querySelector('.v15-metrics');if(page==='my-life'&&m){const s=v15State.smart,bal=s.income==null||s.variable==null?v111T('待计算','未計算','Pending','계산 전','Chờ tính','မတွက်ရသေး'):'¥'+(s.income-s.variable-s.costs.reduce((a,c)=>a+c.amount,0)).toLocaleString('ja-JP');for(const [k,v,r] of [['pending',String(v15State.tasks.filter(t=>!t.done).length),'my-life'],['budget',bal,'smart-life']]){const a=el('a','v15-metric');a.href='#'+r;a.append(el('span','muted',v1700L(k)),el('strong','',v));if(r==='my-life')a.href='#my-life-tasks';m.append(a);}const box=root.querySelector('.v1400-dashboard');if(box)box.replaceChildren(el('h2','',v1700L('journey')),v15A('life-journey',v1700L('overview')),v15A('life-check',v1700L('check')),v15A('planner',v1700L('roadmap')),v15A('smart-life',v1700L('management')));}else if(page==='smart-life'){const h=root.querySelector('h1');if(h)h.textContent=v1700L('management');}}
 const v1700RenderOld=v15Render;
 v15Render=function(){v1700RenderOld();const root=$('v15-page');if(!root)return;if(['life-journey','language-learning'].includes(page)){root.replaceChildren();v1700Hub(root,page==='language-learning');}else if(['my-life','smart-life'].includes(page))v1700Personal(root);v1700CenterNav();};
 function v1700CenterNav(){

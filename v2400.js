@@ -272,11 +272,10 @@ const LifeCenter=(()=>{
     if(page!=='home')return;
     const hero=document.querySelector('#v1400-home .v1700-core');
     if(!hero)return;
-    const journey=hero.querySelector('.v1700-journey');
-    if(journey&&v15State.smart.pref&&v15State.smart.city){
+    if(v15State.smart.pref&&v15State.smart.city){
       const region=V27.shortcut(true);
       region.id='v27-home';
-      journey.before(region);
+      hero.append(region);
     }
     if(!S().homeSummary)return;
     const box=el('section','');box.id='personal-glance';
