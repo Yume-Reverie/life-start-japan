@@ -2,6 +2,9 @@
 
 const Wifi = (() => {
   const labels = {
+    enlarge:'放大显示|拡大表示|Enlarge|확대|Phóng to|ချဲ့ရန်',
+    back:'返回列表|一覧に戻る|Back to list|목록으로|Về danh sách|စာရင်းသို့',
+    known:'仅看已知 SSID|SSID掲載のみ|With SSID|SSID 있는 곳만|Có tên mạng|SSID ပါသောနေရာများ',
     visitor:'非官方 · 待确认|非公式・要確認|Unverified|비공식 · 확인 필요|Chưa xác nhận|အတည်မပြုရသေး',
     notes:'日文探店记录|訪問記録|Visitor report (JP)|일본어 방문기|Bài viết tiếng Nhật|ဂျပန်ဘာသာမှတ်တမ်း',
     submitted:'来源网络未确认|ネット上の未確認情報|Unverified online listing|온라인 미확인 정보|Thông tin trên mạng chưa xác minh|အွန်လိုင်းမှ အတည်မပြုရသေးသော အချက်အလက်',
@@ -17,7 +20,7 @@ const Wifi = (() => {
     transit:'交通枢纽|空港・鉄道|Transport|교통|Giao thông|သယ်ယူပို့ဆောင်ရေး',
     cafe:'咖啡茶饮|カフェ|Cafés|카페|Cà phê|ကော်ဖီဆိုင်',
     food:'餐饮连锁|飲食店|Restaurants|식당|Nhà hàng|စားသောက်ဆိုင်',
-    shop:'超市与便利店|スーパー・コンビニ|Groceries|마트·편의점|Siêu thị, tiện lợi|ကုန်စုံဆိုင်',
+    shop:'超市便利店|スーパー・コンビニ|Groceries|마트·편의점|Siêu thị, tiện lợi|ကုန်စုံဆိုင်',
     spot:'商场与景点|商業・観光施設|Shopping & sights|쇼핑·관광|Mua sắm, du lịch|ဈေးနှင့်ခရီး',
     copy:'复制|コピー|Copy|복사|Sao chép|ကူးရန်',
     copied:'已复制|コピー済み|Copied|복사됨|Đã chép|ကူးပြီး',
@@ -95,6 +98,8 @@ const Wifi = (() => {
     pass:'published', mito:'published'
   };
   const drawings = {
+    expand:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',
+    all:'M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0M8.5 16a5.5 5.5 0 0 1 7 0M12 20h.1',
     search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
     chat:'M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H10l-6 4v-4H3V5a1 1 0 0 1 1-1ZM7 9h10M7 13h6',
     book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1V20',
@@ -135,9 +140,19 @@ const Wifi = (() => {
       ['askPass','Wi-Fiのパスワードを教えていただけますか？'],
       ['askName','どのネットワークを選べばいいですか？']
     ]){
-      const section=el('div','wf-card'),phrase=el('p','',jp);
+      const section=el('button','wf-card'),phrase=el('span','wf-ja',jp);
+      section.type='button';section.setAttribute('aria-expanded','false');
       phrase.lang='ja';section.append(phrase);
-      if(activeLocale()!=='ja')section.append(el('span','',t(key)));
+      if(activeLocale()!=='ja')section.append(el('span','wf-gloss',t(key)));
+      const action=el('span','wf-zoom',t('enlarge'));
+      section.append(icon('expand'),action);
+      section.onclick=()=>{
+        const zoom=section.getAttribute('aria-expanded')!=='true';
+        section.setAttribute('aria-expanded',String(zoom));
+        action.textContent=t(zoom?'back':'enlarge');
+        for(const sibling of modal.querySelectorAll('.wf-card'))if(section!==sibling)sibling.hidden=zoom;
+        modal.scrollTop=0;
+      };
       modal.append(section);
     }
     const dismiss=()=>modal.close();
@@ -181,6 +196,7 @@ const Wifi = (() => {
   const normalize=s=>String(s).normalize('NFKC').toLowerCase().normalize('NFD')
     .replace(/[\u0300-\u036f\s_・’'－\-‑–—.]/gu,'').normalize('NFC');
   const group=row=>['air','train'].includes(row.type)?'transit':row.type;
+  const listed=row=>row.ssids?.length>0&&!['old','unavailable','visitor'].includes(status[row.how]);
   function detail(row,oldName) {
     const d=el('details','wf-place'),summary=el('summary','wf-summary');
     const jp=activeLocale()==='ja';
@@ -193,6 +209,11 @@ const Wifi = (() => {
     const badge=status[row.how];
     const mark=el('span','wf-mark');mark.append(icon(row.type));
     summary.append(mark,names);
+    if(listed(row)&&!oldName){
+      const ssid=el('span','wf-ssid',row.ssids.join(' · '));
+      ssid.lang='en';ssid.dir='ltr';ssid.translate=false;ssid.dataset.rubyExclude='true';
+      summary.append(ssid);
+    }
     if(badge)summary.append(el('span','wf-state wf-'+badge,t(badge)));
     summary.append(icon('down'));d.append(summary);
     d.ontoggle=()=>{
@@ -244,7 +265,10 @@ const Wifi = (() => {
     const categories=el('div','wf-categories');
     categories.setAttribute('role','group');categories.setAttribute('aria-label',t('filter'));
     const info=el('div','wf-line wf-info'),count=el('span'),offline=el('span');
-    count.setAttribute('role','status');info.append(count,offline);
+    const toggle=el('label','wf-known'),known=el('input');
+    known.type='checkbox';toggle.append(known,el('span','',t('known')));
+    count.setAttribute('role','status');info.append(count,offline,toggle);
+    known.onchange=()=>paint();
     const results=el('div','wf-results');
     let selected='all';
     const index=WIFI_PLACES.map(row=>{
@@ -261,19 +285,20 @@ const Wifi = (() => {
     });
     for(const key of ['all','transit','cafe','food','shop','spot']){
       const b=el('button','wf-filter',t(key));
+      b.prepend(icon(key==='transit'?'train':key));
       b.type='button';b.dataset.filter=key;b.onclick=()=>{selected=key;paint();};categories.append(b);
     }
     function paint(){
       clear.hidden=!input.value;
       const terms=input.value.trim().split(/\s+/).map(normalize).filter(word=>word&&word!=='wifi');
       for(const b of categories.children)b.setAttribute('aria-pressed',String(b.dataset.filter===selected));
-      const matches=index.filter(x=>(selected==='all'||group(x.row)===selected)&&terms.every(term=>x.hay.includes(term)));
+      const matches=index.filter(x=>(!known.checked||listed(x.row))&&(selected==='all'||group(x.row)===selected)&&terms.every(term=>x.hay.includes(term)));
       if(terms.length)matches.sort((a,b)=>Number(terms.some(x=>b.old===x||normalize(b.row.cn).startsWith(x)))-Number(terms.some(x=>a.old===x||normalize(a.row.cn).startsWith(x))));
       const fragment=document.createDocumentFragment();
       for(const {row,old} of matches)fragment.append(detail(row,old&&terms.includes(old)));
       if(!matches.length){
         const empty=el('div','wf-empty');
-        empty.append(el('p','',t('none')),control('reset','search',()=>{selected='all';input.value='';paint();input.focus();}));
+        empty.append(el('p','',t('none')),control('reset','search',()=>{selected='all';known.checked=false;input.value='';paint();input.focus();}));
         fragment.append(empty);
       }
       count.textContent=t(selected)+' · '+matches.length;

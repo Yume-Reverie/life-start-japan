@@ -120,7 +120,7 @@
     box-shadow:var(--aero-depth)!important;backdrop-filter:blur(10px)!important
   }
   [data-theme=aero] #mobile-dock .dock-link{color:white!important;text-shadow:0 1px 3px #003665}
-  [data-theme=aero] #mobile-dock .dock-link:is([aria-current=page],.active){background:linear-gradient(#60d4f7ad,#0086c999)!important;box-shadow:inset 0 1px 1px #fffd!important}
+  [data-theme=aero] #mobile-dock .dock-link:is([aria-current=page],.active){background:#055889!important;box-shadow:none!important}
   [data-theme=aero] #main>.project-footer,
   [data-theme=aero] #main :is(.section-index,#v15-page),
   [data-theme=aero] #main>section:not(.hero,#v1400-home,[hidden]){
@@ -184,7 +184,7 @@
   }
   [data-theme=aero] #main :is(.v1700-hub>a,.v141-core-card,.v141-small-category,.v17-event,.v1400-stage,.v161-tool-entry,.ds-quick-tile):hover{background:#fff9!important;border-color:#4192b5!important}
   [data-theme=aero] #main :is(.v17-event,.v1400-stage)[aria-pressed=true]{
-    background:linear-gradient(#087cb4,#03548d)!important;border-color:#d7f6ff!important;color:white!important
+    background:var(--ds-action)!important;border-color:#d7f6ff!important;color:white!important
   }
   [data-theme=aero] #main .v17-event[aria-pressed=true] svg{color:white!important;background:#ffffff25!important}
   [data-theme=aero] #main .lsj-event-workspace{padding:clamp(12px,1.4vw,22px)!important}
@@ -210,10 +210,17 @@
   [data-theme=aero] #main .v141-core-card:has(.front-toggle[aria-expanded=true]){background:#f6fcffe6!important}
   [data-theme=aero] #main :is(.v141-category-title,.v141-small-category,.ds-quick-tile){color:var(--ds-text)!important}
   [data-theme=aero] #main :is(input:not([type=checkbox],[type=radio]),textarea,select){box-shadow:inset 0 2px 4px #006f9c14!important}
-  [data-theme=aero] #main button.primary,[data-theme=aero] #portal-nav .portal-link[aria-current=page]{
-    background:linear-gradient(#ffffff40,transparent 53%,#003b782f 54%,#57d6ff40),var(--ds-action)!important;
-    color:white!important;box-shadow:inset 0 1px 2px #fff9,0 2px 5px #00528538!important;border-radius:12px!important
+  [data-theme=aero] :is(button.primary,a.primary,input[type=submit]),[data-theme=aero] #portal-nav .portal-link[aria-current=page]{
+    background:var(--ds-action)!important;color:var(--ds-on-action)!important;
+    box-shadow:none!important;border:1px solid transparent!important;border-radius:10px!important;text-shadow:none!important
   }
+  [data-theme=aero] :is(button.primary,a.primary,input[type=submit]):is(:hover,:focus-visible):not(:disabled){
+    background:color-mix(in srgb,var(--ds-action) 85%,#002a50)!important
+  }
+  [data-theme=aero] :is(button.primary,a.primary,input[type=submit]):active:not(:disabled){
+    background:color-mix(in srgb,var(--ds-action) 70%,#002a50)!important
+  }
+  [data-theme=aero] :is(button.primary,input[type=submit]):disabled{opacity:.55!important}
   [data-theme=aero] body[data-page=home] #main{
     display:grid!important;grid-template-columns:minmax(0,38fr) 28% minmax(0,34fr)!important;
     gap:18px 0!important;align-items:stretch!important;

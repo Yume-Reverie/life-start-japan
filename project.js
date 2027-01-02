@@ -3,7 +3,7 @@
 const PROJECT_PAGES=[['about','关于项目','プロジェクトについて'],['schools','学校及教育机构','学校関係者の方へ'],['privacy-policy','隐私说明','プライバシーについて'],['how-to-use','功能使用说明','使い方'],['disclaimer','免责声明','免責事項'],['feedback','意见反馈','ご意見・情報提供'],['releases','版本记录','更新履歴'],['install-app','安装应用与离线','アプリ・オフライン'],['site-health','网站状态','サイト・データ状況']];
 const LSJ_VERSION='2.0.3';
 const RELEASES=[
-[LSJ_VERSION,'首页把日常工具和我的城市前移，手机上查词、找对话和读古诗文更方便了。','ホームに日々の記録と地域情報をまとめ、スマホで辞書、会話、古典作品を探しやすくしました。',2027],
+[LSJ_VERSION,'首页常用工具前移。免费 Wi-Fi 查询可按网名筛选，日语问句可放大，手机上的辞典与古诗文也重新排了版。','ホームに日々の記録と地域情報をまとめ、スマホで辞書、会話、古典作品を探しやすくしました。',2027],
 ['2.0.2','手机首页重新分栏，和纸白天头图重绘，补充 Wi-Fi 记录和お得番，日语注音改为按需开启。','スマホのホーム画面と和紙の昼景色を更新。Wi-Fi情報とお得番を追加し、ふりがなを選択式にしました。',2027],
 ['2.0.1','新增免费 Wi-Fi 查询和日语询问卡，更新和纸四季头图，恢复日语默认注音。','無料Wi-Fi検索と質問カードを追加。和紙の四季の風景を更新し、日本語表示のふりがなを初期設定で有効にしました。',2027],
 ['2.0.0','首页改版，新增周历和资源搜索，重新设计待办、账本和六套主题。','ホームに週間カレンダーとサイト・アプリ検索を追加し、やることリスト、家計簿、6つのテーマを一新しました。'],
@@ -196,6 +196,14 @@ function renderReleaseArchive(root){
        "日常管理和实用计算移到首页前面。记工时、记收支、查垃圾收集日，都能从这里直接打开。「我的城市」排在「日本生活导航」上方，查当地的回收、医疗和办事窗口更顺手。|ホームの上部に日常管理と計算ツールをまとめました。勤務時間や家計の記録、ごみ収集日の確認に直接進めます。地域の回収・医療・手続きの窓口は生活ナビの上に移しました。|Daily tools and calculators come first. Open work hours, expenses or the waste calendar directly. My City now sits above the life guide, with local services close at hand.|근무 시간, 가계부, 쓰레기 수거 일정을 홈 상단에서 바로 열 수 있습니다. 지역 서비스는 생활 가이드 위에 배치했습니다.|Trang chủ đưa phần ghi giờ làm, thu chi và lịch thu gom rác lên trước. Dịch vụ địa phương nằm ngay trên mục hướng dẫn cuộc sống.|အလုပ်ချိန်၊ ဝင်ငွေထွက်ငွေနှင့် အမှိုက်သိမ်းရက်ကို ပင်မစာမျက်နှာအပေါ်ပိုင်းမှ တိုက်ရိုက်ဖွင့်နိုင်ပါသည်။ ဒေသဆိုင်ရာ ဝန်ဆောင်မှုများကို နေထိုင်မှုလမ်းညွှန်အပေါ်တွင် ထားရှိပါသည်။"
      ],
      [
+       "出门前查 Wi-Fi，到店后问网名|出先で使えるWi-Fi検索と質問カード|Wi-Fi lookup and phrase cards|와이파이 검색과 질문 카드|Tra Wi-Fi và thẻ hỏi bằng tiếng Nhật|Wi-Fi ရှာဖွေရန်နှင့် မေးခွန်းကတ်များ",
+       "在「免费 Wi-Fi 查询」勾选「仅看已知 SSID」，列表就只保留列有网络名称的地点。打开「日语询问卡」，点其中一句就能单独放大给店员看。未核实的网名和密码仍放在展开项里，和场所公布的资料分开。|「SSID掲載のみ」を選ぶと、ネットワーク名のある場所に絞れます。質問カードは一文ずつ拡大してお店の方に見せられます。未確認情報は別に表示します。|Filter the directory to places with a listed SSID. Tap a Japanese question to enlarge it for staff. Unverified listings remain separate from published network details.|SSID가 표시된 장소만 골라 볼 수 있습니다. 일본어 질문을 누르면 한 문장만 크게 표시됩니다. 미확인 정보는 따로 표시됩니다.|Lọc địa điểm có tên mạng, rồi chạm vào một câu tiếng Nhật để phóng to cho nhân viên xem. Thông tin chưa xác minh nằm riêng.|SSID ဖော်ပြထားသည့် နေရာများကိုသာ ရွေးနိုင်သည်။ ဂျပန်လို မေးချင်သည့် စာကြောင်းကို နှိပ်ပြီး ဝန်ထမ်းအား ချဲ့ပြနိုင်သည်။ အတည်မပြုရသေးသော အချက်အလက်များကို သီးခြားထားသည်။"
+     ],
+     [
+       "查附近的垃圾收集日|近所のごみ収集日を調べる|Local waste collection dates|우리 동네 쓰레기 수거일|Lịch thu gom rác tại khu phố|ရပ်ကွက်အလိုက် အမှိုက်သိမ်းရက်",
+       "「水电燃气与生活」新增ごみ.com。站内垃圾日历还没收录的地区，也可以去这里按町名查今天和下次收什么。节假日的调整请以所在市区町村的公告为准。|「光熱費・生活」にごみ.comを追加しました。町名から今日と次回の収集品目を探せます。祝日の変更は自治体のお知らせをご確認ください。|Find ごみ.com under Utilities & daily life. Look up today’s and the next collection by neighbourhood. Check municipal notices for holiday changes.|공과금·생활에 ごみ.com을 추가했습니다. 동네별 오늘과 다음 수거 품목을 찾고 공휴일 변경은 지자체 공지를 확인하세요.|Mục điện nước và sinh hoạt có thêm ごみ.com để xem lịch thu gom theo khu phố. Hãy kiểm tra thông báo của địa phương vào ngày lễ.|ごみ.com ကို နေ့စဉ်ဘဝကဏ္ဍတွင် ထည့်ထားသည်။ ရပ်ကွက်အလိုက် အမှိုက်သိမ်းရက်ကို ကြည့်နိုင်သည်။ ပိတ်ရက်ပြောင်းလဲမှုအတွက် ဒေသကြေညာချက်ကို စစ်ပါ။"
+     ],
+     [
        "手机上的待办、工时和防灾清单|スマホでの記録と防災チェック|Tasks, work hours and emergency supplies|할 일과 근무 기록, 방재 목록|Công việc, giờ làm và đồ dự phòng|လုပ်စရာများ၊ အလုပ်ချိန်နှင့် ဘေးအန္တရာယ်အတွက် ပြင်ဆင်မှု",
        "待办清单把完成进度放在任务旁边，工时记录页重新排了日期和时间栏。防灾页把家庭人数和一周用量放在一起，勾选物品时，能同时看到这一组和整张清单还差多少。|やることリストの進捗を項目の近くに置き、勤務記録の日付と時刻の欄を整理しました。防災ページでは世帯人数と一週間分の目安を並べ、項目別と全体の進捗を確認できます。|Task progress sits next to the list, and date and time fields are easier to scan on a phone. The emergency checklist groups household size with weekly estimates and shows progress for each group and the full list.|할 일 목록 옆에 진행률을 표시하고 근무일과 시간 입력란을 정리했습니다. 방재 목록에서는 가구원 수와 일주일 분량, 항목별 진행률과 전체 진행률을 함께 볼 수 있습니다.|Tiến độ nằm cạnh danh sách việc cần làm. Các ô ngày và giờ làm đã được sắp xếp lại. Trang phòng thiên tai hiển thị số người, nhu cầu một tuần và tiến độ chuẩn bị theo nhóm lẫn toàn bộ.|လုပ်စရာစာရင်းဘေးတွင် ပြီးစီးမှုကို ပြထားပြီး အလုပ်ရက်နှင့် အချိန်ဖြည့်ရန် နေရာများကို ပြင်ဆင်ထားသည်။ ဘေးအန္တရာယ်အတွက် မိသားစုဝင်ဦးရေ၊ တစ်ပတ်စာပမာဏနှင့် အုပ်စုအလိုက် ပြင်ဆင်ပြီးစီးမှုကို ကြည့်နိုင်သည်။"
      ],
@@ -210,6 +218,10 @@ function renderReleaseArchive(root){
      [
        "查网站、看升学流程和紧急求助|サイトの使い方・進学・緊急連絡先|Website guides, study options and emergency contacts|사이트 안내와 진학, 긴급 연락처|Hướng dẫn trang web, học lên và liên hệ khẩn cấp|ဝဘ်ဆိုက်လမ်းညွှန်၊ ကျောင်းတက်ခြင်းနှင့် အရေးပေါ်ဆက်သွယ်ရန်",
        "「网站与 App」的使用指南改在单独的窗口里打开。关掉指南，刚才比较的几张卡片还在原位。手机上的升学流程按学校类型分段，紧急求助页把电话号码和适用情况排在同一行。|サイトの使い方は別のパネルで開くため、一覧の配置が変わりません。スマホでは進学情報を学校種別ごとに分け、緊急連絡先には番号の隣に用途を示しました。|Website guides open in a dialog so the cards stay in place. Study options are grouped by school type, and each emergency number is paired with its purpose.|사이트 안내가 별도 창으로 열려 카드 위치가 유지됩니다. 진학 정보는 학교 유형별로 나누고 긴급 번호 옆에 용도를 표시했습니다.|Hướng dẫn mở trong hộp thoại riêng để các thẻ không bị xê dịch. Thông tin học lên được chia theo loại trường. Mỗi số khẩn cấp có tình huống tương ứng ngay bên cạnh.|ဝဘ်ဆိုက်အသုံးပြုနည်းကို သီးခြားဖွင့်သဖြင့် ကတ်များ နေရာမရွေ့တော့ပါ။ ကျောင်းအမျိုးအစားအလိုက် အချက်အလက်များကို စီထားပြီး အရေးပေါ်ဖုန်းနံပါတ်ဘေးတွင် ခေါ်ဆိုရမည့်အခြေအနေကို ဖော်ပြထားပါသည်။"
+     ],
+     [
+       "主题和首页图标|テーマとホームのアイコン|Themes and home icons|테마와 홈 아이콘|Giao diện và biểu tượng|အပြင်အဆင်နှင့် ပင်မသင်္ကေတများ",
+       "「青岚松影」移到了主题面板的第三位。「海湾星轨」的保存按钮换成纯色，去掉了中间的亮边。鼠标移到常用功能上时，图标仍然清楚，「我的城市」和「日本生活导航」也有了相同的底色反馈。|「青嵐と松影」をテーマの3番目に移し、海のテーマの保存ボタンを単色にしました。よく使う機能のアイコンはマウスを重ねても見えるようになりました。|Pines in the breeze is third in the theme picker. Starlit Bay uses solid save buttons. Shortcut icons stay visible on hover, and the two home navigation rows respond consistently.|소나무 테마를 세 번째에 놓고 해안 테마의 저장 버튼을 단색으로 바꿨습니다. 자주 쓰는 기능의 아이콘은 마우스를 올려도 보입니다.|Giao diện rừng thông đứng thứ ba. Nút lưu của giao diện vịnh biển dùng màu trơn. Biểu tượng lối tắt vẫn rõ khi trỏ chuột.|ထင်းရှူးပင်အပြင်အဆင်ကို တတိယနေရာသို့ ရွှေ့ထားသည်။ ပင်လယ်အော်ပုံစံရှိ သိမ်းရန်ခလုတ်ကို တစ်ရောင်တည်းသုံးထားပြီး မောက်စ်တင်စဉ် သင်္ကေတကို မြင်ရသည်။"
      ]
    ])body.append(el('h3','',v26L(heading)),el('p','',v26L(text)));
    item.append(body);

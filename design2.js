@@ -22,7 +22,18 @@ const D2_TOPICS={admin:{title:13,ids:['address','card','insurance','pension','ga
 let d2Topic=null;
 function renderDesignTopic(){const root=$('search-page'),topic=D2_TOPICS[d2Topic];const rows=portalIndex().filter(r=>r.kind==='task'&&topic.ids.includes(r.id));const grid=el('div','result-grid');grid.append(...rows.map(resultCard));const back=el('a','d2-all',d2t(7)+' →');back.href='#guide';root.replaceChildren(el('h2','',d2t(topic.title)),back,grid);if(d2Topic==='work')root.insertBefore(careerLinks(),grid);if(d2Topic==='housing'){root.insertBefore(housingCard(),grid);const resources=el('section','career-section');resources.append(el('h2','',housingCopy().resources),housingResourceGrid());root.append(resources);}}
 function renderDesignHome(){const root=$('home-links');const major=el('div','d2-major-grid');for(const [id,n,desc] of [['planner',1,3],['guide',2,4]]){const a=d2Action(id,false);a.className='d2-major '+id;const b=el('div','d2-major-text');b.append(el('h2','',id==='planner'?loc('我的路线图','マイ計画'):d2t(12)),el('p','',d2t(desc)));a.append(d2Icon(id),b,el('span','d2-chevron','→'));major.append(a);}
-const quick=el('section','d2-quick');quick.append(d2Head(d2t(5)));const grid=el('div','d2-quick-grid');for(const [icon,id,task,idx] of [['admin','address',true,13],['housing','rentcontract',true,14],['study','exam',true,15],['work','work',true,16],['phrases','phrases',false,17],['tools','tools',false,18],['words','words',false,19],['apps','apps',false,20]]){const a=task?el('a'):d2Action(id,false);if(task){a.href='#search';a.addEventListener('click',e=>{e.preventDefault();d2Topic=icon;siteQuery='';$('site-search').value='';siteFilter='task';navigate('search');});}a.className='d2-quick-link '+icon;a.append(d2Icon(icon),el('span','',d2t(idx)));grid.append(a);}quick.append(grid);
+const quick=el('section','d2-quick');quick.append(d2Head(d2t(5)));
+const grid=el('div','d2-quick-grid');
+for(const [icon,idx] of [['admin',13],['housing',14],['study',15],['work',16]]){
+ const a=el('a','d2-quick-link '+icon);a.href='#search';
+ a.addEventListener('click',e=>{e.preventDefault();d2Topic=icon;siteQuery='';$('site-search').value='';siteFilter='task';navigate('search');});
+ a.append(d2Icon(icon),el('span','',d2t(idx)));grid.append(a);
+}
+for(const [route,icon,label] of [['language-learning','words',v1700L('language')],['knowledge','apps',v172L(['生活知识','生活ガイド','Life guides','생활 정보','Kiến thức đời sống','နေထိုင်မှု လမ်းညွှန်'])]]){
+ const a=v15A(route,'');a.className='d2-quick-link '+icon;
+ a.append(d2Icon(route==='knowledge'?'knowledge':icon),el('span','',label));grid.append(a);
+}
+quick.append(grid);
 const help=el('section','d2-help');const copy=el('div');copy.append(el('h2','',d2t(8)),el('p','',d2t(9)));const buttons=el('div','d2-help-links');for(const [id,i] of [['health',10],['disaster',11]]){const a=d2Action(id,true);a.textContent=d2t(i)+' →';buttons.append(a);}help.append(d2Icon('help'),copy,buttons);$('d2-major-slot').replaceChildren(major);root.replaceChildren(quick,help);}
 
 // Interior pages share the homepage's icon language, with a low-contrast tinted header.

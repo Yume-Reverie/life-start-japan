@@ -65,9 +65,23 @@
 .wf-empty{text-align:center;padding:2rem 0}
 body dialog.wf-modal{box-sizing:border-box;width:min(92vw,34rem);max-height:88dvh;margin:auto;background:var(--ds-surface);color:var(--ds-text);padding:clamp(16px,4vw,30px);border:none;border-radius:var(--ds-radius);box-shadow:0 15px 60px #0003;overflow:auto}
 .wf-modal::backdrop{background:rgba(15,24,36,.53)}
-.wf-card{border-top:1px solid var(--ds-line);padding:.95rem 0;margin-top:.65rem}
-.wf-card p{font-size:clamp(1.28rem,4.7vw,1.65rem);line-height:1.65;font-weight:600;line-break:strict;text-wrap:balance;margin:0 0 .3rem}
-.wf-card>span{color:var(--ds-muted)}
+dialog.wf-modal .wf-card{
+ position:relative;display:block;width:100%;border:0;border-top:1px solid var(--ds-line);
+ background:transparent;color:inherit;font:inherit;text-align:start;cursor:zoom-in;
+ padding:.95rem 30px .95rem 0;margin:0;box-shadow:none;border-radius:0
+}
+dialog.wf-modal .wf-card[hidden]{display:none!important}
+.wf-modal>.wf-line{margin-bottom:12px}
+.wf-card .wf-ja{display:block;font-size:clamp(1.18rem,4.7vw,1.55rem);line-height:1.65;font-weight:600;line-break:strict;text-wrap:balance;overflow-wrap:anywhere}
+.wf-card .wf-gloss{display:block;margin-top:.3rem;color:var(--ds-muted)}
+.wf-card>svg{position:absolute;right:3px;top:1.35rem;color:var(--ds-action)}
+.wf-card[aria-expanded=false] .wf-zoom{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+dialog.wf-modal .wf-card[aria-expanded=true]{padding:clamp(18px,5vh,52px) 0 0;cursor:zoom-out}
+.wf-card[aria-expanded=true] .wf-ja{font-size:clamp(1.7rem,7.6vw,2.35rem)}
+.wf-card[aria-expanded=true] .wf-gloss{margin-top:1rem}
+.wf-card[aria-expanded=true]>svg{display:none}
+.wf-card[aria-expanded=true] .wf-zoom{display:block;margin-top:1.5rem;color:var(--ds-action);font-weight:600}
+.wf-card:is(:hover,:focus-visible) .wf-ja{color:var(--ds-action)}
 .wf-actions{flex-wrap:wrap;justify-content:flex-start;margin:1.3rem 0}
 .wf-article{max-width:43rem;font-size:1.055rem;line-height:1.85}
 .wf-article ol{margin:1.3rem 0;padding-left:1.5rem}
@@ -105,3 +119,97 @@ body dialog.wf-modal{box-sizing:border-box;width:min(92vw,34rem);max-height:88dv
 #main .wf-pair>.wf-field{margin:0;min-width:0}
 #main .wf-submitted>p{font-size:.9rem;color:var(--ds-muted);margin:.35rem 0}
 .wf-visitor{color:var(--ds-muted)}
+
+/* Place lookup and the two aids share one search bar. */
+#main .wifi-guide{
+ --wf-ink:color-mix(in srgb,var(--ds-action) 76%,var(--ds-text));
+ --wf-tint:color-mix(in srgb,var(--ds-action) 8%,var(--ds-surface));
+ --wf-round:min(14px,var(--ds-radius));
+}
+#main .wifi-guide .wf-bar{
+ padding:12px;gap:8px;border-radius:var(--wf-round);background:var(--wf-tint)
+}
+#main .wifi-guide .wf-search{
+ min-height:50px;border-color:color-mix(in srgb,var(--ds-action) 23%,var(--ds-line));
+ border-radius:min(10px,var(--ds-radius));color:var(--wf-ink);padding-left:14px
+}
+#main .wifi-guide .wf-bar>:is(.wf-button,.wf-guide-link){
+ background:none!important;color:var(--wf-ink)!important;line-height:1.4!important;padding:6px 10px!important;
+ overflow-wrap:anywhere;text-align:center
+}
+#main .wifi-guide .wf-bar>:is(.wf-button,.wf-guide-link):is(:hover,:focus-visible){background:var(--ds-surface)!important}
+#main .wifi-guide .wf-search .wf-button{color:var(--wf-ink)!important}
+#main .wifi-guide .wf-categories{
+ display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:14px
+}
+#main .wifi-guide .wf-categories .wf-filter{
+ border-radius:min(9px,var(--ds-radius));padding:8px 5px;gap:6px;
+ font-size:.935rem!important;font-weight:550!important;overflow-wrap:anywhere;line-height:1.45!important;
+ color:var(--ds-text)!important;background:none!important
+}
+#main .wifi-guide .wf-categories .wf-filter svg{width:18px;height:18px;color:var(--wf-ink)}
+#main .wifi-guide .wf-categories .wf-filter:is(:hover,:focus-visible){background:var(--ds-soft)!important}
+#main .wifi-guide .wf-categories .wf-filter[aria-pressed=true]{
+ color:var(--ds-on-action)!important;background:var(--ds-action)!important;font-weight:650!important
+}
+#main .wifi-guide .wf-categories .wf-filter[aria-pressed=true] svg{color:inherit}
+#main .wifi-guide .wf-info{flex-wrap:wrap;justify-content:flex-start;padding:6px 0;gap:0 12px}
+#main .wifi-guide .wf-info>[role=status]{color:var(--ds-text);font-weight:600}
+#main .wifi-guide .wf-known{
+ display:flex;align-items:center;gap:7px;margin:0 0 0 auto;min-height:44px;cursor:pointer;
+ color:var(--ds-muted);font:500 .9rem/1.5 var(--ds-font)
+}
+#main .wifi-guide .wf-known input{margin:0!important;width:18px!important;height:18px!important;flex:none;accent-color:var(--ds-action);cursor:pointer}
+#main .wifi-guide .wf-known:has(:checked){color:var(--wf-ink)}
+#main .wifi-guide .wf-place>summary.wf-summary{
+ display:grid!important;grid-template-columns:40px minmax(0,1fr) minmax(0,.9fr) auto 20px;
+ grid-template-areas:"icon names ssid state chevron";gap:0 14px;align-items:center;padding:14px 10px!important
+}
+.wf-summary .wf-mark{grid-area:icon}
+.wf-summary .wf-names{grid-area:names}
+.wf-summary>.wf-ssid{
+ grid-area:ssid;color:var(--wf-ink);font:550 .95rem/1.5 ui-monospace,Consolas,monospace;
+ overflow-wrap:anywhere;min-width:0
+}
+.wf-place[open]>.wf-summary .wf-ssid{display:none}
+.wf-summary>.wf-state{grid-area:state;max-width:13em;text-wrap:pretty}
+.wf-summary>svg{grid-area:chevron}
+.wf-summary .wf-meta{line-height:1.55}
+.wf-summary:not(:has(.wf-ssid)) .wf-names,.wf-place[open] .wf-summary .wf-names{grid-column:2/4}
+#main .wifi-guide .wf-place[open]>.wf-summary{color:var(--wf-ink)!important}
+#main .wifi-guide .wf-body{padding:0 44px 16px 64px}
+#main .wifi-guide .wf-field{background:var(--wf-tint);padding:12px 16px;border-radius:var(--wf-round)}
+#main .wifi-guide .wf-field .wf-line{gap:5px 12px}
+#main .wifi-guide .wf-field code{letter-spacing:.01em}
+#main .wifi-guide .wf-field .wf-button{color:var(--wf-ink)!important;background:var(--ds-surface)!important}
+#main .wifi-guide .wf-field .wf-button:is(:hover,:focus-visible){color:var(--ds-on-action)!important;background:var(--ds-action)!important}
+#main .wf-submitted .wf-field{background:var(--ds-soft)}
+#main .wf-submitted .wf-pair{grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
+@container(max-width:49rem){
+ #main .wifi-guide .wf-categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ #main .wifi-guide .wf-categories .wf-filter{padding-inline:3px!important;gap:5px;font-size:.88rem!important}
+ #main .wifi-guide .wf-place>summary.wf-summary{
+   grid-template-columns:34px minmax(0,1fr) 20px;
+   grid-template-areas:"icon names chevron" "icon ssid chevron" "icon state chevron";gap:0 10px;
+   padding:13px 2px!important
+ }
+ .wf-summary:not(:has(.wf-ssid)) .wf-names,.wf-place[open] .wf-summary .wf-names{grid-column:2}
+ .wf-summary .wf-names{gap:0}
+ .wf-summary .wf-mark{width:34px;height:34px}
+ .wf-summary>.wf-ssid{font-size:.89rem;margin-top:3px}
+ .wf-summary>.wf-state{text-align:start;max-width:none;margin-top:3px}
+ #main .wifi-guide .wf-body{padding:0 0 14px}
+}
+@container(max-width:42rem){
+ #main .wifi-guide .wf-bar{padding:8px 8px 2px;gap:3px}
+ #main .wifi-guide .wf-bar>:is(.wf-button,.wf-guide-link){font-size:.9rem!important;padding-inline:5px!important}
+ #main .wifi-guide .wf-search{padding-left:10px}
+ #main .wifi-guide .wf-categories{margin-top:10px}
+ #main .wifi-guide .wf-field{padding:10px 12px}
+ #main .wifi-guide .wf-info{gap:0 8px;padding:2px 0;font-size:.81rem}
+ #main .wifi-guide .wf-known{font-size:.84rem}
+}
+@container(max-width:21rem){
+ #main .wifi-guide .wf-categories .wf-filter svg{display:none}
+ #main .wifi-guide .wf-info>span:nth-child(2):not(:empty){order:3;width:100%;padding:0 0 8px}
+}

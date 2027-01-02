@@ -1,6 +1,6 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');const c=vm.createContext({URL});
 for(const m of fs.readFileSync('index.html','utf8').matchAll(/<script src="([^"]+)"/g))if(m[1]!=='app.js')vm.runInContext(fs.readFileSync(m[1],'utf8'),c,{filename:m[1]});
-vm.runInContext(`const expectedThemes=['washi','editorial','frost','aurora','seiran','aero'];if(DS_THEMES.length!==expectedThemes.length||expectedThemes.some(id=>!DS_THEMES.some(t=>t[0]===id)))throw Error('theme inventory: '+DS_THEMES.map(t=>t[0]).join(','));
+vm.runInContext(`const expectedThemes=['washi','editorial','seiran','frost','aurora','aero'];if(DS_THEMES.length!==expectedThemes.length||expectedThemes.some(id=>!DS_THEMES.some(t=>t[0]===id)))throw Error('theme inventory: '+DS_THEMES.map(t=>t[0]).join(','));
 for(const s of V1400_STAGES)for(const role of Object.keys(V1400_ROLE))for(const need of ['all',...V1400_NEEDS.map(x=>x[0])]){
  const r=v1400Recommendations(s[0],role,need);if(!r.length||new Set(r).size!==r.length||r.some(id=>!TASKS.some(t=>t.id===id)))throw Error('recommendations '+s[0]+' '+role+' '+need);
  if(role!=='student'&&r.some(id=>V1400_STUDENT_ONLY.has(id)))throw Error('student-only task');

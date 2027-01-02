@@ -30,7 +30,7 @@ const japanSolarDate=(()=>{
 })();
 
 /* Read appearance before first paint, without touching existing personal data. */
-(()=>{if(typeof document==='undefined')return;const keys=['washi','editorial','frost','aurora','seiran','aero'];let value='washi';try{const saved=localStorage.getItem('lifestart-theme-v1');if(keys.includes(saved))value=saved;else if(saved)localStorage.setItem('lifestart-theme-v1',value);}catch{}document.documentElement.dataset.theme=value;
+(()=>{if(typeof document==='undefined')return;const keys=['washi','editorial','seiran','frost','aurora','aero'];let value='washi';try{const saved=localStorage.getItem('lifestart-theme-v1');if(keys.includes(saved))value=saved;else if(saved)localStorage.setItem('lifestart-theme-v1',value);}catch{}document.documentElement.dataset.theme=value;
 if(value==='washi'){
  const seasons=['spring','summer','autumn','winter'];
  let prefs;

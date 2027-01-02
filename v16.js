@@ -1,7 +1,7 @@
 'use strict';
 /* Theme and shell layer; routes, data and feature renderers remain unchanged. */
 const DS_THEME_KEY='lifestart-theme-v1';
-const DS_THEMES=[['washi','和纸物语','和紙の物語','Washi story'],['editorial','日式杂志','和風エディトリアル','Japan editorial'],['frost','玻璃拟态','フロストグラス','Frosted glass'],['aurora','极光夜色','オーロラナイト','Aurora night'],['seiran','青岚松影','青嵐と松影','Pines in the breeze'],['aero','海湾星轨','星と海の鉄道','Starlit Bay']];
+const DS_THEMES=[['washi','和纸物语','和紙の物語','Washi story'],['editorial','日式杂志','和風エディトリアル','Japan editorial'],['seiran','青岚松影','青嵐と松影','Pines in the breeze'],['frost','玻璃拟态','フロストグラス','Frosted glass'],['aurora','极光夜色','オーロラナイト','Aurora night'],['aero','海湾星轨','星と海の鉄道','Starlit Bay']];
 const dsText=(z,j,e)=>ls13Label(z,j,e);
 const DS_PALETTES=[['auto','默认配色','標準配色','Default'],['indigo','晴空蓝','空色','Sky blue'],['jade','松石绿','翡翠','Jade'],['rose','蔷薇红','薔薇色','Rose'],['amber','琥珀金','琥珀色','Amber'],['violet','藤紫','藤色','Violet'],['slate','雾灰','墨色','Slate']];
 function dsSetPalette(id){if(!DS_PALETTES.some(p=>p[0]===id))id='auto';document.documentElement.dataset.palette=id;try{localStorage.setItem('lifestart-palette-v1',id);}catch{}const s=$('ds-palette-select');if(s)s.value=id;}

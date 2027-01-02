@@ -72,6 +72,7 @@ function ls13OldGroup(a){return LS13_OLD_CAT[a[0]]||(/SUUMO|アットホーム|H
 function ls13URL(s){try{const u=new URL(s);return u.protocol==='https:'||u.protocol==='http:'?u.href.replace(/\/$/,''):'';}catch{return '';}}
 const LS13_ALIASES={
  '全国自動車交通騒音マップ':['东京大阪噪音地图','东京噪音地图','大阪噪音地图','東京噪音地圖','大阪噪音地圖','东京噪声地图','大阪噪声地图','道路噪音','東京騒音マップ','大阪騒音マップ','東京 大阪 環境GIS 自動車騒音常時監視結果','Tokyo noise map','Osaka noise map'],
+ 'ごみ.com':['ゴミドットコム','ゴミ収集','資源ごみ','収集日','垃圾回收','垃圾分类','垃圾收集日历','垃圾收集日曆','garbage','gomi','trash','waste calendar'],
  'お得番':['otokuban','おとくばん','购物优惠','优惠券','省钱','折扣','比价','クーポン','ポイント','个人博客','特价','Amazon','楽天'],
  'May 的日本情报屋':['May的日本情报屋','May Money','めいのマネー情報屋','ポイ活','省钱','返现','优惠','积分','信用卡','省錢','優惠','積分','信用卡活動'],
  '生活利便性マップ':['东京生活便利地图','生活利便性地图','生活便利性地图','Tokyo neighborhood map','seikatsu map'],
@@ -174,7 +175,7 @@ function ls13Directory(){const root=$('life-apps');if(!root||page!=='apps')retur
  wifiLink.className='wf-directory';
  wifiLink.prepend(V27.icon('wifi'));wifiLink.append(V27.icon('arrow'));
  body.append(resultsHead,wifiLink,grid,more,relations);const shortcuts=el('div','directory-shortcuts');
- for(const id of ['all','visa','work','housing','medical']){
+ for(const id of ['all','visa','work','housing','medical','mobile']){
   const chip=el('button','secondary',id==='all'?ls13T('all'):ls13GroupName(id));chip.type='button';
   chip.dataset.group=id;chip.onclick=()=>chooseCategory(id,false);
   shortcuts.append(chip);

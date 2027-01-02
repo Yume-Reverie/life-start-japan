@@ -1121,7 +1121,7 @@ const v2100Index=portalIndex;portalIndex=function(){return [...v2100Index().map(
 const v2100Show=showEntry;showEntry=function(r){if(r.key.startsWith('poem:')){v2100Selected=r.key.slice(5);v2100Filter='all';v2100Query='';v2100Status='all';v2100Era='all';v2100Author='all';v2100Kind='all';v2100Recite=false;navigate('classical-poetry');return;}return v2100Show(r);};
 let v2100ShelfObserver;
 function v2100Home(){
- const links=$('home-links'),categories=links.querySelector('.d2-quick-grid');if(categories){for(const a of [...categories.children].slice(4))a.remove();for(const [route,icon,label] of [['language-learning','words',v1700L('language')],['knowledge','apps',v172L(['生活知识','生活ガイド','Life guides','생활 정보','Kiến thức đời sống','နေထိုင်မှု လမ်းညွှန်'])]]){const a=v15A(route,'');a.className='d2-quick-link '+icon;a.append(d2Icon(route==='knowledge'?'knowledge':icon),el('span','',label));categories.append(a);}}
+ const links=$('home-links');
  links.querySelector('.v141-tools-bar')?.remove();
  const root=$('ds-quick-slot');if(!root)return;const title=el('div','ds-section-title');title.append(el('h2','',v2100L('quick')),v15A('tools',v172L(['全部工具 →','すべてのツール →','All tools →','모든 도구 →','Tất cả →','ကိရိယာအားလုံး →'])));
  const grid=el('div','ds-quick-grid v2100-quick-grid');

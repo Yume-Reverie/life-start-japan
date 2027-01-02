@@ -23,7 +23,7 @@ try:
                 page.locator(f'body[data-page="{route}"]').wait_for(state='attached')
             go()
             sel=page.locator('#ds-theme-select')
-            assert sel.locator('option').count()==6
+            assert sel.locator('option').evaluate_all("os=>os.map(o=>o.value)")==['washi','editorial','seiran','frost','aurora','aero']
             pal=page.locator('#ds-palette-select')
             assert pal.locator('option').count()==7
             page.click('#folio-trigger');pal.select_option('jade');page.keyboard.press('Escape')
