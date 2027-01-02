@@ -160,7 +160,13 @@ try:
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),width
             page.locator('.v1700-subnav a[href="#smart-life"]').click()
             page.locator('.v17-number').wait_for();assert '110,000' in page.locator('.v17-number').inner_text()
-            assert page.locator('.v18-schedule').is_visible()
+            schedule=page.locator('.v18-schedule')
+            budget=page.locator('.v2310-budget-panel')
+            assert budget.is_visible() and schedule.is_hidden()
+            page.locator('.task-choice[aria-controls="task-schedule"]').click()
+            assert schedule.is_visible() and budget.is_hidden()
+            page.locator('.task-choice[aria-controls="task-budget"]').click()
+            assert budget.is_visible() and '110,000' in budget.inner_text()
             for lang in ['zh-CN','zh-Hant','ja','en','ko','vi','my']:
                 go('home',lang);assert page.locator('.v1700-core > *').count()==2
                 page.locator('#v1401-global-search').click();dialog.wait_for()
